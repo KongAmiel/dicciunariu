@@ -1092,6 +1092,12 @@ function buildEN(text) {
       if (n) copNoun = n;
     }
     const subjEn = copNoun ? 'the ' + copNoun.label : copPron ? copPron.en : 'it';
+    if (!copPron) {
+      return result(false, 'kp-en', {
+        message: 'The referent clitic is required after the question word, e.g. ' + wh + ' ya … (R26).',
+        rules,
+      });
+    }
     return result(true, 'kp-en', {
       sentence: cap(whEn + ' ' + beFor(subjEn).toLowerCase() + ' ' + subjEn + '?'),
       why: whyBox('question', 'none', 'copula: the question word is the predicate', 'none', copPron ? 'absolutive' : 'none', markers),
