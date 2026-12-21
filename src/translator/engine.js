@@ -471,7 +471,11 @@ function buildKP(parsed, options) {
   if (parsed.type === 'existential' || parsed.type === 'have') {
     const negative = parsed.negative;
     const question = parsed.question;
-    const base = negative ? EXISTENTIAL.none.kp : question ? EXISTENTIAL.there.question : EXISTENTIAL.there.kp;
+    const base = negative
+      ? EXISTENTIAL.none.kp
+      : question || parsed.type === 'have'
+        ? EXISTENTIAL.there.question
+        : EXISTENTIAL.there.kp;
     const noun = { noun: parsed.noun, adj: parsed.adj, number: parsed.number };
     const pron = parsed.type === 'have' ? pronounFor(parsed.subject) : null;
     const markers = [];
@@ -500,6 +504,10 @@ function buildKP(parsed, options) {
         markers.push('vowel exception: with uari/uaring the vowel does not change; ' + phrase + ' keeps u or i (not danom, not mapale)');
       }
     } else if (negative) {
+      sentence = link(sentence, phrase);
+      rules.push('linker');
+    } else if (parsed.type === 'have' && pron) {
+      // atin + clitic + linker: Atin yang aduang lagyu.
       sentence = link(sentence, phrase);
       rules.push('linker');
     } else {
