@@ -32,6 +32,7 @@ export const TEST_CASES = [
   { en: "Let's eat rice.", kp: 'Mangan tamu nasi.', must: ['Mangan', 'tamu', 'nasi'], why: ['hortative', 'tamu'] },
   { en: 'The child is not sleeping.', kp: 'Ali ya matudtud ing anak.', must: ['Ali ya', 'matudtud', 'ing anak'], why: ['negative'] },
   { en: 'He is not eating.', kp: 'Ali ya mamangan.', must: ['Ali ya', 'mamangan'], why: ['negative'] },
+  { en: 'The children are sleeping.', kp: 'Matudtud la ring anak.', must: ['Matudtud', 'la', 'ring anak'], why: ['actor focus', 'absolutive'] },
 ];
 
 // Three sentences that must also come back from Kapampangan to English.
@@ -41,4 +42,8 @@ export const REVERSE_CASES = [
   { kp: 'Atiu la king bale.', en: 'They are in the house.' },
   { kp: 'Mangan kata.', en: 'We will eat.' },
   { kp: 'Binie ku ing libro keya.', en: 'The book was given to him.' },
+  { kp: 'Mátudtud ya?', en: 'Is he sleeping?' },
+  { kp: 'Matudtud ya ing anak?', en: 'Is the child sleeping?' },
+  { kp: 'Atiu la king bale?', en: 'Are they in the house?' },
+  { kp: 'Pengan ke ing asan?', en: 'Did I eat the fish?' },
 ];

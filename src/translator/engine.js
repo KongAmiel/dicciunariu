@@ -130,9 +130,15 @@ function parseNP(ws, i) {
     adj = ADJECTIVES[ws[i]];
     i += 1;
   }
-  const noun = nounFor(ws[i]);
+  const raw = ws[i];
+  const noun = nounFor(raw);
   if (!noun) return null;
-  return { noun, adj, definite, possessor, number, i: i + 1 };
+  // Mark plural input: regular -s plurals that the lexicon lists, plus children.
+  const plural =
+    Boolean(noun.plural) &&
+    ((/s$/i.test(raw) && noun.plural.toLowerCase() === raw.toLowerCase()) ||
+      raw.toLowerCase() === 'children');
+  return { noun, adj, definite, possessor, number, plural, i: i + 1 };
 }
 
 /* English parse --------------------------------------------------------- */
@@ -365,8 +371,9 @@ function pronounFor(subject) {
   return subject && subject.type === 'pronoun' ? subject : null;
 }
 
-function subjectMarker(subject) {
-  return subject && subject.plural ? CASE_MARKERS.topicMany : CASE_MARKERS.topicOne;
+function subjectMarker(subject, before = '') {
+  if (!subject || !subject.plural) return CASE_MARKERS.topicOne;
+  return endsInVowel(before) ? CASE_MARKERS.topicManyAfterVowel : CASE_MARKERS.topicMany;
 }
 
 function buildKP(parsed, options) {
@@ -669,9 +676,9 @@ function buildKP(parsed, options) {
         rules.push('linker');
         if (obj.number) rules.push('numbers');
       }
-      sentence += ' ' + subjectMarker(subject) + ' ' + actor.kp;
+      sentence += ' ' + subjectMarker(subject, sentence) + ' ' + actor.kp;
       rules.push('topic-ing');
-      markers.push(subjectMarker(subject) + ' ' + actor.kp + ' (topic)');
+      markers.push(subjectMarker(subject, sentence) + ' ' + actor.kp + ' (topic)');
     }
     if (parsed.recipient) {
       sentence += ' ' + RECIPIENTS[parsed.recipient];
@@ -838,6 +845,9 @@ const KP_PRONOUN = { ...KP_ERG, ...KP_OBL, ...KP_FUSED, ...KP_ABS };
 // keya is a common variant spelling of kea.
 if (KP_OBL.kea) KP_OBL.keya = { ...KP_OBL.kea, kp: 'keya' };
 
+// ya is third person singular; English uses "he" as the default subject.
+if (KP_ABS.ya) KP_ABS.ya.en = 'he';
+
 const KP_TIME = Object.fromEntries(Object.entries(TIME_WORDS).map(([en, kp]) => [kp, en]));
 
 function englishVerb(v, aspect, subjectEn) {
@@ -849,24 +859,34 @@ function englishVerb(v, aspect, subjectEn) {
   return be + ' ' + f.ing;
 }
 
+const OBJECT_EN = { he: 'him', she: 'her', they: 'them', we: 'us', I: 'me', you: 'you', it: 'it' };
+
+function beFor(subjectEn) {
+  const s = String(subjectEn || 'it').toLowerCase();
+  if (s === 'i') return 'Am';
+  return /^(they|we|you)$/.test(s) ? 'Are' : 'Is';
+}
+
 function buildEN(text) {
   const raw = stripEnd(text);
   const toks = raw.split(/\s+/).filter(Boolean);
   if (!toks.length) return result(false, 'kp-en', { message: 'Type a Kapampangan sentence.' });
+  // Printed headwords carry accents; lookup ignores them.
+  const bare = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const rules = ['predicate-first'];
   const notes = [];
   const markers = [];
   const question = /\?\s*$/.test(text);
   let i = 0;
   let wh = null;
-  const first = toks[0].toLowerCase();
+  const first = bare(toks[0]);
   if (Object.values(QUESTION_WORDS).includes(first)) {
     wh = first;
     i = 1;
-    if (toks[i] && toks[i].toLowerCase() === 'ing') i += 1;
+    if (toks[i] && bare(toks[i]) === 'ing') i += 1;
   }
 
-  const pred = toks[i] ? toks[i].toLowerCase() : '';
+  const pred = toks[i] ? bare(toks[i]) : '';
   const form = KP_FORMS[pred];
   const state = KP_STATE[pred];
   const isAti = pred === EXISTENTIAL.there.kp || pred === EXISTENTIAL.there.question || pred === 'atiu';
@@ -893,7 +913,7 @@ function buildEN(text) {
   let hasBa = false;
 
   for (let k = 0; k < parts.length; k++) {
-    let t = parts[k].toLowerCase();
+    let t = bare(parts[k]);
     if (t === 'ba' || t === 'bang' || t === QUESTION_MARKER.alone || t === QUESTION_MARKER.linked) { hasBa = true; continue; }
     if (KP_TIME[t]) { time = KP_TIME[t]; continue; }
     // A pronoun can carry the linker: kung = ku + -ng, yang = ya + -ng.
@@ -903,17 +923,17 @@ function buildEN(text) {
     const numberEn = numberBase ? Object.keys(NUMBERS).find((n) => NUMBERS[n] === numberBase) : '';
     if (numberEn) { number = numberEn; continue; }
     if (['ing', 'ding', 'ring', 'i'].includes(t)) {
-      const n = KP_NOUN[(parts[k + 1] || '').toLowerCase()];
+      const n = KP_NOUN[bare(parts[k + 1])];
       if (n) { topicNoun = { marker: t, noun: n }; k += 1; }
       continue;
     }
     if (['ning', 'nang'].includes(t)) {
-      const n = KP_NOUN[(parts[k + 1] || '').toLowerCase()];
+      const n = KP_NOUN[bare(parts[k + 1])];
       if (n) { actorNoun = { marker: t, noun: n }; k += 1; }
       continue;
     }
     if (['king', 'keng', 'karing'].includes(t)) {
-      const n = KP_NOUN[(parts[k + 1] || '').toLowerCase()];
+      const n = KP_NOUN[bare(parts[k + 1])];
       if (n) { oblique = { marker: t, noun: n }; k += 1; }
       continue;
     }
@@ -951,15 +971,19 @@ function buildEN(text) {
       sentence = cap((neg ? 'There is no ' : 'There is ') + numberWord + (thing ? thing.label : 'something') + (oblique && oblique.noun ? ' in the ' + oblique.noun.label : '') + '.');
       rules.push('existential-ati');
     }
-    if (hasBa) {
-      sentence = who
-        ? cap('Do ' + who.en + ' have' + numberWord + (thing ? ' ' + thing.label : '') + '?')
-        : cap('Is there' + numberWord + (thing ? ' ' + thing.label : 'something') + '?');
+    if (hasBa || question) {
+      if (who && oblique && oblique.noun && !thing) {
+        sentence = cap(beFor(who.en) + ' ' + who.en + ' in the ' + oblique.noun.label + '?');
+      } else if (who) {
+        sentence = cap('Do ' + who.en + ' have' + numberWord + (thing ? ' ' + thing.label : '') + '?');
+      } else {
+        sentence = cap('Is there' + numberWord + (thing ? ' ' + thing.label : 'something') + (oblique && oblique.noun ? ' in the ' + oblique.noun.label : '') + '?');
+      }
       rules.push('question-same-order');
     }
     return result(true, 'kp-en', {
       sentence,
-      why: whyBox(hasBa ? 'question' : neg ? 'negative statement' : 'statement', 'none', neg ? 'existential: there is none' : 'existential: there is', 'none', who ? 'absolutive' : 'none', markers),
+      why: whyBox(hasBa || question ? 'question' : neg ? 'negative statement' : 'statement', 'none', neg ? 'existential: there is none' : 'existential: there is', 'none', who ? 'absolutive' : 'none', markers),
       breakdown: [
         { part: 'Predicate', value: pred, detail: neg ? 'there is none' : 'there is / to have' },
         who ? { part: 'Pronoun', value: who.absolutive, detail: 'absolutive set' } : null,
@@ -975,12 +999,16 @@ function buildEN(text) {
     const who = ergative || subjectPron;
     const thing = topicNoun && topicNoun.noun;
     const subjEn = who ? who.en : 'it';
-    const sentence = cap(subjEn + ' ' + state.en + (thing ? ' the ' + thing.label : '') + '.');
+    const ask = hasBa || question;
+    const sentence = ask
+      ? cap(beFor(subjEn) + ' ' + subjEn + ' ' + state.en + (thing ? ' the ' + thing.label : '') + '?')
+      : cap(subjEn + ' ' + state.en + (thing ? ' the ' + thing.label : '') + '.');
     void number;
     rules.push('predicate-first', 'pronoun-ergative');
+    if (ask) rules.push('question-same-order');
     return result(true, 'kp-en', {
       sentence,
-      why: whyBox('statement', 'state (no aspect)', 'the experiencer is the actor', 'none (state)', 'ergative', thing ? ['ing ' + thing.kp] : []),
+      why: whyBox(ask ? 'question' : 'statement', 'state (no aspect)', 'the experiencer is the actor', 'none (state)', 'ergative', thing ? ['ing ' + thing.kp] : []),
       breakdown: [
         { part: 'Predicate', value: pred, detail: state.en + ', state, no aspect' },
         { part: 'Pronoun', value: who ? who.ergative : '', detail: 'ergative set' },
@@ -1003,7 +1031,7 @@ function buildEN(text) {
     const topic = topicNoun && topicNoun.noun;
     const actor = fused || ergative;
     const actorEn = actor ? actor.en : actorNoun ? 'the ' + actorNoun.noun.label : '';
-    const topicEn = topic ? 'the ' + topic.label : fused && fused.pluralTopic ? 'them' : 'it';
+    const topicEn = topic ? 'the ' + topic.label : subjectPron ? (OBJECT_EN[subjectPron.en] || subjectPron.en) : fused && fused.pluralTopic ? 'them' : 'it';
     const recipient = oblique && oblique.pronoun ? RECIPIENT_EN[oblique.pronoun.oblique] || '' : oblique && oblique.noun ? 'the ' + oblique.noun.label : '';
     if (actorEn) {
       sentence = cap(actorEn + ' ' + englishVerb(v, aspect, actorEn) + (recipient ? ' ' + recipient : '') + ' ' + topicEn + '.');
@@ -1011,6 +1039,7 @@ function buildEN(text) {
       sentence = cap(topicEn + ' ' + (aspect === 'completed' ? 'was' : 'will be') + ' ' + v.en.pp + (recipient ? ' to ' + recipient : '') + '.');
       notes.push('No actor is printed, so the English uses a passive sentence.');
     }
+    objectEn = topicEn;
     rules.push('focus-i', 'topic-ing', 'pronoun-fused');
     if (actorNoun) rules.push('actor-ning');
     if (recipient) rules.push('pronoun-oblique');
@@ -1020,7 +1049,8 @@ function buildEN(text) {
     subjectEn = actorEn;
   } else {
     const subj = subjectPron || (topicNoun && topicNoun.noun);
-    subjectEn = subjectPron ? subjectPron.en : topicNoun ? 'the ' + topicNoun.noun.label : '';
+    // Prefer the full topic phrase when it is printed; the clitic only agrees with it.
+    subjectEn = topicNoun ? 'the ' + topicNoun.noun.label : subjectPron ? subjectPron.en : '';
     objectEn = bareNoun ? bareNoun.label : '';
     sentence = cap(subjectEn + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' in the ' + oblique.noun.label : '') + '.');
     rules.push('focus-um', 'pronoun-absolutive');
@@ -1030,14 +1060,27 @@ function buildEN(text) {
     if (topicNoun) markers.push(topicNoun.marker + ' ' + topicNoun.noun.kp + ' (topic)');
   }
 
-  if (hasBa) {
-    const aux = aspect === 'ongoing' ? (subjectEn === 'I' ? 'Am' : /^(they|we|you)$/.test(subjectEn) ? 'Are' : 'Is') : aspect === 'completed' ? 'Did' : 'Will';
-    const base = aspect === 'ongoing' ? englishVerb(v, aspect, subjectEn) : v.en.base;
+  if ((hasBa || question) && !wh) {
+    let aux;
+    let base;
+    if (aspect === 'ongoing') {
+      aux = beFor(subjectEn);
+      base = v.en.ing;
+    } else if (aspect === 'completed') {
+      aux = 'Did';
+      base = v.en.base;
+    } else {
+      aux = 'Will';
+      base = v.en.base;
+    }
     sentence = cap(aux + ' ' + subjectEn + ' ' + base + (objectEn ? ' ' + objectEn : '') + '?');
     rules.push('question-same-order');
   }
   if (subjectPron && subjectPron.kp === 'kata') {
     notes.push('"kata" is inclusive and means exactly two people: you and I.');
+  }
+  if (subjectPron && subjectPron.kp === 'ya' && !topicNoun) {
+    notes.push('"ya" is third person singular. Kapampangan pronouns mark no gender: he or she as subject, him or her as object (also "it" for things).');
   }
   if (wh) {
     sentence = cap(wh + ' ' + (subjectEn || 'it') + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + '?');
@@ -1047,7 +1090,7 @@ function buildEN(text) {
 
   return result(true, 'kp-en', {
     sentence,
-    why: whyBox(hasBa || wh ? 'question' : 'statement', aspect, focus === 'goal' ? 'goal focus (the thing affected is the topic)' : 'actor focus (the doer is the topic)', v.class + '- ' + focus + ' focus, ' + (ASPECT_LABELS[aspect] || aspect), focus === 'goal' ? (fused ? 'fused (actor + topic)' : 'ergative') : 'absolutive', markers),
+    why: whyBox(hasBa || question || wh ? 'question' : 'statement', aspect, focus === 'goal' ? 'goal focus (the thing affected is the topic)' : 'actor focus (the doer is the topic)', v.class + '- ' + focus + ' focus, ' + (ASPECT_LABELS[aspect] || aspect), focus === 'goal' ? (fused ? 'fused (actor + topic)' : 'ergative') : 'absolutive', markers),
     breakdown: [
       { part: 'Predicate', value: pred, detail: v.en.base + ', ' + focus + ' focus, ' + aspect },
       { part: 'Affix', value: v.class + '-', detail: v.note || 'from the dictionary entry' },
@@ -1066,9 +1109,28 @@ export function translateToEnglish(text) {
 export function detectDirection(text) {
   const ws = words(text);
   if (!ws.length) return 'en-kp';
-  if (ENGLISH_PRONOUNS[ws[0]] || ['the', 'a', 'an', 'there', 'do', 'does', 'did', 'will', 'is', 'are'].includes(ws[0])) return 'en-kp';
-  if (KP_FORMS[ws[0]] || KP_STATE[ws[0]] || ws[0] === EXISTENTIAL.there.kp || ws[0] === EXISTENTIAL.none.kp) return 'kp-en';
-  return 'en-kp';
+
+  const kpMarkers = new Set([
+    'ing', 'ding', 'ring', 'ning', 'king', 'kang', 'karing', 'la', 'ya', 'ku', 'mu',
+    'na', 'ne', 'ke', 'ta', 'tamu', 'kata', 'kami', 'kayu', 'ila', 'atiu', 'ati',
+    'atin', 'ala', 'e', 'ali', 'lang', 'yang', 'kung', 'kea', 'keya', 'me',
+  ]);
+  const enMarkers = new Set([
+    'the', 'a', 'an', 'there', 'do', 'does', 'did', 'will', 'is', 'are', 'was',
+    'were', 'i', 'you', 'he', 'she', 'they', 'we', 'my', 'your', 'his', 'her',
+    'their', 'this', 'that', 'to', 'of', 'and', 'not',
+  ]);
+
+  let kp = 0;
+  let en = 0;
+  for (const w of ws) {
+    if (kpMarkers.has(w)) kp += 1;
+    if (enMarkers.has(w)) en += 1;
+  }
+  if (KP_FORMS[ws[0]] || KP_STATE[ws[0]]) kp += 2;
+  if (ENGLISH_PRONOUNS[ws[0]]) en += 2;
+
+  return kp > en ? 'kp-en' : 'en-kp';
 }
 
 export function translateSentence(text, dir) {
