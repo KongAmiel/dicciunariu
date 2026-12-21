@@ -77,6 +77,7 @@ export async function renderAdmin(view, opts = {}) {
   for (const [id, label] of [
     ['words', 'Words'],
     ['blog', 'Blog'],
+    ['account', 'Account'],
   ]) {
     tabs.append(
       h(
@@ -98,7 +99,8 @@ export async function renderAdmin(view, opts = {}) {
   view.append(wrap, tabs, body);
 
   if (tab === 'words') renderWords(body, alive);
-  else renderBlogTab(body, alive);
+  else if (tab === 'blog') renderBlogTab(body, alive);
+  else renderAccount(body);
 }
 
 /* sign in --------------------------------------------------------------- */
@@ -605,4 +607,54 @@ function openPostEditor(box, post, reload) {
     status
   );
   box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+/* account ---------------------------------------------------------------- */
+
+function renderAccount(body) {
+  const current = h('input', { class: 'field-input', type: 'password', autocomplete: 'current-password' });
+  const next = h('input', { class: 'field-input', type: 'password', autocomplete: 'new-password' });
+  const confirm = h('input', { class: 'field-input', type: 'password', autocomplete: 'new-password' });
+  const status = h('p', { class: 'field-status' });
+  const button = h('button', { class: 'btn primary', type: 'submit' }, 'Change password');
+
+  const form = h(
+    'form',
+    {
+      class: 'admin-form narrow',
+      onsubmit: async (e) => {
+        e.preventDefault();
+        status.textContent = '';
+        if (next.value.length < 6) {
+          status.textContent = 'The new password must be at least 6 characters.';
+          return;
+        }
+        if (next.value !== confirm.value) {
+          status.textContent = 'The new passwords do not match.';
+          return;
+        }
+        button.disabled = true;
+        status.textContent = 'Changing…';
+        try {
+          await sb.signIn(sb.adminEmail(), current.value);
+          await sb.changePassword(next.value);
+          status.textContent = 'Password changed.';
+          toast('Password changed');
+          form.reset();
+        } catch (err) {
+          status.textContent = 'Could not change the password: ' + err.message;
+        } finally {
+          button.disabled = false;
+        }
+      },
+    },
+    h('p', { class: 'note', text: 'Signed in as ' + (sb.adminEmail() || 'the admin') + '.' }),
+    field('Current password', current),
+    field('New password', next, 'At least 6 characters.'),
+    field('Confirm new password', confirm),
+    h('div', { class: 'admin-actions' }, button),
+    status
+  );
+
+  body.append(h('h2', { class: 'admin-title', text: 'Account' }), form);
 }

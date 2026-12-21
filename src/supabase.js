@@ -117,6 +117,17 @@ export async function signOut() {
   setSession(null);
 }
 
+export async function changePassword(newPassword) {
+  assertReady();
+  const res = await req('/auth/v1/user', {
+    method: 'PUT',
+    headers: await headers({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify({ password: newPassword }),
+  });
+  if (!res.ok) await fail(res);
+  return res.json();
+}
+
 async function refreshSession() {
   if (!session || !session.refresh_token) return false;
   const res = await req('/auth/v1/token?grant_type=refresh_token', {
