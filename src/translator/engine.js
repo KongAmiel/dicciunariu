@@ -1073,6 +1073,7 @@ function buildEN(text) {
     const rest = toks.slice(i);
     let copPron = null;
     let copNoun = null;
+    let copNounBare = false;
     for (let j = 0; j < rest.length; j += 1) {
       const t = bare(rest[j]);
       const p = KP_ABS[t] || KP_ERG[t] || KP_OBL[t];
@@ -1084,12 +1085,16 @@ function buildEN(text) {
         const n = KP_NOUN[bare(rest[j + 1])];
         if (n) {
           copNoun = n;
+          copNounBare = false;
           j += 1;
         }
         continue;
       }
       const n = KP_NOUN[t];
-      if (n) copNoun = n;
+      if (n) {
+        copNoun = n;
+        copNounBare = true;
+      }
     }
     const subjEn = copNoun ? 'the ' + copNoun.label : copPron ? copPron.en : 'it';
     if (!copPron) {
@@ -1098,8 +1103,15 @@ function buildEN(text) {
         rules,
       });
     }
+    const possessive =
+      whEn === 'what' && copNoun && copPron && copNounBare
+        ? { he: 'his', she: 'her', you: 'your', I: 'my', they: 'their', we: 'our', it: 'its' }[copPron.en] || copPron.en
+        : null;
+    const sentence = possessive
+      ? 'What is ' + possessive + ' ' + copNoun.label + '?'
+      : cap(whEn + ' ' + beFor(subjEn).toLowerCase() + ' ' + subjEn + '?');
     return result(true, 'kp-en', {
-      sentence: cap(whEn + ' ' + beFor(subjEn).toLowerCase() + ' ' + subjEn + '?'),
+      sentence,
       why: whyBox('question', 'none', 'copula: the question word is the predicate', 'none', copPron ? 'absolutive' : 'none', markers),
       breakdown: [
         { part: 'Question word', value: wh, detail: whEn },
@@ -1155,6 +1167,13 @@ function buildEN(text) {
   if (state) {
     const who = ergative || subjectPron;
     const thing = (topicNoun && topicNoun.noun) || bareNoun;
+    // R26: the pivot phrase is doubled by a clitic; it is never dropped.
+    if (thing && !who) {
+      return result(false, 'kp-en', {
+        message: 'The referent clitic is required: for example, matibe ya ing kauali, not matibe ing kauali (R26).',
+        rules,
+      });
+    }
     // With only "ya" and no noun, a state predicate reads as "it" (things are
     // the usual referent); a full topic noun wins over the agreeing clitic.
     const subjEn = thing ? 'the ' + thing.label : who && who.kp !== 'ya' ? who.en : 'it';

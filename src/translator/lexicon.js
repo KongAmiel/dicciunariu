@@ -128,6 +128,7 @@ export const STATES = {
   know: { kp: 'balu', entry: 1203, en: 'know', note: 'Entry 1203: balu ku, I know.' },
   want: { kp: 'buri', entry: 1816, en: 'want', note: 'Entry 1816: buri ku, I like or want.' },
   durable: { kp: 'matibe', entry: 10002, en: 'durable', be: true, note: 'Owner, native speaker: matibe, durable; root tibe, entry 10002.' },
+  tired: { kp: 'mapagal', entry: 7098, en: 'tired', be: true, note: 'Owner, native speaker: mapagal, tired; root pagal, entry 7098.' },
 };
 
 export const EXISTENTIAL = {
