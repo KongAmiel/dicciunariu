@@ -206,8 +206,72 @@ function correctionBox(inputText, res, refresh) {
   );
 }
 
-export function renderTranslate(view) {
-  const stateUi = { dir: 'en-kp', auto: true };
+/* Daily five (admin only) ----------------------------------------------- */
+
+function dailyFive(refresh) {
+  if (!signedIn()) return null;
+
+  const today = new Date().toISOString().slice(0, 10);
+  const hash = (s) => [...s].reduce((acc, ch) => ((acc << 5) - acc + ch.charCodeAt(0)) | 0, 7);
+  const pool = [...new Set(TEST_CASES.map((t) => t.en))];
+  const picked = [...pool].sort((a, b) => hash(a + today) - hash(b + today)).slice(0, 5);
+  const done = new Set(
+    loadCorrections()
+      .filter((c) => c.note === 'daily five' && c.createdAt.startsWith(today))
+      .map((c) => c.input)
+  );
+
+  const wrap = h(
+    'section',
+    { class: 'tr-build' },
+    h('h2', { class: 'tr-build-title', text: 'Daily five · ' + today }),
+    h('p', { class: 'note', text: 'Isalin sa Kapampangan. Ako lang ang makakakita nito.' })
+  );
+
+  for (const en of picked) {
+    const input = h('input', { class: 'tr-input', type: 'text', placeholder: 'Kapampangan translation…' });
+    const status = h('small', { class: 'note' });
+    const save = h('button', { class: 'btn small', type: 'button' }, 'Save');
+
+    if (done.has(en)) {
+      input.disabled = true;
+      save.disabled = true;
+      status.textContent = 'Na-save na ngayon.';
+    }
+
+    save.onclick = () => {
+      if (!input.value.trim()) {
+        status.textContent = 'Isulat muna ang translation.';
+        return;
+      }
+      const engine = translateToKapampangan(en);
+      saveCorrection({
+        input: en,
+        direction: 'en-kp',
+        output: engine.ok ? engine.sentence : '',
+        corrected: input.value.trim(),
+        note: 'daily five',
+      });
+      input.disabled = true;
+      save.disabled = true;
+      status.textContent = 'Na-save. Engine: ' + (engine.ok ? engine.sentence : '(walang output)');
+      refresh();
+    };
+
+    wrap.append(
+      h(
+        'div',
+        { class: 'tr-daily-item' },
+        h('div', { class: 'tr-daily-en', text: en }),
+        h('div', { class: 'actions' }, input, save),
+        status
+      )
+    );
+  }
+  return wrap;
+}
+
+export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: true };
 
   const dirWrap = h('div', { class: 'dir-switch tr-dir', role: 'group', 'aria-label': 'Translation direction' });
   const btnEn = h('button', { class: 'dir-opt', type: 'button' }, 'English → Kapampangan');
@@ -290,6 +354,7 @@ export function renderTranslate(view) {
       )
     : null;
   if (canCorrect) refreshCorrections();
+  const dailyPanel = canCorrect ? dailyFive(refreshCorrections) : null;
 
   const examples = ['I ate the fish', 'He is reading a book', 'Do you have water?', 'There is no rice', 'The child is sleeping', 'He gave me the book'];
   const chips = h('div', { class: 'chips tr-examples' });
@@ -307,6 +372,7 @@ export function renderTranslate(view) {
     h('p', { class: 'note', text: 'Try one:' }),
     chips,
     out,
+    dailyPanel,
     correctionsPanel,
     h(
       'p',

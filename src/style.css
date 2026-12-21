@@ -2260,3 +2260,8 @@ body.tr-mode .alpha {
 .tr-correction-head { font-size: 0.95rem; }
 .tr-correction-head span { color: var(--maroon); }
 .tr-correction-item small { color: var(--muted); font-size: 0.74rem; }
+.tr-daily-item { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.tr-daily-item:last-child { border-bottom: 0; }
+.tr-daily-en { font-family: var(--serif); font-size: 1.02rem; }
+.tr-daily-item .actions { display: flex; gap: 8px; align-items: stretch; }
+.tr-daily-item .tr-input { flex: 1 1 auto; min-width: 0; }
