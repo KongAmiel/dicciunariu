@@ -79,11 +79,25 @@ Supported sentence shapes:
 - location with `atiu`: `Atiu la king bale.`
 - movement with `munta` / `minta`: `Munta ku king palengke.`
 
-The five self-tests live in `src/sentence.js` and run with:
+The translator tests live in `src/translator/tests.js` and run with:
 
 ```sh
-npm run test:sentences
+npm run test:translator
 ```
+
+The older sentence engine is kept for reference in `legacy/` and is not used
+by the app.
+
+## Corrections (owner only)
+
+When signed in as the owner, `/translate` shows a correction form under each
+result and a daily-five practice. Corrections stay on the device
+(`localStorage`) and can be exported as CSV.
+
+## Orthography
+
+See [ORTHOGRAPHY.md](ORTHOGRAPHY.md) for the K spelling rules, the ñ/ll policy,
+and which forms are left exactly as printed.
 
 ## Next steps
 
