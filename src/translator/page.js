@@ -226,7 +226,7 @@ function dailyFive(refresh) {
     'section',
     { class: 'tr-build' },
     h('h2', { class: 'tr-build-title', text: 'Daily five · ' + today }),
-    h('p', { class: 'note', text: 'Translate into Kapampangan. Only you can see this. The back translation appears as you type.' })
+    h('p', { class: 'note', text: 'Translate into Kapampangan. Only you can see this. Add a box for each valid translation; the back translation appears as you type.' })
   );
 
   const list = h('div');
@@ -237,45 +237,66 @@ function dailyFive(refresh) {
     list.replaceChildren();
     for (let i = 0; i < 5; i += 1) {
       const en = shuffled[(offset + i) % shuffled.length];
-      const input = h('input', { class: 'tr-input', type: 'text', placeholder: 'Kapampangan translation…' });
+      const isDone = finished.has(en);
+      const boxes = h('div', { class: 'tr-inputs' });
       const status = h('small', { class: 'note' });
       const back = h('small', { class: 'note' });
       const save = h('button', { class: 'btn small', type: 'button' }, 'Save');
+      const add = h('button', { class: 'btn small', type: 'button' }, '+ Add translation');
 
-      if (finished.has(en)) {
-        input.disabled = true;
-        save.disabled = true;
-        status.textContent = 'Already saved today.';
-      }
-
-      input.addEventListener('input', () => {
-        const text = input.value.trim();
-        if (!text) {
+      const collect = () =>
+        [...boxes.querySelectorAll('input')].map((x) => x.value.trim()).filter(Boolean);
+      const updateBack = () => {
+        const first = collect()[0] || '';
+        if (!first) {
           back.textContent = '';
           return;
         }
-        const reverse = translateToEnglish(text);
-        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
-      });
+        const reverse = translateToEnglish(first);
+        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(the engine cannot read it yet)');
+      };
+      const addBox = () => {
+        const input = h('input', {
+          class: 'tr-input',
+          type: 'text',
+          placeholder: boxes.children.length ? 'Another translation…' : 'Kapampangan translation…',
+        });
+        input.addEventListener('input', updateBack);
+        input.disabled = isDone;
+        boxes.append(input);
+        return input;
+      };
+
+      addBox();
+      add.onclick = () => {
+        if (!isDone) addBox().focus();
+      };
+      if (isDone) {
+        save.disabled = true;
+        add.disabled = true;
+        status.textContent = 'Already saved today.';
+      }
 
       save.onclick = () => {
-        if (!input.value.trim()) {
+        const values = collect();
+        if (!values.length) {
           status.textContent = 'Write the translation first.';
           return;
         }
         const engine = translateToKapampangan(en);
-        const reverse = translateToEnglish(input.value.trim());
+        const reverse = translateToEnglish(values[0]);
         saveCorrection({
           input: en,
           direction: 'en-kp',
           output: engine.ok ? engine.sentence : '',
-          corrected: input.value.trim(),
+          corrected: values.join('\n'),
           note: 'daily five',
         });
-        input.disabled = true;
+        for (const box of boxes.querySelectorAll('input')) box.disabled = true;
         save.disabled = true;
-        status.textContent = 'Saved. Engine: ' + (engine.ok ? engine.sentence : '(walang output)');
-        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
+        add.disabled = true;
+        status.textContent = 'Saved. Engine: ' + (engine.ok ? engine.sentence : '(no output)');
+        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(the engine cannot read it yet)');
         refresh();
       };
 
@@ -284,7 +305,8 @@ function dailyFive(refresh) {
           'div',
           { class: 'tr-daily-item' },
           h('div', { class: 'tr-daily-en', text: en }),
-          h('div', { class: 'actions' }, input, save),
+          boxes,
+          h('div', { class: 'actions' }, save, add),
           status,
           back
         )
