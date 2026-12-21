@@ -2275,3 +2275,4 @@ body.tr-mode .alpha {
 .field-eye:hover { background: var(--bg-soft); color: var(--ink); }
 .tr-daily-tools { align-items: stretch; flex-wrap: wrap; }
 .tr-daily-tools .tr-input { flex: 1 1 14rem; min-width: 0; }
+.tr-dir-select { flex: 0 0 auto; width: auto; }

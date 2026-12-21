@@ -220,7 +220,10 @@ function dailyFive(refresh) {
   const readCustom = () => {
     try {
       const all = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}');
-      return Array.isArray(all[today]) ? all[today] : [];
+      const items = Array.isArray(all[today]) ? all[today] : [];
+      return items
+        .map((item) => (typeof item === 'string' ? { text: item, dir: 'en-kp' } : item))
+        .filter((item) => item && item.text);
     } catch {
       return [];
     }
@@ -237,21 +240,23 @@ function dailyFive(refresh) {
     new Set(
       loadCorrections()
         .filter((c) => c.note === 'daily five' && c.createdAt.startsWith(today))
-        .map((c) => c.input)
+        .map((c) => (c.direction || 'en-kp') + '|' + c.input)
     );
 
   const wrap = h(
     'section',
     { class: 'tr-build' },
     h('h2', { class: 'tr-build-title', text: 'Daily five · ' + today }),
-    h('p', { class: 'note', text: 'Translate into Kapampangan. Only you can see this. Add a box for each valid translation; the back translation appears as you type.' })
+    h('p', { class: 'note', text: 'Translate into Kapampangan or English. Only you can see this. Add a box for each valid translation; the back translation appears as you type.' })
   );
 
   const list = h('div');
   let offset = 0;
 
-  function itemNode(en, finished) {
-    const isDone = finished.has(en);
+  function itemNode(item, finished) {
+    const en = item.text;
+    const dir = item.dir === 'kp-en' ? 'kp-en' : 'en-kp';
+    const isDone = finished.has(dir + '|' + en);
     const boxes = h('div', { class: 'tr-inputs' });
     const status = h('small', { class: 'note' });
     const back = h('small', { class: 'note' });
@@ -265,14 +270,18 @@ function dailyFive(refresh) {
         back.textContent = '';
         return;
       }
-      const reverse = translateToEnglish(first);
+      const reverse = dir === 'en-kp' ? translateToEnglish(first) : translateToKapampangan(first);
       back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(the engine cannot read it yet)');
     };
     const addBox = () => {
       const input = h('input', {
         class: 'tr-input',
         type: 'text',
-        placeholder: boxes.children.length ? 'Another translation…' : 'Kapampangan translation…',
+        placeholder: boxes.children.length
+          ? 'Another translation…'
+          : dir === 'en-kp'
+            ? 'Kapampangan translation…'
+            : 'English translation…',
       });
       input.addEventListener('input', updateBack);
       input.disabled = isDone;
@@ -296,11 +305,11 @@ function dailyFive(refresh) {
         status.textContent = 'Write the translation first.';
         return;
       }
-      const engine = translateToKapampangan(en);
-      const reverse = translateToEnglish(values[0]);
+      const engine = dir === 'en-kp' ? translateToKapampangan(en) : translateToEnglish(en);
+      const reverse = dir === 'en-kp' ? translateToEnglish(values[0]) : translateToKapampangan(values[0]);
       saveCorrection({
         input: en,
-        direction: 'en-kp',
+        direction: dir,
         output: engine.ok ? engine.sentence : '',
         corrected: values.join('\n'),
         note: 'daily five',
@@ -316,7 +325,7 @@ function dailyFive(refresh) {
     return h(
       'div',
       { class: 'tr-daily-item' },
-      h('div', { class: 'tr-daily-en', text: en }),
+      h('div', { class: 'tr-daily-en', text: en, lang: dir === 'en-kp' ? 'en' : 'pam' }),
       boxes,
       h('div', { class: 'actions' }, save, add),
       status,
@@ -327,20 +336,37 @@ function dailyFive(refresh) {
   function renderList() {
     const finished = doneSet();
     list.replaceChildren();
-    const generated = Array.from({ length: 5 }, (_, i) => shuffled[(offset + i) % shuffled.length]);
-    for (const en of [...new Set([...generated, ...readCustom()])]) {
-      list.append(itemNode(en, finished));
+    const generated = Array.from({ length: 5 }, (_, i) => ({
+      text: shuffled[(offset + i) % shuffled.length],
+      dir: 'en-kp',
+    }));
+    const seen = new Set();
+    for (const item of [...generated, ...readCustom()]) {
+      const key = item.dir + '|' + item.text;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      list.append(itemNode(item, finished));
     }
   }
 
-  const customInput = h('input', { class: 'tr-input', type: 'text', placeholder: 'Add your own English sentence…' });
+  const customInput = h('input', {
+    class: 'tr-input',
+    type: 'text',
+    placeholder: 'Add your own English or Kapampangan sentence…',
+  });
+  const customDir = h(
+    'select',
+    { class: 'field-input tr-dir-select', 'aria-label': 'Direction of the custom sentence' },
+    h('option', { value: 'en-kp' }, 'English → Kapampangan'),
+    h('option', { value: 'kp-en' }, 'Kapampangan → English')
+  );
   const customAdd = h('button', { class: 'btn', type: 'button' }, 'Add sentence');
   customAdd.addEventListener('click', () => {
     const value = customInput.value.trim();
     if (!value) return;
     const items = readCustom();
-    if (!items.includes(value)) {
-      items.push(value);
+    if (!items.some((item) => item.text === value && item.dir === customDir.value)) {
+      items.push({ text: value, dir: customDir.value });
       writeCustom(items);
     }
     customInput.value = '';
@@ -349,7 +375,10 @@ function dailyFive(refresh) {
 
   const more = h('button', { class: 'btn', type: 'button', onclick: () => { offset += 5; renderList(); } }, 'Generate 5 more');
   renderList();
-  wrap.append(list, h('div', { class: 'actions tr-daily-tools' }, more, customInput, customAdd));
+  wrap.append(
+    list,
+    h('div', { class: 'actions tr-daily-tools' }, more, customInput, customDir, customAdd)
+  );
   return wrap;
 }
 
