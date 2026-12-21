@@ -18,7 +18,7 @@ export const NOUNS = {
   dog: { kp: 'asu', printed: 'asu', entry: 829, label: 'dog', mass: false, plural: 'dogs' },
   child: { kp: 'anak', printed: 'anac', entry: 492, label: 'child', mass: false, plural: 'children' },
   money: { kp: 'kualta', printed: 'cualta', entry: 2844, label: 'money', mass: true, plural: 'money' },
-  market: { kp: 'palengke', printed: 'palengke', entry: 6506, label: 'market', mass: false, plural: 'markets' },
+  market: { kp: 'palengki', printed: 'palengke', entry: 6506, label: 'market', mass: false, plural: 'markets', aliases: ['palengke', 'parian'] },
   name: { kp: 'lagyu', printed: 'lag-giu', entry: 5336, label: 'name', mass: false, plural: 'names' },
   school: { kp: 'eskuela', printed: 'escuela', entry: 3822, label: 'school', mass: false, plural: 'schools' },
   rain: { kp: 'uran', printed: 'uran', entry: 10672, label: 'rain', mass: true, plural: 'rain' },

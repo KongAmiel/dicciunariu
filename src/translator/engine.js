@@ -933,6 +933,7 @@ const KP_NOUN = (() => {
   for (const n of Object.values(NOUNS)) {
     out[n.kp.toLowerCase()] = n;
     out[n.printed.toLowerCase()] = n;
+    for (const alias of n.aliases || []) out[alias.toLowerCase()] = n;
   }
   return out;
 })();
@@ -1284,7 +1285,8 @@ function buildEN(text) {
     // Prefer the full topic phrase when it is printed; the clitic only agrees with it.
     subjectEn = topicNoun ? 'the ' + topicNoun.noun.label : subjectPron ? subjectPron.en : '';
     objectEn = bareNoun ? bareNoun.label : '';
-    sentence = cap(subjectEn + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' in the ' + oblique.noun.label : '') + '.');
+    const placePrep = v.en.base === 'go' ? 'to the' : v.en.base === 'arrive' ? 'at the' : 'in the';
+    sentence = cap(subjectEn + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' ' + placePrep + ' ' + oblique.noun.label : '') + '.');
     rules.push('focus-um', 'pronoun-absolutive');
     if (bareNoun) rules.push('linker');
     if (oblique && oblique.noun) rules.push('place-king');

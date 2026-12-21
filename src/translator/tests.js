@@ -10,7 +10,7 @@ export const TEST_CASES = [
   { en: 'Do you have water?', kp: 'Atin kang danom?', must: ['Atin kang danom'], why: ['question', 'vowel change', 'u becomes o'], options: { questionStyle: 'vowel' } },
   { en: 'Do you have rice?', kp: 'Atin kang nase?', must: ['Atin kang nase'], why: ['question', 'vowel change', 'i becomes e'], options: { questionStyle: 'vowel' } },
   { en: 'There is no rice.', kp: 'Alang nasi.', must: ['Alang nasi'], why: ['negative', 'existential'] },
-  { en: 'I will go to the market.', kp: 'Munta ku king palengke.', must: ['Munta', 'ku', 'king palengke'], why: ['not yet started', 'place'] },
+  { en: 'I will go to the market.', kp: 'Munta ku king palengki.', must: ['Munta', 'ku', 'king palengki'], why: ['not yet started', 'place'] },
   { en: 'They are in the house.', kp: 'Atiu la king bale.', must: ['Atiu', 'la', 'king bale'], why: ['existential', 'absolutive'] },
   { en: 'The child is sleeping.', kp: 'Matudtud ya ing anak.', must: ['Matudtud', 'ya', 'ing anak'], why: ['actor focus', 'topic'] },
   { en: 'The dog ate the rice.', kp: 'Pengan na ing nasi ning asu.', must: ['Pengan', 'na', 'ing nasi', 'ning asu'], why: ['goal focus', 'ergative'] },
@@ -69,4 +69,5 @@ export const REVERSE_CASES = [
   { kp: 'Ati ku.', en: 'I am present.' },
   { kp: 'Ala ku.', en: 'I am not present.' },
   { kp: 'Ala ku keni.', en: 'I am not here.' },
+  { kp: 'Munta ku king parian.', en: 'I will go to the market.' },
 ];
