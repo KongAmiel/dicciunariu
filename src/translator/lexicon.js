@@ -26,6 +26,7 @@ export const NOUNS = {
   moon: { kp: 'bulan', printed: 'bulan', entry: 1713, label: 'moon', mass: false, plural: 'moons' },
   night: { kp: 'bengi', printed: 'bengi', entry: 1492, label: 'night', mass: false, plural: 'nights' },
   hell: { kp: 'impyernu', printed: 'infiernos', entry: 4865, label: 'hell', mass: false, plural: 'hell', note: 'Owner, native speaker: hell is impyernu. Dictionary entry 4865 prints infiernos (hell).' },
+  fryingPan: { kp: 'kauali', printed: 'cauali', entry: 2465, label: 'frying pan', mass: false, plural: 'frying pans', note: 'Entry 2465: cauali, a small carajay; frying pan, skillet.' },
 };
 
 // en: forms that the English parser understands.
@@ -123,6 +124,7 @@ export const ADJECTIVES = {
 export const STATES = {
   know: { kp: 'balu', entry: 1203, en: 'know', note: 'Entry 1203: balu ku, I know.' },
   want: { kp: 'buri', entry: 1816, en: 'want', note: 'Entry 1816: buri ku, I like or want.' },
+  durable: { kp: 'matibe', entry: 10002, en: 'durable', be: true, note: 'Owner, native speaker: matibe, durable; root tibe, entry 10002.' },
 };
 
 export const EXISTENTIAL = {

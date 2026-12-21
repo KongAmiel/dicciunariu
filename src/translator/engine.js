@@ -998,11 +998,16 @@ function buildEN(text) {
   if (state) {
     const who = ergative || subjectPron;
     const thing = topicNoun && topicNoun.noun;
-    const subjEn = who ? who.en : 'it';
+    // A full topic noun wins over the agreeing clitic. With only "ya" and no
+    // noun, a state predicate reads as "it" (things are the usual referent).
+    const subjEn = thing ? 'the ' + thing.label : who && who.kp !== 'ya' ? who.en : 'it';
     const ask = hasBa || question;
-    const sentence = ask
-      ? cap(beFor(subjEn) + ' ' + subjEn + ' ' + state.en + (thing ? ' the ' + thing.label : '') + '?')
-      : cap(subjEn + ' ' + state.en + (thing ? ' the ' + thing.label : '') + '.');
+    const copula = state.be
+      ? ask
+        ? beFor(subjEn) + ' ' + subjEn
+        : subjEn + ' ' + beFor(subjEn).toLowerCase()
+      : subjEn;
+    const sentence = cap(copula + ' ' + state.en + (ask ? '?' : '.'));
     void number;
     rules.push('predicate-first', 'pronoun-ergative');
     if (ask) rules.push('question-same-order');

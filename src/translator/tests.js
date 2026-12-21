@@ -46,4 +46,7 @@ export const REVERSE_CASES = [
   { kp: 'Matudtud ya ing anak?', en: 'Is the child sleeping?' },
   { kp: 'Atiu la king bale?', en: 'Are they in the house?' },
   { kp: 'Pengan ke ing asan?', en: 'Did I eat the fish?' },
+  { kp: 'Matibe ya.', en: 'It is durable.' },
+  { kp: 'Matibe ya ing bale.', en: 'The house is durable.' },
+  { kp: 'Matibe ya ing kauali.', en: 'The frying pan is durable.' },
 ];
