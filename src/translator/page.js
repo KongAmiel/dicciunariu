@@ -7,7 +7,7 @@
 import { h } from '../ui.js';
 import { searchDefinitions, findHeadwords, entryByOrd, topWord, state } from '../data.js';
 import { signedIn } from '../supabase.js';
-import { loadCorrections, saveCorrection, deleteCorrection, correctionsCsv } from '../corrections.js';
+import { loadCorrections, saveCorrection, deleteCorrection, correctionsCsv, syncCorrections } from '../corrections.js';
 import { translateSentence, detectDirection } from './engine.js';
 import { TEST_CASES, REVERSE_CASES } from './tests.js';
 import { translateToKapampangan, translateToEnglish } from './engine.js';
@@ -351,6 +351,17 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
     }
   }
 
+  const syncStatus = h('p', { class: 'note' });
+  const syncBtn = h('button', { class: 'btn', type: 'button' }, 'Sync now');
+  syncBtn.addEventListener('click', async () => {
+    syncStatus.textContent = 'Syncing…';
+    const res = await syncCorrections();
+    syncStatus.textContent = res.ok
+      ? `Synced: ${res.pushed} pushed, ${res.pulled} pulled, ${res.total} total.`
+      : 'Sync failed: ' + res.message;
+    refreshCorrections();
+  });
+
   const correctionsPanel = canCorrect
     ? h(
         'details',
@@ -360,6 +371,7 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
         h(
           'div',
           { class: 'actions' },
+          syncBtn,
           h(
             'button',
             {
@@ -377,7 +389,8 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
             },
             'Export CSV'
           )
-        )
+        ),
+        syncStatus
       )
     : null;
   if (canCorrect) refreshCorrections();

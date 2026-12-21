@@ -1,5 +1,6 @@
 // Native-speaker corrections for translator output.
-// Stored on this device (localStorage) and exportable as CSV.
+// Saved on this device first, then synced to Supabase when the owner signs in.
+import { select, upsert, remove, signedIn } from './supabase.js';
 
 const KEY = 'dicciunariu.corrections.v1';
 
@@ -30,6 +31,7 @@ export function saveCorrection({ input, direction, output, corrected, note }) {
     output,
     corrected,
     note,
+    remoteId: null,
   };
   list.unshift(item);
   write(list);
@@ -37,11 +39,73 @@ export function saveCorrection({ input, direction, output, corrected, note }) {
 }
 
 export function deleteCorrection(id) {
-  write(read().filter((item) => item.id !== id));
+  const list = read();
+  const item = list.find((entry) => entry.id === id);
+  write(list.filter((entry) => entry.id !== id));
+  if (item && signedIn()) {
+    remove('translation_corrections', 'local_id=eq.' + encodeURIComponent(id)).catch(() => {});
+  }
 }
 
 export function clearCorrections() {
   write([]);
+}
+
+export async function syncCorrections() {
+  if (!signedIn()) return { ok: false, message: 'Sign in first.' };
+
+  try {
+    const remote = await select('translation_corrections', 'select=*&order=created_at.desc');
+    const list = read();
+    const byLocal = new Map(list.map((item) => [item.id, item]));
+    let pulled = 0;
+    let pushed = 0;
+
+    for (const row of remote) {
+      if (!row.local_id) continue;
+      const local = byLocal.get(row.local_id);
+      if (local) {
+        local.remoteId = row.id;
+      } else {
+        list.push({
+          id: row.local_id,
+          createdAt: row.created_at,
+          input: row.input,
+          direction: row.direction,
+          output: row.output,
+          corrected: row.corrected,
+          note: row.note,
+          remoteId: row.id,
+        });
+        pulled += 1;
+      }
+    }
+
+    for (const item of list) {
+      if (item.remoteId) continue;
+      const saved = await upsert(
+        'translation_corrections',
+        {
+          local_id: item.id,
+          input: item.input,
+          direction: item.direction,
+          output: item.output,
+          corrected: item.corrected,
+          note: item.note,
+        },
+        'local_id'
+      );
+      if (saved && saved[0]) {
+        item.remoteId = saved[0].id;
+        pushed += 1;
+      }
+    }
+
+    write(list);
+    return { ok: true, pushed, pulled, total: list.length };
+  } catch (error) {
+    return { ok: false, message: error.message || String(error) };
+  }
 }
 
 export function correctionsCsv() {

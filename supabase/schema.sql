@@ -168,3 +168,33 @@ create policy "blog images admin delete" on storage.objects
 -- insert into public.admins (user_id, email)
 -- select id, email from auth.users where email = 'you@example.com'
 -- on conflict (user_id) do nothing;
+
+-- 5. Translator corrections ---------------------------------------------
+create table if not exists public.translation_corrections (
+  id uuid primary key default gen_random_uuid(),
+  local_id text unique,
+  created_at timestamptz not null default now(),
+  input text not null,
+  direction text,
+  output text,
+  corrected text not null,
+  note text
+);
+
+alter table public.translation_corrections enable row level security;
+
+drop policy if exists "translation_corrections admin read" on public.translation_corrections;
+create policy "translation_corrections admin read" on public.translation_corrections
+  for select to authenticated using (public.is_admin());
+
+drop policy if exists "translation_corrections admin insert" on public.translation_corrections;
+create policy "translation_corrections admin insert" on public.translation_corrections
+  for insert to authenticated with check (public.is_admin());
+
+drop policy if exists "translation_corrections admin update" on public.translation_corrections;
+create policy "translation_corrections admin update" on public.translation_corrections
+  for update to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "translation_corrections admin delete" on public.translation_corrections;
+create policy "translation_corrections admin delete" on public.translation_corrections
+  for delete to authenticated using (public.is_admin());
