@@ -2269,3 +2269,7 @@ body.tr-mode .alpha {
 .tr-test-mark.fail { color: var(--maroon); }
 .tr-table code { font-family: var(--serif); font-size: 0.92rem; }
 .tr-inputs { display: grid; gap: 6px; }
+.field-password { position: relative; display: flex; }
+.field-password .field-input { flex: 1; padding-right: 2.6rem; }
+.field-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.field-eye:hover { background: var(--bg-soft); color: var(--ink); }

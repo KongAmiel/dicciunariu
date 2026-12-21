@@ -21,6 +21,36 @@ function errBox(text) {
   return h('p', { class: 'field-error', text });
 }
 
+const EYE_OPEN =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>';
+
+// Password field with a show/hide eye.
+function passwordField(label, input, hint) {
+  const toggle = h('button', {
+    class: 'field-eye',
+    type: 'button',
+    'aria-label': 'Show password',
+    'aria-pressed': 'false',
+    html: EYE_OFF,
+  });
+  toggle.addEventListener('click', () => {
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    toggle.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+    toggle.setAttribute('aria-pressed', String(reveal));
+    toggle.innerHTML = reveal ? EYE_OPEN : EYE_OFF;
+  });
+  return h(
+    'label',
+    { class: 'field' },
+    h('span', { class: 'field-label', text: label }),
+    h('div', { class: 'field-password' }, input, toggle),
+    hint ? h('span', { class: 'field-hint', text: hint }) : null
+  );
+}
+
 function field(label, input, hint) {
   return h(
     'label',
@@ -132,7 +162,7 @@ function signInForm(refresh) {
     },
     h('p', { class: 'note', text: 'Only the dictionary admin can sign in.' }),
     field('Email', email),
-    field('Password', password),
+    passwordField('Password', password),
     h('div', { class: 'admin-actions' }, button),
     status
   );
@@ -649,9 +679,9 @@ function renderAccount(body) {
       },
     },
     h('p', { class: 'note', text: 'Signed in as ' + (sb.adminEmail() || 'the admin') + '.' }),
-    field('Current password', current),
-    field('New password', next, 'At least 6 characters.'),
-    field('Confirm new password', confirm),
+    passwordField('Current password', current),
+    passwordField('New password', next, 'At least 6 characters.'),
+    passwordField('Confirm new password', confirm),
     h('div', { class: 'admin-actions' }, button),
     status
   );
