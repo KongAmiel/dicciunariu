@@ -178,7 +178,7 @@ function buildExact(rows) {
 const PREFIXES = [
   'makapag', 'makipag', 'mipag', 'magpa', 'mangpa', 'manga', 'panga', 'maca',
   'maka', 'maki', 'miki', 'paki', 'mipa', 'mica', 'mika', 'kekatamu', 'kekayu',
-  'karela', 'keka', 'keya', 'kaku', 'kata', 'katamu', 'kayu', 'ke', 'man', 'pan',
+  'karela', 'keka', 'kea', 'keya', 'kaku', 'kata', 'katamu', 'kayu', 'ke', 'man', 'pan',
   'mang', 'pang', 'mag', 'nag', 'pag', 'ipa', 'ika', 'ica', 'aka', 'aca', 'pica',
   'ma', 'na', 'pa', 'ka', 'ca', 'ta', 'da', 'ya', 'la', 'mi', 'pi', 'i',
 ];

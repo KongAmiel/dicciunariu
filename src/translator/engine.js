@@ -969,7 +969,7 @@ function buildEN(text) {
   const isAti = pred === EXISTENTIAL.there.kp || pred === EXISTENTIAL.there.question || pred === 'atiu';
   const isAla = pred === EXISTENTIAL.none.kp;
 
-  if (!form && !state && !isAti && !isAla) {
+  if (!form && !state && !isAti && !isAla && !wh) {
     return result(false, 'kp-en', {
       unknown: [{ word: toks[i] || toks[0], lang: 'kp' }],
       message: 'The first word is not a checked verb form. The dictionary choices are shown below.',
@@ -1028,6 +1028,46 @@ function buildEN(text) {
       unknown: [{ word: parts[k], lang: 'kp' }],
       message: 'The word "' + parts[k] + '" is not in the sentence lexicon. The dictionary choices are shown below.',
       rules,
+    });
+  }
+
+  // Wh + copula/existential: Nukarin ya ing bale? -> Where is the house?
+  if (wh && !form && !state && !isAti && !isAla) {
+    const whEn = Object.keys(QUESTION_WORDS).find((key) => QUESTION_WORDS[key] === wh) || wh;
+    // The token after the question word is the clitic or the topic, not a verb,
+    // so the normal loop has not read it. Scan the rest here.
+    const rest = toks.slice(i);
+    let copPron = null;
+    let copNoun = null;
+    for (let j = 0; j < rest.length; j += 1) {
+      const t = bare(rest[j]);
+      const p = KP_ABS[t] || KP_ERG[t] || KP_OBL[t];
+      if (p) {
+        copPron = p;
+        continue;
+      }
+      if (['ing', 'ding', 'ring', 'i'].includes(t)) {
+        const n = KP_NOUN[bare(rest[j + 1])];
+        if (n) {
+          copNoun = n;
+          j += 1;
+        }
+        continue;
+      }
+      const n = KP_NOUN[t];
+      if (n) copNoun = n;
+    }
+    const subjEn = copNoun ? 'the ' + copNoun.label : copPron ? copPron.en : 'it';
+    return result(true, 'kp-en', {
+      sentence: cap(whEn + ' ' + beFor(subjEn).toLowerCase() + ' ' + subjEn + '?'),
+      why: whyBox('question', 'none', 'copula: the question word is the predicate', 'none', copPron ? 'absolutive' : 'none', markers),
+      breakdown: [
+        { part: 'Question word', value: wh, detail: whEn },
+        copPron ? { part: 'Pronoun', value: copPron.absolutive, detail: 'absolutive set' } : null,
+        copNoun ? { part: 'Topic', value: copNoun.kp, detail: 'dictionary entry ' + copNoun.entry } : null,
+      ].filter(Boolean),
+      rules: ['question-words', 'predicate-first'],
+      notes,
     });
   }
 

@@ -1,0 +1,69 @@
+# Orthography policy
+
+How the dictionary stores spellings, and what the app shows.
+
+## The two layers
+
+1. **Source layer (never rewritten).** `w` (row[3]) is the headword exactly as
+   printed, and `d` (row[6]) are the definitions as printed. This is the
+   evidence for scholarly citation.
+2. **K layer (normalised).** `k` (row[10]) is the K-orthography spelling. The
+   app shows it as the main headword for native words, and as "Other spelling"
+   only when it differs from the source form.
+
+## K rules
+
+The rules follow the owner's grammar (R79 in the 79-rule list, and the
+Pangilinan paper on the orthography dispute):
+
+- `k` for the old `c` before `a`, `o`, `u`: `cauali` → `kauali`, `cu` → `ku`.
+- `k` for `qu` before `e`, `i`: `quing` → `king`.
+- `ce`, `ci` → `se`, `si`: `abecede` → `abesede`.
+- `ll` is **not** converted automatically.
+- `ñ` is **not** converted automatically.
+
+`ñ` has three different values in the sources, so each case needs a person to
+decide:
+
+| Value | Example | Handling |
+|---|---|---|
+| OCR error for `n` | `gañid` → `gánid` | correct the entry |
+| old Kapampangan velar nasal | `Capampáñgan` → `Kapampángan` | `ng` |
+| Spanish palatal nasal | `señor`, `año`, `niño` | keep the loanword spelling |
+
+## Loanwords and proper nouns
+
+Spanish loanwords and personal or place names keep their source spelling
+(`señor`, `año`, `niño`, `Cebu`, `Magallanes`). Do not bulk-convert them.
+
+## Diacritics
+
+- `á é í ó ú` mark long/stressed vowels.
+- `â ê î ô û` mark a guttural vowel with a glottal stop.
+- `ğ` is the nasal in `nğ` + vowel.
+
+The printed book marks stress with an underline. The underline rescan proposes
+accents, but its suggestions are heavily skewed to `í` and must be checked by a
+native speaker before being trusted.
+
+## Alphabet index
+
+The letter index follows the spelling that is displayed (`k` for native words,
+`w` for loanwords), not the printed C section. For example `ka` is filed under
+K, not C.
+
+## Current status
+
+The owner is the final authority. The current K layer is a working normalisation,
+not a final scholarly edition. Disputes still open:
+
+- Whether to retain `c` before `a`, `o`, `u` (Turla's position) or use full K.
+- Whether to keep underlines instead of diacritics.
+- Whether `w` stays in K spellings.
+
+## Tools
+
+- `scripts/preview-full-k.mjs` previews headword conversions.
+- `scripts/apply_review.py` applies review-sheet decisions to the data.
+- `scripts/export-csv.mjs` / `scripts/apply-csv.mjs` are the older CSV review
+  workflow in the sibling rebuilt project.

@@ -52,4 +52,6 @@ export const REVERSE_CASES = [
   { kp: 'Matibe ya ing bale.', en: 'The house is durable.' },
   { kp: 'Matibe ya ing kauali.', en: 'The frying pan is durable.' },
   { kp: 'Ali ya matibe ing kauali.', en: 'The frying pan is not durable.' },
+  { kp: 'Nukarin ya ing bale?', en: 'Where is the house?' },
+  { kp: 'Ninu ya?', en: 'Who is he?' },
 ];
