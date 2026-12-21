@@ -12,7 +12,7 @@
 import { RULES, PRONOUNS, CASE_MARKERS, NUMBERS, ASPECT_LABELS, QUESTION_MARKER, link, endsInVowel, changeLastVowel } from './rules.js';
 import {
   NOUNS, VERBS, STATES, ADJECTIVES, EXISTENTIAL, QUESTION_WORDS, TIME_WORDS,
-  ENGLISH_PRONOUNS, PLURAL_FORMS,
+  ENGLISH_PRONOUNS, PLURAL_FORMS, MULTIWORD_NOUNS,
 } from './lexicon.js';
 
 /* Small helpers --------------------------------------------------------- */
@@ -131,14 +131,21 @@ function parseNP(ws, i) {
     i += 1;
   }
   const raw = ws[i];
-  const noun = nounFor(raw);
+  let nounKey = raw;
+  let nounLen = 1;
+  if (!nounFor(nounKey) && MULTIWORD_NOUNS[raw + ' ' + (ws[i + 1] || '')]) {
+    nounKey = MULTIWORD_NOUNS[raw + ' ' + (ws[i + 1] || '')];
+    nounLen = 2;
+  }
+  const noun = nounFor(nounKey);
   if (!noun) return null;
+  const rawNoun = ws.slice(i, i + nounLen).join(' ');
   // Mark plural input: regular -s plurals that the lexicon lists, plus children.
   const plural =
     Boolean(noun.plural) &&
-    ((/s$/i.test(raw) && noun.plural.toLowerCase() === raw.toLowerCase()) ||
-      raw.toLowerCase() === 'children');
-  return { noun, adj, definite, possessor, number, plural, i: i + 1 };
+    ((/s$/i.test(rawNoun) && noun.plural.toLowerCase() === rawNoun.toLowerCase()) ||
+      rawNoun.toLowerCase() === 'children');
+  return { noun, adj, definite, possessor, number, plural, i: i + nounLen };
 }
 
 /* English parse --------------------------------------------------------- */
@@ -155,9 +162,20 @@ function parseEnglish(text, options) {
 
   // A question that starts with an auxiliary keeps statement order after the
   // subject: "Do you have water?" is read as "you do have water".
-  if (['do', 'does', 'did', 'is', 'are', 'am', 'was', 'were', 'will'].includes(ws[0]) && ENGLISH_PRONOUNS[ws[1]]) {
-    const aux = ws.shift();
-    ws.splice(1, 0, aux);
+  if (['do', 'does', 'did', 'is', 'are', 'am', 'was', 'were', 'will'].includes(ws[0])) {
+    if (ENGLISH_PRONOUNS[ws[1]]) {
+      const aux = ws.shift();
+      ws.splice(1, 0, aux);
+    } else if (['is', 'are', 'was', 'were'].includes(ws[0]) && ws[1] === 'there') {
+      const aux = ws.shift();
+      ws.splice(1, 0, aux);
+    } else {
+      const np = parseNP(ws, 1);
+      if (np) {
+        const aux = ws.shift();
+        ws.splice(np.i - 1, 0, aux);
+      }
+    }
   }
 
   // Hortative: "Let's go to hell", "Let us eat", "Let the two of us go".
@@ -276,6 +294,8 @@ function parseEnglish(text, options) {
   if (['is', 'are', 'am', 'was', 'were'].includes(ws[j])) {
     j += 1;
     if (ws[j] === 'not') { negative = true; j += 1; }
+    const stateKey = Object.keys(STATES).find((key) => STATES[key].be && STATES[key].en === ws[j]);
+    if (stateKey) return { type: 'state', subject, stateKey, negative, question, wh, rest: ws.slice(j + 1) };
     if (ws[j] === 'going' && ws[j + 1] === 'to') {
       const v = EN_VERB[ws[j + 2]];
       if (!v) return { unknown: [ws[j + 2] || ''] };
@@ -606,6 +626,43 @@ function buildKP(parsed, options) {
       breakdown,
       rules,
       notes,
+    });
+  }
+
+  /* State predicate (is + adjective) ------------------------------------ */
+  if (parsed.type === 'state') {
+    const state = STATES[parsed.stateKey];
+    const subject = parsed.subject;
+    const pron = pronounFor(subject);
+    const plural = Boolean(subject.plural);
+    const agree = pron ? pron.absolutive : plural ? 'la' : 'ya';
+    const marker = plural
+      ? endsInVowel(agree) ? CASE_MARKERS.topicManyAfterVowel : CASE_MARKERS.topicMany
+      : CASE_MARKERS.topicOne;
+    const noun = subject.type === 'np' ? subject.noun.kp : '';
+    const topic = noun ? ' ' + marker + ' ' + noun : '';
+    let sentence;
+    if (parsed.negative) sentence = 'Ali ' + agree + ' ' + state.kp + topic;
+    else if (parsed.question) sentence = state.kp + ' ' + agree + ' uari' + (noun ? 'ng ' + noun : '');
+    else sentence = state.kp + ' ' + agree + topic;
+
+    return result(true, 'en-kp', {
+      sentence: cap(sentence) + (parsed.question ? '?' : '.'),
+      why: whyBox(
+        parsed.question ? 'question' : parsed.negative ? 'negative statement' : 'statement',
+        'state (no aspect)',
+        'the experiencer is the actor',
+        'none (state)',
+        'absolutive',
+        noun ? [marker + ' ' + noun] : []
+      ),
+      breakdown: [
+        { part: 'Predicate', value: state.kp, detail: state.en + ', state, no aspect' },
+        { part: 'Pronoun', value: agree, detail: 'absolutive agreement' },
+        noun ? { part: 'Topic', value: marker + ' ' + noun, detail: 'dictionary entry ' + subject.noun.entry } : null,
+      ].filter(Boolean),
+      rules: ['predicate-first', 'topic-ing'],
+      notes: [state.note].filter(Boolean),
     });
   }
 
@@ -997,9 +1054,9 @@ function buildEN(text) {
   /* State predicate ---------------------------------------------------- */
   if (state) {
     const who = ergative || subjectPron;
-    const thing = topicNoun && topicNoun.noun;
-    // A full topic noun wins over the agreeing clitic. With only "ya" and no
-    // noun, a state predicate reads as "it" (things are the usual referent).
+    const thing = (topicNoun && topicNoun.noun) || bareNoun;
+    // With only "ya" and no noun, a state predicate reads as "it" (things are
+    // the usual referent); a full topic noun wins over the agreeing clitic.
     const subjEn = thing ? 'the ' + thing.label : who && who.kp !== 'ya' ? who.en : 'it';
     const ask = hasBa || question;
     const copula = state.be

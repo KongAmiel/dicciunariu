@@ -33,6 +33,7 @@ export const TEST_CASES = [
   { en: 'The child is not sleeping.', kp: 'Ali ya matudtud ing anak.', must: ['Ali ya', 'matudtud', 'ing anak'], why: ['negative'] },
   { en: 'He is not eating.', kp: 'Ali ya mamangan.', must: ['Ali ya', 'mamangan'], why: ['negative'] },
   { en: 'The children are sleeping.', kp: 'Matudtud la ring anak.', must: ['Matudtud', 'la', 'ring anak'], why: ['actor focus', 'absolutive'] },
+  { en: 'The frying pan is durable.', kp: 'Matibe ya ing kauali.', must: ['Matibe', 'ya', 'ing kauali'], why: ['state'] },
 ];
 
 // Three sentences that must also come back from Kapampangan to English.

@@ -29,6 +29,9 @@ export const NOUNS = {
   fryingPan: { kp: 'kauali', printed: 'cauali', entry: 2465, label: 'frying pan', mass: false, plural: 'frying pans', note: 'Entry 2465: cauali, a small carajay; frying pan, skillet.' },
 };
 
+// English phrases that map to one noun entry.
+export const MULTIWORD_NOUNS = { 'frying pan': 'fryingPan' };
+
 // en: forms that the English parser understands.
 // af: actor focus. gf: goal focus (the thing affected is the topic).
 // class: the affix family named in the owner's rules.
