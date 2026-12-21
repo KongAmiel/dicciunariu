@@ -1018,6 +1018,7 @@ function buildEN(text) {
   let bareNoun = null;
   let actorNoun = null;
   let time = null;
+  let placeAdv = null;
   let number = null;
   let hasBa = false;
 
@@ -1046,8 +1047,11 @@ function buildEN(text) {
       if (n) { oblique = { marker: t, noun: n }; k += 1; }
       continue;
     }
-    // Locative adverbs in the question pattern: Nu ya karin ing bale?
-    if (['karin', 'keni', 'keta', 'kanita'].includes(t)) continue;
+    // Locative adverbs: keni here, keta/karin there, kanita then.
+    if (['karin', 'keni', 'keta', 'kanita'].includes(t)) {
+      placeAdv = t;
+      continue;
+    }
     const p = KP_ABS[t] || KP_ERG[t] || KP_FUSED[t] || KP_OBL[t];
     if (p) {
       if (p.kind === 'absolutive') subjectPron = p;
@@ -1130,7 +1134,19 @@ function buildEN(text) {
     const neg = isAla;
     const numberWord = number ? ' ' + number : '';
     let sentence;
-    if (who && oblique && oblique.noun && !thing) {
+    const PLACE_EN = { keni: 'here', keta: 'there', karin: 'there', kanita: 'then' };
+    const be = time && /yesterday|last/.test(time)
+      ? 'was'
+      : time && /tomorrow|next/.test(time)
+        ? 'will be'
+        : beFor(who ? who.en : 'it').toLowerCase();
+    if (who && placeAdv && !thing && !oblique) {
+      sentence = cap(who.en + ' ' + be + (neg ? ' not' : '') + ' ' + PLACE_EN[placeAdv] + (time ? ' ' + time : '') + '.');
+      rules.push('existential-ati', 'place-king');
+    } else if (who && !thing && !oblique && pred !== EXISTENTIAL.there.question) {
+      sentence = cap(who.en + ' ' + be + (neg ? ' not' : '') + ' present' + (time ? ' ' + time : '') + '.');
+      rules.push('existential-ati');
+    } else if (who && oblique && oblique.noun && !thing) {
       sentence = cap(who.en + ' ' + (who.en === 'I' ? 'am' : /^(they|we|you)$/.test(who.en) ? 'are' : 'is') + ' in the ' + oblique.noun.label + '.');
       rules.push('existential-ati', 'pronoun-absolutive', 'place-king');
     } else if (who) {

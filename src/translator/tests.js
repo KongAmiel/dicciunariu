@@ -59,4 +59,9 @@ export const REVERSE_CASES = [
   { kp: 'Mapagal ya ing asu.', en: 'The dog is tired.' },
   { kp: 'Nanu ya lagyu?', en: 'What is his name?' },
   { kp: 'Nanu ka lagyu?', en: 'What is your name?' },
+  { kp: 'Ati ku keni.', en: 'I am here.' },
+  { kp: 'Ati ku keni bukas.', en: 'I will be here tomorrow.' },
+  { kp: 'Ati ku keta napun.', en: 'I was there yesterday.' },
+  { kp: 'Ati ku keni napun.', en: 'I was here yesterday.' },
+  { kp: 'Ati ku.', en: 'I am present.' },
 ];
