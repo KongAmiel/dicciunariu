@@ -155,7 +155,7 @@ function correctionBox(inputText, res, refresh) {
   const form = h(
     'div',
     { class: 'tr-correction', hidden: true },
-    h('p', { class: 'note', text: 'Correct translation (ikaw ang native speaker):' }),
+    h('p', { class: 'note', text: 'Correct translation (you are the native speaker):' }),
     area,
     note,
     h(
@@ -168,7 +168,7 @@ function correctionBox(inputText, res, refresh) {
           type: 'button',
           onclick: () => {
             if (!area.value.trim()) {
-              status.textContent = 'Isulat ang corrected translation.';
+              status.textContent = 'Write the corrected translation first.';
               return;
             }
             saveCorrection({
@@ -179,7 +179,7 @@ function correctionBox(inputText, res, refresh) {
               note: note.value.trim(),
             });
             form.hidden = true;
-            status.textContent = 'Na-save sa device na ito.';
+            status.textContent = 'Saved on this device.';
             refresh();
           },
         },
@@ -198,7 +198,7 @@ function correctionBox(inputText, res, refresh) {
       h(
         'button',
         { class: 'btn', type: 'button', onclick: () => { form.hidden = !form.hidden; if (!form.hidden) area.focus(); } },
-        'May mali? I-correct'
+        'Something wrong? Correct it'
       )
     ),
     form,
@@ -226,7 +226,7 @@ function dailyFive(refresh) {
     'section',
     { class: 'tr-build' },
     h('h2', { class: 'tr-build-title', text: 'Daily five · ' + today }),
-    h('p', { class: 'note', text: 'Isalin sa Kapampangan. Ako lang ang makakakita nito. Awtomatikong lumalabas ang balik na English habang nagta-type ka.' })
+    h('p', { class: 'note', text: 'Translate into Kapampangan. Only you can see this. The back translation appears as you type.' })
   );
 
   const list = h('div');
@@ -245,7 +245,7 @@ function dailyFive(refresh) {
       if (finished.has(en)) {
         input.disabled = true;
         save.disabled = true;
-        status.textContent = 'Na-save na ngayon.';
+        status.textContent = 'Already saved today.';
       }
 
       input.addEventListener('input', () => {
@@ -255,12 +255,12 @@ function dailyFive(refresh) {
           return;
         }
         const reverse = translateToEnglish(text);
-        back.textContent = 'Balik: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
+        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
       });
 
       save.onclick = () => {
         if (!input.value.trim()) {
-          status.textContent = 'Isulat muna ang translation.';
+          status.textContent = 'Write the translation first.';
           return;
         }
         const engine = translateToKapampangan(en);
@@ -274,8 +274,8 @@ function dailyFive(refresh) {
         });
         input.disabled = true;
         save.disabled = true;
-        status.textContent = 'Na-save. Engine: ' + (engine.ok ? engine.sentence : '(walang output)');
-        back.textContent = 'Balik: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
+        status.textContent = 'Saved. Engine: ' + (engine.ok ? engine.sentence : '(walang output)');
+        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
         refresh();
       };
 
@@ -331,7 +331,7 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
     correctionsSummary.textContent = 'Saved corrections (' + list.length + ')';
     correctionsList.replaceChildren();
     if (!list.length) {
-      correctionsList.append(h('p', { class: 'note', text: 'Wala pang corrections.' }));
+      correctionsList.append(h('p', { class: 'note', text: 'No corrections yet.' }));
       return;
     }
     for (const c of list.slice(0, 50)) {
