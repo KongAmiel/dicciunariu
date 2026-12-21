@@ -296,6 +296,13 @@ function parseEnglish(text, options) {
     if (ws[j] === 'not') { negative = true; j += 1; }
     const stateKey = Object.keys(STATES).find((key) => STATES[key].be && STATES[key].en === ws[j]);
     if (stateKey) return { type: 'state', subject, stateKey, negative, question, wh, rest: ws.slice(j + 1) };
+    if (ws[j] === 'here' || ws[j] === 'there') {
+      return {
+        type: 'locative', subject, placeAdv: ws[j],
+        time: TIME_WORDS[ws[j + 1]] ? ws[j + 1] : null,
+        question, wh, rest: [],
+      };
+    }
     if (ws[j] === 'going' && ws[j + 1] === 'to') {
       const v = EN_VERB[ws[j + 2]];
       if (!v) return { unknown: [ws[j + 2] || ''] };
@@ -319,6 +326,13 @@ function parseEnglish(text, options) {
   } else if (ws[j] === 'will') {
     j += 1;
     if (ws[j] === 'not') { negative = true; j += 1; }
+    if (ws[j] === 'be' && (ws[j + 1] === 'here' || ws[j + 1] === 'there')) {
+      return {
+        type: 'locative', subject, placeAdv: ws[j + 1],
+        time: TIME_WORDS[ws[j + 2]] ? ws[j + 2] : null,
+        question, wh, rest: [],
+      };
+    }
     const v = EN_VERB[ws[j]];
     if (!v) return { unknown: [ws[j] || ''] };
     verbKey = v.key;
@@ -426,18 +440,28 @@ function buildKP(parsed, options) {
   if (parsed.type === 'locative') {
     const pron = pronounFor(parsed.subject);
     const markers = [];
+    const placeKp = parsed.place
+      ? 'king ' + parsed.place.noun.kp
+      : parsed.placeAdv === 'here'
+        ? 'keni'
+        : 'keta';
+    const pred = parsed.placeAdv ? 'Ati' : 'Atiu';
     let sentence;
     if (pron) {
-      sentence = 'Atiu ' + pron.absolutive + ' king ' + parsed.place.noun.kp;
+      sentence = pred + ' ' + pron.absolutive + ' ' + placeKp;
       markers.push(pron.absolutive + ' (absolutive)');
       rules.push('pronoun-absolutive');
     } else {
       const actor = parsed.subject.noun;
-      sentence = 'Atiu ya king ' + parsed.place.noun.kp + ' ing ' + actor.kp;
+      sentence = pred + ' ya ' + placeKp + ' ing ' + actor.kp;
       markers.push('ya (absolutive agreement)', 'ing ' + actor.kp + ' (topic)');
       rules.push('pronoun-absolutive', 'topic-ing');
     }
-    markers.push('king ' + parsed.place.noun.kp + ' (place)');
+    if (parsed.time && TIME_WORDS[parsed.time]) {
+      sentence += ' ' + TIME_WORDS[parsed.time];
+      markers.push(TIME_WORDS[parsed.time] + ' (time marker, not tense)');
+    }
+    markers.push(placeKp + ' (place)');
     rules.push('existential-ati', 'place-king');
     if (parsed.question && !parsed.wh) {
       if (vowelQuestion) {
@@ -463,7 +487,7 @@ function buildKP(parsed, options) {
       breakdown: [
         { part: 'Predicate', value: 'Atiu', detail: 'be located; no aspect' },
         { part: 'Pronoun', value: pron ? pron.absolutive : 'ya', detail: 'absolutive set' },
-        { part: 'Place', value: 'king ' + parsed.place.noun.kp, detail: 'king marks the place' },
+        { part: 'Place', value: placeKp, detail: parsed.place ? 'king marks the place' : 'place adverb' },
       ],
       rules,
       notes,

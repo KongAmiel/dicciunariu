@@ -36,6 +36,9 @@ export const TEST_CASES = [
   { en: 'The frying pan is durable.', kp: 'Matibe ya ing kauali.', must: ['Matibe', 'ya', 'ing kauali'], why: ['state'] },
   { en: 'Where is the house?', kp: 'Nu ya karin ing bale?', must: ['Nu', 'ya', 'karin', 'ing bale'], why: ['question'] },
   { en: 'He has two names.', kp: 'Atin yang aduang lagyu.', must: ['Atin yang', 'aduang lagyu'], why: ['possession'] },
+  { en: 'I am here.', kp: 'Ati ku keni.', must: ['Ati', 'ku', 'keni'], why: ['locative'] },
+  { en: 'I will be here tomorrow.', kp: 'Ati ku keni bukas.', must: ['Ati', 'ku', 'keni', 'bukas'], why: ['locative'] },
+  { en: 'I was there yesterday.', kp: 'Ati ku keta napun.', must: ['Ati', 'ku', 'keta', 'napun'], why: ['locative'] },
 ];
 
 // Three sentences that must also come back from Kapampangan to English.
@@ -64,4 +67,6 @@ export const REVERSE_CASES = [
   { kp: 'Ati ku keta napun.', en: 'I was there yesterday.' },
   { kp: 'Ati ku keni napun.', en: 'I was here yesterday.' },
   { kp: 'Ati ku.', en: 'I am present.' },
+  { kp: 'Ala ku.', en: 'I am not present.' },
+  { kp: 'Ala ku keni.', en: 'I am not here.' },
 ];
