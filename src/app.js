@@ -794,6 +794,19 @@ function groupEntries(grp) {
   return out;
 }
 
+function spellingToggle() {
+  const btn = h(
+    'button',
+    { class: 'btn', type: 'button' },
+    spelling() === 'original' ? 'Show K spelling' : 'Show original spelling'
+  );
+  btn.addEventListener('click', () => {
+    setSpelling(spelling() === 'original' ? 'k' : 'original');
+    window.dispatchEvent(new Event('popstate'));
+  });
+  return btn;
+}
+
 function renderWordGroup(route) {
   const grp = wordGroup(route.slug);
   if (!grp) {
@@ -827,6 +840,7 @@ function renderWordGroup(route) {
     posNames.length ? h('p', { class: 'group-pos', text: posNames.join(', ') }) : null
   );
   wrap.append(head);
+  wrap.append(h('div', { class: 'actions' }, spellingToggle()));
 
   if (posNames.length) {
     const list = h('dl', { class: 'pos-legend' });
@@ -1015,16 +1029,7 @@ async function renderWord(route, token) {
     copyText(`${text}\n${link}`, 'Link copied');
   });
 
-  const spellingBtn = h(
-    'button',
-    { class: 'btn', type: 'button' },
-    spelling() === 'original' ? 'Show K spelling' : 'Show original spelling'
-  );
-  spellingBtn.addEventListener('click', () => {
-    setSpelling(spelling() === 'original' ? 'k' : 'original');
-    window.dispatchEvent(new Event('popstate'));
-  });
-  wrap.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingBtn));
+  wrap.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingToggle()));
   wrap.append(
     h('p', { class: 'note', text: 'Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
   );
