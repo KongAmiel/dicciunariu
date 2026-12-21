@@ -198,3 +198,7 @@ create policy "translation_corrections admin update" on public.translation_corre
 drop policy if exists "translation_corrections admin delete" on public.translation_corrections;
 create policy "translation_corrections admin delete" on public.translation_corrections
   for delete to authenticated using (public.is_admin());
+
+-- Table privileges for signed-in users; the RLS policies above still decide
+-- which rows they can touch.
+grant select, insert, update, delete on public.translation_corrections to authenticated;

@@ -7,7 +7,7 @@
 import { h } from '../ui.js';
 import { searchDefinitions, findHeadwords, entryByOrd, topWord, state } from '../data.js';
 import { signedIn } from '../supabase.js';
-import { loadCorrections, saveCorrection, deleteCorrection, correctionsCsv, syncCorrections } from '../corrections.js';
+import { loadCorrections, saveCorrection, updateCorrection, deleteCorrection, correctionsCsv, syncCorrections } from '../corrections.js';
 import { translateSentence, detectDirection } from './engine.js';
 import { TEST_CASES, REVERSE_CASES } from './tests.js';
 import { translateToKapampangan, translateToEnglish } from './engine.js';
@@ -335,6 +335,33 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
       return;
     }
     for (const c of list.slice(0, 50)) {
+      const area = h('textarea', { class: 'tr-input', rows: '2', 'aria-label': 'Corrected translation' });
+      area.value = c.corrected;
+      const noteInput = h('input', { class: 'tr-input', type: 'text', placeholder: 'Note' });
+      noteInput.value = c.note || '';
+      const editor = h(
+        'div',
+        { class: 'tr-correction', hidden: true },
+        area,
+        noteInput,
+        h(
+          'div',
+          { class: 'actions' },
+          h(
+            'button',
+            {
+              class: 'btn small',
+              type: 'button',
+              onclick: () => {
+                updateCorrection(c.id, { corrected: area.value.trim(), note: noteInput.value.trim() });
+                refreshCorrections();
+              },
+            },
+            'Save'
+          ),
+          h('button', { class: 'btn small', type: 'button', onclick: () => { editor.hidden = true; } }, 'Cancel')
+        )
+      );
       correctionsList.append(
         h(
           'div',
@@ -342,10 +369,12 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
           h('div', { class: 'tr-correction-head' }, h('b', { text: c.input }), h('span', { text: ' → ' + c.corrected })),
           h('small', { text: `${c.direction} · ${new Date(c.createdAt).toLocaleString()}${c.note ? ' · ' + c.note : ''}` }),
           h(
-            'button',
-            { class: 'btn small', type: 'button', onclick: () => { deleteCorrection(c.id); refreshCorrections(); } },
-            'Delete'
-          )
+            'div',
+            { class: 'actions' },
+            h('button', { class: 'btn small', type: 'button', onclick: () => { editor.hidden = !editor.hidden; if (!editor.hidden) area.focus(); } }, 'Edit'),
+            h('button', { class: 'btn small', type: 'button', onclick: () => { deleteCorrection(c.id); refreshCorrections(); } }, 'Delete')
+          ),
+          editor
         )
       );
     }

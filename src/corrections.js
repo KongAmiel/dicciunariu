@@ -1,6 +1,6 @@
 // Native-speaker corrections for translator output.
 // Saved on this device first, then synced to Supabase when the owner signs in.
-import { select, upsert, remove, signedIn } from './supabase.js';
+import { select, upsert, update, remove, signedIn } from './supabase.js';
 
 const KEY = 'dicciunariu.corrections.v1';
 
@@ -35,6 +35,22 @@ export function saveCorrection({ input, direction, output, corrected, note }) {
   };
   list.unshift(item);
   write(list);
+  return item;
+}
+
+export function updateCorrection(id, { corrected, note }) {
+  const list = read();
+  const item = list.find((entry) => entry.id === id);
+  if (!item) return null;
+  if (corrected != null) item.corrected = corrected;
+  if (note != null) item.note = note;
+  write(list);
+  if (item.remoteId && signedIn()) {
+    update('translation_corrections', 'local_id=eq.' + encodeURIComponent(id), {
+      corrected: item.corrected,
+      note: item.note,
+    }).catch(() => {});
+  }
   return item;
 }
 
