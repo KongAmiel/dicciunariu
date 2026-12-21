@@ -1,6 +1,6 @@
 // Native-speaker corrections for translator output.
 // Saved on this device first, then synced to Supabase when the owner signs in.
-import { select, upsert, update, remove, signedIn } from './supabase.js';
+import { select, upsert, remove, signedIn } from './supabase.js';
 
 const KEY = 'dicciunariu.corrections.v1';
 
@@ -45,12 +45,7 @@ export function updateCorrection(id, { corrected, note }) {
   if (corrected != null) item.corrected = corrected;
   if (note != null) item.note = note;
   write(list);
-  if (item.remoteId && signedIn()) {
-    update('translation_corrections', 'local_id=eq.' + encodeURIComponent(id), {
-      corrected: item.corrected,
-      note: item.note,
-    }).catch(() => {});
-  }
+  // The next sync pushes the edit; see syncCorrections.
   return item;
 }
 
@@ -67,6 +62,9 @@ export function clearCorrections() {
   write([]);
 }
 
+const fingerprint = (item) =>
+  JSON.stringify([item.input, item.direction, item.output, item.corrected, item.note]);
+
 export async function syncCorrections() {
   if (!signedIn()) return { ok: false, message: 'Sign in first.' };
 
@@ -82,6 +80,12 @@ export async function syncCorrections() {
       const local = byLocal.get(row.local_id);
       if (local) {
         local.remoteId = row.id;
+        // Pull remote changes only when this device has no unsynced edit.
+        if (local.syncedHash && local.syncedHash === fingerprint(local)) {
+          local.corrected = row.corrected;
+          local.note = row.note;
+          local.syncedHash = fingerprint(local);
+        }
       } else {
         list.push({
           id: row.local_id,
@@ -92,13 +96,14 @@ export async function syncCorrections() {
           corrected: row.corrected,
           note: row.note,
           remoteId: row.id,
+          syncedHash: fingerprint({ input: row.input, direction: row.direction, output: row.output, corrected: row.corrected, note: row.note }),
         });
         pulled += 1;
       }
     }
 
     for (const item of list) {
-      if (item.remoteId) continue;
+      if (item.remoteId && item.syncedHash === fingerprint(item)) continue;
       const saved = await upsert(
         'translation_corrections',
         {
@@ -113,6 +118,7 @@ export async function syncCorrections() {
       );
       if (saved && saved[0]) {
         item.remoteId = saved[0].id;
+        item.syncedHash = fingerprint(item);
         pushed += 1;
       }
     }
