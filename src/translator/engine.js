@@ -306,6 +306,9 @@ function parseEnglish(text, options) {
       const place = parseNP(ws, j + 1);
       if (!place) return { unknown: [ws[j + 1] || ''] };
       return { type: 'locative', subject, place, question, wh, rest: ws.slice(place.i) };
+    } else if (!ws[j]) {
+      // Copula question: "Where is the house?" is read as "the house is".
+      return { type: 'copula', subject, wh, question: true, rest: [] };
     } else {
       const v = EN_VERB[ws[j]];
       if (!v || v.form !== 'ing') return { unsupported: 'be without an action' };
@@ -637,6 +640,34 @@ function buildKP(parsed, options) {
     });
   }
 
+  /* Copula question: Where is the house? -> Nu ya karin ing bale? ------ */
+  if (parsed.type === 'copula') {
+    const subject = parsed.subject;
+    const pron = pronounFor(subject);
+    const agree = pron ? pron.absolutive : subject.plural ? 'la' : 'ya';
+    const marker = subject.plural
+      ? endsInVowel(agree) ? CASE_MARKERS.topicManyAfterVowel : CASE_MARKERS.topicMany
+      : CASE_MARKERS.topicOne;
+    const noun = subject.type === 'np' ? subject.noun.kp : '';
+    const topic = noun ? ' ' + marker + ' ' + noun : '';
+    const sentence =
+      parsed.wh === 'where' || !parsed.wh
+        ? 'Nu ' + agree + (noun ? ' karin' : '') + topic
+        : QUESTION_WORDS[parsed.wh] + ' ' + agree + topic;
+
+    return result(true, 'en-kp', {
+      sentence: cap(sentence) + '?',
+      why: whyBox('question', 'none', 'copula: the question word is the predicate', 'none', pron ? 'absolutive' : 'none', noun ? [marker + ' ' + noun] : []),
+      breakdown: [
+        { part: 'Question word', value: parsed.wh || 'where', detail: 'where' },
+        { part: 'Pronoun', value: agree, detail: 'absolutive agreement' },
+        noun ? { part: 'Topic', value: marker + ' ' + noun, detail: 'dictionary entry ' + subject.noun.entry } : null,
+      ].filter(Boolean),
+      rules: ['question-words', 'predicate-first'],
+      notes: [],
+    });
+  }
+
   /* State predicate (is + adjective) ------------------------------------ */
   if (parsed.type === 'state') {
     const state = STATES[parsed.stateKey];
@@ -957,8 +988,9 @@ function buildEN(text) {
   let i = 0;
   let wh = null;
   const first = bare(toks[0]);
-  if (Object.values(QUESTION_WORDS).includes(first)) {
-    wh = first;
+  const WH_ALIAS = { nu: 'nukarin' };
+  if (Object.values(QUESTION_WORDS).includes(first) || WH_ALIAS[first]) {
+    wh = WH_ALIAS[first] || first;
     i = 1;
     if (toks[i] && bare(toks[i]) === 'ing') i += 1;
   }
@@ -1014,6 +1046,8 @@ function buildEN(text) {
       if (n) { oblique = { marker: t, noun: n }; k += 1; }
       continue;
     }
+    // Locative adverbs in the question pattern: Nu ya karin ing bale?
+    if (['karin', 'keni', 'keta', 'kanita'].includes(t)) continue;
     const p = KP_ABS[t] || KP_ERG[t] || KP_FUSED[t] || KP_OBL[t];
     if (p) {
       if (p.kind === 'absolutive') subjectPron = p;

@@ -34,6 +34,7 @@ export const TEST_CASES = [
   { en: 'He is not eating.', kp: 'Ali ya mamangan.', must: ['Ali ya', 'mamangan'], why: ['negative'] },
   { en: 'The children are sleeping.', kp: 'Matudtud la ring anak.', must: ['Matudtud', 'la', 'ring anak'], why: ['actor focus', 'absolutive'] },
   { en: 'The frying pan is durable.', kp: 'Matibe ya ing kauali.', must: ['Matibe', 'ya', 'ing kauali'], why: ['state'] },
+  { en: 'Where is the house?', kp: 'Nu ya karin ing bale?', must: ['Nu', 'ya', 'karin', 'ing bale'], why: ['question'] },
   { en: 'He has two names.', kp: 'Atin yang aduang lagyu.', must: ['Atin yang', 'aduang lagyu'], why: ['possession'] },
 ];
 
@@ -54,4 +55,5 @@ export const REVERSE_CASES = [
   { kp: 'Ali ya matibe ing kauali.', en: 'The frying pan is not durable.' },
   { kp: 'Nukarin ya ing bale?', en: 'Where is the house?' },
   { kp: 'Ninu ya?', en: 'Who is he?' },
+  { kp: 'Nu ya karin ing bale?', en: 'Where is the house?' },
 ];
