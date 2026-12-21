@@ -64,8 +64,29 @@ function addHeadword(hw) {
 }
 
 // The spelling shown on top: K for a native word, Samson for a Spanish loan.
+// The reader can switch to the printed spelling; the choice is saved locally.
+const SPELLING_KEY = 'dicciunariu.spelling.v1';
+let spellingMode = 'k';
+try {
+  if (typeof localStorage !== 'undefined' && localStorage.getItem(SPELLING_KEY) === 'original') {
+    spellingMode = 'original';
+  }
+} catch {}
+
+export function spelling() {
+  return spellingMode;
+}
+
+export function setSpelling(mode) {
+  spellingMode = mode === 'original' ? 'original' : 'k';
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(SPELLING_KEY, spellingMode);
+  } catch {}
+}
+
 export function topWord(hw) {
   if (!hw) return '';
+  if (spellingMode === 'original') return hw.w;
   return hw.loan ? hw.w : hw.k || hw.w;
 }
 
@@ -73,7 +94,7 @@ export function topWord(hw) {
 export function altHeadword(hw) {
   if (!hw) return '';
   const top = topWord(hw);
-  const other = hw.loan ? hw.k : hw.w;
+  const other = norm(top) === norm(hw.w) ? hw.k : hw.w;
   if (!other || norm(other) === norm(top)) return '';
   return other;
 }

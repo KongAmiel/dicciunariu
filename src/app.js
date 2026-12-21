@@ -17,6 +17,8 @@ import {
   altHeadword,
   norm,
   findHeadwordsLoose,
+  spelling,
+  setSpelling,
 } from './data.js';
 import { loadBergano, bSearch, bLetters, bRows, bLetterRows } from './bergano.js';
 import { stars, recent, history } from './store.js';
@@ -1013,7 +1015,16 @@ async function renderWord(route, token) {
     copyText(`${text}\n${link}`, 'Link copied');
   });
 
-  wrap.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn));
+  const spellingBtn = h(
+    'button',
+    { class: 'btn', type: 'button' },
+    spelling() === 'original' ? 'Show K spelling' : 'Show original spelling'
+  );
+  spellingBtn.addEventListener('click', () => {
+    setSpelling(spelling() === 'original' ? 'k' : 'original');
+    window.dispatchEvent(new Event('popstate'));
+  });
+  wrap.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingBtn));
   wrap.append(
     h('p', { class: 'note', text: 'Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
   );
