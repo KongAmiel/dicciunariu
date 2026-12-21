@@ -215,6 +215,24 @@ function dailyFive(refresh) {
   const hash = (s) => [...s].reduce((acc, ch) => ((acc << 5) - acc + ch.charCodeAt(0)) | 0, 7);
   const pool = [...new Set(TEST_CASES.map((t) => t.en))];
   const shuffled = [...pool].sort((a, b) => hash(a + today) - hash(b + today));
+  const CUSTOM_KEY = 'dicciunariu.daily.custom.v1';
+
+  const readCustom = () => {
+    try {
+      const all = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}');
+      return Array.isArray(all[today]) ? all[today] : [];
+    } catch {
+      return [];
+    }
+  };
+  const writeCustom = (items) => {
+    try {
+      const all = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}');
+      all[today] = items;
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(all));
+    } catch {}
+  };
+
   const doneSet = () =>
     new Set(
       loadCorrections()
@@ -232,91 +250,106 @@ function dailyFive(refresh) {
   const list = h('div');
   let offset = 0;
 
+  function itemNode(en, finished) {
+    const isDone = finished.has(en);
+    const boxes = h('div', { class: 'tr-inputs' });
+    const status = h('small', { class: 'note' });
+    const back = h('small', { class: 'note' });
+    const save = h('button', { class: 'btn small', type: 'button' }, 'Save');
+    const add = h('button', { class: 'btn small', type: 'button' }, '+ Add translation');
+
+    const collect = () => [...boxes.querySelectorAll('input')].map((x) => x.value.trim()).filter(Boolean);
+    const updateBack = () => {
+      const first = collect()[0] || '';
+      if (!first) {
+        back.textContent = '';
+        return;
+      }
+      const reverse = translateToEnglish(first);
+      back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(the engine cannot read it yet)');
+    };
+    const addBox = () => {
+      const input = h('input', {
+        class: 'tr-input',
+        type: 'text',
+        placeholder: boxes.children.length ? 'Another translation…' : 'Kapampangan translation…',
+      });
+      input.addEventListener('input', updateBack);
+      input.disabled = isDone;
+      boxes.append(input);
+      return input;
+    };
+
+    addBox();
+    add.onclick = () => {
+      if (!isDone) addBox().focus();
+    };
+    if (isDone) {
+      save.disabled = true;
+      add.disabled = true;
+      status.textContent = 'Already saved today.';
+    }
+
+    save.onclick = () => {
+      const values = collect();
+      if (!values.length) {
+        status.textContent = 'Write the translation first.';
+        return;
+      }
+      const engine = translateToKapampangan(en);
+      const reverse = translateToEnglish(values[0]);
+      saveCorrection({
+        input: en,
+        direction: 'en-kp',
+        output: engine.ok ? engine.sentence : '',
+        corrected: values.join('\n'),
+        note: 'daily five',
+      });
+      for (const box of boxes.querySelectorAll('input')) box.disabled = true;
+      save.disabled = true;
+      add.disabled = true;
+      status.textContent = 'Saved. Engine: ' + (engine.ok ? engine.sentence : '(no output)');
+      back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(the engine cannot read it yet)');
+      refresh();
+    };
+
+    return h(
+      'div',
+      { class: 'tr-daily-item' },
+      h('div', { class: 'tr-daily-en', text: en }),
+      boxes,
+      h('div', { class: 'actions' }, save, add),
+      status,
+      back
+    );
+  }
+
   function renderList() {
     const finished = doneSet();
     list.replaceChildren();
-    for (let i = 0; i < 5; i += 1) {
-      const en = shuffled[(offset + i) % shuffled.length];
-      const isDone = finished.has(en);
-      const boxes = h('div', { class: 'tr-inputs' });
-      const status = h('small', { class: 'note' });
-      const back = h('small', { class: 'note' });
-      const save = h('button', { class: 'btn small', type: 'button' }, 'Save');
-      const add = h('button', { class: 'btn small', type: 'button' }, '+ Add translation');
-
-      const collect = () =>
-        [...boxes.querySelectorAll('input')].map((x) => x.value.trim()).filter(Boolean);
-      const updateBack = () => {
-        const first = collect()[0] || '';
-        if (!first) {
-          back.textContent = '';
-          return;
-        }
-        const reverse = translateToEnglish(first);
-        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(the engine cannot read it yet)');
-      };
-      const addBox = () => {
-        const input = h('input', {
-          class: 'tr-input',
-          type: 'text',
-          placeholder: boxes.children.length ? 'Another translation…' : 'Kapampangan translation…',
-        });
-        input.addEventListener('input', updateBack);
-        input.disabled = isDone;
-        boxes.append(input);
-        return input;
-      };
-
-      addBox();
-      add.onclick = () => {
-        if (!isDone) addBox().focus();
-      };
-      if (isDone) {
-        save.disabled = true;
-        add.disabled = true;
-        status.textContent = 'Already saved today.';
-      }
-
-      save.onclick = () => {
-        const values = collect();
-        if (!values.length) {
-          status.textContent = 'Write the translation first.';
-          return;
-        }
-        const engine = translateToKapampangan(en);
-        const reverse = translateToEnglish(values[0]);
-        saveCorrection({
-          input: en,
-          direction: 'en-kp',
-          output: engine.ok ? engine.sentence : '',
-          corrected: values.join('\n'),
-          note: 'daily five',
-        });
-        for (const box of boxes.querySelectorAll('input')) box.disabled = true;
-        save.disabled = true;
-        add.disabled = true;
-        status.textContent = 'Saved. Engine: ' + (engine.ok ? engine.sentence : '(no output)');
-        back.textContent = 'Back translation: ' + (reverse.ok ? reverse.sentence : '(the engine cannot read it yet)');
-        refresh();
-      };
-
-      list.append(
-        h(
-          'div',
-          { class: 'tr-daily-item' },
-          h('div', { class: 'tr-daily-en', text: en }),
-          boxes,
-          h('div', { class: 'actions' }, save, add),
-          status,
-          back
-        )
-      );
+    const generated = Array.from({ length: 5 }, (_, i) => shuffled[(offset + i) % shuffled.length]);
+    for (const en of [...new Set([...generated, ...readCustom()])]) {
+      list.append(itemNode(en, finished));
     }
   }
 
+  const customInput = h('input', { class: 'tr-input', type: 'text', placeholder: 'Add your own English sentence…' });
+  const customAdd = h('button', { class: 'btn', type: 'button' }, 'Add sentence');
+  customAdd.addEventListener('click', () => {
+    const value = customInput.value.trim();
+    if (!value) return;
+    const items = readCustom();
+    if (!items.includes(value)) {
+      items.push(value);
+      writeCustom(items);
+    }
+    customInput.value = '';
+    renderList();
+  });
+
   const more = h('button', { class: 'btn', type: 'button', onclick: () => { offset += 5; renderList(); } }, 'Generate 5 more');
   renderList();
-  wrap.append(list, h('div', { class: 'actions' }, more));
+  wrap.append(list, h('div', { class: 'actions tr-daily-tools' }, more, customInput, customAdd));
   return wrap;
 }
 
