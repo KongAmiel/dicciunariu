@@ -1,5 +1,6 @@
 // Tiny DOM and feedback helpers shared by every view.
 export function h(tag, attrs = {}, ...children) {
+  attrs = attrs || {};
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v === null || v === undefined || v === false) continue;

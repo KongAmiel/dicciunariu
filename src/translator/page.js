@@ -214,60 +214,87 @@ function dailyFive(refresh) {
   const today = new Date().toISOString().slice(0, 10);
   const hash = (s) => [...s].reduce((acc, ch) => ((acc << 5) - acc + ch.charCodeAt(0)) | 0, 7);
   const pool = [...new Set(TEST_CASES.map((t) => t.en))];
-  const picked = [...pool].sort((a, b) => hash(a + today) - hash(b + today)).slice(0, 5);
-  const done = new Set(
-    loadCorrections()
-      .filter((c) => c.note === 'daily five' && c.createdAt.startsWith(today))
-      .map((c) => c.input)
-  );
+  const shuffled = [...pool].sort((a, b) => hash(a + today) - hash(b + today));
+  const doneSet = () =>
+    new Set(
+      loadCorrections()
+        .filter((c) => c.note === 'daily five' && c.createdAt.startsWith(today))
+        .map((c) => c.input)
+    );
 
   const wrap = h(
     'section',
     { class: 'tr-build' },
     h('h2', { class: 'tr-build-title', text: 'Daily five · ' + today }),
-    h('p', { class: 'note', text: 'Isalin sa Kapampangan. Ako lang ang makakakita nito.' })
+    h('p', { class: 'note', text: 'Isalin sa Kapampangan. Ako lang ang makakakita nito. Awtomatikong lumalabas ang balik na English habang nagta-type ka.' })
   );
 
-  for (const en of picked) {
-    const input = h('input', { class: 'tr-input', type: 'text', placeholder: 'Kapampangan translation…' });
-    const status = h('small', { class: 'note' });
-    const save = h('button', { class: 'btn small', type: 'button' }, 'Save');
+  const list = h('div');
+  let offset = 0;
 
-    if (done.has(en)) {
-      input.disabled = true;
-      save.disabled = true;
-      status.textContent = 'Na-save na ngayon.';
-    }
+  function renderList() {
+    const finished = doneSet();
+    list.replaceChildren();
+    for (let i = 0; i < 5; i += 1) {
+      const en = shuffled[(offset + i) % shuffled.length];
+      const input = h('input', { class: 'tr-input', type: 'text', placeholder: 'Kapampangan translation…' });
+      const status = h('small', { class: 'note' });
+      const back = h('small', { class: 'note' });
+      const save = h('button', { class: 'btn small', type: 'button' }, 'Save');
 
-    save.onclick = () => {
-      if (!input.value.trim()) {
-        status.textContent = 'Isulat muna ang translation.';
-        return;
+      if (finished.has(en)) {
+        input.disabled = true;
+        save.disabled = true;
+        status.textContent = 'Na-save na ngayon.';
       }
-      const engine = translateToKapampangan(en);
-      saveCorrection({
-        input: en,
-        direction: 'en-kp',
-        output: engine.ok ? engine.sentence : '',
-        corrected: input.value.trim(),
-        note: 'daily five',
-      });
-      input.disabled = true;
-      save.disabled = true;
-      status.textContent = 'Na-save. Engine: ' + (engine.ok ? engine.sentence : '(walang output)');
-      refresh();
-    };
 
-    wrap.append(
-      h(
-        'div',
-        { class: 'tr-daily-item' },
-        h('div', { class: 'tr-daily-en', text: en }),
-        h('div', { class: 'actions' }, input, save),
-        status
-      )
-    );
+      input.addEventListener('input', () => {
+        const text = input.value.trim();
+        if (!text) {
+          back.textContent = '';
+          return;
+        }
+        const reverse = translateToEnglish(text);
+        back.textContent = 'Balik: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
+      });
+
+      save.onclick = () => {
+        if (!input.value.trim()) {
+          status.textContent = 'Isulat muna ang translation.';
+          return;
+        }
+        const engine = translateToKapampangan(en);
+        const reverse = translateToEnglish(input.value.trim());
+        saveCorrection({
+          input: en,
+          direction: 'en-kp',
+          output: engine.ok ? engine.sentence : '',
+          corrected: input.value.trim(),
+          note: 'daily five',
+        });
+        input.disabled = true;
+        save.disabled = true;
+        status.textContent = 'Na-save. Engine: ' + (engine.ok ? engine.sentence : '(walang output)');
+        back.textContent = 'Balik: ' + (reverse.ok ? reverse.sentence : '(hindi pa mabasa ng engine)');
+        refresh();
+      };
+
+      list.append(
+        h(
+          'div',
+          { class: 'tr-daily-item' },
+          h('div', { class: 'tr-daily-en', text: en }),
+          h('div', { class: 'actions' }, input, save),
+          status,
+          back
+        )
+      );
+    }
   }
+
+  const more = h('button', { class: 'btn', type: 'button', onclick: () => { offset += 5; renderList(); } }, 'Generate 5 more');
+  renderList();
+  wrap.append(list, h('div', { class: 'actions' }, more));
   return wrap;
 }
 
@@ -487,30 +514,87 @@ export function renderTranslateTest(view) {
   const passed = rows.filter((r) => r.pass).length + reverse.filter((r) => r.pass).length;
   const total = rows.length + reverse.length;
 
-  const list = h('div', { class: 'tr-tests' });
-  for (const { t, r, got, pass } of rows) {
-    list.append(
+  const mark = (pass) =>
+    h('span', { class: 'tr-test-mark ' + (pass ? 'pass' : 'fail'), text: pass ? 'PASS' : 'FAIL' });
+
+  const forwardTable = h(
+    'div',
+    { class: 'tr-table-wrap' },
+    h(
+      'table',
+      { class: 'tr-table' },
       h(
-        'article',
-        { class: 'tr-test ' + (pass ? 'pass' : 'fail') },
-        h('div', { class: 'tr-test-head' }, h('b', { text: t.en }), h('span', { class: 'tr-test-mark', text: pass ? 'PASS' : 'FAIL' })),
-        h('p', { class: 'tr-test-line' }, h('span', { text: 'Expected shape: ' }), h('code', { text: t.kp })),
-        h('p', { class: 'tr-test-line' }, h('span', { text: 'Engine: ' }), h('code', { text: got })),
-        r.ok ? h('p', { class: 'note', text: r.why.aspect + ' · ' + r.why.focus + ' · ' + r.why.affix }) : null
-      )
-    );
-  }
-  for (const { t, got, pass } of reverse) {
-    list.append(
+        'thead',
+        null,
+        h(
+          'tr',
+          null,
+          h('th', { text: '#' }),
+          h('th', { text: 'English' }),
+          h('th', { text: 'Expected shape' }),
+          h('th', { text: 'Engine' }),
+          h('th', { text: 'Check' })
+        )
+      ),
       h(
-        'article',
-        { class: 'tr-test ' + (pass ? 'pass' : 'fail') },
-        h('div', { class: 'tr-test-head' }, h('b', { text: t.kp }), h('span', { class: 'tr-test-mark', text: pass ? 'PASS' : 'FAIL' })),
-        h('p', { class: 'tr-test-line' }, h('span', { text: 'Expected: ' }), h('code', { text: t.en })),
-        h('p', { class: 'tr-test-line' }, h('span', { text: 'Engine: ' }), h('code', { text: got }))
+        'tbody',
+        null,
+        ...rows.map(({ t, r, got, pass }, i) =>
+          h(
+            'tr',
+            null,
+            h('td', { text: String(i + 1) }),
+            h('td', { text: t.en }),
+            h('td', null, h('code', { text: t.kp })),
+            h(
+              'td',
+              null,
+              h('code', { text: got }),
+              r.ok ? h('span', { class: 'tr-cell-note', text: r.why.aspect + ' · ' + r.why.focus }) : null
+            ),
+            h('td', null, mark(pass))
+          )
+        )
       )
-    );
-  }
+    )
+  );
+
+  const reverseTable = h(
+    'div',
+    { class: 'tr-table-wrap' },
+    h(
+      'table',
+      { class: 'tr-table' },
+      h(
+        'thead',
+        null,
+        h(
+          'tr',
+          null,
+          h('th', { text: '#' }),
+          h('th', { text: 'Kapampangan' }),
+          h('th', { text: 'Expected English' }),
+          h('th', { text: 'Engine' }),
+          h('th', { text: 'Check' })
+        )
+      ),
+      h(
+        'tbody',
+        null,
+        ...reverse.map(({ t, got, pass }, i) =>
+          h(
+            'tr',
+            null,
+            h('td', { text: String(i + 1) }),
+            h('td', { text: t.kp }),
+            h('td', null, h('code', { text: t.en })),
+            h('td', null, h('code', { text: got })),
+            h('td', null, mark(pass))
+          )
+        )
+      )
+    )
+  );
 
   view.append(
     h(
@@ -518,9 +602,19 @@ export function renderTranslateTest(view) {
       { class: 'tr' },
       h('a', { class: 'back', href: '/translate', text: '← Translator' }),
       h('h1', { class: 'tr-test-title', text: 'Translator test page' }),
-      h('p', { class: 'lede', text: passed + ' of ' + total + ' checks pass: ' + TEST_CASES.length + ' English sentences and ' + REVERSE_CASES.length + ' reverse checks. Each line shows the expected Kapampangan shape and what the engine built.' }),
-      h('p', { class: 'note', text: 'The expected shape is a structural check, not a claim that no other correct sentence exists. The owner has the final say.' }),
-      list
+      h('p', {
+        class: 'lede',
+        text: passed + ' of ' + total + ' checks pass: ' + TEST_CASES.length + ' English sentences and ' + REVERSE_CASES.length + ' reverse checks.',
+      }),
+      h('p', {
+        class: 'note',
+        text: 'The expected shape is a structural check, not a claim that no other correct sentence exists. The owner has the final say.',
+      }),
+      h('h2', { class: 'section-title' }, 'English → Kapampangan', h('span', null, rows.length + ' rows')),
+      forwardTable,
+      h('h2', { class: 'section-title' }, 'Kapampangan → English', h('span', null, reverse.length + ' rows')),
+      reverseTable,
+      dailyFive(() => {})
     )
   );
 }
