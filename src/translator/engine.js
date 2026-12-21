@@ -938,6 +938,18 @@ function buildEN(text) {
   if (!toks.length) return result(false, 'kp-en', { message: 'Type a Kapampangan sentence.' });
   // Printed headwords carry accents; lookup ignores them.
   const bare = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  // Negative sentence: the negator is first and the clitic follows it.
+  // "Ali ya matibe ing kauali" is read as "matibe ya ing kauali".
+  let negative = false;
+  if (['ali', 'e'].includes(bare(toks[0]))) {
+    negative = true;
+    toks.shift();
+    if (toks[0] && isPronounToken(bare(toks[0]))) {
+      const clitic = toks.shift();
+      toks.splice(1, 0, clitic);
+    }
+  }
   const rules = ['predicate-first'];
   const notes = [];
   const markers = [];
@@ -1069,9 +1081,13 @@ function buildEN(text) {
     const ask = hasBa || question;
     const copula = state.be
       ? ask
-        ? beFor(subjEn) + ' ' + subjEn
-        : subjEn + ' ' + beFor(subjEn).toLowerCase()
-      : subjEn;
+        ? beFor(subjEn) + ' ' + subjEn + (negative ? ' not' : '')
+        : negative
+          ? subjEn + ' ' + beFor(subjEn).toLowerCase() + ' not'
+          : subjEn + ' ' + beFor(subjEn).toLowerCase()
+      : negative
+        ? subjEn + ' does not'
+        : subjEn;
     const sentence = cap(copula + ' ' + state.en + (ask ? '?' : '.'));
     void number;
     rules.push('predicate-first', 'pronoun-ergative');
@@ -1086,6 +1102,13 @@ function buildEN(text) {
       ].filter(Boolean),
       rules,
       notes,
+    });
+  }
+
+  if (negative) {
+    return result(false, 'kp-en', {
+      message: 'Negative sentences are only supported for state predicates for now.',
+      rules,
     });
   }
 

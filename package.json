@@ -13,7 +13,6 @@
     "android:icons": "toolchain/py/bin/python scripts/android-icons.py",
     "android:debug": "./scripts/build-android.sh debug",
     "android:release": "./scripts/build-android.sh release",
-    "test:sentences": "node scripts/test-sentences.mjs",
     "test:translator": "node scripts/test-translator.mjs"
   },
   "devDependencies": {

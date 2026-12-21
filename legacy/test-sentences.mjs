@@ -1,6 +1,6 @@
 // Run the sentence-engine self-tests. Exit status 1 if any test fails.
 //   npm run test:sentences
-import { runSelfTests } from '../src/sentence.js';
+import { runSelfTests } from './sentence.js';
 
 const results = runSelfTests();
 for (const r of results) {
