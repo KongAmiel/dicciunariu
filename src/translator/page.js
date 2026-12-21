@@ -6,6 +6,8 @@
 
 import { h } from '../ui.js';
 import { searchDefinitions, findHeadwords, entryByOrd, topWord, state } from '../data.js';
+import { signedIn } from '../supabase.js';
+import { loadCorrections, saveCorrection, deleteCorrection, correctionsCsv } from '../corrections.js';
 import { translateSentence, detectDirection } from './engine.js';
 import { TEST_CASES, REVERSE_CASES } from './tests.js';
 import { translateToKapampangan, translateToEnglish } from './engine.js';
@@ -142,6 +144,68 @@ function dictionaryCheck(sentence) {
   );
 }
 
+/* Corrections (admin only) ---------------------------------------------- */
+
+function correctionBox(inputText, res, refresh) {
+  if (!signedIn()) return null;
+  const status = h('p', { class: 'note' });
+  const area = h('textarea', { class: 'tr-input', rows: '2', 'aria-label': 'Corrected translation' });
+  area.value = res.sentence || '';
+  const note = h('input', { class: 'tr-input', type: 'text', placeholder: 'Ano ang mali? (optional)' });
+  const form = h(
+    'div',
+    { class: 'tr-correction', hidden: true },
+    h('p', { class: 'note', text: 'Correct translation (ikaw ang native speaker):' }),
+    area,
+    note,
+    h(
+      'div',
+      { class: 'actions' },
+      h(
+        'button',
+        {
+          class: 'btn primary',
+          type: 'button',
+          onclick: () => {
+            if (!area.value.trim()) {
+              status.textContent = 'Isulat ang corrected translation.';
+              return;
+            }
+            saveCorrection({
+              input: inputText,
+              direction: res.direction,
+              output: res.sentence || '',
+              corrected: area.value.trim(),
+              note: note.value.trim(),
+            });
+            form.hidden = true;
+            status.textContent = 'Na-save sa device na ito.';
+            refresh();
+          },
+        },
+        'Save'
+      ),
+      h('button', { class: 'btn', type: 'button', onclick: () => { form.hidden = true; } }, 'Cancel')
+    )
+  );
+
+  return h(
+    'div',
+    { class: 'tr-build tr-correct' },
+    h(
+      'div',
+      { class: 'actions' },
+      h(
+        'button',
+        { class: 'btn', type: 'button', onclick: () => { form.hidden = !form.hidden; if (!form.hidden) area.focus(); } },
+        'May mali? I-correct'
+      )
+    ),
+    form,
+    status
+  );
+}
+
 export function renderTranslate(view) {
   const stateUi = { dir: 'en-kp', auto: true };
 
@@ -166,6 +230,67 @@ export function renderTranslate(view) {
   const form = h('form', { class: 'tr-sentence-form tr-form' }, input, go);
   const out = h('div', { class: 'tr-out tr-sentence-out', 'aria-live': 'polite' });
 
+  // Corrections are visible only to the signed-in owner and stay on this device.
+  const canCorrect = signedIn();
+  const correctionsList = h('div', { class: 'tr-correction-list' });
+  const correctionsSummary = h('summary', { text: 'Saved corrections' });
+
+  function refreshCorrections() {
+    const list = loadCorrections();
+    correctionsSummary.textContent = 'Saved corrections (' + list.length + ')';
+    correctionsList.replaceChildren();
+    if (!list.length) {
+      correctionsList.append(h('p', { class: 'note', text: 'Wala pang corrections.' }));
+      return;
+    }
+    for (const c of list.slice(0, 50)) {
+      correctionsList.append(
+        h(
+          'div',
+          { class: 'tr-correction-item' },
+          h('div', { class: 'tr-correction-head' }, h('b', { text: c.input }), h('span', { text: ' → ' + c.corrected })),
+          h('small', { text: `${c.direction} · ${new Date(c.createdAt).toLocaleString()}${c.note ? ' · ' + c.note : ''}` }),
+          h(
+            'button',
+            { class: 'btn small', type: 'button', onclick: () => { deleteCorrection(c.id); refreshCorrections(); } },
+            'Delete'
+          )
+        )
+      );
+    }
+  }
+
+  const correctionsPanel = canCorrect
+    ? h(
+        'details',
+        { class: 'tr-build' },
+        correctionsSummary,
+        correctionsList,
+        h(
+          'div',
+          { class: 'actions' },
+          h(
+            'button',
+            {
+              class: 'btn',
+              type: 'button',
+              onclick: () => {
+                const blob = new Blob([correctionsCsv()], { type: 'text/csv;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'dicciunariu-corrections.csv';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+              },
+            },
+            'Export CSV'
+          )
+        )
+      )
+    : null;
+  if (canCorrect) refreshCorrections();
+
   const examples = ['I ate the fish', 'He is reading a book', 'Do you have water?', 'There is no rice', 'The child is sleeping', 'He gave me the book'];
   const chips = h('div', { class: 'chips tr-examples' });
   for (const ex of examples) {
@@ -182,6 +307,7 @@ export function renderTranslate(view) {
     h('p', { class: 'note', text: 'Try one:' }),
     chips,
     out,
+    correctionsPanel,
     h(
       'p',
       { class: 'note tr-foot' },
@@ -226,6 +352,7 @@ export function renderTranslate(view) {
       if (res.unknown && res.unknown.length) frag.append(unknownBlock(res.unknown));
       const rp = rulesPanel(res.rules);
       if (rp) frag.append(rp);
+      frag.append(correctionBox(q, { direction: stateUi.dir, sentence: '' }, refreshCorrections));
       out.replaceChildren(frag);
       return;
     }
@@ -249,6 +376,7 @@ export function renderTranslate(view) {
         '.'
       )
     );
+    frag.append(correctionBox(q, res, refreshCorrections));
     out.replaceChildren(frag);
   }
 

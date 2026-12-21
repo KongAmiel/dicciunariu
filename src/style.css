@@ -2249,3 +2249,14 @@ body.tr-mode .alpha {
     margin-bottom: 8px;
   }
 }
+
+/* Translator corrections (signed-in owner only) */
+.tr-correction { display: grid; gap: 8px; margin-top: 10px; }
+.tr-correction[hidden] { display: none; }
+.tr-correction .tr-input { width: 100%; }
+.tr-correction-list { max-height: 360px; overflow-y: auto; }
+.tr-correction-item { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.tr-correction-item:last-child { border-bottom: 0; }
+.tr-correction-head { font-size: 0.95rem; }
+.tr-correction-head span { color: var(--maroon); }
+.tr-correction-item small { color: var(--muted); font-size: 0.74rem; }
