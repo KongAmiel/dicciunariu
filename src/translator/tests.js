@@ -30,6 +30,8 @@ export const TEST_CASES = [
   { en: 'Let the two of us go to hell.', kp: 'Munta kata impyernu.', must: ['Munta', 'kata', 'impyernu'], why: ['hortative', 'kata', 'inclusive'], options: { twoPeople: true } },
   { en: "Let's eat.", kp: 'Mangan tamu.', must: ['Mangan', 'tamu'], why: ['hortative', 'not yet started', 'tamu'] },
   { en: "Let's eat rice.", kp: 'Mangan tamu nasi.', must: ['Mangan', 'tamu', 'nasi'], why: ['hortative', 'tamu'] },
+  { en: 'The child is not sleeping.', kp: 'Ali ya matudtud ing anak.', must: ['Ali ya', 'matudtud', 'ing anak'], why: ['negative'] },
+  { en: 'He is not eating.', kp: 'Ali ya mamangan.', must: ['Ali ya', 'mamangan'], why: ['negative'] },
 ];
 
 // Three sentences that must also come back from Kapampangan to English.
@@ -37,4 +39,6 @@ export const REVERSE_CASES = [
   { kp: 'Pengan ke ing asan.', en: 'I ate the fish.' },
   { kp: 'Mamangan kung nasi.', en: 'I am eating rice.' },
   { kp: 'Atiu la king bale.', en: 'They are in the house.' },
+  { kp: 'Mangan kata.', en: 'We will eat.' },
+  { kp: 'Binie ku ing libro keya.', en: 'The book was given to him.' },
 ];

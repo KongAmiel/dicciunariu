@@ -103,8 +103,8 @@ Object.assign(EN_VERB, {
 const DETS = new Set(['the', 'a', 'an', 'this', 'that', 'these', 'those', 'my', 'your', 'his', 'her', 'our', 'their']);
 const POSSESSIVE = { my: 'i', your: 'you', his: 'he', her: 'she', our: 'we', their: 'they' };
 const PREPS = new Set(['in', 'at', 'on', 'to', 'inside', 'into']);
-const RECIPIENTS = { me: 'kaku', you: 'keka', him: 'keya', her: 'keya', us: 'kekatamu', them: 'karela' };
-const RECIPIENT_EN = { kaku: 'me', keka: 'you', keya: 'him', karela: 'them', kekatamu: 'us' };
+const RECIPIENTS = { me: 'kaku', you: 'keka', him: 'kea', her: 'kea', us: 'kekatamu', them: 'karela' };
+const RECIPIENT_EN = { kaku: 'me', keka: 'you', kea: 'him', keya: 'him', karela: 'them', kekatamu: 'us' };
 
 function nounFor(word) {
   const w = PLURAL_FORMS[word] || word;
@@ -692,10 +692,21 @@ function buildKP(parsed, options) {
   // Negation: the negative comes first, with the pronoun straight after it.
   if (parsed.negative) {
     const neg = aspect === 'completed' ? 'E' : 'Ali';
-    const after = pron ? (goal ? fused : pron.absolutive) : null;
-    const first = sentence.split(' ');
-    const predicate = first.shift();
-    sentence = neg + (after ? ' ' + after : '') + ' ' + predicate + (first.length ? ' ' + first.join(' ') : '');
+    const toks = sentence.split(' ');
+    const predicate = toks.shift();
+    let rest = toks;
+    let after = pron ? (goal ? fused : pron.absolutive) : null;
+    // Even with a full noun subject, the pivot is cross-referenced by a clitic.
+    if (!after) {
+      const at = rest.findIndex(isPronounToken);
+      if (at !== -1) after = rest[at];
+    }
+    // The pronoun already sits after the predicate; move it, do not copy it.
+    if (after) {
+      const at = rest.lastIndexOf(after);
+      if (at !== -1) rest = [...rest.slice(0, at), ...rest.slice(at + 1)];
+    }
+    sentence = neg + (after ? ' ' + after : '') + ' ' + predicate + (rest.length ? ' ' + rest.join(' ') : '');
     rules.push(aspect === 'completed' ? 'negative-ekan' : 'negative-ali');
     markers.unshift(neg + (after ? ' ' + after : '') + ' (negative first, pronoun after it)');
   }
@@ -762,7 +773,7 @@ function buildKP(parsed, options) {
 function isPronounToken(t) {
   const s = String(t || '').toLowerCase();
   for (const p of Object.values(PRONOUNS)) {
-    if ([p.absolutive, p.ergative, p.fusedSingular, p.fusedPlural].includes(s)) return true;
+    if ([p.absolutive, p.ergative, p.fusedSingular, p.fusedPlural].includes(s) || s === 'keya') return true;
   }
   return false;
 }
@@ -816,7 +827,16 @@ for (const [key, p] of Object.entries(PRONOUNS)) {
   KP_FUSED[p.fusedSingular] = { kind: 'fused', key, kp: p.fusedSingular, ...p, pluralTopic: false };
   KP_FUSED[p.fusedPlural] = { kind: 'fused', key, kp: p.fusedPlural, ...p, pluralTopic: true };
 }
+// kata is the two-person inclusive ("you and I"), used in hortatives.
+// It is not a separate row in PRONOUNS, so add it to the reverse map here.
+KP_ABS.kata = {
+  kind: 'absolutive', key: 'we', kp: 'kata', en: 'we',
+  absolutive: 'kata', ergative: 'ta', oblique: 'kekatamu',
+  fusedSingular: 'te', fusedPlural: 'to', plural: true,
+};
 const KP_PRONOUN = { ...KP_ERG, ...KP_OBL, ...KP_FUSED, ...KP_ABS };
+// keya is a common variant spelling of kea.
+if (KP_OBL.kea) KP_OBL.keya = { ...KP_OBL.kea, kp: 'keya' };
 
 const KP_TIME = Object.fromEntries(Object.entries(TIME_WORDS).map(([en, kp]) => [kp, en]));
 
@@ -1015,6 +1035,9 @@ function buildEN(text) {
     const base = aspect === 'ongoing' ? englishVerb(v, aspect, subjectEn) : v.en.base;
     sentence = cap(aux + ' ' + subjectEn + ' ' + base + (objectEn ? ' ' + objectEn : '') + '?');
     rules.push('question-same-order');
+  }
+  if (subjectPron && subjectPron.kp === 'kata') {
+    notes.push('"kata" is inclusive and means exactly two people: you and I.');
   }
   if (wh) {
     sentence = cap(wh + ' ' + (subjectEn || 'it') + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + '?');

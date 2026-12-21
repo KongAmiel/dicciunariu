@@ -58,7 +58,7 @@ export const RULES = {
   },
   'pronoun-oblique': {
     group: 'pronouns',
-    text: 'Oblique pronouns: kanaku, keka, keya, kekatamu, kekayu, karela, kaku.',
+    text: 'Oblique pronouns: kanaku, keka, kea (also keya), kekatamu, kekayu, karela, kaku.',
     source: 'Owner grammar: pronouns, three sets.',
   },
   'pronoun-fused': {
@@ -200,9 +200,9 @@ export const RULES = {
 export const PRONOUNS = {
   i: { en: 'I', absolutive: 'ku', ergative: 'ku', oblique: 'kaku', fusedSingular: 'ke', fusedPlural: 'ko', plural: false },
   you: { en: 'you', absolutive: 'ka', ergative: 'mu', oblique: 'keka', fusedSingular: 'me', fusedPlural: 'mo', plural: false },
-  he: { en: 'he', absolutive: 'ya', ergative: 'na', oblique: 'keya', fusedSingular: 'ne', fusedPlural: 'no', plural: false },
-  she: { en: 'she', absolutive: 'ya', ergative: 'na', oblique: 'keya', fusedSingular: 'ne', fusedPlural: 'no', plural: false },
-  it: { en: 'it', absolutive: 'ya', ergative: 'na', oblique: 'keya', fusedSingular: 'ne', fusedPlural: 'no', plural: false },
+  he: { en: 'he', absolutive: 'ya', ergative: 'na', oblique: 'kea', fusedSingular: 'ne', fusedPlural: 'no', plural: false },
+  she: { en: 'she', absolutive: 'ya', ergative: 'na', oblique: 'kea', fusedSingular: 'ne', fusedPlural: 'no', plural: false },
+  it: { en: 'it', absolutive: 'ya', ergative: 'na', oblique: 'kea', fusedSingular: 'ne', fusedPlural: 'no', plural: false },
   we: { en: 'we', absolutive: 'tamu', ergative: 'ta', oblique: 'kekatamu', fusedSingular: 'te', fusedPlural: 'to', plural: true },
   they: { en: 'they', absolutive: 'la', ergative: 'da', oblique: 'karela', fusedSingular: 'de', fusedPlural: 'do', plural: true },
   you_pl: { en: 'you', absolutive: 'kayu', ergative: 'yu', oblique: 'kekayu', fusedSingular: 'ye', fusedPlural: 'yo', plural: true },
