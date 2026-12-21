@@ -1,0 +1,31 @@
+{
+  "name": "dicciunariu",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "build:vercel": "vite build --outDir dist-vercel --emptyOutDir",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "data": "node scripts/build-data.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "android:icons": "toolchain/py/bin/python scripts/android-icons.py",
+    "android:debug": "./scripts/build-android.sh debug",
+    "android:release": "./scripts/build-android.sh release",
+    "test:sentences": "node scripts/test-sentences.mjs",
+    "test:translator": "node scripts/test-translator.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/splash-screen": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3"
+  }
+}

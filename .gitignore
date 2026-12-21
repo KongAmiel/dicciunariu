@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-vercel/
+scripts/.cache/
+*.log
+shot-*.png
+.vercel
+.env*
+
+# Android build (Capacitor)
+toolchain/
+android-build/
+android/local.properties
+android/keystore/
+android/keystore.properties
+android/.gradle/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+
+# Book source (large PDF; the text parts are kept)
+data/source/samson/*.pdf

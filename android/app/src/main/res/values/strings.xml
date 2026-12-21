@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dicciunariu</string>
+    <string name="title_activity_main">Dicciunariu</string>
+    <string name="package_name">com.ukluban.dicciunariu</string>
+    <string name="custom_url_scheme">com.ukluban.dicciunariu</string>
+</resources>

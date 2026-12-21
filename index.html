@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dicciunariu — Capampángan Dictionary</title>
+    <meta name="description" content="A fast, free offline Capampángan–English dictionary. 10,000+ words from Fr. Venancio Q. Samson's Kapampangan Dictionary (2011). No login." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Dicciunariu" />
+    <meta name="theme-color" content="#fbf8f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#q">Skip to search</a>
+    <header class="hdr">
+      <a class="brand" href="#/" aria-label="Dicciunariu home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <span class="brand-name">Dicciunariu</span>
+          <span class="brand-sub">Capampángan · English</span>
+        </span>
+      </a>
+      <nav class="hdr-nav">
+        <a href="/translate" id="nav-translate">Translate</a>
+        <a href="#/blog" id="nav-blog" hidden>Blog</a>
+        <a href="#/starred" id="nav-starred">Saved</a>
+        <a href="#/about">About</a>
+        <a href="#/admin" id="nav-admin" hidden>Admin</a>
+      </nav>
+    </header>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input
+          id="q"
+          type="search"
+          inputmode="search"
+          placeholder="Search Kapampangan or English"
+          aria-label="Search the dictionary"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
+        <button id="clear" class="clear-btn" type="button" aria-label="Clear search" hidden>✕</button>
+      </div>
+    </div>
+
+    <nav class="alpha" id="alpha" aria-label="Browse by letter"></nav>
+
+    <main id="view" tabindex="-1"></main>
+
+    <footer class="foot">
+      <p>For study and research of the Kapampángan language.</p>
+      <p>Source: Fr. Venancio Q. Samson, <em>Kapampangan Dictionary</em>, Center for Kapampangan Studies, Holy Angel University, 2011.</p>
+      <p>Pending permission from the Center for Kapampangan Studies. Kapampangan entries from Fr. Venancio Q. Samson's translation of Bergaño's Vocabulario.</p>
+      <p><a href="/sintang-cayanacan">Poem: Sintang Cayanacan by Diosdado P. Macapagal</a></p>
+      <p><a href="#/about">Credits and citation</a></p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

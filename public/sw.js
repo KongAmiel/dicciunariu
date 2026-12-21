@@ -1,0 +1,113 @@
+/* Dicciunariu service worker — offline after the first visit. */
+const VERSION = 'v39';
+const SHELL = `dic-shell-${VERSION}`;
+const DATA = `dic-data-${VERSION}`;
+
+const SHELL_FILES = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/icons/favicon.svg',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/maskable-512.png',
+  '/icons/apple-touch-icon-180.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(SHELL);
+      await cache.addAll(SHELL_FILES.map((u) => new Request(u, { cache: 'reload' }))).catch(() => {});
+      self.skipWaiting();
+    })()
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((k) => k !== SHELL && k !== DATA).map((k) => caches.delete(k))
+      );
+      await self.clients.claim();
+    })()
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Downloads (the Android APK) are never cached: they are large and change
+  // with every build. The browser handles them as normal.
+  if (url.pathname.startsWith('/downloads/')) return;
+
+  // Large reference PDFs (the Bergaño scan) are never cached either.
+  if (url.pathname.startsWith('/bergano/')) return;
+
+  // Data files: cache first, then network (keeps offline search complete).
+  if (url.pathname.startsWith('/data/')) {
+    event.respondWith(
+      (async () => {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const cache = await caches.open(DATA);
+          cache.put(req, res.clone());
+        }
+        return res;
+      })()
+    );
+    return;
+  }
+
+  // Page navigations: network first, fall back to the cached app shell.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        try {
+          const res = await fetch(req);
+          const cache = await caches.open(SHELL);
+          cache.put('/index.html', res.clone());
+          return res;
+        } catch {
+          return (await caches.match('/index.html')) || (await caches.match('/')) || Response.error();
+        }
+      })()
+    );
+    return;
+  }
+
+  // Assets: cache first, refresh in the background.
+  event.respondWith(
+    (async () => {
+      const cached = await caches.match(req);
+      if (cached) {
+        fetch(req)
+          .then(async (res) => {
+            if (res && res.ok) {
+              const cache = await caches.open(SHELL);
+              cache.put(req, res.clone());
+            }
+          })
+          .catch(() => {});
+        return cached;
+      }
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const cache = await caches.open(SHELL);
+          cache.put(req, res.clone());
+        }
+        return res;
+      } catch {
+        return Response.error();
+      }
+    })()
+  );
+});

@@ -1,0 +1,608 @@
+// Admin console: sign in with the single Supabase admin account, then correct
+// words, manage word images, and write blog posts. Every write is allowed
+// only for that account by Row Level Security in Postgres.
+import * as sb from './supabase.js';
+import { h, frag, toast, slugify } from './ui.js';
+import { state, loadLetter, searchHeadwords } from './data.js';
+import { editFor, imagesFor, imageUrl, loadEdits, wordKey, clearCache, differsFromEntry } from './edits.js';
+
+let tab = 'words';
+
+function safePath(text) {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
+function errBox(text) {
+  return h('p', { class: 'field-error', text });
+}
+
+function field(label, input, hint) {
+  return h(
+    'label',
+    { class: 'field' },
+    h('span', { class: 'field-label', text: label }),
+    input,
+    hint ? h('span', { class: 'field-hint', text: hint }) : null
+  );
+}
+
+export async function renderAdmin(view, opts = {}) {
+  const alive = opts.alive || (() => true);
+  const refresh = opts.refresh || (() => {});
+
+  const wrap = frag();
+  wrap.append(
+    h(
+      'div',
+      { class: 'admin-head' },
+      h('h1', { class: 'admin-title', text: 'Admin' }),
+      sb.signedIn()
+        ? h(
+            'button',
+            {
+              class: 'btn',
+              type: 'button',
+              onclick: async () => {
+                await sb.signOut();
+                clearCache();
+                refresh();
+              },
+            },
+            'Sign out'
+          )
+        : null
+    )
+  );
+
+  if (!sb.configured()) {
+    view.append(
+      wrap,
+      h('p', { class: 'empty', text: 'The admin console needs Supabase. Add your project URL and anon key in src/supabase-config.js, then rebuild the site.' }),
+      h('p', { class: 'note', text: 'Until then the dictionary works normally with the built-in 2018 data. There is no sign-in and no editing.' })
+    );
+    return;
+  }
+
+  if (!sb.signedIn()) {
+    view.append(wrap, signInForm(refresh));
+    return;
+  }
+
+  const tabs = h('div', { class: 'tabs' });
+  for (const [id, label] of [
+    ['words', 'Words'],
+    ['blog', 'Blog'],
+  ]) {
+    tabs.append(
+      h(
+        'button',
+        {
+          class: 'tab' + (tab === id ? ' active' : ''),
+          type: 'button',
+          onclick: () => {
+            tab = id;
+            refresh();
+          },
+        },
+        label
+      )
+    );
+  }
+
+  const body = h('div', { class: 'admin-body' });
+  view.append(wrap, tabs, body);
+
+  if (tab === 'words') renderWords(body, alive);
+  else renderBlogTab(body, alive);
+}
+
+/* sign in --------------------------------------------------------------- */
+
+function signInForm(refresh) {
+  const email = h('input', { class: 'field-input', type: 'email', autocomplete: 'username', required: 'required' });
+  const password = h('input', { class: 'field-input', type: 'password', autocomplete: 'current-password', required: 'required' });
+  const status = h('p', { class: 'field-status' });
+  const button = h('button', { class: 'btn primary', type: 'submit' }, 'Sign in');
+
+  const form = h(
+    'form',
+    {
+      class: 'admin-form narrow',
+      onsubmit: async (e) => {
+        e.preventDefault();
+        status.textContent = 'Signing in…';
+        button.disabled = true;
+        try {
+          await sb.signIn(email.value.trim(), password.value);
+          status.textContent = '';
+          toast('Signed in');
+          refresh();
+        } catch (err) {
+          status.textContent = 'Could not sign in: ' + err.message;
+          button.disabled = false;
+        }
+      },
+    },
+    h('p', { class: 'note', text: 'Only the dictionary admin can sign in.' }),
+    field('Email', email),
+    field('Password', password),
+    h('div', { class: 'admin-actions' }, button),
+    status
+  );
+  return form;
+}
+
+/* words ----------------------------------------------------------------- */
+
+function renderWords(body, alive) {
+  const results = h('div', { class: 'list admin-results' });
+  const editor = h('div', { class: 'admin-editor' });
+  const search = h('input', {
+    class: 'field-input',
+    type: 'search',
+    placeholder: 'Search a headword…',
+    autocomplete: 'off',
+    autocapitalize: 'off',
+    spellcheck: 'false',
+  });
+
+  search.addEventListener('input', () => {
+    const q = search.value.trim();
+    results.replaceChildren();
+    editor.replaceChildren();
+    if (!q) return;
+    const matches = searchHeadwords(q, 24);
+    if (!matches.length) {
+      results.append(h('p', { class: 'note', text: 'No headword matches “' + q + '”.' }));
+      return;
+    }
+    for (const m of matches) {
+      const hw = m.hw;
+      const ed = editFor(wordKey(hw.l, hw.w));
+      results.append(
+        h(
+          'button',
+          { class: 'row admin-row', type: 'button', onclick: () => openWordEditor(editor, hw, alive) },
+          h(
+            'div',
+            { class: 'row-head' },
+            h('span', { class: 'row-word', text: (ed && ed.headword) || hw.w }),
+            hw.pos ? h('span', { class: 'pos', text: hw.pos }) : null,
+            ed ? h('span', { class: 'badge', text: 'edited' }) : null
+          )
+        )
+      );
+    }
+  });
+
+  body.append(
+    h('p', { class: 'note', text: 'Find a word by its original or corrected spelling, then correct it. Readers always see the corrected version, with the printed 2011 entry below it.' }),
+    h('div', { class: 'admin-toolbar' }, search),
+    results,
+    editor
+  );
+}
+
+async function openWordEditor(box, hw, alive) {
+  box.replaceChildren(h('p', { class: 'note', text: 'Loading entry…' }));
+  try {
+    await loadLetter(hw.l);
+  } catch (err) {
+    box.replaceChildren(errBox('Could not load this entry. ' + err.message));
+    return;
+  }
+  if (!alive()) return;
+  const arr = state.byLetter.get(hw.l) || [];
+  const entry = arr[hw.i];
+  if (!entry) {
+    box.replaceChildren(errBox('Entry not found.'));
+    return;
+  }
+  const key = wordKey(hw.l, entry.w);
+  paintEditor();
+
+  function paintEditor() {
+    const ed = editFor(key);
+    const headword = h('input', { class: 'field-input', type: 'text', value: (ed && ed.headword) || '' , placeholder: entry.w, autocapitalize: 'off', spellcheck: 'false' });
+    const pron = h('input', { class: 'field-input', type: 'text', value: (ed && ed.pronunciation) || '', placeholder: entry.p || '' });
+    const pos = h('input', { class: 'field-input', type: 'text', value: (ed && ed.pos) || '', placeholder: entry.pos || '' });
+    const defs = h('textarea', { class: 'field-area', rows: '6' });
+    defs.value =
+      ed && Array.isArray(ed.definitions) && ed.definitions.length
+        ? ed.definitions.join('\n')
+        : (entry.d || []).join('\n');
+
+    const status = h('p', { class: 'field-status', text: ed ? 'Edited. The word page shows this version.' : '' });
+    const saveBtn = h('button', { class: 'btn primary', type: 'button' }, ed ? 'Save changes' : 'Save correction');
+    const removeBtn = ed
+      ? h(
+          'button',
+          {
+            class: 'btn',
+            type: 'button',
+            onclick: async () => {
+              if (!confirm('Remove the correction and show the printed 2011 entry again?')) return;
+              status.textContent = 'Removing…';
+              try {
+                await sb.remove('word_edits', 'headword_key=eq.' + encodeURIComponent(key));
+                await loadEdits(true);
+                toast('Correction removed');
+                paintEditor();
+              } catch (err) {
+                status.textContent = 'Could not remove: ' + err.message;
+              }
+            },
+          },
+          'Remove correction'
+        )
+      : null;
+
+    saveBtn.addEventListener('click', async () => {
+      const list = defs.value
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const payload = {
+        headword_key: key,
+        letter: hw.l,
+        headword_orig: entry.w,
+        headword: headword.value.trim() || null,
+        definitions: list.length ? list : null,
+        pronunciation: pron.value.trim() || null,
+        pos: pos.value.trim() || null,
+      };
+      // Write nothing when the form matches the printed entry.
+      if (!differsFromEntry(payload, entry)) {
+        status.textContent = 'No changes to save';
+        toast('No changes to save');
+        return;
+      }
+      payload.updated_at = new Date().toISOString();
+      saveBtn.disabled = true;
+      status.textContent = 'Saving…';
+      try {
+        await sb.upsert('word_edits', payload, 'headword_key');
+        await loadEdits(true);
+        toast('Saved');
+        paintEditor();
+        const s = box.querySelector('.field-status');
+        if (s) s.textContent = 'Saved ✓  Readers will see this.';
+      } catch (err) {
+        status.textContent = 'Not saved: ' + err.message;
+        saveBtn.disabled = false;
+      }
+    });
+
+    const imgs = h('div', { class: 'img-block' });
+
+    box.replaceChildren(
+      h(
+        'div',
+        { class: 'editor-head' },
+        h('h2', { class: 'editor-title', text: entry.w }),
+        ed && ed.headword ? h('span', { class: 'badge', text: 'edited' }) : null,
+        h('span', { class: 'editor-key', text: hw.l + ' · entry ' + (hw.i + 1) })
+      ),
+      h('p', { class: 'note', text: 'Original 2011 definition: ' + (entry.d || []).join(' ') }),
+      h(
+        'div',
+        { class: 'form-grid' },
+        field('Corrected headword', headword, 'Leave empty to keep the 2011 spelling.'),
+        field('Pronunciation', pron),
+        field('Part of speech', pos),
+        field('Definitions', defs, 'One definition per line. Leave as it is to keep the 2011 text.')
+      ),
+      h('div', { class: 'admin-actions' }, saveBtn, removeBtn),
+      status,
+      imgs
+    );
+    paintImages(imgs, key);
+  }
+}
+
+function paintImages(box, key) {
+  const list = h('div', { class: 'img-list' });
+  const status = h('p', { class: 'field-status' });
+  const file = h('input', { class: 'field-input', type: 'file', accept: 'image/*', multiple: 'multiple' });
+  const caption = h('input', { class: 'field-input', type: 'text', placeholder: 'Caption (optional)' });
+  const uploadBtn = h('button', { class: 'btn primary', type: 'button' }, 'Upload image');
+
+  function paint() {
+    const imgs = imagesFor(key);
+    list.replaceChildren();
+    if (!imgs.length) list.append(h('p', { class: 'note', text: 'No images for this word yet.' }));
+    for (const img of imgs) {
+      list.append(
+        h(
+          'div',
+          { class: 'img-row' },
+          h('img', { class: 'thumb', src: imageUrl(img.storage_path), alt: img.caption || '' }),
+          h('span', { class: 'img-caption', text: img.caption || 'No caption' }),
+          h(
+            'button',
+            {
+              class: 'btn small',
+              type: 'button',
+              onclick: async () => {
+                if (!confirm('Delete this image?')) return;
+                status.textContent = 'Deleting…';
+                try {
+                  await sb.remove('word_images', 'id=eq.' + img.id);
+                  await sb.removeObjects('word-images', [img.storage_path]).catch(() => {});
+                  await loadEdits(true);
+                  status.textContent = 'Image deleted.';
+                  paint();
+                } catch (err) {
+                  status.textContent = 'Could not delete: ' + err.message;
+                }
+              },
+            },
+            'Delete'
+          )
+        )
+      );
+    }
+  }
+
+  uploadBtn.addEventListener('click', async () => {
+    const files = [...(file.files || [])];
+    if (!files.length) {
+      status.textContent = 'Choose an image first.';
+      return;
+    }
+    uploadBtn.disabled = true;
+    let failed = 0;
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      if (f.size > 8 * 1024 * 1024) {
+        failed++;
+        status.textContent = '“' + f.name + '” is larger than 8 MB.';
+        continue;
+      }
+      status.textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + '…';
+      try {
+        const path = safePath(key) + '/' + Date.now() + '-' + (safePath(f.name) || 'image.jpg');
+        await sb.upload('word-images', path, f);
+        await sb.insert('word_images', {
+          headword_key: key,
+          storage_path: path,
+          caption: caption.value.trim() || null,
+          sort_order: imagesFor(key).length + i,
+        });
+      } catch (err) {
+        failed++;
+        status.textContent = 'Upload failed: ' + err.message;
+      }
+    }
+    await loadEdits(true);
+    paint();
+    file.value = '';
+    caption.value = '';
+    if (!failed) status.textContent = 'Image saved ✓';
+    uploadBtn.disabled = false;
+  });
+
+  paint();
+  box.append(
+    h('div', { class: 'section-title' }, 'Images'),
+    list,
+    h('div', { class: 'upload-row' }, file, caption),
+    h('div', { class: 'admin-actions' }, uploadBtn),
+    status
+  );
+}
+
+/* blog ------------------------------------------------------------------ */
+
+function coverUrl(path) {
+  return path ? sb.publicUrl('blog-images', path) : '';
+}
+
+async function renderBlogTab(box, alive) {
+  box.replaceChildren(h('p', { class: 'note', text: 'Loading posts…' }));
+  let posts = [];
+  try {
+    posts = await sb.select('posts', 'select=*&order=created_at.desc');
+  } catch (err) {
+    box.replaceChildren(errBox('Could not load posts. ' + err.message));
+    return;
+  }
+  if (!alive()) return;
+  box.replaceChildren();
+
+  const reload = () => renderBlogTab(box, alive);
+  box.append(
+    h(
+      'div',
+      { class: 'admin-toolbar' },
+      h('p', { class: 'note', text: 'Drafts stay hidden. Publishing shows the post at #/blog.' }),
+      h('button', { class: 'btn primary', type: 'button', onclick: () => openPostEditor(box, null, reload) }, '+ New post')
+    )
+  );
+
+  const list = h('div', { class: 'admin-posts' });
+  if (!posts.length) list.append(h('p', { class: 'note', text: 'No posts yet.' }));
+  for (const post of posts) {
+    const statusText = post.published ? 'Published' : 'Draft';
+    list.append(
+      h(
+        'div',
+        { class: 'admin-post' },
+        coverUrl(post.cover_image)
+          ? h('img', { class: 'thumb', src: coverUrl(post.cover_image), alt: '' })
+          : h('div', { class: 'thumb thumb-empty' }),
+        h(
+          'div',
+          { class: 'admin-post-main' },
+          h('div', { class: 'admin-post-title', text: post.title }),
+          h('div', { class: 'admin-post-meta', text: '/' + post.slug + ' · ' + statusText })
+        ),
+        h(
+          'div',
+          { class: 'admin-post-actions' },
+          h('button', { class: 'btn small', type: 'button', onclick: () => openPostEditor(box, post, reload) }, 'Edit'),
+          h(
+            'button',
+            {
+              class: 'btn small',
+              type: 'button',
+              onclick: async () => {
+                try {
+                  await sb.update('posts', 'id=eq.' + post.id, {
+                    published: !post.published,
+                    published_at: post.published ? post.published_at : new Date().toISOString(),
+                  });
+                  toast(post.published ? 'Unpublished' : 'Published');
+                  reload();
+                } catch (err) {
+                  alert('Could not change this post: ' + err.message);
+                }
+              },
+            },
+            post.published ? 'Unpublish' : 'Publish'
+          ),
+          h(
+            'button',
+            {
+              class: 'btn small',
+              type: 'button',
+              onclick: async () => {
+                if (!confirm('Delete this post for good?')) return;
+                try {
+                  await sb.remove('posts', 'id=eq.' + post.id);
+                  toast('Post deleted');
+                  reload();
+                } catch (err) {
+                  alert('Could not delete this post: ' + err.message);
+                }
+              },
+            },
+            'Delete'
+          )
+        )
+      )
+    );
+  }
+  box.append(list);
+}
+
+function openPostEditor(box, post, reload) {
+  const title = h('input', { class: 'field-input', type: 'text', value: post ? post.title : '', placeholder: 'Post title' });
+  const slug = h('input', { class: 'field-input', type: 'text', value: post ? post.slug : '', placeholder: 'post-address' , autocapitalize: 'off', spellcheck: 'false' });
+  const body = h('textarea', { class: 'field-area tall', rows: '14' });
+  body.value = post ? post.body || '' : '';
+  const published = h('input', { type: 'checkbox' });
+  published.checked = post ? Boolean(post.published) : false;
+  const cover = h('input', { class: 'field-input', type: 'file', accept: 'image/*' });
+  const status = h('p', { class: 'field-status' });
+  let coverPath = post ? post.cover_image || '' : '';
+  const coverPreview = h('div', { class: 'cover-preview' });
+
+  function paintCover() {
+    coverPreview.replaceChildren(
+      coverPath
+        ? h(
+            'div',
+            { class: 'img-row' },
+            h('img', { class: 'thumb', src: coverUrl(coverPath), alt: '' }),
+            h(
+              'button',
+              {
+                class: 'btn small',
+                type: 'button',
+                onclick: () => {
+                  coverPath = '';
+                  paintCover();
+                },
+              },
+              'Remove cover'
+            )
+          )
+        : h('p', { class: 'note', text: 'No cover image.' })
+    );
+  }
+  paintCover();
+
+  const uploadCover = h('button', { class: 'btn', type: 'button' }, 'Upload cover');
+  uploadCover.addEventListener('click', async () => {
+    const f = (cover.files || [])[0];
+    if (!f) {
+      status.textContent = 'Choose an image first.';
+      return;
+    }
+    uploadCover.disabled = true;
+    status.textContent = 'Uploading cover…';
+    try {
+      const path = 'covers/' + Date.now() + '-' + (safePath(f.name) || 'cover.jpg');
+      await sb.upload('blog-images', path, f);
+      if (coverPath) await sb.removeObjects('blog-images', [coverPath]).catch(() => {});
+      coverPath = path;
+      paintCover();
+      status.textContent = 'Cover uploaded.';
+    } catch (err) {
+      status.textContent = 'Upload failed: ' + err.message;
+    }
+    cover.value = '';
+    uploadCover.disabled = false;
+  });
+
+  const saveBtn = h('button', { class: 'btn primary', type: 'button' }, post ? 'Save post' : 'Create post');
+  saveBtn.addEventListener('click', async () => {
+    const t = title.value.trim();
+    if (!t) {
+      status.textContent = 'A title is needed.';
+      return;
+    }
+    const s = slugify(slug.value.trim() || t);
+    const isPublished = published.checked;
+    const payload = {
+      slug: s,
+      title: t,
+      body: body.value,
+      cover_image: coverPath || null,
+      published: isPublished,
+      published_at: isPublished ? (post && post.published_at) || new Date().toISOString() : null,
+    };
+    saveBtn.disabled = true;
+    status.textContent = 'Saving…';
+    try {
+      if (post && post.id) await sb.update('posts', 'id=eq.' + post.id, payload);
+      else await sb.insert('posts', payload);
+      toast('Saved');
+      status.textContent = 'Saved ✓';
+      reload();
+    } catch (err) {
+      status.textContent = 'Not saved: ' + err.message;
+      saveBtn.disabled = false;
+    }
+  });
+
+  const cancel = h(
+    'button',
+    { class: 'btn', type: 'button', onclick: () => renderBlogTab(box, () => true) },
+    'Back to posts'
+  );
+
+  box.replaceChildren(
+    h('div', { class: 'editor-head' }, h('h2', { class: 'editor-title', text: post ? 'Edit post' : 'New post' })),
+    h(
+      'div',
+      { class: 'form-grid' },
+      field('Title', title),
+      field('Address (slug)', slug, 'Leave empty to make it from the title. Example: new-post.'),
+      field('Body (markdown)', body, 'Bold **text**, italic *text*, [link](https://…), # heading, - list, > quote, ![image](https://…)'),
+      field('Cover image', cover),
+      h('div', { class: 'admin-actions' }, uploadCover),
+      coverPreview,
+      h('label', { class: 'check' }, published, h('span', { text: 'Published' }))
+    ),
+    h('div', { class: 'admin-actions' }, saveBtn, cancel),
+    status
+  );
+  box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}

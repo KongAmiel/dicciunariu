@@ -1,0 +1,27 @@
+{
+  "rewrites": [
+    { "source": "/word/(.*)", "destination": "/index.html" },
+    { "source": "/translate", "destination": "/index.html" },
+    { "source": "/translate/(.*)", "destination": "/index.html" },
+    { "source": "/sintang-cayanacan", "destination": "/index.html" },
+    { "source": "/sintang-cayanacan/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/bergano/(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/downloads/(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+        { "key": "Content-Disposition", "value": "attachment" },
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ]
+}

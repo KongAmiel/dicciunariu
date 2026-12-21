@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#4A1620</color>
+    <color name="colorPrimaryDark">#15161A</color>
+    <color name="colorAccent">#C9A227</color>
+    <!-- App colours: light #fbf8f2, dark #15161a (values-night overrides). -->
+    <color name="splash_background">#FBF8F2</color>
+</resources>

@@ -1,0 +1,1055 @@
+// English <-> Kapampangan sentence engine.
+//
+// The engine reads the English sentence, decides what it does (statement,
+// question, command, negative), decides the aspect, decides the focus, picks
+// the verb affix, then places the markers and the pronoun set. It does not use
+// a phrase table. Every word comes from lexicon.js, and every decision is
+// named in the "why" panel.
+//
+// This file has no browser imports, so the test page and the Node test script
+// can run it directly.
+
+import { RULES, PRONOUNS, CASE_MARKERS, NUMBERS, ASPECT_LABELS, QUESTION_MARKER, link, endsInVowel, changeLastVowel } from './rules.js';
+import {
+  NOUNS, VERBS, STATES, ADJECTIVES, EXISTENTIAL, QUESTION_WORDS, TIME_WORDS,
+  ENGLISH_PRONOUNS, PLURAL_FORMS,
+} from './lexicon.js';
+
+/* Small helpers --------------------------------------------------------- */
+
+const words = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[’]/g, "'")
+    .replace(/[^a-z' ]+/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+const stripEnd = (s) => String(s || '').replace(/[.!?]+$/, '').trim();
+
+function rule(id) {
+  const r = RULES[id];
+  return r ? { id, ...r } : null;
+}
+
+function ruleList(ids) {
+  const seen = new Set();
+  const out = [];
+  for (const id of ids) {
+    if (!id || seen.has(id) || !RULES[id]) continue;
+    seen.add(id);
+    out.push(rule(id));
+  }
+  return out;
+}
+
+function result(ok, direction, data) {
+  return {
+    ok,
+    direction,
+    sentence: data.sentence || '',
+    partial: data.partial || '',
+    why: data.why || null,
+    breakdown: data.breakdown || [],
+    rules: ruleList(data.rules || []),
+    unknown: data.unknown || [],
+    notes: data.notes || [],
+    message: data.message || '',
+  };
+}
+
+function whyBox(type, aspect, focus, affix, pronounSet, markers) {
+  return {
+    sentenceType: type,
+    aspect: ASPECT_LABELS[aspect] || aspect,
+    focus,
+    affix,
+    pronounSet,
+    markers: markers.filter(Boolean),
+  };
+}
+
+// A noun phrase with its number, if it has one.
+function nounPhrase(np) {
+  if (!np) return '';
+  const base = np.adj ? link(np.adj.kp, np.noun.kp) : np.noun.kp;
+  return np.number ? link(NUMBERS[np.number], base) : base;
+}
+
+/* English word maps ----------------------------------------------------- */
+
+const EN_VERB = {};
+for (const [key, v] of Object.entries(VERBS)) {
+  for (const [form, word] of Object.entries(v.en)) {
+    EN_VERB[word] = { key, form };
+  }
+}
+// Common forms that the lexicon does not spell out.
+Object.assign(EN_VERB, {
+  reading: { key: 'read', form: 'ing' },
+  writing: { key: 'write', form: 'ing' },
+  buying: { key: 'buy', form: 'ing' },
+  going: { key: 'go', form: 'ing' },
+  coming: { key: 'come', form: 'ing' },
+  sleeping: { key: 'sleep', form: 'ing' },
+  cooking: { key: 'cook', form: 'ing' },
+  loving: { key: 'love', form: 'ing' },
+  giving: { key: 'give', form: 'ing' },
+  drinking: { key: 'drink', form: 'ing' },
+  eating: { key: 'eat', form: 'ing' },
+});
+
+const DETS = new Set(['the', 'a', 'an', 'this', 'that', 'these', 'those', 'my', 'your', 'his', 'her', 'our', 'their']);
+const POSSESSIVE = { my: 'i', your: 'you', his: 'he', her: 'she', our: 'we', their: 'they' };
+const PREPS = new Set(['in', 'at', 'on', 'to', 'inside', 'into']);
+const RECIPIENTS = { me: 'kaku', you: 'keka', him: 'keya', her: 'keya', us: 'kekatamu', them: 'karela' };
+const RECIPIENT_EN = { kaku: 'me', keka: 'you', keya: 'him', karela: 'them', kekatamu: 'us' };
+
+function nounFor(word) {
+  const w = PLURAL_FORMS[word] || word;
+  return NOUNS[w] || null;
+}
+
+function parseNP(ws, i) {
+  let definite = false;
+  let possessor = null;
+  let number = null;
+  if (DETS.has(ws[i])) {
+    const d = ws[i];
+    definite = d !== 'a' && d !== 'an';
+    if (POSSESSIVE[d]) possessor = POSSESSIVE[d];
+    i += 1;
+  }
+  if (NUMBERS[ws[i]]) {
+    number = ws[i];
+    i += 1;
+  }
+  let adj = null;
+  if (ADJECTIVES[ws[i]] && nounFor(ws[i + 1])) {
+    adj = ADJECTIVES[ws[i]];
+    i += 1;
+  }
+  const noun = nounFor(ws[i]);
+  if (!noun) return null;
+  return { noun, adj, definite, possessor, number, i: i + 1 };
+}
+
+/* English parse --------------------------------------------------------- */
+
+function parseEnglish(text, options) {
+  const ws = words(text);
+  if (!ws.length) return { error: 'Type an English sentence.' };
+  const opts = options || {};
+  const question = /\?\s*$/.test(text);
+  let wh = null;
+  if (QUESTION_WORDS[ws[0]]) {
+    wh = ws.shift();
+  }
+
+  // A question that starts with an auxiliary keeps statement order after the
+  // subject: "Do you have water?" is read as "you do have water".
+  if (['do', 'does', 'did', 'is', 'are', 'am', 'was', 'were', 'will'].includes(ws[0]) && ENGLISH_PRONOUNS[ws[1]]) {
+    const aux = ws.shift();
+    ws.splice(1, 0, aux);
+  }
+
+  // Hortative: "Let's go to hell", "Let us eat", "Let the two of us go".
+  if (ws[0] === "let's" || ws[0] === 'lets' || (ws[0] === 'let' && (ws[1] === 'us' || ws[1] === 'the' || ws[1] === 'two' || ws[1] === 'both'))) {
+    let j = ws[0] === 'let' && ws[1] === 'us' ? 2 : 1;
+    let twoPeople = Boolean(opts.twoPeople);
+    if (ws[j] === 'the' && ws[j + 1] === 'two' && ws[j + 2] === 'of' && ws[j + 3] === 'us') {
+      twoPeople = true;
+      j += 4;
+    } else if (ws[j] === 'us' && ws[j + 1] === 'two') {
+      twoPeople = true;
+      j += 2;
+    } else if (ws[j] === 'both' || ws[j] === 'two' || ws[j] === 'us') {
+      if (ws[j] === 'both' || ws[j] === 'two') twoPeople = true;
+      j += 1;
+    }
+    if (!EN_VERB[ws[j]]) return { unknown: [ws[j] || ''] };
+    const hv = EN_VERB[ws[j]];
+    const verbKey = hv.key;
+    j += 1;
+    let place = null;
+    let object = null;
+    if (PREPS.has(ws[j])) {
+      const p = parseNP(ws, j + 1);
+      if (!p) return { unknown: [ws[j + 1] || ''] };
+      place = p;
+      j = p.i;
+    } else if (ws[j]) {
+      const o = parseNP(ws, j);
+      if (!o) return { unknown: [ws[j] || ''] };
+      object = o;
+      j = o.i;
+    }
+    let time = null;
+    if (TIME_WORDS[ws[j]]) {
+      time = ws[j];
+      j += 1;
+    }
+    if (j < ws.length) {
+      const rest = ws.slice(j);
+      const word = rest.find((w) => !DETS.has(w) && !NUMBERS[w]) || rest[0];
+      return { unknown: [word] };
+    }
+    return { type: 'hortative', twoPeople, verbKey, object, place, time, question, wh };
+  }
+
+  // Negative command: "Do not eat the fish."
+  if (ws[0] === 'do' && ws[1] === 'not') {
+    const v = EN_VERB[ws[2]];
+    if (!v) return { unknown: [ws[2] || ''] };
+    const obj = parseNP(ws, 3);
+    return { type: 'command', negative: true, verbKey: v.key, object: obj, question, wh, rest: ws.slice(obj ? obj.i : 3) };
+  }
+
+  // Positive command: "Eat the fish."
+  if (EN_VERB[ws[0]] && !ENGLISH_PRONOUNS[ws[0]] && !['is', 'are', 'am', 'was', 'were'].includes(ws[0])) {
+    const obj = parseNP(ws, 1);
+    return { type: 'command', negative: false, verbKey: EN_VERB[ws[0]].key, object: obj, question, wh, rest: ws.slice(obj ? obj.i : 1) };
+  }
+
+  // Existential: "There is water", "There is no rice".
+  if (ws[0] === 'there' && ['is', 'are', 'was', 'were'].includes(ws[1])) {
+    let i = 2;
+    let negative = false;
+    if (ws[i] === 'no' || ws[i] === 'not') { negative = true; i += 1; }
+    if (ws[i] === 'any') i += 1;
+    const np = parseNP(ws, i);
+    if (!np) return { unknown: [ws[i] || ''] };
+    i = np.i;
+    let place = null;
+    if (PREPS.has(ws[i])) {
+      place = parseNP(ws, i + 1);
+      if (place) i = place.i;
+    }
+    return { type: 'existential', negative, noun: np.noun, adj: np.adj, number: np.number, place, question, wh, rest: ws.slice(i) };
+  }
+
+  // Subject.
+  let subject = null;
+  let i = 0;
+  if (ENGLISH_PRONOUNS[ws[0]]) {
+    const key = ENGLISH_PRONOUNS[ws[0]];
+    subject = { type: 'pronoun', key, ...PRONOUNS[key] };
+    i = 1;
+  } else {
+    const np = parseNP(ws, 0);
+    if (np) {
+      subject = { type: 'np', ...np };
+      i = np.i;
+    }
+  }
+  if (!subject) return { unknown: [ws[0] || ''] };
+
+  // Possession: "I have water", "Do you have water?"
+  const haveAt = ['have', 'has', 'had'].includes(ws[i])
+    ? i
+    : ['do', 'does', 'did'].includes(ws[i]) && ws[i + 1] === 'have'
+      ? i + 1
+      : -1;
+  if (haveAt !== -1) {
+    let j = haveAt + 1;
+    let negative = false;
+    if (ws[j] === 'no' || ws[j] === 'not') { negative = true; j += 1; }
+    if (ws[j] === 'any') j += 1;
+    const np = parseNP(ws, j);
+    if (!np) return { unknown: [ws[j] || ''] };
+    return { type: 'have', subject, negative, noun: np.noun, adj: np.adj, number: np.number, question, wh, rest: ws.slice(np.i) };
+  }
+
+  // Verb phrase.
+  let negative = false;
+  let aspect = null;
+  let verbKey = null;
+  let j = i;
+
+  if (['is', 'are', 'am', 'was', 'were'].includes(ws[j])) {
+    j += 1;
+    if (ws[j] === 'not') { negative = true; j += 1; }
+    if (ws[j] === 'going' && ws[j + 1] === 'to') {
+      const v = EN_VERB[ws[j + 2]];
+      if (!v) return { unknown: [ws[j + 2] || ''] };
+      verbKey = v.key;
+      aspect = 'notyet';
+      j += 3;
+    } else if (PREPS.has(ws[j])) {
+      const place = parseNP(ws, j + 1);
+      if (!place) return { unknown: [ws[j + 1] || ''] };
+      return { type: 'locative', subject, place, question, wh, rest: ws.slice(place.i) };
+    } else {
+      const v = EN_VERB[ws[j]];
+      if (!v || v.form !== 'ing') return { unsupported: 'be without an action' };
+      verbKey = v.key;
+      aspect = 'ongoing';
+      j += 1;
+    }
+  } else if (ws[j] === 'will') {
+    j += 1;
+    if (ws[j] === 'not') { negative = true; j += 1; }
+    const v = EN_VERB[ws[j]];
+    if (!v) return { unknown: [ws[j] || ''] };
+    verbKey = v.key;
+    aspect = 'notyet';
+    j += 1;
+  } else if (['do', 'does', 'did'].includes(ws[j])) {
+    const aux = ws[j];
+    j += 1;
+    if (ws[j] === 'not') { negative = true; j += 1; }
+    const v = EN_VERB[ws[j]];
+    if (!v) return { unknown: [ws[j] || ''] };
+    verbKey = v.key;
+    aspect = aux === 'did' ? 'completed' : 'ongoing';
+    j += 1;
+  } else if (['have', 'has', 'had'].includes(ws[j])) {
+    j += 1;
+    if (ws[j] === 'not') { negative = true; j += 1; }
+    const v = EN_VERB[ws[j]];
+    if (!v) return { unknown: [ws[j] || ''] };
+    verbKey = v.key;
+    aspect = 'completed';
+    j += 1;
+  } else if (EN_VERB[ws[j]]) {
+    const v = EN_VERB[ws[j]];
+    verbKey = v.key;
+    aspect = v.form === 'past' || v.form === 'pp' ? 'completed' : 'ongoing';
+    j += 1;
+  } else {
+    return { unknown: [ws[j] || ''] };
+  }
+
+  // Object, recipient, place.
+  let object = null;
+  let recipient = null;
+  let place = null;
+  const v = VERBS[verbKey];
+  if (v.transitivity === 'ditransitive' && RECIPIENTS[ws[j]]) {
+    recipient = ws[j];
+    j += 1;
+  }
+  if (PREPS.has(ws[j])) {
+    place = parseNP(ws, j + 1);
+    if (place) j = place.i;
+  } else if (ws[j]) {
+    object = parseNP(ws, j);
+    if (object) j = object.i;
+  }
+  if (!recipient && ws[j] === 'to' && RECIPIENTS[ws[j + 1]]) {
+    recipient = ws[j + 1];
+    j += 2;
+  }
+
+  let time = null;
+  if (TIME_WORDS[ws[j]]) {
+    time = ws[j];
+    j += 1;
+  }
+
+  if (j < ws.length) {
+    // The rest is not a shape the engine knows. Report the first content word
+    // so the page can show its dictionary choices instead of guessing.
+    const rest = ws.slice(j);
+    const word = rest.find((w) => !DETS.has(w) && !NUMBERS[w]) || rest[0];
+    return { unknown: [word] };
+  }
+
+  return { type: 'statement', subject, verbKey, aspect, negative, object, recipient, place, time, question, wh };
+}
+
+/* English -> Kapampangan ------------------------------------------------ */
+
+function pronounFor(subject) {
+  return subject && subject.type === 'pronoun' ? subject : null;
+}
+
+function subjectMarker(subject) {
+  return subject && subject.plural ? CASE_MARKERS.topicMany : CASE_MARKERS.topicOne;
+}
+
+function buildKP(parsed, options) {
+  const opts = options || {};
+  // questionStyle: 'vowel' = no uari/uaring, mark the question by vowel change.
+  // Default questions use the question marker uari / uaring.
+  const vowelQuestion = opts.questionStyle === 'vowel';
+  const rules = ['predicate-first', 'sentence-order'];
+  const notes = [];
+  const breakdown = [];
+
+  if (parsed.unknown) {
+    return result(false, 'en-kp', {
+      unknown: parsed.unknown.filter(Boolean).map((w) => ({ word: w, lang: 'en' })),
+      message: 'This word is not in the sentence lexicon. The dictionary choices are shown below.',
+      rules,
+    });
+  }
+  if (parsed.unsupported) {
+    return result(false, 'en-kp', {
+      message: 'The engine cannot build this sentence yet. It did not understand ' + parsed.unsupported + '.',
+      rules,
+    });
+  }
+
+  /* Locative: "They are in the house" -------------------------------- */
+  if (parsed.type === 'locative') {
+    const pron = pronounFor(parsed.subject);
+    const markers = [];
+    let sentence;
+    if (pron) {
+      sentence = 'Atiu ' + pron.absolutive + ' king ' + parsed.place.noun.kp;
+      markers.push(pron.absolutive + ' (absolutive)');
+      rules.push('pronoun-absolutive');
+    } else {
+      const actor = parsed.subject.noun;
+      sentence = 'Atiu ya king ' + parsed.place.noun.kp + ' ing ' + actor.kp;
+      markers.push('ya (absolutive agreement)', 'ing ' + actor.kp + ' (topic)');
+      rules.push('pronoun-absolutive', 'topic-ing');
+    }
+    markers.push('king ' + parsed.place.noun.kp + ' (place)');
+    rules.push('existential-ati', 'place-king');
+    if (parsed.question && !parsed.wh) {
+      if (vowelQuestion) {
+        const toks = sentence.split(' ');
+        const last = toks.length - 1;
+        const before = toks[last];
+        toks[last] = changeLastVowel(before);
+        sentence = toks.join(' ');
+        rules.push('question-same-order', 'question-vowel-change');
+        markers.push('no uari/uaring: question marked by vowel change in the last word only (last vowel of the last word u becomes o, i becomes e): ' + before + ' becomes ' + toks[last]);
+      } else {
+        const toks = sentence.split(' ');
+        const marker = QUESTION_MARKER.alone;
+        toks.splice(2, 0, marker);
+        sentence = toks.join(' ');
+        rules.push('question-same-order', 'question-marker-uari', 'question-vowel-exception');
+        markers.push('question marker ' + marker + '; vowel does not change');
+      }
+    }
+    return result(true, 'en-kp', {
+      sentence: cap(sentence) + (parsed.question ? '?' : '.'),
+      why: whyBox(parsed.question ? 'question' : 'statement', 'none', 'existential locative: the subject is located', 'none', 'absolutive', markers),
+      breakdown: [
+        { part: 'Predicate', value: 'Atiu', detail: 'be located; no aspect' },
+        { part: 'Pronoun', value: pron ? pron.absolutive : 'ya', detail: 'absolutive set' },
+        { part: 'Place', value: 'king ' + parsed.place.noun.kp, detail: 'king marks the place' },
+      ],
+      rules,
+      notes,
+    });
+  }
+
+  /* Existential and possession ---------------------------------------- */
+  if (parsed.type === 'existential' || parsed.type === 'have') {
+    const negative = parsed.negative;
+    const question = parsed.question;
+    const base = negative ? EXISTENTIAL.none.kp : question ? EXISTENTIAL.there.question : EXISTENTIAL.there.kp;
+    const noun = { noun: parsed.noun, adj: parsed.adj, number: parsed.number };
+    const pron = parsed.type === 'have' ? pronounFor(parsed.subject) : null;
+    const markers = [];
+    let sentence = base;
+
+    if (pron) {
+      sentence += ' ' + pron.absolutive;
+      markers.push('absolutive pronoun ' + pron.absolutive + ' (the one who has)');
+    }
+    const phrase = nounPhrase(noun);
+    if (question && !parsed.wh) {
+      if (vowelQuestion) {
+        const parts = phrase.split(' ');
+        const last = parts.length - 1;
+        const before = parts[last];
+        parts[last] = changeLastVowel(before);
+        const changed = parts.join(' ');
+        sentence = pron ? link(sentence, changed) : sentence + ' ' + changed;
+        if (pron) rules.push('linker');
+        rules.push('question-same-order', 'question-vowel-change');
+        markers.push('no uari/uaring: question marked by vowel change in the last word only (last vowel of the last word u becomes o, i becomes e): ' + before + ' becomes ' + parts[last]);
+      } else {
+        sentence += ' ' + QUESTION_MARKER.linked + ' ' + phrase;
+        rules.push('question-same-order', 'question-marker-uari', 'question-vowel-exception');
+        markers.push('question marker ' + QUESTION_MARKER.linked + ' before ' + phrase);
+        markers.push('vowel exception: with uari/uaring the vowel does not change; ' + phrase + ' keeps u or i (not danom, not mapale)');
+      }
+    } else if (negative) {
+      sentence = link(sentence, phrase);
+      rules.push('linker');
+    } else {
+      sentence += ' ' + phrase;
+    }
+    if (parsed.place) {
+      sentence += ' king ' + parsed.place.noun.kp;
+      markers.push('king ' + parsed.place.noun.kp + ' (place)');
+      rules.push('place-king');
+    }
+    if (parsed.type === 'have') rules.push('existential-ati', 'pronoun-absolutive', 'possession-predicate');
+    else rules.push('existential-ati');
+    if (negative) rules.push('existential-ati');
+    if (parsed.number) rules.push('numbers');
+    if (parsed.question) rules.push('question-same-order');
+    if (parsed.adj) markers.push('adjective linked to the noun: ' + phrase);
+
+    const aspect = 'none';
+    const focus = parsed.type === 'have' ? 'existential possession: the possessor is the topic' : 'existential: the thing present is the topic';
+    const affix = 'none';
+    const pronounSet = pron ? 'absolutive' : 'none';
+    breakdown.push(
+      { part: 'Predicate', value: base, detail: negative ? 'there is none' : 'there is / to have' },
+      pron ? { part: 'Pronoun', value: pron.absolutive, detail: 'absolutive set, right after the predicate' } : null,
+      { part: 'Thing', value: nounPhrase(noun), detail: 'dictionary entry ' + noun.entry + (noun.printed !== noun.kp ? ', printed "' + noun.printed + '"' : '') },
+      parsed.place ? { part: 'Place', value: 'king ' + parsed.place.noun.kp, detail: 'king marks the place' } : null
+    );
+    return result(true, 'en-kp', {
+      sentence: cap(sentence) + (parsed.question ? '?' : '.'),
+      why: whyBox(parsed.question ? 'question' : negative ? 'negative statement' : 'statement', aspect, focus, affix, pronounSet, markers),
+      breakdown: breakdown.filter(Boolean),
+      rules,
+      notes,
+    });
+  }
+
+  /* Hortative: "Let's go to hell" ------------------------------------ */
+  if (parsed.type === 'hortative') {
+    const v = VERBS[parsed.verbKey];
+    const two = Boolean(parsed.twoPeople);
+    const pronoun = two ? 'kata' : 'tamu';
+    const hortRules = ['hortative-let-us', 'pronoun-inclusive', 'predicate-first', 'focus-um', 'pronoun-absolutive'];
+    const markers = [];
+    let sentence = v.af.notyet + ' ' + pronoun;
+    markers.push(pronoun + (two ? ' (dual inclusive: me and you, two people)' : ' (plural inclusive: the whole group, with the one spoken to)'));
+    markers.push('no affix change: plain predicate, ' + ASPECT_LABELS.notyet);
+    let rest = '';
+    if (parsed.place) {
+      rest = nounPhrase(parsed.place);
+      sentence += ' ' + rest;
+      markers.push(rest + ' (place, bare after the pronoun, as in munta tamu impyernu)');
+      if (parsed.place.number) hortRules.push('numbers');
+    } else if (parsed.object) {
+      rest = nounPhrase(parsed.object);
+      sentence += ' ' + rest;
+      markers.push(rest + ' (the rest after the pronoun)');
+      if (parsed.object.number) hortRules.push('numbers');
+      if (parsed.object.definite) markers.push('no topic marker after the hortative pronoun');
+    }
+    if (parsed.time) {
+      sentence += ' ' + TIME_WORDS[parsed.time];
+      markers.push(TIME_WORDS[parsed.time] + ' (time)');
+    }
+    notes.push('"Let\'s" / "let us" is a hortative. The plain predicate comes first with no affix change. Then comes the inclusive pronoun: tamu (the whole group, including the one spoken to) by default, or kata (me and you, two people) when the sentence is marked as two people.');
+    notes.push('"ta" is not used alone in a hortative. It is kept for its existing rule elsewhere.');
+    if (v.note) notes.push(v.note);
+    return result(true, 'en-kp', {
+      sentence: cap(sentence) + (parsed.question ? '?' : '.'),
+      why: whyBox('hortative', 'notyet', 'actor focus (the doer is the topic)', v.class + '- (not yet started, plain predicate, no affix change)', 'absolutive inclusive (' + pronoun + ')', markers),
+      breakdown: [
+        { part: 'Predicate', value: v.af.notyet, detail: v.en.base + ', hortative, plain predicate, ' + ASPECT_LABELS.notyet },
+        { part: 'Hortative marker', value: 'let\'s / let us', detail: 'rule hortative-let-us' },
+        { part: 'Pronoun', value: pronoun, detail: two ? 'dual inclusive: me and you' : 'plural inclusive: the whole group, including the one spoken to' },
+        { part: 'Affix', value: v.class + '- (no change)', detail: 'the plain stem carries the hortative' },
+        { part: 'Rest', value: rest || 'none', detail: 'place or rest comes after the pronoun' },
+      ],
+      rules: hortRules,
+      notes,
+    });
+  }
+
+  /* Command ------------------------------------------------------------ */
+  if (parsed.type === 'command') {
+    const v = VERBS[parsed.verbKey];
+    const obj = parsed.object;
+    const markers = [];
+    let sentence;
+    let affix;
+    let focus;
+
+    if (parsed.negative) {
+      sentence = 'E ka ' + v.af.notyet;
+      rules.push('negative-ekan', 'pronoun-absolutive');
+      markers.push('e (negative) first, then ka');
+      affix = v.class + '- (not yet started)';
+      focus = 'actor focus';
+      if (obj) sentence += ' ' + nounPhrase(obj);
+    } else if (obj && obj.definite && v.gf) {
+      sentence = v.gf.notyet + ' mu ing ' + nounPhrase(obj);
+      rules.push('focus-i', 'pronoun-ergative', 'topic-ing');
+      markers.push('ing ' + obj.noun.kp + ' (topic)', 'mu (ergative you)');
+      affix = v.class + '- goal focus, not yet started';
+      focus = 'goal focus (the thing affected is the topic)';
+    } else {
+      sentence = v.af.notyet + ' ka';
+      rules.push('focus-um', 'pronoun-absolutive');
+      markers.push('ka (absolutive you)');
+      affix = v.class + '- (not yet started)';
+      focus = 'actor focus';
+      if (obj) {
+        sentence = link(sentence, nounPhrase(obj));
+        rules.push('linker');
+        if (obj.number) rules.push('numbers');
+      }
+    }
+    breakdown.push(
+      { part: 'Predicate', value: sentence.split(' ')[0], detail: v.en.base + ', command, not yet started' },
+      { part: 'Affix', value: affix, detail: 'the plain stem carries the command' },
+      { part: 'Pronoun', value: parsed.negative ? 'ka' : obj && obj.definite && v.gf ? 'mu' : 'ka', detail: parsed.negative ? 'absolutive, after the negative' : 'the person told to do it' }
+    );
+    return result(true, 'en-kp', {
+      sentence: cap(sentence) + '.',
+      why: whyBox(parsed.negative ? 'negative command' : 'command', 'not yet started (command)', focus, affix, parsed.negative || !(obj && obj.definite && v.gf) ? 'absolutive' : 'ergative', markers),
+      breakdown,
+      rules,
+      notes,
+    });
+  }
+
+  /* Statement or question --------------------------------------------- */
+  const v = VERBS[parsed.verbKey];
+  const subject = parsed.subject;
+  const pron = pronounFor(subject);
+  const obj = parsed.object;
+  const markers = [];
+  let aspect = parsed.aspect;
+  let focus;
+  let affix;
+  let pronounSet;
+  let sentence = '';
+  let fused = null;
+
+  // Focus: a definite object needs goal focus when the verb has that set.
+  const goal = Boolean(obj && obj.definite && v.gf);
+  if (goal) {
+    focus = 'goal focus (the thing affected is the topic)';
+    affix = v.class + '- goal focus, ' + (ASPECT_LABELS[aspect] || aspect);
+    pronounSet = pron ? 'fused (actor + topic)' : 'ergative';
+    const form = v.gf[aspect] || v.gf.notyet;
+    if (pron) {
+      fused = aspect === 'completed' ? pron.fusedSingular : pron.fusedSingular;
+      sentence = form + ' ' + fused + ' ing ' + nounPhrase(obj);
+      rules.push('focus-i', 'pronoun-fused', 'topic-ing');
+      markers.push('ing ' + nounPhrase(obj) + ' (topic)', fused + ' = ' + pron.ergative + ' + ya (fused)');
+    } else {
+      const actor = subject.noun;
+      const erg = subject.plural ? 'da' : 'na';
+      sentence = form + ' ' + erg + ' ing ' + nounPhrase(obj) + ' ning ' + actor.kp;
+      rules.push('focus-i', 'pronoun-ergative', 'topic-ing', 'actor-ning');
+      markers.push('ing ' + nounPhrase(obj) + ' (topic)', 'ning ' + actor.kp + ' (non-topic actor)');
+    }
+    if (obj.number) rules.push('numbers');
+    if (parsed.recipient) {
+      sentence += ' ' + RECIPIENTS[parsed.recipient];
+      rules.push('pronoun-oblique');
+      markers.push(RECIPIENTS[parsed.recipient] + ' (oblique recipient)');
+    }
+  } else {
+    focus = 'actor focus (the doer is the topic)';
+    affix = v.class + '- actor focus, ' + (ASPECT_LABELS[aspect] || aspect);
+    pronounSet = 'absolutive';
+    const form = v.af[aspect] || v.af.notyet;
+    if (pron) {
+      sentence = form + ' ' + pron.absolutive;
+      rules.push('focus-um', 'pronoun-absolutive', 'pronoun-second');
+      markers.push(pron.absolutive + ' (absolutive, right after the predicate)');
+      if (obj) {
+        sentence = link(sentence, nounPhrase(obj));
+        rules.push('linker');
+        if (obj.number) {
+          rules.push('numbers');
+          markers.push('numbers: ' + nounPhrase(obj) + ' (number + linker)');
+        }
+        markers.push('linker -ng before ' + nounPhrase(obj));
+      }
+    } else {
+      const actor = subject.noun;
+      const agree = subject.plural ? 'la' : 'ya';
+      sentence = form + ' ' + agree;
+      rules.push('focus-um', 'pronoun-absolutive', 'pronoun-second');
+      markers.push(agree + ' (absolutive agreement)');
+      if (obj) {
+        sentence = link(sentence, nounPhrase(obj));
+        rules.push('linker');
+        if (obj.number) rules.push('numbers');
+      }
+      sentence += ' ' + subjectMarker(subject) + ' ' + actor.kp;
+      rules.push('topic-ing');
+      markers.push(subjectMarker(subject) + ' ' + actor.kp + ' (topic)');
+    }
+    if (parsed.recipient) {
+      sentence += ' ' + RECIPIENTS[parsed.recipient];
+      rules.push('pronoun-oblique');
+    }
+  }
+
+  if (parsed.place) {
+    sentence += ' king ' + nounPhrase(parsed.place);
+    rules.push('place-king');
+    markers.push('king ' + nounPhrase(parsed.place) + ' (place)');
+  }
+  if (parsed.time) {
+    sentence += ' ' + TIME_WORDS[parsed.time];
+    markers.push(TIME_WORDS[parsed.time] + ' (time)');
+  }
+
+  // Negation: the negative comes first, with the pronoun straight after it.
+  if (parsed.negative) {
+    const neg = aspect === 'completed' ? 'E' : 'Ali';
+    const after = pron ? (goal ? fused : pron.absolutive) : null;
+    const first = sentence.split(' ');
+    const predicate = first.shift();
+    sentence = neg + (after ? ' ' + after : '') + ' ' + predicate + (first.length ? ' ' + first.join(' ') : '');
+    rules.push(aspect === 'completed' ? 'negative-ekan' : 'negative-ali');
+    markers.unshift(neg + (after ? ' ' + after : '') + ' (negative first, pronoun after it)');
+  }
+
+  // Question: same order, with uari / uaring after the pronoun.
+  if (parsed.question && !parsed.wh) {
+    const toks = sentence.split(' ');
+    if (vowelQuestion) {
+      const last = toks.length - 1;
+      const before = toks[last];
+      toks[last] = changeLastVowel(before);
+      sentence = toks.join(' ');
+      rules.push('question-same-order', 'question-vowel-change');
+      markers.push('no uari/uaring: question marked by vowel change in the last word only (last vowel of the last word u becomes o, i becomes e): ' + before + ' becomes ' + toks[last]);
+    } else {
+      let at = 1;
+      for (let k = 1; k < toks.length; k++) {
+        const tok = toks[k];
+        if (isPronounToken(tok)) { at = k + 1; break; }
+        // A pronoun with the linker: kang = ka + -ng. Unlink it before uaring.
+        if (tok.endsWith('ng') && isPronounToken(tok.slice(0, -2))) {
+          toks[k] = tok.slice(0, -2);
+          at = k + 1;
+          break;
+        }
+      }
+      const next = toks[at] || '';
+      const marker = next && !isMarkerToken(next) ? QUESTION_MARKER.linked : QUESTION_MARKER.alone;
+      toks.splice(at, 0, marker);
+      sentence = toks.join(' ');
+      rules.push('question-same-order', 'question-marker-uari', 'question-vowel-exception');
+      markers.push('question marker ' + marker + (marker === QUESTION_MARKER.linked ? ' before ' + next : '') + '; vowel exception: with uari/uaring the vowel does not change (u or i kept)');
+    }
+  }
+
+  // Wh question: question word first, then ing + the clause.
+  if (parsed.wh) {
+    const qw = QUESTION_WORDS[parsed.wh];
+    sentence = qw + ' ing ' + sentence;
+    rules.push('question-words', 'question-same-order');
+    markers.unshift(qw + ' (question word)');
+  }
+
+  breakdown.push(
+    { part: 'Predicate', value: sentence.split(' ')[0], detail: v.en.base + ', ' + focus + ', ' + aspect },
+    { part: 'Affix', value: affix, detail: v.note || 'from the dictionary entry' },
+    { part: 'Pronoun set', value: pronounSet, detail: pron ? pron.absolutive + ' / ' + pron.ergative : 'full noun phrase' },
+    { part: 'Markers', value: markers.join('; ') || 'none', detail: 'case markers and particles chosen for this sentence' }
+  );
+
+  if (v.note) notes.push(v.note);
+  if (aspect === 'ongoing' && v.af.ongoing === v.af.notyet) notes.push('The dictionary prints one form for both the ongoing and the not-yet shape of this verb.');
+  if (subject.type === 'pronoun' && subject.key === 'we') notes.push('"We" is taken as inclusive: tamu, you and I. The exclusive form kami is not used here.');
+
+  return result(true, 'en-kp', {
+    sentence: cap(sentence) + (parsed.question || parsed.wh ? '?' : '.'),
+    why: whyBox(parsed.wh ? 'question' : parsed.question ? 'question' : parsed.negative ? 'negative statement' : 'statement', aspect, focus, affix, pronounSet, markers),
+    breakdown,
+    rules,
+    notes,
+  });
+}
+
+function isPronounToken(t) {
+  const s = String(t || '').toLowerCase();
+  for (const p of Object.values(PRONOUNS)) {
+    if ([p.absolutive, p.ergative, p.fusedSingular, p.fusedPlural].includes(s)) return true;
+  }
+  return false;
+}
+
+function isMarkerToken(t) {
+  return ['ing', 'ding', 'ring', 'ning', 'king', 'kang', 'i', 'karing', 'karela'].includes(String(t || '').toLowerCase());
+}
+
+export function translateToKapampangan(text, options) {
+  const parsed = parseEnglish(text, options);
+  if (parsed.error) return result(false, 'en-kp', { message: parsed.error, rules: ['predicate-first'] });
+  return buildKP(parsed, options);
+}
+
+/* Kapampangan -> English ------------------------------------------------ */
+
+const KP_FORMS = (() => {
+  const out = {};
+  for (const [key, v] of Object.entries(VERBS)) {
+    for (const aspect of ['notyet', 'ongoing', 'completed']) {
+      if (v.af[aspect]) out[v.af[aspect].toLowerCase()] = { verb: key, focus: 'actor', aspect };
+      if (v.gf && v.gf[aspect]) out[v.gf[aspect].toLowerCase()] = { verb: key, focus: 'goal', aspect };
+    }
+  }
+  return out;
+})();
+
+const KP_NOUN = (() => {
+  const out = {};
+  for (const n of Object.values(NOUNS)) {
+    out[n.kp.toLowerCase()] = n;
+    out[n.printed.toLowerCase()] = n;
+  }
+  return out;
+})();
+
+const KP_STATE = (() => {
+  const out = {};
+  for (const [key, s] of Object.entries(STATES)) out[s.kp.toLowerCase()] = { key, ...s };
+  return out;
+})();
+
+const KP_ABS = {};
+const KP_ERG = {};
+const KP_OBL = {};
+const KP_FUSED = {};
+for (const [key, p] of Object.entries(PRONOUNS)) {
+  KP_ABS[p.absolutive] = { kind: 'absolutive', key, kp: p.absolutive, ...p };
+  KP_ERG[p.ergative] = { kind: 'ergative', key, kp: p.ergative, ...p };
+  KP_OBL[p.oblique] = { kind: 'oblique', key, kp: p.oblique, ...p };
+  KP_FUSED[p.fusedSingular] = { kind: 'fused', key, kp: p.fusedSingular, ...p, pluralTopic: false };
+  KP_FUSED[p.fusedPlural] = { kind: 'fused', key, kp: p.fusedPlural, ...p, pluralTopic: true };
+}
+const KP_PRONOUN = { ...KP_ERG, ...KP_OBL, ...KP_FUSED, ...KP_ABS };
+
+const KP_TIME = Object.fromEntries(Object.entries(TIME_WORDS).map(([en, kp]) => [kp, en]));
+
+function englishVerb(v, aspect, subjectEn) {
+  const f = v.en;
+  if (aspect === 'completed') return f.past;
+  if (aspect === 'notyet') return 'will ' + f.base;
+  const plural = /^(they|we|you)$/.test(subjectEn || '');
+  const be = subjectEn === 'I' ? 'am' : plural ? 'are' : 'is';
+  return be + ' ' + f.ing;
+}
+
+function buildEN(text) {
+  const raw = stripEnd(text);
+  const toks = raw.split(/\s+/).filter(Boolean);
+  if (!toks.length) return result(false, 'kp-en', { message: 'Type a Kapampangan sentence.' });
+  const rules = ['predicate-first'];
+  const notes = [];
+  const markers = [];
+  const question = /\?\s*$/.test(text);
+  let i = 0;
+  let wh = null;
+  const first = toks[0].toLowerCase();
+  if (Object.values(QUESTION_WORDS).includes(first)) {
+    wh = first;
+    i = 1;
+    if (toks[i] && toks[i].toLowerCase() === 'ing') i += 1;
+  }
+
+  const pred = toks[i] ? toks[i].toLowerCase() : '';
+  const form = KP_FORMS[pred];
+  const state = KP_STATE[pred];
+  const isAti = pred === EXISTENTIAL.there.kp || pred === EXISTENTIAL.there.question || pred === 'atiu';
+  const isAla = pred === EXISTENTIAL.none.kp;
+
+  if (!form && !state && !isAti && !isAla) {
+    return result(false, 'kp-en', {
+      unknown: [{ word: toks[i] || toks[0], lang: 'kp' }],
+      message: 'The first word is not a checked verb form. The dictionary choices are shown below.',
+      rules,
+    });
+  }
+
+  const parts = toks.slice(i + 1);
+  let subjectPron = null;
+  let ergative = null;
+  let fused = null;
+  let oblique = null;
+  let topicNoun = null;
+  let bareNoun = null;
+  let actorNoun = null;
+  let time = null;
+  let number = null;
+  let hasBa = false;
+
+  for (let k = 0; k < parts.length; k++) {
+    let t = parts[k].toLowerCase();
+    if (t === 'ba' || t === 'bang' || t === QUESTION_MARKER.alone || t === QUESTION_MARKER.linked) { hasBa = true; continue; }
+    if (KP_TIME[t]) { time = KP_TIME[t]; continue; }
+    // A pronoun can carry the linker: kung = ku + -ng, yang = ya + -ng.
+    if (!KP_PRONOUN[t] && t.endsWith('ng') && KP_PRONOUN[t.slice(0, -2)]) t = t.slice(0, -2);
+    // A number can carry the linker: aduang = adua + -ng.
+    const numberBase = t.endsWith('ng') ? t.slice(0, -2) : '';
+    const numberEn = numberBase ? Object.keys(NUMBERS).find((n) => NUMBERS[n] === numberBase) : '';
+    if (numberEn) { number = numberEn; continue; }
+    if (['ing', 'ding', 'ring', 'i'].includes(t)) {
+      const n = KP_NOUN[(parts[k + 1] || '').toLowerCase()];
+      if (n) { topicNoun = { marker: t, noun: n }; k += 1; }
+      continue;
+    }
+    if (['ning', 'nang'].includes(t)) {
+      const n = KP_NOUN[(parts[k + 1] || '').toLowerCase()];
+      if (n) { actorNoun = { marker: t, noun: n }; k += 1; }
+      continue;
+    }
+    if (['king', 'keng', 'karing'].includes(t)) {
+      const n = KP_NOUN[(parts[k + 1] || '').toLowerCase()];
+      if (n) { oblique = { marker: t, noun: n }; k += 1; }
+      continue;
+    }
+    const p = KP_ABS[t] || KP_ERG[t] || KP_FUSED[t] || KP_OBL[t];
+    if (p) {
+      if (p.kind === 'absolutive') subjectPron = p;
+      else if (p.kind === 'ergative') ergative = p;
+      else if (p.kind === 'fused') fused = p;
+      else oblique = { pronoun: p };
+      continue;
+    }
+    const n = KP_NOUN[t];
+    if (n) { bareNoun = n; continue; }
+    return result(false, 'kp-en', {
+      unknown: [{ word: parts[k], lang: 'kp' }],
+      message: 'The word "' + parts[k] + '" is not in the sentence lexicon. The dictionary choices are shown below.',
+      rules,
+    });
+  }
+
+  /* Existential -------------------------------------------------------- */
+  if (isAti || isAla) {
+    const thing = bareNoun || topicNoun && topicNoun.noun;
+    const who = subjectPron;
+    const neg = isAla;
+    const numberWord = number ? ' ' + number : '';
+    let sentence;
+    if (who && oblique && oblique.noun && !thing) {
+      sentence = cap(who.en + ' ' + (who.en === 'I' ? 'am' : /^(they|we|you)$/.test(who.en) ? 'are' : 'is') + ' in the ' + oblique.noun.label + '.');
+      rules.push('existential-ati', 'pronoun-absolutive', 'place-king');
+    } else if (who) {
+      sentence = cap(who.en + ' ' + (neg ? 'have no' : 'have') + numberWord + (thing ? ' ' + thing.label : '') + '.');
+      rules.push('existential-ati', 'pronoun-absolutive', 'possession-predicate');
+    } else {
+      sentence = cap((neg ? 'There is no ' : 'There is ') + numberWord + (thing ? thing.label : 'something') + (oblique && oblique.noun ? ' in the ' + oblique.noun.label : '') + '.');
+      rules.push('existential-ati');
+    }
+    if (hasBa) {
+      sentence = who
+        ? cap('Do ' + who.en + ' have' + numberWord + (thing ? ' ' + thing.label : '') + '?')
+        : cap('Is there' + numberWord + (thing ? ' ' + thing.label : 'something') + '?');
+      rules.push('question-same-order');
+    }
+    return result(true, 'kp-en', {
+      sentence,
+      why: whyBox(hasBa ? 'question' : neg ? 'negative statement' : 'statement', 'none', neg ? 'existential: there is none' : 'existential: there is', 'none', who ? 'absolutive' : 'none', markers),
+      breakdown: [
+        { part: 'Predicate', value: pred, detail: neg ? 'there is none' : 'there is / to have' },
+        who ? { part: 'Pronoun', value: who.absolutive, detail: 'absolutive set' } : null,
+        thing ? { part: 'Thing', value: thing.kp, detail: 'dictionary entry ' + thing.entry } : null,
+      ].filter(Boolean),
+      rules,
+      notes,
+    });
+  }
+
+  /* State predicate ---------------------------------------------------- */
+  if (state) {
+    const who = ergative || subjectPron;
+    const thing = topicNoun && topicNoun.noun;
+    const subjEn = who ? who.en : 'it';
+    const sentence = cap(subjEn + ' ' + state.en + (thing ? ' the ' + thing.label : '') + '.');
+    void number;
+    rules.push('predicate-first', 'pronoun-ergative');
+    return result(true, 'kp-en', {
+      sentence,
+      why: whyBox('statement', 'state (no aspect)', 'the experiencer is the actor', 'none (state)', 'ergative', thing ? ['ing ' + thing.kp] : []),
+      breakdown: [
+        { part: 'Predicate', value: pred, detail: state.en + ', state, no aspect' },
+        { part: 'Pronoun', value: who ? who.ergative : '', detail: 'ergative set' },
+        thing ? { part: 'Thing', value: 'ing ' + thing.kp, detail: 'dictionary entry ' + thing.entry } : null,
+      ].filter(Boolean),
+      rules,
+      notes,
+    });
+  }
+
+  /* Verb --------------------------------------------------------------- */
+  const v = VERBS[form.verb];
+  const aspect = form.aspect;
+  const focus = form.focus;
+  let sentence = '';
+  let subjectEn = '';
+  let objectEn = '';
+
+  if (focus === 'goal') {
+    const topic = topicNoun && topicNoun.noun;
+    const actor = fused || ergative;
+    const actorEn = actor ? actor.en : actorNoun ? 'the ' + actorNoun.noun.label : '';
+    const topicEn = topic ? 'the ' + topic.label : fused && fused.pluralTopic ? 'them' : 'it';
+    const recipient = oblique && oblique.pronoun ? RECIPIENT_EN[oblique.pronoun.oblique] || '' : oblique && oblique.noun ? 'the ' + oblique.noun.label : '';
+    if (actorEn) {
+      sentence = cap(actorEn + ' ' + englishVerb(v, aspect, actorEn) + (recipient ? ' ' + recipient : '') + ' ' + topicEn + '.');
+    } else {
+      sentence = cap(topicEn + ' ' + (aspect === 'completed' ? 'was' : 'will be') + ' ' + v.en.pp + (recipient ? ' to ' + recipient : '') + '.');
+      notes.push('No actor is printed, so the English uses a passive sentence.');
+    }
+    rules.push('focus-i', 'topic-ing', 'pronoun-fused');
+    if (actorNoun) rules.push('actor-ning');
+    if (recipient) rules.push('pronoun-oblique');
+    markers.push('ing ' + (topic ? topic.kp : '') + ' (topic)');
+    if (fused) markers.push(fused.kp + ' (fused actor + topic)');
+    if (actorNoun) markers.push('ning ' + actorNoun.noun.kp + ' (actor)');
+    subjectEn = actorEn;
+  } else {
+    const subj = subjectPron || (topicNoun && topicNoun.noun);
+    subjectEn = subjectPron ? subjectPron.en : topicNoun ? 'the ' + topicNoun.noun.label : '';
+    objectEn = bareNoun ? bareNoun.label : '';
+    sentence = cap(subjectEn + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' in the ' + oblique.noun.label : '') + '.');
+    rules.push('focus-um', 'pronoun-absolutive');
+    if (bareNoun) rules.push('linker');
+    if (oblique && oblique.noun) rules.push('place-king');
+    if (subjectPron) markers.push(subjectPron.absolutive + ' (absolutive)');
+    if (topicNoun) markers.push(topicNoun.marker + ' ' + topicNoun.noun.kp + ' (topic)');
+  }
+
+  if (hasBa) {
+    const aux = aspect === 'ongoing' ? (subjectEn === 'I' ? 'Am' : /^(they|we|you)$/.test(subjectEn) ? 'Are' : 'Is') : aspect === 'completed' ? 'Did' : 'Will';
+    const base = aspect === 'ongoing' ? englishVerb(v, aspect, subjectEn) : v.en.base;
+    sentence = cap(aux + ' ' + subjectEn + ' ' + base + (objectEn ? ' ' + objectEn : '') + '?');
+    rules.push('question-same-order');
+  }
+  if (wh) {
+    sentence = cap(wh + ' ' + (subjectEn || 'it') + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + '?');
+    rules.push('question-words');
+  }
+  if (time) sentence = sentence.replace(/\.$/, '') + ' ' + time + '.';
+
+  return result(true, 'kp-en', {
+    sentence,
+    why: whyBox(hasBa || wh ? 'question' : 'statement', aspect, focus === 'goal' ? 'goal focus (the thing affected is the topic)' : 'actor focus (the doer is the topic)', v.class + '- ' + focus + ' focus, ' + (ASPECT_LABELS[aspect] || aspect), focus === 'goal' ? (fused ? 'fused (actor + topic)' : 'ergative') : 'absolutive', markers),
+    breakdown: [
+      { part: 'Predicate', value: pred, detail: v.en.base + ', ' + focus + ' focus, ' + aspect },
+      { part: 'Affix', value: v.class + '-', detail: v.note || 'from the dictionary entry' },
+      { part: 'Pronoun set', value: focus === 'goal' ? (fused ? 'fused' : 'ergative') : 'absolutive', detail: subjectEn ? 'subject: ' + subjectEn : '' },
+      { part: 'Markers', value: markers.join('; ') || 'none', detail: 'case markers found in the sentence' },
+    ],
+    rules,
+    notes,
+  });
+}
+
+export function translateToEnglish(text) {
+  return buildEN(text);
+}
+
+export function detectDirection(text) {
+  const ws = words(text);
+  if (!ws.length) return 'en-kp';
+  if (ENGLISH_PRONOUNS[ws[0]] || ['the', 'a', 'an', 'there', 'do', 'does', 'did', 'will', 'is', 'are'].includes(ws[0])) return 'en-kp';
+  if (KP_FORMS[ws[0]] || KP_STATE[ws[0]] || ws[0] === EXISTENTIAL.there.kp || ws[0] === EXISTENTIAL.none.kp) return 'kp-en';
+  return 'en-kp';
+}
+
+export function translateSentence(text, dir) {
+  const direction = dir || detectDirection(text);
+  const res = direction === 'kp-en' ? translateToEnglish(text) : translateToKapampangan(text);
+  return { ...res, direction };
+}

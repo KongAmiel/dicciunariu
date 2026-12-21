@@ -1,0 +1,332 @@
+// The /translate page and the /translate/test page.
+//
+// The page only shows what the engine and the dictionary give it. It never
+// makes up a Kapampangan word. When a word is missing, it shows dictionary
+// choices and says that the translator did not guess.
+
+import { h } from '../ui.js';
+import { searchDefinitions, findHeadwords, entryByOrd, topWord, state } from '../data.js';
+import { translateSentence, detectDirection } from './engine.js';
+import { TEST_CASES, REVERSE_CASES } from './tests.js';
+import { translateToKapampangan, translateToEnglish } from './engine.js';
+
+const SHORT = (text, n = 110) => {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+};
+
+function entryLink(hw, label) {
+  return h('a', { class: 'tr-choice-link', href: '#/w/' + hw.l + '/' + hw.i, text: label });
+}
+
+function englishChoices(word) {
+  const matches = searchDefinitions(word, 8);
+  if (!matches.length) return null;
+  const box = h('div', { class: 'tr-choices' });
+  for (const m of matches) {
+    const e = entryByOrd.get(String(m.hw.ord)) || {};
+    const kp = topWord(m.hw) || e.w || '';
+    box.append(
+      h(
+        'a',
+        { class: 'tr-choice', href: '#/w/' + m.hw.l + '/' + m.hw.i },
+        h('b', { text: kp }),
+        h('span', { text: SHORT(e.d?.[m.defIndex] || e.d?.[0] || '', 90) }),
+        h('small', { text: 'entry ' + m.hw.ord })
+      )
+    );
+  }
+  return box;
+}
+
+function kapampanganChoices(word) {
+  const found = findHeadwords(word);
+  if (!found.length) return null;
+  const box = h('div', { class: 'tr-choices' });
+  for (const hw of found.slice(0, 8)) {
+    const e = entryByOrd.get(String(hw.ord)) || {};
+    box.append(
+      h(
+        'a',
+        { class: 'tr-choice', href: '#/w/' + hw.l + '/' + hw.i },
+        h('b', { text: topWord(hw) || e.w || word }),
+        h('span', { text: SHORT(e.d?.[0] || '', 90) }),
+        h('small', { text: 'entry ' + hw.ord })
+      )
+    );
+  }
+  return box;
+}
+
+function unknownBlock(unknown) {
+  const wrap = h('div', { class: 'tr-unknown' });
+  wrap.append(
+    h('p', { class: 'tr-warning' }, h('b', { text: 'Not in the sentence lexicon. ' }), 'The translator did not guess. These dictionary meanings are the choices:')
+  );
+  for (const u of unknown) {
+    wrap.append(h('div', { class: 'section-title', text: '“' + u.word + '”' }));
+    const box = u.lang === 'kp' ? kapampanganChoices(u.word) : englishChoices(u.word);
+    wrap.append(box || h('p', { class: 'note', text: 'No dictionary entry contains this word. Check the spelling, or search the dictionary.' }));
+  }
+  return wrap;
+}
+
+function whyPanel(why) {
+  if (!why) return null;
+  const rows = [
+    ['Sentence type', why.sentenceType],
+    ['Aspect', why.aspect],
+    ['Focus', why.focus],
+    ['Affix', why.affix],
+    ['Pronoun set', why.pronounSet],
+    ['Markers', why.markers.length ? why.markers.join(' · ') : 'none'],
+  ];
+  return h(
+    'section',
+    { class: 'tr-build tr-why' },
+    h('h2', { class: 'tr-build-title', text: 'Why this shape' }),
+    h(
+      'dl',
+      { class: 'tr-why-list' },
+      ...rows.flatMap(([k, v]) => [h('dt', { text: k }), h('dd', { text: v || '—' })])
+    ),
+    h('p', { class: 'note', text: 'These are the rules the engine used. The rule file can be edited one rule at a time.' })
+  );
+}
+
+function rulesPanel(rules) {
+  if (!rules || !rules.length) return null;
+  return h(
+    'details',
+    { class: 'tr-rules' },
+    h('summary', { text: 'Rules used (' + rules.length + ')' }),
+    h(
+      'ul',
+      { class: 'tr-build-list' },
+      ...rules.map((r) => h('li', {}, h('b', { text: r.group }), ' — ' + r.text))
+    )
+  );
+}
+
+function dictionaryCheck(sentence) {
+  const tokens = String(sentence || '').split(/\s+/).map((t) => t.replace(/[^A-Za-zÀ-ÿ-]/g, '')).filter(Boolean);
+  const seen = new Set();
+  const rows = [];
+  for (const t of tokens) {
+    const key = t.toLowerCase();
+    if (seen.has(key) || key.length < 3) continue;
+    seen.add(key);
+    const found = findHeadwords(t);
+    if (found.length > 1) {
+      rows.push(
+        h(
+          'div',
+          { class: 'tr-ambig' },
+          h('b', { text: t }),
+          h('span', { text: ' has ' + found.length + ' dictionary entries: ' }),
+          ...found.slice(0, 4).map((hw, i) => [
+            i ? h('span', { text: ', ' }) : null,
+            entryLink(hw, topWord(hw) + ' (' + hw.ord + ')'),
+          ])
+        )
+      );
+    }
+  }
+  if (!rows.length) return null;
+  return h(
+    'section',
+    { class: 'tr-build' },
+    h('h2', { class: 'tr-build-title', text: 'Dictionary meanings for words in this sentence' }),
+    h('p', { class: 'note', text: 'More than one entry matches. Open the entry to check the meaning the owner intends.' }),
+    ...rows
+  );
+}
+
+export function renderTranslate(view) {
+  const stateUi = { dir: 'en-kp', auto: true };
+
+  const dirWrap = h('div', { class: 'dir-switch tr-dir', role: 'group', 'aria-label': 'Translation direction' });
+  const btnEn = h('button', { class: 'dir-opt', type: 'button' }, 'English → Kapampangan');
+  const btnKp = h('button', { class: 'dir-opt', type: 'button' }, 'Kapampangan → English');
+  dirWrap.append(btnEn, btnKp);
+
+  const input = h('textarea', {
+    id: 'tr-sentence',
+    class: 'tr-input',
+    rows: '2',
+    placeholder: 'Type an English sentence, for example: I ate the fish',
+    'aria-label': 'Type a sentence to translate',
+    autocomplete: 'off',
+    autocapitalize: 'sentences',
+    autocorrect: 'off',
+    spellcheck: 'false',
+    enterkeyhint: 'go',
+  });
+  const go = h('button', { class: 'tr-go', type: 'submit' }, 'Translate');
+  const form = h('form', { class: 'tr-sentence-form tr-form' }, input, go);
+  const out = h('div', { class: 'tr-out tr-sentence-out', 'aria-live': 'polite' });
+
+  const examples = ['I ate the fish', 'He is reading a book', 'Do you have water?', 'There is no rice', 'The child is sleeping', 'He gave me the book'];
+  const chips = h('div', { class: 'chips tr-examples' });
+  for (const ex of examples) {
+    chips.append(h('button', { class: 'chip', type: 'button', onclick: () => { input.value = ex; run(); } }, ex));
+  }
+
+  const wrap = h(
+    'div',
+    { class: 'tr tr-sentence-panel' },
+    h('a', { class: 'back tr-back', href: '/', text: '← Back to dictionary' }),
+    h('p', { class: 'lede tr-lede', text: 'Translate a simple sentence between English and Kapampangan. The engine decides the sentence type, the aspect, the focus, the affix, the pronouns and the markers, then puts the predicate first.' }),
+    dirWrap,
+    form,
+    h('p', { class: 'note', text: 'Try one:' }),
+    chips,
+    out,
+    h(
+      'p',
+      { class: 'note tr-foot' },
+      'This is a rule-based first draft. The owner, a native speaker, has the final say. ',
+      h('a', { href: '/translate/test', text: 'See the ' + TEST_CASES.length + ' test sentences' }),
+      '.'
+    )
+  );
+
+  view.append(wrap);
+
+  function setDir(dir, auto) {
+    stateUi.dir = dir;
+    stateUi.auto = auto;
+    btnEn.setAttribute('aria-current', dir === 'en-kp' ? 'true' : 'false');
+    btnKp.setAttribute('aria-current', dir === 'kp-en' ? 'true' : 'false');
+    input.placeholder = dir === 'en-kp'
+      ? 'Type an English sentence, for example: I ate the fish'
+      : 'Type a Kapampangan sentence, for example: Pengan ke ing asan';
+    input.setAttribute('aria-label', input.placeholder);
+  }
+
+  function run() {
+    const q = input.value.trim();
+    if (!q) {
+      out.replaceChildren();
+      return;
+    }
+    if (stateUi.auto) {
+      const dir = detectDirection(q);
+      if (dir !== stateUi.dir) setDir(dir, true);
+    }
+    const res = translateSentence(q, stateUi.dir);
+    const frag = h('div');
+    const label = res.direction === 'kp-en' ? 'English' : 'Kapampangan';
+
+    if (!res.ok) {
+      frag.append(h('div', { class: 'tr-warning' }, h('b', { text: 'This sentence cannot be built yet. ' }), res.message));
+      if (res.partial) {
+        frag.append(h('p', { class: 'tr-sentence', text: res.partial }), h('p', { class: 'note', text: 'This is a partial line, not a finished translation.' }));
+      }
+      if (res.unknown && res.unknown.length) frag.append(unknownBlock(res.unknown));
+      const rp = rulesPanel(res.rules);
+      if (rp) frag.append(rp);
+      out.replaceChildren(frag);
+      return;
+    }
+
+    frag.append(
+      h('p', { class: 'tr-sentence-label', text: label }),
+      h('p', { class: 'tr-sentence', lang: res.direction === 'kp-en' ? 'en' : 'pam', text: res.sentence }),
+      h('p', { class: 'note', text: 'Built by rule from the dictionary and the owner’s grammar. It is not copied from an example sentence.' }),
+      whyPanel(res.why),
+      rulesPanel(res.rules)
+    );
+    if (res.notes && res.notes.length) {
+      frag.append(h('div', { class: 'section-title', text: 'Notes' }), h('ul', { class: 'tr-missing-list' }, ...res.notes.map((n) => h('li', { text: n }))));
+    }
+    const amb = dictionaryCheck(res.sentence);
+    if (amb) frag.append(amb);
+    frag.append(
+      h('p', { class: 'note tr-foot' },
+        'Small print: this is a rule-based first draft, not a native speaker’s final text. The owner, a native speaker, has the final say. ',
+        h('a', { href: '/grammar/kapampangan-grammar.pdf', target: '_blank', rel: 'noopener', text: 'Open the grammar book' }),
+        '.'
+      )
+    );
+    out.replaceChildren(frag);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    run();
+  });
+  // Enter (and the on-screen Go/Enter key on phones) translates at once.
+  // preventDefault stops a newline in the textarea and stops a second submit.
+  input.addEventListener('keydown', (e) => {
+    if ((e.key !== 'Enter' && e.keyCode !== 13) || e.shiftKey || e.isComposing || e.repeat) return;
+    e.preventDefault();
+    run();
+  });
+  input.addEventListener('input', () => {
+    if (stateUi.auto && input.value.trim()) {
+      const dir = detectDirection(input.value);
+      if (dir !== stateUi.dir) setDir(dir, true);
+    }
+  });
+  btnEn.addEventListener('click', () => { setDir('en-kp', false); if (input.value.trim()) run(); });
+  btnKp.addEventListener('click', () => { setDir('kp-en', false); if (input.value.trim()) run(); });
+
+  setDir('en-kp', true);
+  input.focus({ preventScroll: true });
+}
+
+/* Test page ------------------------------------------------------------- */
+
+export function renderTranslateTest(view) {
+  const rows = TEST_CASES.map((t) => {
+    const r = translateToKapampangan(t.en, t.options);
+    const got = r.ok ? r.sentence : 'ERROR: ' + r.message;
+    const pass = r.ok && t.must.every((m) => r.sentence.includes(m));
+    return { t, r, got, pass };
+  });
+  const reverse = REVERSE_CASES.map((t) => {
+    const r = translateToEnglish(t.kp);
+    const got = r.ok ? r.sentence : 'ERROR: ' + r.message;
+    return { t, r, got, pass: r.ok && got === t.en };
+  });
+  const passed = rows.filter((r) => r.pass).length + reverse.filter((r) => r.pass).length;
+  const total = rows.length + reverse.length;
+
+  const list = h('div', { class: 'tr-tests' });
+  for (const { t, r, got, pass } of rows) {
+    list.append(
+      h(
+        'article',
+        { class: 'tr-test ' + (pass ? 'pass' : 'fail') },
+        h('div', { class: 'tr-test-head' }, h('b', { text: t.en }), h('span', { class: 'tr-test-mark', text: pass ? 'PASS' : 'FAIL' })),
+        h('p', { class: 'tr-test-line' }, h('span', { text: 'Expected shape: ' }), h('code', { text: t.kp })),
+        h('p', { class: 'tr-test-line' }, h('span', { text: 'Engine: ' }), h('code', { text: got })),
+        r.ok ? h('p', { class: 'note', text: r.why.aspect + ' · ' + r.why.focus + ' · ' + r.why.affix }) : null
+      )
+    );
+  }
+  for (const { t, got, pass } of reverse) {
+    list.append(
+      h(
+        'article',
+        { class: 'tr-test ' + (pass ? 'pass' : 'fail') },
+        h('div', { class: 'tr-test-head' }, h('b', { text: t.kp }), h('span', { class: 'tr-test-mark', text: pass ? 'PASS' : 'FAIL' })),
+        h('p', { class: 'tr-test-line' }, h('span', { text: 'Expected: ' }), h('code', { text: t.en })),
+        h('p', { class: 'tr-test-line' }, h('span', { text: 'Engine: ' }), h('code', { text: got }))
+      )
+    );
+  }
+
+  view.append(
+    h(
+      'div',
+      { class: 'tr' },
+      h('a', { class: 'back', href: '/translate', text: '← Translator' }),
+      h('h1', { class: 'tr-test-title', text: 'Translator test page' }),
+      h('p', { class: 'lede', text: passed + ' of ' + total + ' checks pass: ' + TEST_CASES.length + ' English sentences and ' + REVERSE_CASES.length + ' reverse checks. Each line shows the expected Kapampangan shape and what the engine built.' }),
+      h('p', { class: 'note', text: 'The expected shape is a structural check, not a claim that no other correct sentence exists. The owner has the final say.' }),
+      list
+    )
+  );
+}
