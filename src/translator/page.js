@@ -149,13 +149,13 @@ function dictionaryCheck(sentence) {
 function correctionBox(inputText, res, refresh) {
   if (!signedIn()) return null;
   const status = h('p', { class: 'note' });
-  const area = h('textarea', { class: 'tr-input', rows: '2', 'aria-label': 'Corrected translation' });
+  const area = h('textarea', { class: 'tr-input', rows: '3', placeholder: 'One translation per line…', 'aria-label': 'Corrected translation' });
   area.value = res.sentence || '';
   const note = h('input', { class: 'tr-input', type: 'text', placeholder: 'Ano ang mali? (optional)' });
   const form = h(
     'div',
     { class: 'tr-correction', hidden: true },
-    h('p', { class: 'note', text: 'Correct translation (you are the native speaker):' }),
+    h('p', { class: 'note', text: 'Correct translation (you are the native speaker). Put each valid translation on its own line.' }),
     area,
     note,
     h(
@@ -366,7 +366,7 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
         h(
           'div',
           { class: 'tr-correction-item' },
-          h('div', { class: 'tr-correction-head' }, h('b', { text: c.input }), h('span', { text: ' → ' + c.corrected })),
+          h('div', { class: 'tr-correction-head' }, h('b', { text: c.input }), h('span', { text: ' → ' + String(c.corrected).split('\n').map((line) => line.trim()).filter(Boolean).join(' · ') })),
           h('small', { text: `${c.direction} · ${new Date(c.createdAt).toLocaleString()}${c.note ? ' · ' + c.note : ''}` }),
           h(
             'div',
