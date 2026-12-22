@@ -1106,29 +1106,30 @@ function buildEN(text) {
   let number = null;
   let hasBa = false;
 
+  const MARKER_WORDS = new Set(['ing', 'ding', 'ring', 'reng', 'i', 'ning', 'nang', 'king', 'keng', 'karing']);
   for (let k = 0; k < parts.length; k++) {
     let t = bare(parts[k]);
     if (t === 'ba' || t === 'bang' || t === QUESTION_MARKER.alone || t === QUESTION_MARKER.linked) { hasBa = true; continue; }
     if (KP_TIME[t]) { time = KP_TIME[t]; continue; }
     // A pronoun can carry the linker: kung = ku + -ng, yang = ya + -ng.
-    if (!KP_PRONOUN[t] && t.endsWith('ng') && KP_PRONOUN[t.slice(0, -2)]) t = t.slice(0, -2);
+    if (!MARKER_WORDS.has(t) && !KP_PRONOUN[t] && t.endsWith('ng') && KP_PRONOUN[t.slice(0, -2)]) t = t.slice(0, -2);
     // A number can carry the linker: aduang = adua + -ng.
     const numberBase = t.endsWith('ng') ? t.slice(0, -2) : '';
     const numberShape = (value) => String(value).replace(/-/g, '').replace(/(.)\1/g, '$1');
     const numberEn = numberBase ? Object.keys(NUMBERS).find((n) => numberShape(NUMBERS[n]) === numberShape(numberBase)) : '';
     if (numberEn) { number = numberEn; continue; }
     if (['ing', 'ding', 'ring', 'reng', 'i'].includes(t)) {
-      const n = KP_NOUN[bare(parts[k + 1])];
+      const n = KP_NOUN[bare(parts[k + 1])] || dictNoun(parts[k + 1]);
       if (n) { topicNoun = { marker: t, noun: n }; k += 1; }
       continue;
     }
     if (['ning', 'nang'].includes(t)) {
-      const n = KP_NOUN[bare(parts[k + 1])];
+      const n = KP_NOUN[bare(parts[k + 1])] || dictNoun(parts[k + 1]);
       if (n) { actorNoun = { marker: t, noun: n }; k += 1; }
       continue;
     }
     if (['king', 'keng', 'karing'].includes(t)) {
-      const n = KP_NOUN[bare(parts[k + 1])];
+      const n = KP_NOUN[bare(parts[k + 1])] || dictNoun(parts[k + 1]);
       if (n) { oblique = { marker: t, noun: n }; k += 1; }
       continue;
     }
@@ -1288,7 +1289,8 @@ function buildEN(text) {
       : negative
         ? subjEn + ' does not'
         : subjEn;
-    const sentence = cap(copula + ' ' + state.en + (ask ? '?' : '.'));
+    const placeEn = oblique && oblique.noun ? ' in the ' + oblique.noun.label : '';
+    const sentence = cap(copula + ' ' + state.en + placeEn + (ask ? '?' : '.'));
     void number;
     rules.push('predicate-first', 'pronoun-ergative');
     if (ask) rules.push('question-same-order');
