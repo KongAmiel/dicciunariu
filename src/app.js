@@ -1609,7 +1609,7 @@ onChange(() => {
   clearTimeout(window.__refresh);
   window.__refresh = setTimeout(() => {
     const r = parseRoute();
-    if (r.name === 'word' || r.name === 'word-group' || r.name === 'starred') render();
+    if (r.name === 'word' || r.name === 'word-group' || r.name === 'starred' || r.name === 'letter') render();
     else if (r.name === 'home' && ui.query.trim()) render();
   }, 220);
 });

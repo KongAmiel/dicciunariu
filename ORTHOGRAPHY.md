@@ -46,6 +46,21 @@ The printed book marks stress with an underline. The underline rescan proposes
 accents, but its suggestions are heavily skewed to `í` and must be checked by a
 native speaker before being trusted.
 
+## Why the diacritics matter
+
+One spelling can carry several meanings; the accent marks the stressed vowel
+and changes the word:
+
+| Written | Meaning |
+|---|---|
+| Másakit ku | I am sick |
+| Masákit ya | it is difficult |
+| Masakít ya | it is painful |
+
+The dictionary keeps the three `masakit` entries separately (difficult, sick,
+concern), and search ignores accents so all three are found. The accents are
+kept in the display text and in reviewed headwords.
+
 ## Alphabet index
 
 The letter index follows the spelling that is displayed (`k` for native words,

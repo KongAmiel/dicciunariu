@@ -202,3 +202,8 @@ create policy "translation_corrections admin delete" on public.translation_corre
 -- Table privileges for signed-in users; the RLS policies above still decide
 -- which rows they can touch.
 grant select, insert, update, delete on public.translation_corrections to authenticated;
+
+-- Word additions: a word_edits row can add a new headword, not only correct
+-- an existing one.
+alter table public.word_edits add column if not exists is_addition boolean not null default false;
+alter table public.word_edits add column if not exists source text;

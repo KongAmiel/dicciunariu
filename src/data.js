@@ -171,6 +171,65 @@ export function findHeadwordsLoose(word) {
   return { matches, byVariant: matches.length > 0 };
 }
 
+// New headwords added through the admin. A word_edits row with is_addition
+// becomes a normal entry: searchable, browsable and with its own word page.
+const addedEditKeys = new Set();
+let addedCount = 0;
+
+function addEntryFromEdit(key, ed) {
+  if (!state.index) return false;
+  const letter = String(ed.letter || "").toUpperCase();
+  const word = String(ed.headword || ed.headword_orig || "").trim();
+  const defs = (Array.isArray(ed.definitions) ? ed.definitions : []).map(String).filter((d) => d.trim());
+  if (!/^[A-Z]$/.test(letter) || !word || !defs.length) return false;
+
+  if (!state.byLetter.has(letter)) state.byLetter.set(letter, []);
+  const arr = state.byLetter.get(letter);
+  const ord = -(++addedCount);
+  const entry = {
+    ord,
+    pg: 0,
+    w: word,
+    p: String(ed.pronunciation || ""),
+    pos: String(ed.pos || ""),
+    d: defs,
+    definition_raw: [],
+    s: "",
+    added: true,
+  };
+  const hw = {
+    w: word,
+    k: word,
+    loan: false,
+    l: letter,
+    i: arr.length,
+    pos: entry.pos,
+    ord,
+    nw: norm(word),
+    nk: norm(word),
+    added: true,
+  };
+
+  arr.push(entry);
+  groupFor(hw, word);
+  state.headwords.push(hw);
+  addHeadword(hw);
+  entryByOrd.set(String(ord), entry);
+  state.defIndex.push({ hw, defs: entry.d, nd: entry.d.map(norm) });
+
+  let item = state.index.letters.find((x) => x.letter === letter);
+  if (!item) {
+    item = { letter, count: 0 };
+    state.index.letters.push(item);
+    state.index.letters.sort((a, b) => ORDER.indexOf(a.letter) - ORDER.indexOf(b.letter));
+  }
+  item.count += 1;
+  state.index.total += 1;
+  state.loaded.add(letter);
+  addedEditKeys.add(key);
+  return true;
+}
+
 // Apply the admin's corrections: a corrected headword is findable by both the
 // 2018 spelling and the new one, and corrected definitions join English search.
 export function applyEditSpellings(editMap) {
@@ -187,6 +246,11 @@ export function applyEditSpellings(editMap) {
     const ed = editMap ? editMap.get(rec.hw.l + '|' + rec.hw.w.toLowerCase()) : null;
     if (ed && Array.isArray(ed.definitions) && ed.definitions.length) {
       rec.nd = ed.definitions.map(norm);
+    }
+  }
+  if (editMap) {
+    for (const [key, ed] of editMap) {
+      if (ed && ed.is_addition === true && !addedEditKeys.has(key)) addEntryFromEdit(key, ed);
     }
   }
   emit();

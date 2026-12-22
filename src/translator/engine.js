@@ -880,6 +880,15 @@ function buildKP(parsed, options) {
   breakdown.push(
     { part: 'Predicate', value: sentence.split(' ')[0], detail: v.en.base + ', ' + focus + ', ' + aspect },
     { part: 'Affix', value: affix, detail: v.note || 'from the dictionary entry' },
+    {
+      part: 'Morphology',
+      value: (v.root || v.en.base) + ' + ' + v.class,
+      detail:
+        (ASPECT_LABELS[aspect] || aspect) +
+        ' · ' +
+        focus +
+        (fused && pron ? ' · fused ' + fused + ' = ' + pron.ergative + ' + ya' : ''),
+    },
     { part: 'Pronoun set', value: pronounSet, detail: pron ? pron.absolutive + ' / ' + pron.ergative : 'full noun phrase' },
     { part: 'Markers', value: markers.join('; ') || 'none', detail: 'case markers and particles chosen for this sentence' }
   );

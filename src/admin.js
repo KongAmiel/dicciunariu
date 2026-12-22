@@ -213,8 +213,13 @@ function renderWords(body, alive) {
   });
 
   body.append(
-    h('p', { class: 'note', text: 'Find a word by its original or corrected spelling, then correct it. Readers always see the corrected version, with the printed 2011 entry below it.' }),
-    h('div', { class: 'admin-toolbar' }, search),
+    h('p', { class: 'note', text: 'Find a word by its original or corrected spelling, then correct it. Readers always see the corrected version, with the printed 2011 entry below it. You can also add a word that the 2011 dictionary does not print.' }),
+    h(
+      'div',
+      { class: 'admin-toolbar' },
+      search,
+      h('button', { class: 'btn primary', type: 'button', onclick: () => openNewWordEditor(editor, alive) }, '+ New word')
+    ),
     results,
     editor
   );
@@ -687,4 +692,81 @@ function renderAccount(body) {
   );
 
   body.append(h('h2', { class: 'admin-title', text: 'Account' }), form);
+}
+
+/* new word --------------------------------------------------------------- */
+
+function openNewWordEditor(box, alive) {
+  const letter = h(
+    'select',
+    { class: 'field-input' },
+    ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l) => h('option', { value: l }, l))
+  );
+  const word = h('input', { class: 'field-input', type: 'text', placeholder: 'Headword' });
+  const pron = h('input', { class: 'field-input', type: 'text', placeholder: 'Pronunciation (optional)' });
+  const pos = h('input', { class: 'field-input', type: 'text', placeholder: 'n., adj., v. … (optional)' });
+  const defs = h('textarea', { class: 'field-area', rows: '5', placeholder: 'One definition per line' });
+  const status = h('p', { class: 'field-status' });
+  const save = h('button', { class: 'btn primary', type: 'submit' }, 'Save word');
+
+  const form = h(
+    'form',
+    {
+      class: 'admin-form narrow',
+      onsubmit: async (e) => {
+        e.preventDefault();
+        if (!alive()) return;
+        const headword = word.value.trim();
+        const lines = defs.value.split('\n').map((line) => line.trim()).filter(Boolean);
+        if (!headword) {
+          status.textContent = 'Write the headword.';
+          return;
+        }
+        if (!lines.length) {
+          status.textContent = 'Write at least one definition.';
+          return;
+        }
+        save.disabled = true;
+        status.textContent = 'Saving…';
+        try {
+          await sb.upsert(
+            'word_edits',
+            {
+              headword_key: letter.value + '|' + headword.toLowerCase(),
+              letter: letter.value,
+              headword_orig: headword,
+              headword,
+              definitions: lines,
+              pronunciation: pron.value.trim(),
+              pos: pos.value.trim(),
+              is_addition: true,
+              source: 'admin',
+            },
+            'headword_key'
+          );
+          clearCache();
+          await loadEdits(true);
+          status.textContent = 'Saved. Search it above to open its page.';
+          toast('Word added');
+          form.reset();
+        } catch (err) {
+          status.textContent = 'Could not save: ' + err.message;
+        } finally {
+          save.disabled = false;
+        }
+      },
+    },
+    h('h2', { class: 'admin-title', text: 'New word' }),
+    h('p', { class: 'note', text: 'This adds a word that is not in the printed 2011 dictionary. It is kept separately from the printed entries.' }),
+    field('Letter', letter),
+    field('Headword', word),
+    field('Pronunciation', pron),
+    field('Part of speech', pos),
+    field('Definitions', defs, 'One definition per line.'),
+    h('div', { class: 'admin-actions' }, save),
+    status
+  );
+
+  box.replaceChildren(form);
+  word.focus();
 }

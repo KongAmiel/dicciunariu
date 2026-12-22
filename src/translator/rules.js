@@ -220,9 +220,9 @@ export const CASE_MARKERS = {
 };
 
 export const ASPECT_LABELS = {
-  completed: 'completed',
-  ongoing: 'ongoing',
-  notyet: 'not yet started',
+  completed: 'completed (realis)',
+  ongoing: 'ongoing / currently happening (realis)',
+  notyet: 'not yet started / about to happen (irrealis)',
   state: 'state (no aspect)',
   none: 'none (existential)',
 };
