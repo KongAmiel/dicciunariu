@@ -7,8 +7,8 @@
 const WORD = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g;
 
 const TRIGGERS = [
-  { re: /\bSee also\b/g, mode: 'one' },
-  { re: /\bSee\b(?! also)/g, mode: 'one' },
+  { re: /\bSee also\b/g, mode: 'comma' },
+  { re: /\bSee\b(?! also)/g, mode: 'comma' },
   { re: /\bSyns?\./g, mode: 'list' },
   { re: /\bCf\./g, mode: 'one' },
   { re: /\bvariant of\b/gi, mode: 'one' },
@@ -23,6 +23,25 @@ function wordAt(text, from) {
   if (!m) return null;
   if (m.index > from + 3) return null;
   return { start: m.index, end: m.index + m[0].length, word: m[0] };
+}
+
+// The first word and every following word separated by a comma:
+// "See poeta, poema, Dulubasa" links all three.
+function wordsInCommaList(text, from) {
+  const out = [];
+  const first = wordAt(text, from);
+  if (!first) return out;
+  out.push(first);
+  let at = first.end;
+  for (;;) {
+    const m = /^\s*,\s*/.exec(text.slice(at));
+    if (!m) break;
+    const next = wordAt(text, at + m[0].length);
+    if (!next) break;
+    out.push(next);
+    at = next.end;
+  }
+  return out;
 }
 
 // The words of a "Syn." list, up to the end of the sentence.
@@ -52,6 +71,8 @@ export function candidates(text) {
       if (mode === 'one') {
         const w = wordAt(src, from);
         if (w) found.push({ ...w, kind: 'pointer' });
+      } else if (mode === 'comma') {
+        for (const w of wordsInCommaList(src, from)) found.push({ ...w, kind: 'list' });
       } else {
         for (const w of wordsInList(src, from)) found.push({ ...w, kind: 'list' });
       }
