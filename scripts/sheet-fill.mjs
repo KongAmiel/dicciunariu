@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+/**
+ * Fill the decision column of the derived-forms review from the analysis.
+ *
+ * Usage: node scripts/sheet-fill.mjs <spreadsheetId> [tab]
+ */
+import crypto from "node:crypto";
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+
+const KEY_PATH =
+  process.env.GOOGLE_SERVICE_ACCOUNT ||
+  join(homedir(), ".config", "dicciunariu", "google-service-account.json");
+const SHEET_ID = process.argv[2];
+const TAB = process.argv[3] || "Sheet2";
+const SCOPE = "https://www.googleapis.com/auth/spreadsheets";
+
+if (!SHEET_ID) {
+  console.error("Usage: node scripts/sheet-fill.mjs <spreadsheetId> [tab]");
+  process.exit(1);
+}
+
+const key = JSON.parse(readFileSync(KEY_PATH, "utf8"));
+const b64url = (value) => Buffer.from(value).toString("base64url");
+
+const now = Math.floor(Date.now() / 1000);
+const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+const claim = b64url(
+  JSON.stringify({ iss: key.client_email, scope: SCOPE, aud: key.token_uri, iat: now, exp: now + 3600 })
+);
+const signature = crypto.createSign("RSA-SHA256").update(header + "." + claim).sign(key.private_key);
+const jwt = header + "." + claim + "." + signature.toString("base64url");
+const tokenRes = await fetch(key.token_uri, {
+  method: "POST",
+  headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: jwt }),
+});
+const tokenBody = await tokenRes.json();
+if (!tokenRes.ok) {
+  console.error("Token request failed: " + (tokenBody.error_description || tokenBody.error || tokenRes.status));
+  process.exit(1);
+}
+const auth = { Authorization: "Bearer " + tokenBody.access_token };
+
+const readRes = await fetch(
+  `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent("'" + TAB + "'!A1:I200")}`,
+  { headers: auth }
+);
+const read = await readRes.json();
+if (!readRes.ok) {
+  console.error("Read failed: " + (read.error?.message || readRes.status));
+  process.exit(1);
+}
+
+const [head, ...rows] = read.values || [];
+const col = Object.fromEntries(head.map((name, i) => [name.trim(), i]));
+const cell = (row, name) => String(row[col[name]] ?? "").trim();
+
+const counts = {};
+const decisions = [];
+for (const row of rows) {
+  if (!row.some((v) => String(v).trim())) continue;
+  const focus = cell(row, "derived_focus");
+  const aspect = cell(row, "derived_aspect");
+  const reasons = cell(row, "reasons");
+
+  let decision;
+  if (focus && focus !== "check" && ["ongoing", "completed"].includes(aspect)) {
+    decision = "Keep";
+  } else if ((!focus || focus === "check") && (!aspect || aspect === "notyet/neutral?")) {
+    decision = "Reject";
+  } else if (/no focus clue/.test(reasons) && /no aspect clue/.test(reasons)) {
+    decision = "Reject";
+  } else {
+    decision = "Check";
+  }
+  counts[decision] = (counts[decision] || 0) + 1;
+  decisions.push([decision]);
+}
+
+const writeRes = await fetch(
+  `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent("'" + TAB + "'!H2")}?valueInputOption=USER_ENTERED`,
+  {
+    method: "PUT",
+    headers: { ...auth, "Content-Type": "application/json" },
+    body: JSON.stringify({ values: decisions }),
+  }
+);
+const write = await writeRes.json();
+if (!writeRes.ok) {
+  console.error("Write failed: " + (write.error?.message || writeRes.status));
+  process.exit(1);
+}
+
+console.log("Decisions:", counts);
+console.log(`Wrote ${decisions.length} decisions (${write.updatedCells} cells) to ${TAB}!H2.`);
