@@ -1,0 +1,227 @@
+[
+  {
+    "verb": "eat",
+    "entry": 6309,
+    "headword": "mangan, (r.w",
+    "k": "mangan, (r.w",
+    "candidates": [
+      "mamangan",
+      "mengan",
+      "mangan",
+      "kapangan",
+      "pamanganan",
+      "makipangan",
+      "makikipangan"
+    ]
+  },
+  {
+    "verb": "drink",
+    "entry": 4951,
+    "headword": "inum",
+    "k": "inum",
+    "candidates": [
+      "miminum",
+      "mininum",
+      "minum",
+      "maninum",
+      "Peinuman",
+      "Pipaninuman"
+    ]
+  },
+  {
+    "verb": "read",
+    "entry": 1372,
+    "headword": "basâ",
+    "k": "basâ",
+    "candidates": [
+      "babasâ",
+      "mababasâ",
+      "mibasa",
+      "Mebasa",
+      "Mabasâ",
+      "mangabasabasa",
+      "Babasan",
+      "babasahin",
+      "Pibabasan",
+      "manibasa",
+      "menibasà",
+      "epibasan",
+      "pibasan",
+      "emibasa",
+      "Basabasa",
+      "Mikabasa",
+      "cabasa",
+      "Kabasan",
+      "kebasan",
+      "panibasa",
+      "mipanibasa",
+      "Pipanibasan",
+      "Makibasa"
+    ]
+  },
+  {
+    "verb": "write",
+    "entry": 9284,
+    "headword": "sulat",
+    "k": "sulat",
+    "candidates": [
+      "susulat",
+      "sinulat",
+      "isulat",
+      "manyulat",
+      "sumulat",
+      "susulatan",
+      "sulatan",
+      "Pisulatan",
+      "Pañyulat",
+      "Sulatsulat"
+    ]
+  },
+  {
+    "verb": "buy",
+    "entry": 8557,
+    "headword": "salí",
+    "k": "salí",
+    "candidates": [
+      "sasali",
+      "Misali",
+      "mamisali",
+      "Pisali",
+      "Pisaliuan",
+      "pisaliuanan",
+      "misaliuan",
+      "Kasali",
+      "makisali",
+      "Mekisali",
+      "pakisali",
+      "Masali",
+      "Melasasali"
+    ]
+  },
+  {
+    "verb": "go",
+    "entry": 1136,
+    "headword": "bale",
+    "k": "bale",
+    "candidates": [
+      "Mibalebale",
+      "makibale",
+      "Balebalayan",
+      "Kababale",
+      "Pamibalebale",
+      "pibalebale",
+      "balen",
+      "Mibalen",
+      "mibabalen",
+      "Mikabale",
+      "Makibalén",
+      "kabalen",
+      "Pambalen",
+      "Kabalenan",
+      "Sibabalen"
+    ]
+  },
+  {
+    "verb": "come",
+    "entry": 3297,
+    "headword": "datang",
+    "k": "datang",
+    "candidates": [
+      "daratang",
+      "dinátang",
+      "manyatang",
+      "Detang",
+      "Detanganan",
+      "Pamanyatang",
+      "panyatang",
+      "pangaratang",
+      "Micaratang",
+      "Makiratang",
+      "Miratang",
+      "Piratangan",
+      "piratang",
+      "Toloratang",
+      "Mitoloratang",
+      "Paratangdatang",
+      "Peparatang",
+      "Detangan",
+      "daratangan",
+      "Caratangan",
+      "keratangan"
+    ]
+  },
+  {
+    "verb": "sleep",
+    "entry": 10367,
+    "headword": "tudtud",
+    "k": "tudtud",
+    "candidates": [
+      "tutudtud",
+      "tinudtud",
+      "matudtud",
+      "metudtud",
+      "tutudturan",
+      "tudturan",
+      "itudtud",
+      "catudturan",
+      "Patudturan",
+      "Makapatudtud",
+      "mipatudtud",
+      "Paltudturan",
+      "pangatudtud",
+      "Magtudtud",
+      "magmamatudturan"
+    ]
+  },
+  {
+    "verb": "cook",
+    "entry": 6074,
+    "headword": "lutû",
+    "k": "lutû",
+    "candidates": [
+      "lulutu",
+      "manlutu",
+      "maglutu",
+      "Pilutuan",
+      "malulutu",
+      "melutu",
+      "malutu",
+      "Kalutu",
+      "magkalutu",
+      "Pamaglutu",
+      "Paglutu",
+      "Palutu"
+    ]
+  },
+  {
+    "verb": "love",
+    "entry": 5973,
+    "headword": "lugud",
+    "k": "lugud",
+    "candidates": [
+      "lulugud",
+      "linugud",
+      "manlugud",
+      "luluguran",
+      "luguran",
+      "malulugud",
+      "melugud",
+      "malugud",
+      "caluguran",
+      "Keluguran",
+      "Micaluguran",
+      "Mikalugud",
+      "Makikalugud",
+      "Kakalugud",
+      "Kalugud",
+      "Calugulugud"
+    ]
+  },
+  {
+    "verb": "give",
+    "entry": 1523,
+    "headword": "bie",
+    "k": "bie",
+    "candidates": []
+  }
+]

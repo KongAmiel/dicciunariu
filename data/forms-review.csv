@@ -1,0 +1,139 @@
+verb,entry,headword,form,shared_stem,proposed_affix,proposed_focus_aspect,decision,comment
+eat,6309,"mangan, (r.w",mamangan,mangan,ma-…,actor focus · ongoing,,ongoing (CV reduplication); prefix mam-
+eat,6309,"mangan, (r.w",mengan,ngan,me-…,actor focus · completed?,,prefix meng-
+eat,6309,"mangan, (r.w",mangan,mangan,…,actor focus · state/ability,,prefix manga-
+eat,6309,"mangan, (r.w",kapangan,angan,kap-…,abstract noun · state/ability,,prefix ka-
+eat,6309,"mangan, (r.w",pamanganan,mangan,pa-…-an,goal/locative focus · check,,prefix pa-; suffix -an
+eat,6309,"mangan, (r.w",makipangan,angan,makip-…,actor focus · state/ability,,prefix maki-
+eat,6309,"mangan, (r.w",makikipangan,angan,makikip-…,actor focus · state/ability,,prefix maki-
+drink,4951,inum,miminum,inum,mim-…,actor focus · ongoing,,ongoing (CV reduplication); prefix mi-
+drink,4951,inum,mininum,inum,min-…,actor focus · completed?,,prefix mi-
+drink,4951,inum,minum,inum,m-…,actor focus · completed?,,prefix mi-
+drink,4951,inum,maninum,inum,man-…,actor focus · state/ability,,prefix man-
+drink,4951,inum,Peinuman,inum,pe-…-an,goal/locative focus · completed?,,prefix pe-; suffix -an
+drink,4951,inum,Pipaninuman,inum,pipan-…-an,goal/locative focus · check,,prefix pi-; suffix -an
+read,1372,basâ,babasâ,basa,ba-…,check · ongoing,,ongoing (CV reduplication)
+read,1372,basâ,mababasâ,basa,maba-…,actor focus · state/ability,,prefix ma-
+read,1372,basâ,mibasa,basa,mi-…,actor focus · not-yet/neutral?,,prefix mi-
+read,1372,basâ,Mebasa,basa,me-…,actor focus · not-yet/neutral?,,prefix m-
+read,1372,basâ,Mabasâ,basa,ma-…,actor focus · state/ability,,prefix ma-
+read,1372,basâ,mangabasabasa,basa,manga-…-basa,actor focus · state/ability,,prefix manga-; suffix -basa
+read,1372,basâ,Babasan,basa,ba-…-n,check · ongoing,,ongoing (CV reduplication); suffix -n
+read,1372,basâ,babasahin,basa,ba-…-hin,check · ongoing,,ongoing (CV reduplication); suffix -hin
+read,1372,basâ,Pibabasan,basa,piba-…-n,check · check,,prefix pi-; suffix -n
+read,1372,basâ,manibasa,basa,mani-…,actor focus · state/ability,,prefix man-
+read,1372,basâ,menibasà,basa,meni-…,actor focus · not-yet/neutral?,,prefix m-
+read,1372,basâ,epibasan,basa,epi-…-n,check · check,,suffix -n
+read,1372,basâ,pibasan,basa,pi-…-n,check · check,,prefix pi-; suffix -n
+read,1372,basâ,emibasa,basa,emi-…,check · check,,
+read,1372,basâ,Basabasa,basa,…-basa,check · check,,suffix -basa
+read,1372,basâ,Mikabasa,basa,mika-…,actor focus · not-yet/neutral?,,prefix mika-
+read,1372,basâ,cabasa,basa,ca-…,check · check,,
+read,1372,basâ,Kabasan,basa,ka-…-n,abstract noun · state/ability,,prefix ka-; suffix -n
+read,1372,basâ,kebasan,basa,ke-…-n,check · check,,suffix -n
+read,1372,basâ,panibasa,basa,pani-…,check · check,,prefix pa-
+read,1372,basâ,mipanibasa,basa,mipani-…,actor focus · not-yet/neutral?,,prefix mipa-
+read,1372,basâ,Pipanibasan,basa,pipani-…-n,check · check,,prefix pi-; suffix -n
+read,1372,basâ,Makibasa,basa,maki-…,actor focus · state/ability,,prefix maki-
+write,9284,sulat,susulat,sulat,su-…,check · ongoing,,ongoing (CV reduplication)
+write,9284,sulat,sinulat,ulat,sin-…,check · completed?,,
+write,9284,sulat,isulat,sulat,i-…,goal/locative focus · check,,prefix i-
+write,9284,sulat,manyulat,ulat,many-…,actor focus · state/ability,,prefix man-
+write,9284,sulat,sumulat,ulat,sum-…,check · check,,
+write,9284,sulat,susulatan,sulat,su-…-an,goal/locative focus · ongoing,,ongoing (CV reduplication); suffix -an
+write,9284,sulat,sulatan,sulat,…-an,goal/locative focus · check,,suffix -an
+write,9284,sulat,Pisulatan,sulat,pi-…-an,goal/locative focus · check,,prefix pi-; suffix -an
+write,9284,sulat,Pañyulat,ulat,pany-…,check · check,,prefix pa-
+write,9284,sulat,Sulatsulat,sulat,…-sulat,check · check,,suffix -sulat
+buy,8557,salí,sasali,sali,sa-…,check · ongoing,,ongoing (CV reduplication)
+buy,8557,salí,Misali,sali,mi-…,actor focus · not-yet/neutral?,,prefix mi-
+buy,8557,salí,mamisali,sali,mami-…,actor focus · state/ability,,prefix mam-
+buy,8557,salí,Pisali,sali,pi-…,check · check,,prefix pi-
+buy,8557,salí,Pisaliuan,sali,pi-…-uan,check · check,,prefix pi-; suffix -uan
+buy,8557,salí,pisaliuanan,sali,pi-…-uanan,check · check,,prefix pi-; suffix -uanan
+buy,8557,salí,misaliuan,sali,mi-…-uan,actor focus · not-yet/neutral?,,prefix mi-; suffix -uan
+buy,8557,salí,Kasali,sali,ka-…,check · state/ability,,prefix ka-
+buy,8557,salí,makisali,sali,maki-…,actor focus · state/ability,,prefix maki-
+buy,8557,salí,Mekisali,sali,meki-…,actor focus · state/ability,,prefix m-
+buy,8557,salí,pakisali,sali,paki-…,check · check,,prefix paki-
+buy,8557,salí,Masali,sali,ma-…,actor focus · state/ability,,prefix ma-
+buy,8557,salí,Melasasali,sali,melasa-…,actor focus · not-yet/neutral?,,prefix m-
+go,1136,bale,Mibalebale,bale,mi-…-bale,actor focus · not-yet/neutral?,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,makibale,bale,maki-…,actor focus · state/ability,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Balebalayan,bale,…-balayan,check · check,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Kababale,bale,kaba-…,check · state/ability,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Pamibalebale,bale,pami-…-bale,check · check,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,pibalebale,bale,pi-…-bale,check · check,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,balen,bale,…-n,check · check,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Mibalen,bale,mi-…-n,actor focus · not-yet/neutral?,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,mibabalen,bale,miba-…-n,actor focus · not-yet/neutral?,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Mikabale,bale,mika-…,actor focus · not-yet/neutral?,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Makibalén,bale,maki-…-n,actor focus · state/ability,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,kabalen,bale,ka-…-n,check · state/ability,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Pambalen,bale,pam-…-n,check · check,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Kabalenan,bale,ka-…-nan,abstract noun · state/ability,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+go,1136,bale,Sibabalen,bale,siba-…-n,check · check,,SUSPECT: the go entry link in the lexicon points to bale (#1136)
+come,3297,datang,daratang,atang,dar-…,check · check,,
+come,3297,datang,dinátang,atang,din-…,check · completed?,,
+come,3297,datang,manyatang,atang,many-…,actor focus · state/ability,,prefix man-
+come,3297,datang,Detang,tang,de-…,check · check,,
+come,3297,datang,Detanganan,tang,de-…-anan,goal/locative focus · check,,suffix -anan
+come,3297,datang,Pamanyatang,atang,pamany-…,check · check,,prefix pa-
+come,3297,datang,panyatang,atang,pany-…,check · check,,prefix pa-
+come,3297,datang,pangaratang,atang,pangar-…,check · check,,prefix panga-
+come,3297,datang,Micaratang,atang,micar-…,actor focus · not-yet/neutral?,,prefix mica-
+come,3297,datang,Makiratang,atang,makir-…,actor focus · state/ability,,prefix maki-
+come,3297,datang,Miratang,atang,mir-…,actor focus · not-yet/neutral?,,prefix mi-
+come,3297,datang,Piratangan,atang,pir-…-an,goal/locative focus · check,,prefix pi-; suffix -an
+come,3297,datang,piratang,atang,pir-…,check · check,,prefix pi-
+come,3297,datang,Toloratang,atang,tolor-…,check · check,,
+come,3297,datang,Mitoloratang,atang,mitolor-…,actor focus · not-yet/neutral?,,prefix mi-
+come,3297,datang,Paratangdatang,datang,paratang-…,check · check,,prefix pa-
+come,3297,datang,Peparatang,atang,pepar-…,check · check,,prefix pe-
+come,3297,datang,Detangan,tang,de-…-an,goal/locative focus · check,,suffix -an
+come,3297,datang,daratangan,atang,dar-…-an,goal/locative focus · check,,suffix -an
+come,3297,datang,Caratangan,atang,car-…-an,goal/locative focus · check,,suffix -an
+come,3297,datang,keratangan,atang,ker-…-an,goal/locative focus · check,,suffix -an
+sleep,10367,tudtud,tutudtud,tudtud,tu-…,check · ongoing,,ongoing (CV reduplication)
+sleep,10367,tudtud,tinudtud,udtud,tin-…,check · completed?,,
+sleep,10367,tudtud,matudtud,tudtud,ma-…,actor focus · state/ability,,prefix ma-
+sleep,10367,tudtud,metudtud,tudtud,me-…,actor focus · not-yet/neutral?,,prefix m-
+sleep,10367,tudtud,tutudturan,tudtu,tu-…-ran,check · ongoing,,ongoing (CV reduplication); suffix -ran
+sleep,10367,tudtud,tudturan,tudtu,…-ran,check · check,,suffix -ran
+sleep,10367,tudtud,itudtud,tudtud,i-…,goal/locative focus · check,,prefix i-
+sleep,10367,tudtud,catudturan,tudtu,ca-…-ran,check · check,,suffix -ran
+sleep,10367,tudtud,Patudturan,tudtu,pa-…-ran,check · check,,prefix pa-; suffix -ran
+sleep,10367,tudtud,Makapatudtud,tudtud,makapa-…,actor focus · state/ability,,prefix maka-
+sleep,10367,tudtud,mipatudtud,tudtud,mipa-…,actor focus · not-yet/neutral?,,prefix mipa-
+sleep,10367,tudtud,Paltudturan,tudtu,pal-…-ran,check · check,,prefix pa-; suffix -ran
+sleep,10367,tudtud,pangatudtud,tudtud,panga-…,check · check,,prefix panga-
+sleep,10367,tudtud,Magtudtud,tudtud,mag-…,actor focus · state/ability,,prefix mag-
+sleep,10367,tudtud,magmamatudturan,tudtu,magmama-…-ran,actor focus · state/ability,,prefix mag-; suffix -ran
+cook,6074,lutû,lulutu,lutu,lu-…,check · ongoing,,ongoing (CV reduplication)
+cook,6074,lutû,manlutu,lutu,man-…,actor focus · state/ability,,prefix man-
+cook,6074,lutû,maglutu,lutu,mag-…,actor focus · state/ability,,prefix mag-
+cook,6074,lutû,Pilutuan,lutu,pi-…-an,goal/locative focus · check,,prefix pi-; suffix -an
+cook,6074,lutû,malulutu,lutu,malu-…,actor focus · state/ability,,prefix ma-
+cook,6074,lutû,melutu,lutu,me-…,actor focus · not-yet/neutral?,,prefix m-
+cook,6074,lutû,malutu,lutu,ma-…,actor focus · state/ability,,prefix ma-
+cook,6074,lutû,Kalutu,lutu,ka-…,check · state/ability,,prefix ka-
+cook,6074,lutû,magkalutu,lutu,magka-…,actor focus · state/ability,,prefix mag-
+cook,6074,lutû,Pamaglutu,lutu,pamag-…,check · check,,prefix pa-
+cook,6074,lutû,Paglutu,lutu,pag-…,check · check,,prefix pa-
+cook,6074,lutû,Palutu,lutu,pa-…,check · check,,prefix pa-
+love,5973,lugud,lulugud,lugud,lu-…,check · ongoing,,ongoing (CV reduplication)
+love,5973,lugud,linugud,ugud,lin-…,check · completed?,,
+love,5973,lugud,manlugud,lugud,man-…,actor focus · state/ability,,prefix man-
+love,5973,lugud,luluguran,lugu,lu-…-ran,check · ongoing,,ongoing (CV reduplication); suffix -ran
+love,5973,lugud,luguran,lugu,…-ran,check · check,,suffix -ran
+love,5973,lugud,malulugud,lugud,malu-…,actor focus · state/ability,,prefix ma-
+love,5973,lugud,melugud,lugud,me-…,actor focus · not-yet/neutral?,,prefix m-
+love,5973,lugud,malugud,lugud,ma-…,actor focus · state/ability,,prefix ma-
+love,5973,lugud,caluguran,lugu,ca-…-ran,check · check,,suffix -ran
+love,5973,lugud,Keluguran,lugu,ke-…-ran,check · check,,suffix -ran
+love,5973,lugud,Micaluguran,lugu,mica-…-ran,actor focus · not-yet/neutral?,,prefix mica-; suffix -ran
+love,5973,lugud,Mikalugud,lugud,mika-…,actor focus · not-yet/neutral?,,prefix mika-
+love,5973,lugud,Makikalugud,lugud,makika-…,actor focus · state/ability,,prefix maki-
+love,5973,lugud,Kakalugud,lugud,kaka-…,check · ongoing,,ongoing (CV reduplication); prefix ka-
+love,5973,lugud,Kalugud,lugud,ka-…,check · state/ability,,prefix ka-
+love,5973,lugud,Calugulugud,lugud,calugu-…,check · check,,
