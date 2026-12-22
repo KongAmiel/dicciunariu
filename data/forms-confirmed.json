@@ -1,0 +1,597 @@
+{
+  "kept": [
+    {
+      "verb": "eat",
+      "entry": "6309",
+      "headword": "mangan, (r.w",
+      "form": "mamangan",
+      "analysis": "actor focus · ongoing",
+      "comment": "ongoing (CV reduplication); prefix mam-"
+    },
+    {
+      "verb": "eat",
+      "entry": "6309",
+      "headword": "mangan, (r.w",
+      "form": "mengan",
+      "analysis": "actor focus · completed?",
+      "comment": "prefix meng-"
+    },
+    {
+      "verb": "eat",
+      "entry": "6309",
+      "headword": "mangan, (r.w",
+      "form": "mangan",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix manga-"
+    },
+    {
+      "verb": "eat",
+      "entry": "6309",
+      "headword": "mangan, (r.w",
+      "form": "kapangan",
+      "analysis": "abstract noun · state/ability",
+      "comment": "prefix ka-"
+    },
+    {
+      "verb": "eat",
+      "entry": "6309",
+      "headword": "mangan, (r.w",
+      "form": "pamanganan",
+      "analysis": "goal/locative focus · check",
+      "comment": "prefix pa-; suffix -an"
+    },
+    {
+      "verb": "eat",
+      "entry": "6309",
+      "headword": "mangan, (r.w",
+      "form": "makipangan",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix maki-"
+    },
+    {
+      "verb": "eat",
+      "entry": "6309",
+      "headword": "mangan, (r.w",
+      "form": "makikipangan",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix maki-"
+    },
+    {
+      "verb": "drink",
+      "entry": "4951",
+      "headword": "inum",
+      "form": "miminum",
+      "analysis": "actor focus · ongoing",
+      "comment": "ongoing (CV reduplication); prefix mi-"
+    },
+    {
+      "verb": "drink",
+      "entry": "4951",
+      "headword": "inum",
+      "form": "mininum",
+      "analysis": "actor focus · completed?",
+      "comment": "prefix mi-"
+    },
+    {
+      "verb": "drink",
+      "entry": "4951",
+      "headword": "inum",
+      "form": "minum",
+      "analysis": "actor focus · completed?",
+      "comment": "prefix mi-"
+    },
+    {
+      "verb": "drink",
+      "entry": "4951",
+      "headword": "inum",
+      "form": "maninum",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix man-"
+    },
+    {
+      "verb": "drink",
+      "entry": "4951",
+      "headword": "inum",
+      "form": "Peinuman",
+      "analysis": "goal/locative focus · completed?",
+      "comment": "prefix pe-; suffix -an"
+    },
+    {
+      "verb": "drink",
+      "entry": "4951",
+      "headword": "inum",
+      "form": "Pipaninuman",
+      "analysis": "goal/locative focus · check",
+      "comment": "prefix pi-; suffix -an"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "susulat",
+      "analysis": "check · ongoing",
+      "comment": "ongoing (CV reduplication)"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "sinulat",
+      "analysis": "check · completed?",
+      "comment": ""
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "isulat",
+      "analysis": "goal/locative focus · check",
+      "comment": "prefix i-"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "manyulat",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix man-"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "sumulat",
+      "analysis": "check · check",
+      "comment": ""
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "susulatan",
+      "analysis": "goal/locative focus · ongoing",
+      "comment": "ongoing (CV reduplication); suffix -an"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "sulatan",
+      "analysis": "goal/locative focus · check",
+      "comment": "suffix -an"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "Pisulatan",
+      "analysis": "goal/locative focus · check",
+      "comment": "prefix pi-; suffix -an"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "Pañyulat",
+      "analysis": "check · check",
+      "comment": "prefix pa-"
+    },
+    {
+      "verb": "write",
+      "entry": "9284",
+      "headword": "sulat",
+      "form": "Sulatsulat",
+      "analysis": "check · check",
+      "comment": "suffix -sulat"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "daratang",
+      "analysis": "check · check",
+      "comment": ""
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "dinátang",
+      "analysis": "check · completed?",
+      "comment": ""
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "manyatang",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix man-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Detang",
+      "analysis": "check · check",
+      "comment": ""
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Detanganan",
+      "analysis": "goal/locative focus · check",
+      "comment": "suffix -anan"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Pamanyatang",
+      "analysis": "check · check",
+      "comment": "prefix pa-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "panyatang",
+      "analysis": "check · check",
+      "comment": "prefix pa-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "pangaratang",
+      "analysis": "check · check",
+      "comment": "prefix panga-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Micaratang",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix mica-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Makiratang",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix maki-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Miratang",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix mi-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Piratangan",
+      "analysis": "goal/locative focus · check",
+      "comment": "prefix pi-; suffix -an"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "piratang",
+      "analysis": "check · check",
+      "comment": "prefix pi-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Toloratang",
+      "analysis": "check · check",
+      "comment": ""
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Mitoloratang",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix mi-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Paratangdatang",
+      "analysis": "check · check",
+      "comment": "prefix pa-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Peparatang",
+      "analysis": "check · check",
+      "comment": "prefix pe-"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Detangan",
+      "analysis": "goal/locative focus · check",
+      "comment": "suffix -an"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "daratangan",
+      "analysis": "goal/locative focus · check",
+      "comment": "suffix -an"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "Caratangan",
+      "analysis": "goal/locative focus · check",
+      "comment": "suffix -an"
+    },
+    {
+      "verb": "come",
+      "entry": "3297",
+      "headword": "datang",
+      "form": "keratangan",
+      "analysis": "goal/locative focus · check",
+      "comment": "suffix -an"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "tutudtud",
+      "analysis": "check · ongoing",
+      "comment": "ongoing (CV reduplication)"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "tinudtud",
+      "analysis": "check · completed?",
+      "comment": ""
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "matudtud",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix ma-"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "metudtud",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix m-"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "tutudturan",
+      "analysis": "check · ongoing",
+      "comment": "ongoing (CV reduplication); suffix -ran"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "tudturan",
+      "analysis": "check · check",
+      "comment": "suffix -ran"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "itudtud",
+      "analysis": "goal/locative focus · check",
+      "comment": "prefix i-"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "catudturan",
+      "analysis": "check · check",
+      "comment": "suffix -ran"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "Patudturan",
+      "analysis": "check · check",
+      "comment": "prefix pa-; suffix -ran"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "Makapatudtud",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix maka-"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "mipatudtud",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix mipa-"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "Paltudturan",
+      "analysis": "check · check",
+      "comment": "prefix pa-; suffix -ran"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "pangatudtud",
+      "analysis": "check · check",
+      "comment": "prefix panga-"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "Magtudtud",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix mag-"
+    },
+    {
+      "verb": "sleep",
+      "entry": "10367",
+      "headword": "tudtud",
+      "form": "magmamatudturan",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix mag-; suffix -ran"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "lulugud",
+      "analysis": "check · ongoing",
+      "comment": "ongoing (CV reduplication)"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "linugud",
+      "analysis": "check · completed?",
+      "comment": ""
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "manlugud",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix man-"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "luluguran",
+      "analysis": "check · ongoing",
+      "comment": "ongoing (CV reduplication); suffix -ran"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "luguran",
+      "analysis": "check · check",
+      "comment": "suffix -ran"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "malulugud",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix ma-"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "melugud",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix m-"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "malugud",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix ma-"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "caluguran",
+      "analysis": "check · check",
+      "comment": "suffix -ran"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "Keluguran",
+      "analysis": "check · check",
+      "comment": "suffix -ran"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "Micaluguran",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix mica-; suffix -ran"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "Mikalugud",
+      "analysis": "actor focus · not-yet/neutral?",
+      "comment": "prefix mika-"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "Makikalugud",
+      "analysis": "actor focus · state/ability",
+      "comment": "prefix maki-"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "Kakalugud",
+      "analysis": "check · ongoing",
+      "comment": "ongoing (CV reduplication); prefix ka-"
+    },
+    {
+      "verb": "love",
+      "entry": "5973",
+      "headword": "lugud",
+      "form": "Kalugud",
+      "analysis": "check · state/ability",
+      "comment": "prefix ka-"
+    }
+  ],
+  "checked": []
+}

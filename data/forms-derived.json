@@ -1,0 +1,989 @@
+[
+  {
+    "verb": "eat",
+    "entry": "6309",
+    "headword": "mangan, (r.w",
+    "form": "kapangan",
+    "analysis": "abstract noun · state/ability",
+    "comment": "prefix ka-",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "eat",
+    "entry": "6309",
+    "headword": "mangan, (r.w",
+    "form": "pamanganan",
+    "analysis": "goal/locative focus · check",
+    "comment": "prefix pa-; suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "eat",
+    "entry": "6309",
+    "headword": "mangan, (r.w",
+    "form": "makipangan",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix maki-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "eat",
+    "entry": "6309",
+    "headword": "mangan, (r.w",
+    "form": "makikipangan",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix maki-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "drink",
+    "entry": "4951",
+    "headword": "inum",
+    "form": "maninum",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix man-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "actor",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "m-/mag-/mang-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "drink",
+    "entry": "4951",
+    "headword": "inum",
+    "form": "Pipaninuman",
+    "analysis": "goal/locative focus · check",
+    "comment": "prefix pi-; suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "completed",
+      "reasons": [
+        "-in-",
+        "i-/pi-"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "write",
+    "entry": "9284",
+    "headword": "sulat",
+    "form": "manyulat",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix man-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "actor",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "m-/mag-/mang-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "write",
+    "entry": "9284",
+    "headword": "sulat",
+    "form": "sulatan",
+    "analysis": "goal/locative focus · check",
+    "comment": "suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "write",
+    "entry": "9284",
+    "headword": "sulat",
+    "form": "Pisulatan",
+    "analysis": "goal/locative focus · check",
+    "comment": "prefix pi-; suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "completed",
+      "reasons": [
+        "-in-",
+        "i-/pi-"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "write",
+    "entry": "9284",
+    "headword": "sulat",
+    "form": "Pañyulat",
+    "analysis": "check · check",
+    "comment": "prefix pa-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "write",
+    "entry": "9284",
+    "headword": "sulat",
+    "form": "Sulatsulat",
+    "analysis": "check · check",
+    "comment": "suffix -sulat",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "no aspect clue",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "manyatang",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix man-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "actor",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "m-/mag-/mang-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Detang",
+    "analysis": "check · check",
+    "comment": "",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "no aspect clue",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Detanganan",
+    "analysis": "goal/locative focus · check",
+    "comment": "suffix -anan",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Pamanyatang",
+    "analysis": "check · check",
+    "comment": "prefix pa-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "panyatang",
+    "analysis": "check · check",
+    "comment": "prefix pa-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "pangaratang",
+    "analysis": "check · check",
+    "comment": "prefix panga-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Makiratang",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix maki-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "ability/with",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "maka-/maki-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Piratangan",
+    "analysis": "goal/locative focus · check",
+    "comment": "prefix pi-; suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "completed",
+      "reasons": [
+        "-in-",
+        "i-/pi-"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "piratang",
+    "analysis": "check · check",
+    "comment": "prefix pi-",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "completed",
+      "reasons": [
+        "-in-",
+        "i-/pi-"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Toloratang",
+    "analysis": "check · check",
+    "comment": "",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "no aspect clue",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Paratangdatang",
+    "analysis": "check · check",
+    "comment": "prefix pa-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Peparatang",
+    "analysis": "check · check",
+    "comment": "prefix pe-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "no aspect clue",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Detangan",
+    "analysis": "goal/locative focus · check",
+    "comment": "suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "daratangan",
+    "analysis": "goal/locative focus · check",
+    "comment": "suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "Caratangan",
+    "analysis": "goal/locative focus · check",
+    "comment": "suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "come",
+    "entry": "3297",
+    "headword": "datang",
+    "form": "keratangan",
+    "analysis": "goal/locative focus · check",
+    "comment": "suffix -an",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "tutudtud",
+    "analysis": "check · ongoing",
+    "comment": "ongoing (CV reduplication)",
+    "redup": true,
+    "focus": "",
+    "aspect": "ongoing",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "ongoing",
+      "reasons": [
+        "CV reduplication",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "tinudtud",
+    "analysis": "check · completed?",
+    "comment": "",
+    "redup": false,
+    "focus": "",
+    "aspect": "completed",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "completed",
+      "reasons": [
+        "-in-",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "tudturan",
+    "analysis": "check · check",
+    "comment": "suffix -ran",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "itudtud",
+    "analysis": "goal/locative focus · check",
+    "comment": "prefix i-",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "catudturan",
+    "analysis": "check · check",
+    "comment": "suffix -ran",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "Patudturan",
+    "analysis": "check · check",
+    "comment": "prefix pa-; suffix -ran",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "Makapatudtud",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix maka-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "ability/with",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "maka-/maki-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "Paltudturan",
+    "analysis": "check · check",
+    "comment": "prefix pa-; suffix -ran",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "pangatudtud",
+    "analysis": "check · check",
+    "comment": "prefix panga-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "goal/circumstantial",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "i-/pi-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "Magtudtud",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix mag-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "actor",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "m-/mag-/mang-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "sleep",
+    "entry": "10367",
+    "headword": "tudtud",
+    "form": "magmamatudturan",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix mag-; suffix -ran",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "manlugud",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix man-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "actor",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "m-/mag-/mang-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "luguran",
+    "analysis": "check · check",
+    "comment": "suffix -ran",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "malulugud",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix ma-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "actor",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "m-/mag-/mang-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "malugud",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix ma-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "actor",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "m-/mag-/mang-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "caluguran",
+    "analysis": "check · check",
+    "comment": "suffix -ran",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "Keluguran",
+    "analysis": "check · check",
+    "comment": "suffix -ran",
+    "redup": false,
+    "focus": "goal",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "locative/goal",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "-an",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "Makikalugud",
+    "analysis": "actor focus · state/ability",
+    "comment": "prefix maki-",
+    "redup": false,
+    "focus": "actor",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "ability/with",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "maka-/maki-",
+        "no aspect clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "Kakalugud",
+    "analysis": "check · ongoing",
+    "comment": "ongoing (CV reduplication); prefix ka-",
+    "redup": true,
+    "focus": "",
+    "aspect": "ongoing",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "ongoing",
+      "reasons": [
+        "CV reduplication",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  },
+  {
+    "verb": "love",
+    "entry": "5973",
+    "headword": "lugud",
+    "form": "Kalugud",
+    "analysis": "check · state/ability",
+    "comment": "prefix ka-",
+    "redup": false,
+    "focus": "",
+    "aspect": "",
+    "fitsEmpty": false,
+    "derivedAnalysis": {
+      "focus": "check",
+      "aspect": "notyet/neutral?",
+      "reasons": [
+        "no aspect clue",
+        "no focus clue"
+      ],
+      "derived": true
+    }
+  }
+]
