@@ -5,7 +5,7 @@
 // choices and says that the translator did not guess.
 
 import { h } from '../ui.js';
-import { searchDefinitions, findHeadwords, entryByOrd, topWord, state } from '../data.js';
+import { searchDefinitions, searchHeadwords, findHeadwords, entryByOrd, topWord, state } from '../data.js';
 import { signedIn } from '../supabase.js';
 import { loadCorrections, saveCorrection, updateCorrection, deleteCorrection, correctionsCsv, syncCorrections } from '../corrections.js';
 import { translateSentence, detectDirection } from './engine.js';
@@ -403,6 +403,47 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
   });
   const go = h('button', { class: 'tr-go', type: 'submit' }, 'Translate');
   const form = h('form', { class: 'tr-sentence-form tr-form' }, input, go);
+  const suggestList = h('div', { class: 'tr-suggest-list' });
+  const suggest = h('div', { class: 'tr-suggest', hidden: true }, suggestList);
+
+  function updateSuggestions() {
+    const text = input.value;
+    const match = text.match(/([A-Za-zÀ-ÿñÑ'-]+)$/);
+    const token = match ? match[1] : '';
+    suggestList.replaceChildren();
+    if (token.length < 2) {
+      suggest.hidden = true;
+      return;
+    }
+    const found = searchHeadwords(token, 6);
+    if (!found.length) {
+      suggest.hidden = true;
+      return;
+    }
+    for (const { hw } of found) {
+      const shown = topWord(hw) || hw.w;
+      const entry = entryByOrd.get(String(hw.ord)) || {};
+      suggestList.append(
+        h(
+          'button',
+          {
+            class: 'tr-sugg',
+            type: 'button',
+            onclick: () => {
+              input.value = text.slice(0, text.length - token.length) + shown;
+              input.focus();
+              updateSuggestions();
+            },
+          },
+          h('span', { class: 'tr-sugg-word', text: shown }),
+          h('span', { class: 'tr-sugg-def', text: (entry.d && entry.d[0]) || '' })
+        )
+      );
+    }
+    suggest.hidden = false;
+  }
+
+  input.addEventListener('input', updateSuggestions);
   const out = h('div', { class: 'tr-out tr-sentence-out', 'aria-live': 'polite' });
 
   // Corrections are visible only to the signed-in owner and stay on this device.
@@ -524,6 +565,7 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
     form,
     h('p', { class: 'note', text: 'Try one:' }),
     chips,
+    suggest,
     out,
     dailyPanel,
     correctionsPanel,
@@ -601,6 +643,7 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    suggest.hidden = true;
     run();
   });
   // Enter (and the on-screen Go/Enter key on phones) translates at once.
