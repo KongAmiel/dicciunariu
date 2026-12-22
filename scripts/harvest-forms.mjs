@@ -41,6 +41,10 @@ const verbs = Object.entries(VERBS).filter(([, v]) => (wanted.length ? wanted.in
 
 const out = [];
 for (const [key, verb] of verbs) {
+  if (verb.entry == null) {
+    console.log(`${key}: no dictionary entry linked`);
+    continue;
+  }
   const row = byOrd.get(String(verb.entry));
   if (!row) {
     console.log(`${key}: entry ${verb.entry} not found`);

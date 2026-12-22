@@ -75,11 +75,11 @@ export const VERBS = {
     note: 'Entry 8557 prints sasali, sinali and the future sali.',
   },
   go: {
-    root: 'munta', entry: 1136, class: 'um',
+    root: 'munta', entry: null, class: 'um',
     af: { notyet: 'munta', ongoing: 'mumunta', completed: 'minta' },
     en: { base: 'go', third: 'goes', ing: 'going', past: 'went', pp: 'gone' },
     transitivity: 'intransitive', placePrep: 'to',
-    note: 'The contemplated form munta and the completed minta are the checked forms. mumunta is built by the ongoing rule.',
+    note: 'The contemplated form munta and the completed minta are the checked forms. mumunta is built by the ongoing rule. No dictionary headword matches munta: entry 1136 is bale (house), so it is not cited.',
   },
   come: {
     root: 'datang', entry: 3297, class: 'um',
