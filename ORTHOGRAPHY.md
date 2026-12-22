@@ -36,6 +36,12 @@ decide:
 Spanish loanwords and personal or place names keep their source spelling
 (`señor`, `año`, `niño`, `Cebu`, `Magallanes`). Do not bulk-convert them.
 
+## W and U
+
+Modern K spelling writes `w` where the older print writes `u` as a glide:
+`balauis` → `balawis`. The printed form is kept in the source layer, and both
+spellings remain searchable.
+
 ## Diacritics
 
 - `á é í ó ú` mark long/stressed vowels.
