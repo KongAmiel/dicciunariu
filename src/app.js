@@ -1471,6 +1471,20 @@ function renderAbout() {
       h('p', {
         text: 'This dictionary uses the hybrid CA-KE-KI-CO-CU orthography of Venancio Samson. Diacritics mark long vowels and glottal stops (for example á, â, à). Spellings, accents and typos are kept exactly as the author wrote them.',
       }),
+      h('p', {
+        text: 'A normalized K spelling appears as “Other spelling” when it differs. K writes k for the old c before a, o, u and for qu before e, i; ce and ci become se and si. The letter ñ is not converted automatically: it can be an OCR error for n, the old Kapampangan velar nasal (ng), or the Spanish palatal nasal (ny).',
+      }),
+      h(
+        'p',
+        {},
+        'Accents carry meaning. One spelling can be several words: ',
+        h('b', { text: 'Másakit ku' }),
+        ' (I am sick), ',
+        h('b', { text: 'Masákit ya' }),
+        ' (it is difficult), and ',
+        h('b', { text: 'Masakít ya' }),
+        ' (it is painful). Search ignores accents, but the entries keep them.'
+      ),
       h('h2', { text: 'Literature' }),
       h(
         'p',
