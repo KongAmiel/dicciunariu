@@ -274,6 +274,8 @@ function build(rows) {
       // The printed 2011 text before the K conversion of the definitions.
       definition_raw: Array.isArray(t[12]) ? t[12] : [],
       s: String(see || ''),
+      // Additions by the owner carry a marker; the printed 2011 text has none.
+      added: t[13] ? String(t[13]) : '',
     };
     if (!e.w || !l) continue;
     if (!state.byLetter.has(l)) state.byLetter.set(l, []);
@@ -288,6 +290,7 @@ function build(rows) {
       ord: e.ord,
       nw: norm(e.w),
       nk: kWord ? norm(kWord) : '',
+      added: Boolean(e.added),
     };
     groupFor(hw, e.w);
     arr.push(e);
