@@ -10,13 +10,13 @@
 
 export const NOUNS = {
   fish: { kp: 'asan', printed: 'asan', entry: 766, label: 'fish', mass: false, plural: 'fish' },
-  rice: { kp: 'nasi', printed: 'nasi', entry: 6790, label: 'rice', mass: true, plural: 'rice' },
+  rice: { kp: 'nási', printed: 'nasi', entry: 6790, label: 'rice', mass: true, plural: 'rice' },
   rawRice: { kp: 'abias', printed: 'abias', entry: 34, label: 'milled rice', mass: true, plural: 'raw rice' },
   water: { kp: 'danum', printed: 'danum', entry: 3256, label: 'water', mass: true, plural: 'water' },
   book: { kp: 'libro', printed: 'libro', entry: 5685, label: 'book', mass: false, plural: 'books' },
   house: { kp: 'bale', printed: 'bale', entry: 1136, label: 'house', mass: false, plural: 'houses' },
   dog: { kp: 'asu', printed: 'asu', entry: 829, label: 'dog', mass: false, plural: 'dogs' },
-  child: { kp: 'anak', printed: 'anac', entry: 492, label: 'child', mass: false, plural: 'children' },
+  child: { kp: 'ának', printed: 'anac', entry: 492, label: 'child', mass: false, plural: 'children' },
   money: { kp: 'kualta', printed: 'cualta', entry: 2844, label: 'money', mass: true, plural: 'money' },
   market: { kp: 'palengki', printed: 'palengke', entry: 6506, label: 'market', mass: false, plural: 'markets', aliases: ['palengke', 'parian'] },
   name: { kp: 'lagyu', printed: 'lag-giu', entry: 5336, label: 'name', mass: false, plural: 'names' },
@@ -39,7 +39,7 @@ export const MULTIWORD_NOUNS = { 'frying pan': 'fryingPan' };
 export const VERBS = {
   eat: {
     root: 'kan', entry: 6309, class: 'mang',
-    af: { notyet: 'mangan', ongoing: 'mamangan', completed: 'mengan' },
+    af: { notyet: 'mangan', ongoing: 'mámangan', completed: 'mengan' },
     gf: { notyet: 'pangan', ongoing: 'papangan', completed: 'pengan' },
     en: { base: 'eat', third: 'eats', ing: 'eating', past: 'ate', pp: 'eaten' },
     transitivity: 'transitive',
@@ -69,17 +69,17 @@ export const VERBS = {
   },
   buy: {
     root: 'sali', entry: 8557, class: 'um',
-    af: { notyet: 'sali', ongoing: 'sasali', completed: 'sinali' },
+    af: { notyet: 'sali', ongoing: 'sáli', completed: 'sinali' },
     en: { base: 'buy', third: 'buys', ing: 'buying', past: 'bought', pp: 'bought' },
     transitivity: 'transitive',
-    note: 'Entry 8557 prints sasali, sinali and the future sali.',
+    note: 'Entry 8557 prints sasali, sinali and the future sali. The owner reads the ongoing as sáli.',
   },
   go: {
-    root: 'ume', entry: 10619, class: 'um',
-    af: { notyet: 'ume', ongoing: 'mame', completed: 'mine' },
+    root: 'munta', entry: 8010, class: 'um',
+    af: { notyet: 'munta', ongoing: 'mumunta', completed: 'minta' },
     en: { base: 'go', third: 'goes', ing: 'going', past: 'went', pp: 'gone' },
     transitivity: 'intransitive', placePrep: 'to',
-    note: 'Entry 10619: mame, mine, ume, to go, to leave, to depart. mekeni is short for ume ka keni. munta/minta is the Tagalog-derived variation recorded at entry 8010 (punta).',
+    note: 'munta, mumunta, minta are the forms used now. ume, mame, mine are the older forms printed in entry 10619; they are still recognized on input.',
   },
   come: {
     root: 'datang', entry: 3297, class: 'um',
@@ -90,7 +90,7 @@ export const VERBS = {
   },
   sleep: {
     root: 'matudtud', entry: 10367, class: 'ma',
-    af: { notyet: 'matudtud', ongoing: 'matudtud', completed: 'metudtud' },
+    af: { notyet: 'mátudtud', ongoing: 'mátudtud', completed: 'metudtud' },
     en: { base: 'sleep', third: 'sleeps', ing: 'sleeping', past: 'slept', pp: 'slept' },
     transitivity: 'intransitive',
     note: 'The dictionary prints matudtud and metudtud, with no separate ongoing shape.',
@@ -146,7 +146,7 @@ export const QUESTION_WORDS = {
 };
 
 export const TIME_WORDS = {
-  yesterday: 'napun',
+  yesterday: 'nápun',
   today: 'ngeni',
   tomorrow: 'bukas',
   now: 'ngeni',
@@ -203,3 +203,10 @@ export const VERB_VARIANTS = {
   "keluguran": { verb: "love", focus: "goal", aspect: "notyet" },
   "kakalugud": { verb: "love", focus: "goal", aspect: "ongoing" },
 };
+
+// Older forms of "go", still recognized on input.
+Object.assign(VERB_VARIANTS, {
+  ume: { verb: 'go', focus: 'actor', aspect: 'notyet' },
+  mame: { verb: 'go', focus: 'actor', aspect: 'ongoing' },
+  mine: { verb: 'go', focus: 'actor', aspect: 'completed' },
+});

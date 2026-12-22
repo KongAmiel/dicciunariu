@@ -233,7 +233,7 @@ export const QUESTION_MARKER = {
 };
 
 export const NUMBERS = {
-  one: 'metung', two: 'adua', three: 'atlu', four: 'apat', five: 'lima',
+  one: 'metung', two: 'addua', three: 'atlu', four: 'apat', five: 'lima',
   six: 'anam', seven: 'pitu', eight: 'walu', nine: 'siyam', ten: 'apulu',
 };
 

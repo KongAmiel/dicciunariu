@@ -125,6 +125,18 @@ function dictNoun(word) {
   };
 }
 
+const bareKey = (value) =>
+  String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// Accented lexicon forms must still match unaccented input.
+function addBareAliases(map) {
+  for (const [key, value] of Object.entries(map)) {
+    const bare = bareKey(key);
+    if (bare && !(bare in map)) map[bare] = value;
+  }
+  return map;
+}
+
 function nounFor(word) {
   const w = PLURAL_FORMS[word] || word;
   return NOUNS[w] || dictNoun(w);
@@ -434,9 +446,9 @@ function subjectMarker(subject, before = '') {
 
 function buildKP(parsed, options) {
   const opts = options || {};
-  // questionStyle: 'vowel' = no uari/uaring, mark the question by vowel change.
+  // questionStyle: 'uari' = use the uari/uaring marker; default is the vowel change.
   // Default questions use the question marker uari / uaring.
-  const vowelQuestion = opts.questionStyle === 'vowel';
+  const vowelQuestion = opts.questionStyle !== 'uari';
   const rules = ['predicate-first', 'sentence-order'];
   const notes = [];
   const breakdown = [];
@@ -517,9 +529,10 @@ function buildKP(parsed, options) {
   if (parsed.type === 'existential' || parsed.type === 'have') {
     const negative = parsed.negative;
     const question = parsed.question;
+    // atin is used for having and for a thing that exists; ati is presence.
     const base = negative
       ? EXISTENTIAL.none.kp
-      : question || parsed.type === 'have'
+      : question || parsed.type === 'have' || parsed.noun
         ? EXISTENTIAL.there.question
         : EXISTENTIAL.there.kp;
     const noun = { noun: parsed.noun, adj: parsed.adj, number: parsed.number };
@@ -552,8 +565,8 @@ function buildKP(parsed, options) {
     } else if (negative) {
       sentence = link(sentence, phrase);
       rules.push('linker');
-    } else if (parsed.type === 'have' && pron) {
-      // atin + clitic + linker: Atin yang aduang lagyu.
+    } else if ((parsed.type === 'have' && pron) || (!pron && parsed.noun)) {
+      // atin + linker: Atin yang aduang lagyu / Ating danum.
       sentence = link(sentence, phrase);
       rules.push('linker');
     } else {
@@ -608,7 +621,7 @@ function buildKP(parsed, options) {
       if (parsed.place.number) hortRules.push('numbers');
     } else if (parsed.object) {
       rest = nounPhrase(parsed.object);
-      sentence += ' ' + rest;
+      sentence = link(sentence, rest);
       markers.push(rest + ' (the rest after the pronoun)');
       if (parsed.object.number) hortRules.push('numbers');
       if (parsed.object.definite) markers.push('no topic marker after the hortative pronoun');
@@ -962,7 +975,7 @@ const KP_FORMS = (() => {
     const key = form.toLowerCase();
     if (!out[key]) out[key] = { verb: v.verb, focus: v.focus, aspect: v.aspect, derived: true };
   }
-  return out;
+  return addBareAliases(out);
 })();
 
 const KP_NOUN = (() => {
@@ -972,13 +985,13 @@ const KP_NOUN = (() => {
     out[n.printed.toLowerCase()] = n;
     for (const alias of n.aliases || []) out[alias.toLowerCase()] = n;
   }
-  return out;
+  return addBareAliases(out);
 })();
 
 const KP_STATE = (() => {
   const out = {};
   for (const [key, s] of Object.entries(STATES)) out[s.kp.toLowerCase()] = { key, ...s };
-  return out;
+  return addBareAliases(out);
 })();
 
 const KP_ABS = {};
@@ -999,7 +1012,7 @@ KP_ABS.kata = {
   absolutive: 'kata', ergative: 'ta', oblique: 'kekatamu',
   fusedSingular: 'te', fusedPlural: 'to', plural: true,
 };
-const KP_PRONOUN = { ...KP_ERG, ...KP_OBL, ...KP_FUSED, ...KP_ABS };
+const KP_PRONOUN = addBareAliases({ ...KP_ERG, ...KP_OBL, ...KP_FUSED, ...KP_ABS });
 // keya is a common variant spelling of kea.
 if (KP_OBL.kea) KP_OBL.keya = { ...KP_OBL.kea, kp: 'keya' };
 
@@ -1007,7 +1020,7 @@ if (KP_OBL.kea) KP_OBL.keya = { ...KP_OBL.kea, kp: 'keya' };
 if (KP_ABS.ya) KP_ABS.ya.en = 'he';
 if (KP_FUSED.ne) KP_FUSED.ne.en = 'he';
 
-const KP_TIME = Object.fromEntries(Object.entries(TIME_WORDS).map(([en, kp]) => [kp, en]));
+const KP_TIME = addBareAliases(Object.fromEntries(Object.entries(TIME_WORDS).map(([en, kp]) => [kp, en])));
 
 function englishVerb(v, aspect, subjectEn) {
   const f = v.en;
@@ -1093,9 +1106,10 @@ function buildEN(text) {
     if (!KP_PRONOUN[t] && t.endsWith('ng') && KP_PRONOUN[t.slice(0, -2)]) t = t.slice(0, -2);
     // A number can carry the linker: aduang = adua + -ng.
     const numberBase = t.endsWith('ng') ? t.slice(0, -2) : '';
-    const numberEn = numberBase ? Object.keys(NUMBERS).find((n) => NUMBERS[n] === numberBase) : '';
+    const numberShape = (value) => String(value).replace(/-/g, '').replace(/(.)\1/g, '$1');
+    const numberEn = numberBase ? Object.keys(NUMBERS).find((n) => numberShape(NUMBERS[n]) === numberShape(numberBase)) : '';
     if (numberEn) { number = numberEn; continue; }
-    if (['ing', 'ding', 'ring', 'i'].includes(t)) {
+    if (['ing', 'ding', 'ring', 'reng', 'i'].includes(t)) {
       const n = KP_NOUN[bare(parts[k + 1])];
       if (n) { topicNoun = { marker: t, noun: n }; k += 1; }
       continue;
@@ -1148,7 +1162,7 @@ function buildEN(text) {
         copPron = p;
         continue;
       }
-      if (['ing', 'ding', 'ring', 'i'].includes(t)) {
+      if (['ing', 'ding', 'ring', 'reng', 'i'].includes(t)) {
         const n = KP_NOUN[bare(rest[j + 1])];
         if (n) {
           copNoun = n;
