@@ -54,10 +54,10 @@ export const VERBS = {
   },
   read: {
     root: 'basa', entry: 1372, class: 'mang',
-    af: { notyet: 'mamasâ', ongoing: 'mamasâ', completed: 'minasâ' },
+    af: { notyet: 'mamasá', ongoing: 'mamasá', completed: 'minasá' },
     en: { base: 'read', third: 'reads', ing: 'reading', past: 'read', pp: 'read' },
     transitivity: 'transitive',
-    note: 'Entry 1372 prints mamasâ and minasâ. The dictionary does not print a separate ongoing shape, so the same form is used.',
+    note: 'Entry 1372 prints basâ, mamasâ and minasâ. The owner reads the headword as bása, so the acute is used. The dictionary does not print a separate ongoing shape, so the same form is used.',
   },
   write: {
     root: 'sulat', entry: 9284, class: 'um',
