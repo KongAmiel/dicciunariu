@@ -15,6 +15,7 @@ const KEY_PATH =
 const SHEET_ID = process.argv[2];
 const TAB = process.argv[3] || "Sheet2";
 const SCOPE = "https://www.googleapis.com/auth/spreadsheets";
+const FINALIZE = process.argv.includes("--finalize");
 
 if (!SHEET_ID) {
   console.error("Usage: node scripts/sheet-fill.mjs <spreadsheetId> [tab]");
@@ -75,8 +76,13 @@ for (const row of rows) {
   } else {
     decision = "Check";
   }
+  let comment = "";
+  if (FINALIZE && decision === "Check") {
+    decision = focus && focus !== "check" ? "Keep" : "Reject";
+    comment = decision === "Keep" ? "aspect derived; verify" : "focus not determined";
+  }
   counts[decision] = (counts[decision] || 0) + 1;
-  decisions.push([decision]);
+  decisions.push([decision, comment]);
 }
 
 const writeRes = await fetch(
@@ -94,7 +100,7 @@ if (!writeRes.ok) {
 }
 
 console.log("Decisions:", counts);
-console.log(`Wrote ${decisions.length} decisions (${write.updatedCells} cells) to ${TAB}!H2.`);
+console.log(`Wrote ${decisions.length} decisions (${write.updatedCells} cells) to ${TAB}!H2:I.`);
 
 // Dropdowns for the two analysis columns.
 const focusValues = [...new Set(rows.map((r) => cell(r, "derived_focus")).filter(Boolean))];
