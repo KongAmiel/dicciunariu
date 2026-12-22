@@ -75,6 +75,13 @@ export const VERBS = {
     transitivity: 'transitive',
     note: 'Entry 8557 prints sasali, sinali and the future sali. The owner reads the ongoing as sáli.',
   },
+  breed: {
+    root: 'kasta', entry: 2392, class: 'mag',
+    af: { notyet: 'kasta' },
+    en: { base: 'breed', third: 'breeds', ing: 'breeding', past: 'bred', pp: 'bred' },
+    transitivity: 'intransitive', prep: 'with the',
+    note: 'Farmers use kasta for animals breeding. Entry 2392 prints kasta, similar, acts like.',
+  },
   go: {
     root: 'munta', entry: 8010, class: 'um',
     af: { notyet: 'munta', ongoing: 'mumunta', completed: 'minta' },
@@ -131,7 +138,6 @@ export const STATES = {
   want: { kp: 'buri', entry: 1816, en: 'want', note: 'Entry 1816: buri ku, I like or want.' },
   durable: { kp: 'matibe', entry: 10002, en: 'durable', be: true, note: 'Owner, native speaker: matibe, durable; root tibe, entry 10002.' },
   tired: { kp: 'mapagal', entry: 7098, en: 'tired', be: true, note: 'Owner, native speaker: mapagal, tired; root pagal, entry 7098.' },
-  likeThat: { kp: 'kasta', entry: 2392, en: 'like that', be: true },
 };
 
 export const EXISTENTIAL = {

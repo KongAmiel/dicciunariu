@@ -1340,7 +1340,7 @@ function buildEN(text) {
     // Prefer the full topic phrase when it is printed; the clitic only agrees with it.
     subjectEn = topicNoun ? 'the ' + topicNoun.noun.label : subjectPron ? subjectPron.en : fused ? fused.en : '';
     objectEn = bareNoun ? (v.en.base === 'go' ? 'to ' + bareNoun.label : bareNoun.label) : '';
-    const placePrep = v.en.base === 'go' ? 'to the' : v.en.base === 'arrive' ? 'at the' : 'in the';
+    const placePrep = v.prep || (v.en.base === 'go' ? 'to the' : v.en.base === 'arrive' ? 'at the' : 'in the');
     let verbEn = englishVerb(v, aspect, subjectEn);
     let placeEn = '';
     if (placeAdv) {
