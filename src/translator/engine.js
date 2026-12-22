@@ -1339,7 +1339,24 @@ function buildEN(text) {
     subjectEn = topicNoun ? 'the ' + topicNoun.noun.label : subjectPron ? subjectPron.en : fused ? fused.en : '';
     objectEn = bareNoun ? (v.en.base === 'go' ? 'to ' + bareNoun.label : bareNoun.label) : '';
     const placePrep = v.en.base === 'go' ? 'to the' : v.en.base === 'arrive' ? 'at the' : 'in the';
-    sentence = cap(subjectEn + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' ' + placePrep + ' ' + oblique.noun.label : '') + '.');
+    let verbEn = englishVerb(v, aspect, subjectEn);
+    let placeEn = '';
+    if (placeAdv) {
+      placeEn = placeAdv === 'keni' ? 'here' : 'there';
+      if (v.en.base === 'go') {
+        verbEn =
+          placeAdv === 'keni'
+            ? aspect === 'completed' ? 'came' : aspect === 'ongoing' ? 'is coming' : 'will come'
+            : aspect === 'completed' ? 'went' : aspect === 'ongoing' ? 'is going' : 'will go';
+      }
+    }
+    if (subjectPron && subjectPron.en === 'you' && aspect === 'notyet' && placeAdv) {
+      // Ume ka keni: a command, not a future statement.
+      sentence = cap((placeAdv === 'keni' ? 'Come here' : 'Go there') + '.');
+      rules.push('imperative');
+    } else {
+      sentence = cap(subjectEn + ' ' + verbEn + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' ' + placePrep + ' ' + oblique.noun.label : '') + (placeEn ? ' ' + placeEn : '') + '.');
+    }
     rules.push('focus-um', 'pronoun-absolutive');
     if (fused && !topicNoun) notes.push('The fused clitic ' + fused.kp + ' carries actor and topic; the actor can be he, she or it. English shows he.');
     if (bareNoun) rules.push('linker');
