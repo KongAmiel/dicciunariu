@@ -1293,7 +1293,7 @@ function buildEN(text) {
     const subj = subjectPron || (topicNoun && topicNoun.noun);
     // Prefer the full topic phrase when it is printed; the clitic only agrees with it.
     subjectEn = topicNoun ? 'the ' + topicNoun.noun.label : subjectPron ? subjectPron.en : '';
-    objectEn = bareNoun ? bareNoun.label : '';
+    objectEn = bareNoun ? (v.en.base === 'go' ? 'to ' + bareNoun.label : bareNoun.label) : '';
     const placePrep = v.en.base === 'go' ? 'to the' : v.en.base === 'arrive' ? 'at the' : 'in the';
     sentence = cap(subjectEn + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' ' + placePrep + ' ' + oblique.noun.label : '') + '.');
     rules.push('focus-um', 'pronoun-absolutive');

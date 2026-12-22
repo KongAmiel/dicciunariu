@@ -27,6 +27,7 @@ export const NOUNS = {
   night: { kp: 'bengi', printed: 'bengi', entry: 1492, label: 'night', mass: false, plural: 'nights' },
   hell: { kp: 'impyernu', printed: 'infiernos', entry: 4865, label: 'hell', mass: false, plural: 'hell', note: 'Owner, native speaker: hell is impyernu. Dictionary entry 4865 prints infiernos (hell).' },
   fryingPan: { kp: 'kauali', printed: 'cauali', entry: 2465, label: 'frying pan', mass: false, plural: 'frying pans', note: 'Entry 2465: cauali, a small carajay; frying pan, skillet.' },
+  manila: { kp: 'Menila', printed: 'Menila', entry: 6495, label: 'Manila', mass: false, plural: 'Manila', proper: true },
 };
 
 // English phrases that map to one noun entry.

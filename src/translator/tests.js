@@ -70,4 +70,5 @@ export const REVERSE_CASES = [
   { kp: 'Ala ku.', en: 'I am not present.' },
   { kp: 'Ala ku keni.', en: 'I am not here.' },
   { kp: 'Munta ku king parian.', en: 'I will go to the market.' },
+  { kp: 'Munta kata Menila.', en: 'We will go to Manila.' },
 ];
