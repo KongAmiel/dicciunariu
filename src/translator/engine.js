@@ -110,10 +110,14 @@ const RECIPIENT_EN = { kaku: 'me', keka: 'you', kea: 'him', keya: 'him', karela:
 // translation call runs, so the engine stays usable without the browser data.
 let dictLookup = null;
 
+// A noun slot can also hold an adjective or a verb-derived noun; ulam is
+// printed as adj. Only clear function words are refused.
+const NON_NOUN_POS = /^(pron|prep|conj|interj|adv|part|pref|suff|article|aril|demon)\b/i;
+
 function dictNoun(word) {
   if (!dictLookup) return null;
   const hit = dictLookup(word);
-  if (!hit || !/^n\.?$/i.test(String(hit.pos || '').trim())) return null;
+  if (!hit || NON_NOUN_POS.test(String(hit.pos || '').trim())) return null;
   return {
     kp: hit.kp,
     printed: hit.printed || hit.kp,
