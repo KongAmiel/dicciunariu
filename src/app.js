@@ -949,8 +949,10 @@ async function renderWord(route, token) {
         'div',
         { class: 'word-meta' },
         pron && pron !== word ? h('span', { class: 'word-pron', text: pron }) : null,
-        pos ? h('span', { class: 'pos', text: pos }) : null
-      )
+        pos ? h('span', { class: 'pos', text: pos }) : null,
+        e.added ? h('span', { class: 'side-badge', title: 'Owner addition' }, 'added') : null
+      ),
+      e.added ? h('p', { class: 'note', text: e.added }) : null
     )
   );
 
