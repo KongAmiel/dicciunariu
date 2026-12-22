@@ -95,3 +95,38 @@ if (!writeRes.ok) {
 
 console.log("Decisions:", counts);
 console.log(`Wrote ${decisions.length} decisions (${write.updatedCells} cells) to ${TAB}!H2.`);
+
+// Dropdowns for the two analysis columns.
+const focusValues = [...new Set(rows.map((r) => cell(r, "derived_focus")).filter(Boolean))];
+const aspectValues = [...new Set(rows.map((r) => cell(r, "derived_aspect")).filter(Boolean))];
+for (const list of [focusValues, aspectValues]) {
+  if (!list.includes("check")) list.push("check");
+}
+
+const metaRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}`, { headers: auth });
+const meta = await metaRes.json();
+const sheetId = (meta.sheets || []).find((x) => x.properties.title === TAB)?.properties?.sheetId;
+
+const validation = (startColumnIndex, list) => ({
+  setDataValidation: {
+    range: { sheetId, startRowIndex: 1, startColumnIndex, endColumnIndex: startColumnIndex + 1 },
+    rule: {
+      condition: {
+        type: "ONE_OF_LIST",
+        values: list.map((value) => ({ userEnteredValue: value })),
+      },
+      showCustomUi: true,
+    },
+  },
+});
+
+const valRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`, {
+  method: "POST",
+  headers: { ...auth, "Content-Type": "application/json" },
+  body: JSON.stringify({ requests: [validation(4, focusValues), validation(5, aspectValues)] }),
+});
+if (!valRes.ok) {
+  console.warn("Validation skipped: " + (await valRes.text()).slice(0, 160));
+} else {
+  console.log("Dropdowns added to derived_focus and derived_aspect.");
+}
