@@ -881,9 +881,6 @@ function renderWordGroup(route) {
     wrap.append(block);
   });
 
-  wrap.append(
-    h('p', { class: 'note', text: 'Each entry is shown exactly as printed. Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
-  );
   view.append(wrap);
 }
 
