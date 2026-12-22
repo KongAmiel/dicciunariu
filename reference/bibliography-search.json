@@ -1,0 +1,386 @@
+[
+  {
+    "n": 1,
+    "title": "Tagalog-English Dictionary",
+    "author": "Fr. L. English",
+    "year": "2003",
+    "place": "Manila",
+    "group": "other",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": [
+      {
+        "identifier": "tagalogenglishdi00leoj",
+        "title": "Tagalog-English dictionary",
+        "year": 1987,
+        "link": "https://archive.org/details/tagalogenglishdi00leoj"
+      },
+      {
+        "identifier": "newtagalogenglis0000unse",
+        "title": "New Tagalog English dictionary : new words derived from world languages : easy way to speak Pilipino",
+        "year": 1990,
+        "link": "https://archive.org/details/newtagalogenglis0000unse"
+      },
+      {
+        "identifier": "englishtagalogta0000odul",
+        "title": "An English-Tagalog and Tagalog-English dictionary",
+        "year": 1966,
+        "link": "https://archive.org/details/englishtagalogta0000odul"
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "title": "Vocabulario de la Lengua Pampanga",
+    "author": "Fray Diego Bergaño",
+    "year": "1860",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": [
+      {
+        "identifier": "BerganoVocabulario",
+        "title": "Vocabulario de La Lengua Pampanga",
+        "link": "https://archive.org/details/BerganoVocabulario"
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "title": "UP Diksyunaryong Filipino",
+    "author": "Virgilio S. Almario (ed.)",
+    "year": "2001",
+    "place": "Quezon City",
+    "group": "other",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 4,
+    "title": "The New Lexicon Webster's Dictionary of the English Language",
+    "author": "",
+    "year": "1997",
+    "place": "Connecticut",
+    "group": "other",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": [
+      {
+        "identifier": "newlexiconwebste01lexi",
+        "title": "The New Lexicon Webster's dictionary of the English language",
+        "year": 1992,
+        "link": "https://archive.org/details/newlexiconwebste01lexi"
+      },
+      {
+        "identifier": "newlexiconwebste00bern",
+        "title": "The New Lexicon Webster's dictionary of the English language",
+        "year": 1987,
+        "link": "https://archive.org/details/newlexiconwebste00bern"
+      },
+      {
+        "identifier": "newlexiconwebste02lexi",
+        "title": "The New Lexicon Webster's dictionary of the English language",
+        "year": 1999,
+        "link": "https://archive.org/details/newlexiconwebste02lexi"
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "title": "Britannica World Language Edition of Funk & Wagnall's Standard Dictionary",
+    "author": "",
+    "year": "1959, 1962",
+    "place": "Chicago, New York",
+    "group": "other",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 6,
+    "title": "Cassell's Spanish-English, English-Spanish Dictionary",
+    "author": "",
+    "year": "1968",
+    "place": "London",
+    "group": "other",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": [
+      {
+        "identifier": "bwb_KP-556-552",
+        "title": "Cassell's Spanish-English , English- Spanish Dictionary",
+        "year": 1966,
+        "link": "https://archive.org/details/bwb_KP-556-552"
+      },
+      {
+        "identifier": "bwb_KV-505-297",
+        "title": "CASSELL'S SPANISH-ENGLISH ENGLISH-SPANISH DICTIONARY",
+        "year": 1964,
+        "link": "https://archive.org/details/bwb_KV-505-297"
+      },
+      {
+        "identifier": "cassellsspanishe0000anth",
+        "title": "Cassell's Spanish-English , English-Spanish Dictionary",
+        "year": 1978,
+        "link": "https://archive.org/details/cassellsspanishe0000anth"
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "title": "Merriam Webster's Spanish-English Dictionary",
+    "author": "",
+    "year": "1998",
+    "place": "USA",
+    "group": "other",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": [
+      {
+        "identifier": "lccn_08777799164",
+        "title": "Merriam-Webster's Spanish-English dictionary",
+        "year": 1998,
+        "link": "https://archive.org/details/lccn_08777799164"
+      },
+      {
+        "identifier": "merriamwebsterss00merr",
+        "title": "Merriam-Webster's Spanish-English dictionary",
+        "year": 1998,
+        "link": "https://archive.org/details/merriamwebsterss00merr"
+      },
+      {
+        "identifier": "merriamwebsterss0000unse_u7w4",
+        "title": "Merriam-Webster's Spanish-English dictionary = Diccionario español-inglés",
+        "year": 2016,
+        "link": "https://archive.org/details/merriamwebsterss0000unse_u7w4"
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "title": "Classic Kapampangan Dictionary",
+    "author": "Ernesto C. Turla",
+    "year": "2000",
+    "place": "USA",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 9,
+    "title": "An English-Spanish-Pampango Dictionary",
+    "author": "Luther C. Parker",
+    "year": "1905",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": [
+      {
+        "identifier": "ajd2885.0001.001.umich.edu",
+        "title": "An English-Spanish-Pampango dictionary, : together with idioms, common conversation, and an abridgment of English grammar (grammar in a nutshell), various uses of words, similar words, synonyms, abbreviations, etc",
+        "year": 1905,
+        "link": "https://archive.org/details/ajd2885.0001.001.umich.edu"
+      },
+      {
+        "identifier": "anenglishspanis01parkgoog",
+        "title": "An English-Spanish-Pampango Dictionary ...: Together with Idioms, Common ...",
+        "year": 1905,
+        "link": "https://archive.org/details/anenglishspanis01parkgoog"
+      },
+      {
+        "identifier": "anenglishspanis00parkgoog",
+        "title": "An English-Spanish-Pampango Dictionary,: Together with Idioms, Common Conversation, and an ...",
+        "year": 1905,
+        "link": "https://archive.org/details/anenglishspanis00parkgoog"
+      }
+    ]
+  },
+  {
+    "n": 10,
+    "title": "Kapampangan Dictionary",
+    "author": "Michael L. Forman",
+    "year": "1971",
+    "place": "Hawaii",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": [
+      {
+        "identifier": "kapampangandicti0000form",
+        "title": "Kapampangan dictionary",
+        "year": 1971,
+        "link": "https://archive.org/details/kapampangandicti0000form"
+      }
+    ]
+  },
+  {
+    "n": 11,
+    "title": "Magaral tang Kapampangan",
+    "author": "Mose J. Gallardo",
+    "year": "1980-1984",
+    "place": "Pampanga",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 12,
+    "title": "Magaral tang Kapampangan (Garalita)",
+    "author": "Evangelina Hilario Lacson",
+    "year": "2001",
+    "place": "Angeles City",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 13,
+    "title": "Modern English-Pilipino-Pampango Dictionary",
+    "author": "Mario Tungol",
+    "year": "1987",
+    "place": "Caloocan",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 14,
+    "title": "Pocket Dictionary English-Tagalog-Pampango Vocabulary",
+    "author": "Bienvenido M. Manalili and J. P. Tamayo",
+    "year": "1964",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 15,
+    "title": "New Pampango-Pilipino-English Dictionary",
+    "author": "Julio F. Silverio",
+    "year": "1976",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 16,
+    "title": "The Pampango Folklore",
+    "author": "Alejandro Quiambao Perez",
+    "year": "1970",
+    "place": "UST Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 17,
+    "title": "Himbingang Pag-aaral ng mga Panlapi sa Tagalog at Pampango",
+    "author": "Alejandro Q. Perez",
+    "year": "1970",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 18,
+    "title": "Gramatica Sabing Castilla't Capampangan",
+    "author": "Don Gil Magat",
+    "year": "1915",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 19,
+    "title": "Nuevo Vocabulario Manual de Conversaciones en Español, Tagalo y Pampango",
+    "author": "Don Elgio Fernandez",
+    "year": "1878",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 20,
+    "title": "Kapampangan Morphophonemics",
+    "author": "Anicia del Corro",
+    "year": "1980",
+    "place": "Quezon City",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 21,
+    "title": "Phonological Peculiarities of Pampangan",
+    "author": "Virginia Gamboa-Mendoza",
+    "year": "1940",
+    "place": "Manila",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 22,
+    "title": "Kapampangan Syntax",
+    "author": "Leatrice T. Mirikitani",
+    "year": "1972",
+    "place": "University Press of Hawaii",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  },
+  {
+    "n": 23,
+    "title": "Kapampangan Lexicography",
+    "author": "Anicia del Corro",
+    "year": "1984",
+    "place": "Quezon City",
+    "group": "kapampangan",
+    "googleBooks": {
+      "error": "HTTP 429"
+    },
+    "archiveOrg": []
+  }
+]
