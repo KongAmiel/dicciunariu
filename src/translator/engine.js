@@ -1001,6 +1001,7 @@ if (KP_OBL.kea) KP_OBL.keya = { ...KP_OBL.kea, kp: 'keya' };
 
 // ya is third person singular; English uses "he" as the default subject.
 if (KP_ABS.ya) KP_ABS.ya.en = 'he';
+if (KP_FUSED.ne) KP_FUSED.ne.en = 'he';
 
 const KP_TIME = Object.fromEntries(Object.entries(TIME_WORDS).map(([en, kp]) => [kp, en]));
 
@@ -1309,11 +1310,12 @@ function buildEN(text) {
   } else {
     const subj = subjectPron || (topicNoun && topicNoun.noun);
     // Prefer the full topic phrase when it is printed; the clitic only agrees with it.
-    subjectEn = topicNoun ? 'the ' + topicNoun.noun.label : subjectPron ? subjectPron.en : '';
+    subjectEn = topicNoun ? 'the ' + topicNoun.noun.label : subjectPron ? subjectPron.en : fused ? fused.en : '';
     objectEn = bareNoun ? (v.en.base === 'go' ? 'to ' + bareNoun.label : bareNoun.label) : '';
     const placePrep = v.en.base === 'go' ? 'to the' : v.en.base === 'arrive' ? 'at the' : 'in the';
     sentence = cap(subjectEn + ' ' + englishVerb(v, aspect, subjectEn) + (objectEn ? ' ' + objectEn : '') + (oblique && oblique.noun ? ' ' + placePrep + ' ' + oblique.noun.label : '') + '.');
     rules.push('focus-um', 'pronoun-absolutive');
+    if (fused && !topicNoun) notes.push('The fused clitic ' + fused.kp + ' carries actor and topic; the actor can be he, she or it. English shows he.');
     if (bareNoun) rules.push('linker');
     if (oblique && oblique.noun) rules.push('place-king');
     if (subjectPron) markers.push(subjectPron.absolutive + ' (absolutive)');

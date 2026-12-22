@@ -65,6 +65,8 @@ export const REVERSE_CASES = [
   { kp: 'Ali ya mamangan.', en: 'He is not eating.' },
   { kp: 'E ya mangan.', en: 'He will not eat.' },
   { kp: 'E ka mangan asan.', en: 'Do not eat fish.' },
+  { kp: 'E ne mangan.', en: 'He will not eat.' },
+  { kp: 'Ali ne pengan ing asan.', en: 'He did not eat the fish.' },
   { kp: 'Ati ku keni.', en: 'I am here.' },
   { kp: 'Ati ku keni bukas.', en: 'I will be here tomorrow.' },
   { kp: 'Ati ku keta napun.', en: 'I was there yesterday.' },
