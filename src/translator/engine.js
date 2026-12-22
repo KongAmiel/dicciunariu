@@ -12,7 +12,7 @@
 import { RULES, PRONOUNS, CASE_MARKERS, NUMBERS, ASPECT_LABELS, QUESTION_MARKER, link, endsInVowel, changeLastVowel } from './rules.js';
 import {
   NOUNS, VERBS, STATES, ADJECTIVES, EXISTENTIAL, QUESTION_WORDS, TIME_WORDS,
-  ENGLISH_PRONOUNS, PLURAL_FORMS, MULTIWORD_NOUNS,
+  ENGLISH_PRONOUNS, PLURAL_FORMS, MULTIWORD_NOUNS, VERB_VARIANTS,
 } from './lexicon.js';
 
 /* Small helpers --------------------------------------------------------- */
@@ -957,6 +957,10 @@ const KP_FORMS = (() => {
       if (v.af[aspect]) out[v.af[aspect].toLowerCase()] = { verb: key, focus: 'actor', aspect };
       if (v.gf && v.gf[aspect]) out[v.gf[aspect].toLowerCase()] = { verb: key, focus: 'goal', aspect };
     }
+  }
+  for (const [form, v] of Object.entries(VERB_VARIANTS)) {
+    const key = form.toLowerCase();
+    if (!out[key]) out[key] = { verb: v.verb, focus: v.focus, aspect: v.aspect, derived: true };
   }
   return out;
 })();

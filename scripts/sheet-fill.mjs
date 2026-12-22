@@ -85,6 +85,31 @@ for (const row of rows) {
   decisions.push([decision, comment]);
 }
 
+if (process.argv.includes("--export-variants")) {
+  const focusNorm = (value) => (/actor/i.test(value) ? "actor" : /goal|locative/i.test(value) ? "goal" : null);
+  const aspectNorm = (value) => (/ongoing/i.test(value) ? "ongoing" : /completed/i.test(value) ? "completed" : "notyet");
+  const variants = {};
+  let skipped = 0;
+  for (const row of rows) {
+    if (!row.some((v) => String(v).trim())) continue;
+    const decision = cell(row, "decision");
+    if (!/^keep$/i.test(decision)) continue;
+    const focus = focusNorm(cell(row, "derived_focus"));
+    if (!focus) {
+      skipped += 1;
+      continue;
+    }
+    const form = cell(row, "form").toLowerCase();
+    const verb = cell(row, "verb");
+    if (!form || !verb) continue;
+    variants[form] = { verb, focus, aspect: aspectNorm(cell(row, "derived_aspect")) };
+  }
+  const { writeFileSync } = await import("node:fs");
+  writeFileSync("data/verb-variants.json", JSON.stringify(variants, null, 2) + "\n", "utf8");
+  console.log("Variants:", Object.keys(variants).length, "| skipped (no actor/goal focus):", skipped);
+  process.exit(0);
+}
+
 const writeRes = await fetch(
   `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent("'" + TAB + "'!H2")}?valueInputOption=USER_ENTERED`,
   {
