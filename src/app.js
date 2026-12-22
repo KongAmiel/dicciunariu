@@ -127,6 +127,7 @@ function parseRoute() {
   if (parts[0] === 'translate') return { name: 'translate' };
   if (parts[0] === 'starred') return { name: 'starred' };
   if (parts[0] === 'about') return { name: 'about' };
+  if (parts[0] === 'pronunciation') return { name: 'pronunciation' };
   if (parts[0] === 'blog') return { name: 'blog' };
   if (parts[0] === 'post' && parts[1]) return { name: 'post', slug: parts[1] };
   // The Android app has no admin console. Sign-in stays on the web site.
@@ -224,6 +225,11 @@ async function render() {
     else if (route.name === 'letter') await renderBrowse(route, token);
     else if (route.name === 'starred') await renderStarred(token);
     else if (route.name === 'about') renderAbout();
+    else if (route.name === 'pronunciation') {
+      const m = await import('./pronunciation.js');
+      if (token !== ui.token) return;
+      m.renderPronunciation(view);
+    }
     else if (route.name === 'es-home' || route.name === 'es-word' || route.name === 'es-letter') await renderEs(route, token);
     else if (route.name === 'blog') {
       const m = await import('./blog.js');
@@ -1486,6 +1492,12 @@ function renderAbout() {
         ' (it is difficult), and ',
         h('b', { text: 'Masakít ya' }),
         ' (it is painful). Search ignores accents, but the entries keep them.'
+      ),
+      h(
+        'p',
+        {},
+        h('a', { href: '#/pronunciation' }, 'Pronunciation and diacritics guide'),
+        ', with the works of the linguists who documented them.'
       ),
       h('h2', { text: 'Literature' }),
       h(
