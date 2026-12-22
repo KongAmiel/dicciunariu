@@ -1278,13 +1278,6 @@ function buildEN(text) {
     });
   }
 
-  if (negative) {
-    return result(false, 'kp-en', {
-      message: 'Negative sentences are only supported for state predicates for now.',
-      rules,
-    });
-  }
-
   /* Verb --------------------------------------------------------------- */
   const v = VERBS[form.verb];
   const aspect = form.aspect;
@@ -1340,9 +1333,26 @@ function buildEN(text) {
       aux = 'Will';
       base = v.en.base;
     }
-    sentence = cap(aux + ' ' + subjectEn + ' ' + base + (objectEn ? ' ' + objectEn : '') + '?');
+    sentence = cap(aux + ' ' + subjectEn + (negative ? ' not' : '') + ' ' + base + (objectEn ? ' ' + objectEn : '') + '?');
     rules.push('question-same-order');
   }
+  if (negative && !hasBa && !question && !wh) {
+    const obj = objectEn ? ' ' + objectEn : '';
+    if (aspect === 'notyet' && subjectPron && subjectPron.en === 'you' && !topicNoun) {
+      sentence = cap('Do not ' + v.en.base + obj + '.');
+      rules.push('negative-ekan');
+    } else if (aspect === 'ongoing') {
+      sentence = cap(subjectEn + ' ' + beFor(subjectEn).toLowerCase() + ' not ' + v.en.ing + obj + '.');
+      rules.push('negative-ali');
+    } else if (aspect === 'completed') {
+      sentence = cap(subjectEn + ' did not ' + v.en.base + obj + '.');
+      rules.push('negative-ekan');
+    } else {
+      sentence = cap(subjectEn + ' will not ' + v.en.base + obj + '.');
+      rules.push('negative-ali');
+    }
+  }
+
   if (subjectPron && subjectPron.kp === 'kata') {
     notes.push('"kata" is inclusive and means exactly two people: you and I.');
   }
