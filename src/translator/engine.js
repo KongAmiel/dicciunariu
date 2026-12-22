@@ -665,9 +665,9 @@ function buildKP(parsed, options) {
       focus = 'actor focus';
       if (obj) sentence += ' ' + nounPhrase(obj);
     } else if (obj && obj.definite && v.gf) {
-      sentence = v.gf.notyet + ' mu ing ' + nounPhrase(obj);
-      rules.push('focus-i', 'pronoun-ergative', 'topic-ing');
-      markers.push('ing ' + obj.noun.kp + ' (topic)', 'mu (ergative you)');
+      sentence = (v.command || v.gf.notyet) + ' me ing ' + nounPhrase(obj);
+      rules.push('focus-i', 'pronoun-fused', 'topic-ing');
+      markers.push('ing ' + obj.noun.kp + ' (topic)', 'me (fused you + it)');
       affix = v.class + '- goal focus, not yet started';
       focus = 'goal focus (the thing affected is the topic)';
     } else {
@@ -685,7 +685,7 @@ function buildKP(parsed, options) {
     breakdown.push(
       { part: 'Predicate', value: sentence.split(' ')[0], detail: v.en.base + ', command, not yet started' },
       { part: 'Affix', value: affix, detail: 'the plain stem carries the command' },
-      { part: 'Pronoun', value: parsed.negative ? 'ka' : obj && obj.definite && v.gf ? 'mu' : 'ka', detail: parsed.negative ? 'absolutive, after the negative' : 'the person told to do it' }
+      { part: 'Pronoun', value: parsed.negative ? 'ka' : obj && obj.definite && v.gf ? 'me' : 'ka', detail: parsed.negative ? 'absolutive, after the negative' : 'the person told to do it' }
     );
     return result(true, 'en-kp', {
       sentence: cap(sentence) + '.',
@@ -809,13 +809,17 @@ function buildKP(parsed, options) {
       rules.push('focus-um', 'pronoun-absolutive', 'pronoun-second');
       markers.push(pron.absolutive + ' (absolutive, right after the predicate)');
       if (obj) {
-        sentence = link(sentence, nounPhrase(obj));
-        rules.push('linker');
-        if (obj.number) {
-          rules.push('numbers');
-          markers.push('numbers: ' + nounPhrase(obj) + ' (number + linker)');
+        if (parsed.negative && aspect === 'notyet') {
+          sentence += ' ' + nounPhrase(obj);
+        } else {
+          sentence = link(sentence, nounPhrase(obj));
+          rules.push('linker');
+          if (obj.number) {
+            rules.push('numbers');
+            markers.push('numbers: ' + nounPhrase(obj) + ' (number + linker)');
+          }
+          markers.push('linker -ng before ' + nounPhrase(obj));
         }
-        markers.push('linker -ng before ' + nounPhrase(obj));
       }
     } else {
       const actor = subject.noun;
@@ -850,7 +854,7 @@ function buildKP(parsed, options) {
 
   // Negation: the negative comes first, with the pronoun straight after it.
   if (parsed.negative) {
-    const neg = aspect === 'completed' ? 'E' : 'Ali';
+    const neg = aspect === 'notyet' ? 'E' : 'Ali';
     const toks = sentence.split(' ');
     const predicate = toks.shift();
     let rest = toks;
@@ -1358,10 +1362,7 @@ function buildEN(text) {
   }
   if (negative && !hasBa && !question && !wh) {
     const obj = objectEn ? ' ' + objectEn : '';
-    if (aspect === 'notyet' && subjectPron && subjectPron.en === 'you' && !topicNoun) {
-      sentence = cap('Do not ' + v.en.base + obj + '.');
-      rules.push('negative-ekan');
-    } else if (aspect === 'ongoing') {
+    if (aspect === 'ongoing') {
       sentence = cap(subjectEn + ' ' + beFor(subjectEn).toLowerCase() + ' not ' + v.en.ing + obj + '.');
       rules.push('negative-ali');
     } else if (aspect === 'completed') {

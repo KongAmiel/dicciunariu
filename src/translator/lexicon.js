@@ -41,6 +41,7 @@ export const VERBS = {
     root: 'kan', entry: 6309, class: 'mang',
     af: { notyet: 'mangan', ongoing: 'mámangan', completed: 'mengan' },
     gf: { notyet: 'pangan', ongoing: 'papangan', completed: 'pengan' },
+    command: 'kanan',
     en: { base: 'eat', third: 'eats', ing: 'eating', past: 'ate', pp: 'eaten' },
     transitivity: 'transitive',
     note: 'mangan, mamangan, mengan are printed in entry 6309. The goal-focus forms pangan, papangan, pengan are the -an set for the same root; check them with the owner.',
