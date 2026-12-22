@@ -4,7 +4,7 @@
 
 export const TEST_CASES = [
   { en: 'I ate the fish.', kp: 'Pengan ke ing asan.', must: ['Pengan', 'ke', 'ing asan'], why: ['goal focus', 'completed'] },
-  { en: 'He is reading a book.', kp: 'Mamasá yang libro.', must: ['Mamasá', 'yang libro'], why: ['actor focus', 'ongoing'] },
+  { en: 'He is reading a book.', kp: 'Mámása yang libro.', must: ['Mámása', 'yang libro'], why: ['actor focus', 'ongoing'] },
   { en: 'Do you have water?', kp: 'Atin ka uaring danum?', must: ['Atin', 'ka uaring danum'], why: ['question', 'existential', 'uari', 'vowel exception'] },
   { en: 'Do you have hot water?', kp: 'Atin ka uaring mapaling danum?', must: ['Atin', 'ka uaring mapaling danum'], why: ['question', 'uari', 'vowel exception'] },
   { en: 'Do you have water?', kp: 'Atin kang danom?', must: ['Atin kang danom'], why: ['question', 'vowel change', 'u becomes o'], options: { questionStyle: 'vowel' } },
