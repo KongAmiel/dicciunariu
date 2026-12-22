@@ -598,11 +598,13 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
     const hw = found[0];
     const entry = entryByOrd.get(String(hw.ord)) || {};
     const first = entry.d && entry.d[0] ? String(entry.d[0]).replace(/\s+/g, ' ') : '';
+    // Use the first gloss only: stop at a period or pipe, before OCR noise.
+    const gloss = first.split(/\s*[.|,]\s*/)[0].trim();
     return {
       kp: topWord(hw) || entry.w || hw.w,
       printed: entry.w || hw.w,
       entry: hw.ord,
-      label: first ? first.slice(0, 40) : hw.w,
+      label: gloss ? gloss.slice(0, 60) : hw.w,
       pos: entry.pos || hw.pos || '',
     };
   };
