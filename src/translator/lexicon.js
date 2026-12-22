@@ -75,11 +75,11 @@ export const VERBS = {
     note: 'Entry 8557 prints sasali, sinali and the future sali.',
   },
   go: {
-    root: 'munta', entry: null, class: 'um',
-    af: { notyet: 'munta', ongoing: 'mumunta', completed: 'minta' },
+    root: 'ume', entry: 10619, class: 'um',
+    af: { notyet: 'ume', ongoing: 'mame', completed: 'mine' },
     en: { base: 'go', third: 'goes', ing: 'going', past: 'went', pp: 'gone' },
     transitivity: 'intransitive', placePrep: 'to',
-    note: 'The contemplated form munta and the completed minta are the checked forms. mumunta is built by the ongoing rule. No dictionary headword matches munta: entry 1136 is bale (house), so it is not cited.',
+    note: 'Entry 10619: mame, mine, ume, to go, to leave, to depart. mekeni is short for ume ka keni. munta/minta is the Tagalog-derived variation recorded at entry 8010 (punta).',
   },
   come: {
     root: 'datang', entry: 3297, class: 'um',
