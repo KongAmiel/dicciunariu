@@ -42,11 +42,12 @@ const isDropLine = (s) => {
 // The gutter is the widest empty strip of the page near the middle. It is not
 // always at width/2: the two columns are not the same width.
 function gutter(items, width) {
+  // Only the start of each run: a wide definition crosses the gutter, but
+  // the column margins are an empty strip of starts.
   const bins = new Uint8Array(Math.ceil(width) + 2);
   for (const it of items) {
-    const a = Math.max(0, Math.floor(it.transform[4]));
-    const b = Math.min(bins.length - 1, Math.ceil(it.transform[4] + (it.width || 0)));
-    for (let x = a; x <= b; x++) bins[x] = 1;
+    const x = Math.round(it.transform[4]);
+    if (x >= 0 && x < bins.length) bins[x] = 1;
   }
   const lo = Math.floor(width * 0.35);
   const hi = Math.ceil(width * 0.72);
@@ -64,8 +65,8 @@ function gutter(items, width) {
   return width / 2;
 }
 
-function columnLines(items, width) {
-  const mid = gutter(items, width);
+function columnLines(items, width, midOverride) {
+  const mid = midOverride ?? gutter(items, width);
   const cols = [[], []];
   for (const it of items) {
     if (!it.str) continue;
@@ -124,6 +125,13 @@ function continuationMargin(lines) {
   return best ? best.x : 0;
 }
 
+// One gutter for the whole book. The layout is fixed: entry lines start at
+// about x=228 in the right column, and the left column's runs can begin as far
+// right as x=224, so the boundary sits just below 228.
+const firstPage = await doc.getPage(1);
+const GUTTER_MID = firstPage.getViewport({ scale: 1 }).width * 0.484;
+console.log('gutter:', GUTTER_MID.toFixed(1));
+
 const pages = [];
 for (let n = 1; n <= doc.numPages; n++) {
   const page = await doc.getPage(n);
@@ -134,7 +142,7 @@ for (let n = 1; n <= doc.numPages; n++) {
     const y = it.transform[5];
     return y < vp.height - HEAD_TOP && y > FOOT;
   });
-  const lines = columnLines(items, vp.width).filter((l) => !isDropLine(l.text) && !isLetterHead(l.text));
+  const lines = columnLines(items, vp.width, GUTTER_MID).filter((l) => !isDropLine(l.text) && !isLetterHead(l.text));
   const rows = [];
   for (const col of [0, 1]) {
     const colLines = lines.filter((l) => l.col === col);
