@@ -7,6 +7,15 @@ import { state, loadLetter, searchHeadwords } from './data.js';
 import { editFor, imagesFor, imageUrl, loadEdits, wordKey, clearCache, differsFromEntry } from './edits.js';
 
 let tab = 'words';
+let editorDirty = false;
+let editorDraft = null;
+
+function confirmDiscard() {
+  if (!editorDirty) return true;
+  const ok = confirm('You have unsaved changes. Discard them?');
+  if (ok) editorDirty = false;
+  return ok;
+}
 
 function safePath(text) {
   return String(text || '')
@@ -116,6 +125,7 @@ export async function renderAdmin(view, opts = {}) {
           class: 'tab' + (tab === id ? ' active' : ''),
           type: 'button',
           onclick: () => {
+            if (!confirmDiscard()) return;
             tab = id;
             refresh();
           },
@@ -186,7 +196,6 @@ function renderWords(body, alive) {
   search.addEventListener('input', () => {
     const q = search.value.trim();
     results.replaceChildren();
-    editor.replaceChildren();
     if (!q) return;
     const matches = searchHeadwords(q, 24);
     if (!matches.length) {
@@ -220,12 +229,28 @@ function renderWords(body, alive) {
       search,
       h('button', { class: 'btn primary', type: 'button', onclick: () => openNewWordEditor(editor, alive) }, '+ New word')
     ),
-    results,
-    editor
+    h(
+      'div',
+      { class: 'admin-split' },
+      h('div', { class: 'admin-pane' }, results),
+      h('div', { class: 'admin-pane admin-edit-pane' }, editor)
+    )
   );
 }
 
 async function openWordEditor(box, hw, alive) {
+  // Keep the text before the editor is replaced, so nothing typed is lost.
+  if (editorDirty && box.dataset.key && box._fields) {
+    const f = box._fields;
+    editorDraft = {
+      key: box.dataset.key,
+      headword: f.headword.value,
+      pron: f.pron.value,
+      pos: f.pos.value,
+      defs: f.defs.value,
+    };
+  }
+  if (!confirmDiscard()) return;
   box.replaceChildren(h('p', { class: 'note', text: 'Loading entry…' }));
   try {
     await loadLetter(hw.l);
@@ -244,17 +269,25 @@ async function openWordEditor(box, hw, alive) {
   paintEditor();
 
   function paintEditor() {
+    editorDirty = false;
     const ed = editFor(key);
-    const headword = h('input', { class: 'field-input', type: 'text', value: (ed && ed.headword) || '' , placeholder: entry.w, autocapitalize: 'off', spellcheck: 'false' });
-    const pron = h('input', { class: 'field-input', type: 'text', value: (ed && ed.pronunciation) || '', placeholder: entry.p || '' });
-    const pos = h('input', { class: 'field-input', type: 'text', value: (ed && ed.pos) || '', placeholder: entry.pos || '' });
+    const draft = editorDraft && editorDraft.key === key ? editorDraft : null;
+    const headword = h('input', { class: 'field-input', type: 'text', value: draft ? draft.headword : (ed && ed.headword) || '' , placeholder: entry.w, autocapitalize: 'off', spellcheck: 'false' });
+    const pron = h('input', { class: 'field-input', type: 'text', value: draft ? draft.pron : (ed && ed.pronunciation) || '', placeholder: entry.p || '' });
+    const pos = h('input', { class: 'field-input', type: 'text', value: draft ? draft.pos : (ed && ed.pos) || '', placeholder: entry.pos || '' });
     const defs = h('textarea', { class: 'field-area', rows: '6' });
-    defs.value =
-      ed && Array.isArray(ed.definitions) && ed.definitions.length
+    defs.value = draft
+      ? draft.defs
+      : ed && Array.isArray(ed.definitions) && ed.definitions.length
         ? ed.definitions.join('\n')
         : (entry.d || []).join('\n');
+    box._fields = { headword, pron, pos, defs };
+    box.dataset.key = key;
+    for (const el of [headword, pron, pos, defs]) {
+      el.addEventListener('input', () => { editorDirty = true; });
+    }
 
-    const status = h('p', { class: 'field-status', text: ed ? 'Edited. The word page shows this version.' : '' });
+    const status = h('p', { class: 'field-status', text: draft ? 'Restored your unsaved draft.' : ed ? 'Edited. The word page shows this version.' : '' });
     const saveBtn = h('button', { class: 'btn primary', type: 'button' }, ed ? 'Save changes' : 'Save correction');
     const removeBtn = ed
       ? h(
@@ -267,6 +300,7 @@ async function openWordEditor(box, hw, alive) {
               status.textContent = 'Removing…';
               try {
                 await sb.remove('word_edits', 'headword_key=eq.' + encodeURIComponent(key));
+                editorDraft = null;
                 await loadEdits(true);
                 toast('Correction removed');
                 paintEditor();
@@ -304,6 +338,7 @@ async function openWordEditor(box, hw, alive) {
       status.textContent = 'Saving…';
       try {
         await sb.upsert('word_edits', payload, 'headword_key');
+        editorDraft = null;
         await loadEdits(true);
         toast('Saved');
         paintEditor();
@@ -697,6 +732,8 @@ function renderAccount(body) {
 /* new word --------------------------------------------------------------- */
 
 function openNewWordEditor(box, alive) {
+  if (!confirmDiscard()) return;
+  editorDirty = false;
   const letter = h(
     'select',
     { class: 'field-input' },
@@ -706,6 +743,9 @@ function openNewWordEditor(box, alive) {
   const pron = h('input', { class: 'field-input', type: 'text', placeholder: 'Pronunciation (optional)' });
   const pos = h('input', { class: 'field-input', type: 'text', placeholder: 'n., adj., v. … (optional)' });
   const defs = h('textarea', { class: 'field-area', rows: '5', placeholder: 'One definition per line' });
+  for (const el of [letter, word, pron, pos, defs]) {
+    el.addEventListener('input', () => { editorDirty = true; });
+  }
   const status = h('p', { class: 'field-status' });
   const save = h('button', { class: 'btn primary', type: 'submit' }, 'Save word');
 
