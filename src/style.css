@@ -2276,3 +2276,12 @@ body.tr-mode .alpha {
 .tr-daily-tools { align-items: stretch; flex-wrap: wrap; }
 .tr-daily-tools .tr-input { flex: 1 1 14rem; min-width: 0; }
 .tr-dir-select { flex: 0 0 auto; width: auto; }
+.admin-split { display: grid; grid-template-columns: minmax(200px, 0.65fr) minmax(0, 2.2fr); gap: 20px; align-items: start; }
+.admin-edit-pane { position: static; max-height: none; overflow: visible; }
+.admin-edit-pane .form-grid { grid-template-columns: 1fr 1fr; }
+.admin-edit-pane .form-grid .field:last-child { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .admin-split { grid-template-columns: 1fr; }
+  .admin-edit-pane .form-grid { grid-template-columns: 1fr; }
+  .admin-edit-pane .form-grid .field:last-child { grid-column: auto; }
+}
