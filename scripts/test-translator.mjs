@@ -7,7 +7,7 @@ let failed = 0;
 for (const t of TEST_CASES) {
   const r = translateToKapampangan(t.en, t.options);
   const got = r.ok ? r.sentence : 'ERROR: ' + r.message;
-  const shapeOk = r.ok && t.must.every((m) => r.sentence.includes(m));
+  const shapeOk = r.ok && got === t.kp;
   const whyOk = r.ok && t.why.every((w) => JSON.stringify(r.why).toLowerCase().includes(w.toLowerCase()));
   // No output question may use the Tagalog question words ba or bang.
   const banned = r.ok && /\b(ba|bang)\b/i.test(r.sentence);

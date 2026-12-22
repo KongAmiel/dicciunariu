@@ -688,7 +688,7 @@ export function renderTranslateTest(view) {
   const rows = TEST_CASES.map((t) => {
     const r = translateToKapampangan(t.en, t.options);
     const got = r.ok ? r.sentence : 'ERROR: ' + r.message;
-    const pass = r.ok && t.must.every((m) => r.sentence.includes(m));
+    const pass = r.ok && got === t.kp;
     return { t, r, got, pass };
   });
   const reverse = REVERSE_CASES.map((t) => {

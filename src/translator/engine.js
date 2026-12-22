@@ -607,7 +607,7 @@ function buildKP(parsed, options) {
   if (parsed.type === 'hortative') {
     const v = VERBS[parsed.verbKey];
     const two = Boolean(parsed.twoPeople);
-    const pronoun = two ? 'kata' : 'tamu';
+    const pronoun = two ? 'kata' : parsed.object ? 'támu' : 'tamu';
     const hortRules = ['hortative-let-us', 'pronoun-inclusive', 'predicate-first', 'focus-um', 'pronoun-absolutive'];
     const markers = [];
     let sentence = v.af.notyet + ' ' + pronoun;

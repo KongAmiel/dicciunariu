@@ -257,6 +257,9 @@ export function endsInVowel(word) {
 
 // The linker: -ng after a vowel, a after a consonant.
 export function link(left, right) {
-  if (!left) return right;
-  return left + (endsInVowel(left) ? 'ng ' : ' a ') + right;
+  const l = String(left || "");
+  if (endsInVowel(l)) return l + 'ng ' + right;
+  // A final n plus the linker is written ng: Atin + danum -> Ating danum.
+  if (/n$/i.test(l)) return l + 'g ' + right;
+  return l + ' a ' + right;
 }

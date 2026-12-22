@@ -29,7 +29,7 @@ export const TEST_CASES = [
   { en: 'Let us go to hell.', kp: 'Munta tamu impyernu.', must: ['Munta', 'tamu', 'impyernu'], why: ['hortative', 'tamu', 'inclusive'] },
   { en: 'Let the two of us go to hell.', kp: 'Munta kata impyernu.', must: ['Munta', 'kata', 'impyernu'], why: ['hortative', 'kata', 'inclusive'], options: { twoPeople: true } },
   { en: "Let's eat.", kp: 'Mangan tamu.', must: ['Mangan', 'tamu'], why: ['hortative', 'not yet started', 'tamu'] },
-  { en: "Let's eat rice.", kp: 'Mangan tamu nási.', must: ['Mangan', 'tamu', 'nási'], why: ['hortative', 'tamu'] },
+  { en: "Let's eat rice.", kp: 'Mangan támung nási.', must: ['Mangan', 'támung', 'nási'], why: ['hortative', 'inclusive'] },
   { en: 'The child is not sleeping.', kp: 'Ali ya mátudtud ing ának.', must: ['Ali ya', 'mátudtud', 'ing ának'], why: ['negative'] },
   { en: 'He is not eating.', kp: 'Ali ya mámangan.', must: ['Ali ya', 'mámangan'], why: ['negative'] },
   { en: 'The children are sleeping.', kp: 'Mátudtud la ring ának.', must: ['Mátudtud', 'la', 'ring ának'], why: ['actor focus', 'absolutive'] },
