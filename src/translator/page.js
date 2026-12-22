@@ -591,6 +591,22 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
     input.setAttribute('aria-label', input.placeholder);
   }
 
+  // Fall back to the full dictionary when a word is not in the sentence lexicon.
+  const dictionaryLookup = (word) => {
+    const found = findHeadwords(word);
+    if (!found.length) return null;
+    const hw = found[0];
+    const entry = entryByOrd.get(String(hw.ord)) || {};
+    const first = entry.d && entry.d[0] ? String(entry.d[0]).replace(/\s+/g, ' ') : '';
+    return {
+      kp: topWord(hw) || entry.w || hw.w,
+      printed: entry.w || hw.w,
+      entry: hw.ord,
+      label: first ? first.slice(0, 40) : hw.w,
+      pos: entry.pos || hw.pos || '',
+    };
+  };
+
   function run() {
     const q = input.value.trim();
     if (!q) {
@@ -601,7 +617,7 @@ export function renderTranslate(view) {  const stateUi = { dir: 'en-kp', auto: t
       const dir = detectDirection(q);
       if (dir !== stateUi.dir) setDir(dir, true);
     }
-    const res = translateSentence(q, stateUi.dir);
+    const res = translateSentence(q, stateUi.dir, { lookup: dictionaryLookup });
     const frag = h('div');
     const label = res.direction === 'kp-en' ? 'English' : 'Kapampangan';
 

@@ -106,9 +106,28 @@ const PREPS = new Set(['in', 'at', 'on', 'to', 'inside', 'into']);
 const RECIPIENTS = { me: 'kaku', you: 'keka', him: 'kea', her: 'kea', us: 'kekatamu', them: 'karela' };
 const RECIPIENT_EN = { kaku: 'me', keka: 'you', kea: 'him', keya: 'him', karela: 'them', kekatamu: 'us' };
 
+// Optional lookup into the full dictionary. It is installed only while a
+// translation call runs, so the engine stays usable without the browser data.
+let dictLookup = null;
+
+function dictNoun(word) {
+  if (!dictLookup) return null;
+  const hit = dictLookup(word);
+  if (!hit || !/^n\.?$/i.test(String(hit.pos || '').trim())) return null;
+  return {
+    kp: hit.kp,
+    printed: hit.printed || hit.kp,
+    entry: hit.entry,
+    label: hit.label || hit.kp,
+    mass: true,
+    plural: hit.kp,
+    fromDictionary: true,
+  };
+}
+
 function nounFor(word) {
   const w = PLURAL_FORMS[word] || word;
-  return NOUNS[w] || null;
+  return NOUNS[w] || dictNoun(w);
 }
 
 function parseNP(ws, i) {
@@ -919,9 +938,14 @@ function isMarkerToken(t) {
 }
 
 export function translateToKapampangan(text, options) {
-  const parsed = parseEnglish(text, options);
-  if (parsed.error) return result(false, 'en-kp', { message: parsed.error, rules: ['predicate-first'] });
-  return buildKP(parsed, options);
+  dictLookup = (options && options.lookup) || null;
+  try {
+    const parsed = parseEnglish(text, options);
+    if (parsed.error) return result(false, 'en-kp', { message: parsed.error, rules: ['predicate-first'] });
+    return buildKP(parsed, options);
+  } finally {
+    dictLookup = null;
+  }
 }
 
 /* Kapampangan -> English ------------------------------------------------ */
@@ -1094,7 +1118,7 @@ function buildEN(text) {
       else oblique = { pronoun: p };
       continue;
     }
-    const n = KP_NOUN[t];
+    const n = KP_NOUN[t] || dictNoun(t);
     if (n) { bareNoun = n; continue; }
     return result(false, 'kp-en', {
       unknown: [{ word: parts[k], lang: 'kp' }],
@@ -1128,7 +1152,7 @@ function buildEN(text) {
         }
         continue;
       }
-      const n = KP_NOUN[t];
+      const n = KP_NOUN[t] || dictNoun(t);
       if (n) {
         copNoun = n;
         copNounBare = true;
@@ -1345,8 +1369,13 @@ function buildEN(text) {
   });
 }
 
-export function translateToEnglish(text) {
-  return buildEN(text);
+export function translateToEnglish(text, options) {
+  dictLookup = (options && options.lookup) || null;
+  try {
+    return buildEN(text);
+  } finally {
+    dictLookup = null;
+  }
 }
 
 export function detectDirection(text) {
@@ -1376,8 +1405,11 @@ export function detectDirection(text) {
   return kp > en ? 'kp-en' : 'en-kp';
 }
 
-export function translateSentence(text, dir) {
+export function translateSentence(text, dir, options) {
   const direction = dir || detectDirection(text);
-  const res = direction === 'kp-en' ? translateToEnglish(text) : translateToKapampangan(text);
+  const res =
+    direction === 'kp-en'
+      ? translateToEnglish(text, options)
+      : translateToKapampangan(text, options);
   return { ...res, direction };
 }
