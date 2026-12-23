@@ -110,6 +110,31 @@ if (process.argv.includes("--export-variants")) {
   process.exit(0);
 }
 
+if (process.argv.includes("--audit-keeps")) {
+  const app = JSON.parse(readFileSync("public/data/kapampangan.json", "utf8")).filter(Array.isArray);
+  const norm = (value) =>
+    String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const appSet = new Set();
+  for (const r of app) for (const f of [r[3], r[10]]) { const n = norm(f); if (n) appSet.add(n); }
+  let keep = 0, dup = 0, fresh = 0;
+  const dups = [], freshList = [];
+  for (const row of rows) {
+    if (!row.some((v) => String(v).trim())) continue;
+    if (!/^keep$/i.test(cell(row, "decision"))) continue;
+    keep += 1;
+    const target = cell(row, "comment") || cell(row, "candidate");
+    const first = String(target).trim().split(/[\s,]+/)[0];
+    if (appSet.has(norm(first))) { dup += 1; dups.push([cell(row, "candidate"), target]); }
+    else { fresh += 1; freshList.push([cell(row, "candidate"), target]); }
+  }
+  console.log({ keep, duplicate: dup, fresh });
+  console.log("\nDUPLICATE (auto-reject):");
+  for (const d of dups) console.log("  ", d.join("  |  "));
+  console.log("\nFRESH (to add):");
+  for (const d of freshList) console.log("  ", d.join("  |  "));
+  process.exit(0);
+}
+
 const writeRes = await fetch(
   `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent("'" + TAB + "'!H2")}?valueInputOption=USER_ENTERED`,
   {
