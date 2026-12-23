@@ -100,11 +100,10 @@ export function ipa(word) {
     .join('.');
 }
 
-const words = process.argv.slice(2);
-if (words.length) {
-  for (const word of words) console.log(`${word.padEnd(20)} /${ipa(word)}/`);
-} else {
-  for (const word of ['Másakit', 'Masákit', 'Masakít', 'abâ', 'bale', 'kasta', 'mangan']) {
-    console.log(`${word.padEnd(20)} /${ipa(word)}/`);
-  }
+import { pathToFileURL } from 'node:url';
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const words = process.argv.slice(2);
+  const list = words.length ? words : ['Másakit', 'Masákit', 'Masakít', 'abâ', 'bale', 'kasta', 'mangan'];
+  for (const word of list) console.log(`${word.padEnd(20)} /${ipa(word)}/`);
 }
