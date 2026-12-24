@@ -32,6 +32,11 @@ const SPEAK_OVERRIDES = {
   // intonation lifts the late pitch slightly). Hosted clip plays the same raw
   // value at 1.0x.
   kabug: { text: 'kabug?', lang: 'fil' },
+  // Salabadiúc fallback: owner picked raw Google fil "salabadyúc" as the
+  // baseline after comparing with Media Dictionary/salabadiuc.mp3 (formants
+  // closest in raw set, duration 0.80s near reference 0.78s). Hosted clip
+  // plays the same raw value at 1.0x.
+  salabadiuc: { text: 'salabadyúc', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -182,6 +187,9 @@ export function playIpa(ipaText) {
 // 'kabúg': raw Google fil "kabug?" — owner picked it as the best sample after
 // comparing with the attached Media Dictionary/kabug.mp3 reference. Played at
 // 1.0x from the hosted file.
+// 'salabadiúc': raw Google fil "salabadyúc" — owner picked Raw salabadyúc as
+// the baseline after comparing with Media Dictionary/salabadiuc.mp3. Played
+// at 1.0x from the hosted file.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
@@ -189,6 +197,7 @@ const RECORDED_AUDIO = {
   'sumpúng': '/audio/sumpung.mp3',
   'karát': '/audio/karat.mp3',
   'kabúg': '/audio/kabug.mp3',
+  'salabadiúc': '/audio/salabadiuc.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
