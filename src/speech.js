@@ -16,6 +16,9 @@ const SPEAK_OVERRIDES = {
   // Karát sample: remove the short open a so the Filipino voice uses a short
   // schwa in the resulting cluster (/kə.ˈraːt/ -> "krat").
   karat: { text: 'krat', lang: 'fil' },
+  // Animál sample: owner picked Google fil "uhnimál" for the short schwa-like
+  // first vowel (/ə.ni.ˈmaːl/ -> "uh-ni-MAL") with final stress.
+  animal: { text: 'uhnimál', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
