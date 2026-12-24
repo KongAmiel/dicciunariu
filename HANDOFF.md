@@ -5,11 +5,11 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `302a2e6` ("Use owner-picked strong glottal
-  audio for bábâ"), pushed to GitHub.
+- Branch: `main`. Latest commit `ffb5f66` ("Use owner-picked soompong audio
+  for sumpúng"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v164**, 11,199 data rows. Translator tests 71/71 pass; Vite
-  build passes.
+  service-worker **v165**, 11,199 data rows. Translator tests 71/71 pass; Vite
+  build passes. `bábâ` (v164) and `sumpúng` (v165) use hosted clips.
 - `public/data/kapampangan.json` — **11,199 rows** (source for
   `scripts/make-runtime-data.mjs`, which writes
   `public/data/kapampangan-runtime.json` for the app):
@@ -57,6 +57,9 @@ Updated 2026-12-24. Read this first in a new session.
   key):
   - `'bábâ'`: `{ text: 'bábà', lang: 'fil' }` — fallback only if the hosted
     clip fails; raw Google fil `bábà` has the B closest to a proper b (owner).
+  - `'sumpúng'`: `{ text: 'soompong', lang: 'fil' }` — fallback only if the
+    hosted clip fails; owner picked raw Google fil `soompong` as best
+    representation after comparing with `Media Dictionary/sumpung.mp3`.
   - `karat`: `{ text: 'krat', lang: 'fil' }` (covers `karát`/`karat`) — short
     schwa-like start.
   - `animal`: `{ text: 'uhnimál', lang: 'fil' }` (covers `animál`/`animal`) —
@@ -70,18 +73,28 @@ Updated 2026-12-24. Read this first in a new session.
     `babâ` and `bába` keep their own pronunciations; then accent-stripped
     spoken key for plain keys. `/audio/baba.mp3` is in `SHELL_FILES` for
     offline use.
+  - `'sumpúng': '/audio/sumpung.mp3'` — raw Google fil `soompong` clip
+    (unprocessed, played at 1.0×). Owner picked "Raw soompong" as the best
+    representation after computing near samples against the attached `Media
+    Dictionary/sumpung.mp3` reference. Key exact accented `sumpúng`; in
+    `SHELL_FILES` for offline use.
   - `public/audio/animal.mp3` and `patakal.mp3` remain in the repo but are
     NOT wired (disabled in `899f048`); `animál` and `patakál` use app TTS for
     now.
 - TTS limits found: Google fil cannot render true schwa `/ə/`, vowel length
   `ː`, or glottal stop `ʔ`; it ignores accents, punctuation, okina/prime,
   hyphens etc. `bábâ`-like spellings all fade smoothly unless post-processed.
-  IPA Reader / Giorgio was tested and declined by the owner (ə→Italian e,
-  ignores `ː` and `ʔ`). True schwa via TTS would need another provider (e.g.
-  Azure `fil-PH-BlessicaNeural` SSML IPA) or owner recordings.
+  Final `-úng`/`-ung` spellings in Google fil can add an /a/-like glide
+  ("puang" — F1 jumps mid-vowel); `-oong`/`-uong` (e.g. `soompoong`,
+  `soompong`) avoids it. Owner also rejected `sum` (English-like vowel) and
+  double-u (`uu`) respellings. IPA Reader / Giorgio was tested and declined by
+  the owner (ə→Italian e, ignores `ː` and `ʔ`). True schwa via TTS would need
+  another provider (e.g. Azure `fil-PH-BlessicaNeural` SSML IPA) or owner
+  recordings.
 - Owner chose the current Filipino girl TTS; do not swap voices without
   approval. Owner clips/listening pages live outside the repo
-  (`animal-schwa/`, `baba-glottal/`).
+  (`animal-schwa/`, `baba-glottal/`, `sumpung-samples/`,
+  `sumpung-final-stress/`, `sumpung-near-ref/`).
 
 ## App notes
 
@@ -159,7 +172,8 @@ Updated 2026-12-24. Read this first in a new session.
 3. Old OCR essay fragments may remain in some definitions; verify before
    touching.
 4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
-   recordings remain in `public/audio/` unwired. `bábâ` is done (hosted clip).
+   recordings remain in `public/audio/` unwired. `bábâ` and `sumpúng` are done
+   (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
 
@@ -168,11 +182,13 @@ Updated 2026-12-24. Read this first in a new session.
 - `public/data/kapampangan.json` — dictionary rows (11,199).
 - `public/data/kapampangan-runtime.json` — generated runtime rows.
 - `public/audio/baba.mp3` — owner-picked bábâ strong-glottal clip.
+- `public/audio/sumpung.mp3` — owner-picked raw Google fil `soompong` clip.
 - `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v164; includes `/audio/baba.mp3`).
+- `public/sw.js` — service worker (currently v165; includes `/audio/baba.mp3`
+  and `/audio/sumpung.mp3`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
