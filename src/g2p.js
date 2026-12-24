@@ -88,7 +88,12 @@ function syllabify(list) {
 }
 
 export function ipa(word) {
-  const syllables = syllabify(phonemes(word));
+  const clean = String(word || '')
+    .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\s,;:.!?*_]+$/g, '');
+  const syllables = syllabify(phonemes(clean));
   return syllables
     .map((syllable) => {
       const isStressed = syllable.some((p) => p.stress);

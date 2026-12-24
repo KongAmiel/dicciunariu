@@ -804,6 +804,9 @@ function groupEntries(grp) {
 
 function stripForSpeech(text) {
   return String(text || '')
+    .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/ñ/g, 'ny')
