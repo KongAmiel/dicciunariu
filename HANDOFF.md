@@ -5,9 +5,10 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `recover-pdf-headwords` (**not merged/deployed**). Live `main` is
-  still service-worker `v112`.
-- `public/data/kapampangan.json` on the branch: **11,218 rows**:
+- Branch: `recover-pdf-headwords` was fast-forward merged into `main` and
+  deployed 2026-12-24. Live `main` / `https://kapampangan.vercel.app` is
+  service-worker **v113** (verified live: 11,218 rows, 88 new rows).
+- `public/data/kapampangan.json`: **11,218 rows**:
   - positives `1..10997` sequential (the misplaced `cata` row with ord `10997`
     was moved to the end of the positives).
   - owner rows `-100001..-100007`.
@@ -81,18 +82,16 @@ Updated 2026-12-24. Read this first in a new session.
 
 ## Exact next step
 
-1. Review the branch (`git log --oneline -6`, currently `13c749f`; predecessor
-   commits `0d27f8b`, `11e120c`, `b2b34aa`, `c14beff`). Push the branch if not
-   already pushed.
-2. Deploy only when the owner gives the go-ahead: bump `public/sw.js`,
-   `npm run build:vercel`, copy `../dicciunariu/.vercel/project.json` to
-   `dist-vercel/.vercel/project.json`, then
-   `npx vercel@latest deploy --prod --yes` from `dist-vercel`.
-3. Optional owner-confirmed cleanups: app rows 1891 (`an`) and 1892 (`the`) are
+1. Deployed and pushed: `main` / `recover-pdf-headwords` at `5ac7f72`
+   (service worker `v113`); live data verified at 11,218 rows.
+2. Optional owner-confirmed cleanups: app rows 1891 (`an`) and 1892 (`the`) are
    old garbled fragments on page 149; row 10850 headword `wake._ft` on p.819 is
    garbled (likely `wake`). Do not change these without owner confirmation.
-4. Still pending separately: IPA/G2P in `scripts/g2p.mjs` needs owner-confirmed
+3. Still pending separately: IPA/G2P in `scripts/g2p.mjs` needs owner-confirmed
    vowel/stress/length rules.
+4. For future deploys: bump `public/sw.js`, `npm run build:vercel`, copy
+   `../dicciunariu/.vercel/project.json` to `dist-vercel/.vercel/project.json`,
+   then `npx vercel@latest deploy --prod --yes` from `dist-vercel`.
 
 ## Key files
 
