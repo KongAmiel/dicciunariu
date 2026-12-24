@@ -14,7 +14,7 @@ const SPEAK_OVERRIDES = {
   // Accent-specific: long first syllable + final glottal, female Filipino voice.
   'bábâ': { text: 'báabâ', lang: 'fil' },
   // Unaccented fallbacks; recordings cover animal/patakal when present.
-  karat: { text: 'kerat', lang: 'ms' },
+  karat: { text: 'krat', lang: 'fil' },
   animal: { text: 'enimal', lang: 'id' },
 };
 
