@@ -87,7 +87,14 @@ export function setSpelling(mode) {
 export function topWord(hw) {
   if (!hw) return '';
   if (spellingMode === 'original') return hw.w;
-  return hw.loan ? hw.w : hw.k || hw.w;
+  if (hw.loan) {
+    const k = hw.k || '';
+    // A loanword keeps its printed spelling, unless K only adds diacritics
+    // to the same letters (e.g. animal -> animál).
+    if (k && norm(k) === norm(hw.w)) return k;
+    return hw.w;
+  }
+  return hw.k || hw.w;
 }
 
 // The other spelling, or '' when both spellings are the same word.
