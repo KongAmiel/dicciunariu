@@ -5,13 +5,14 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `251f822` ("Add duplicate-headword audio
-  sharing check"), pushed to GitHub.
+- Branch: `main`. Latest commit `46af2ce` ("Apply global long open penult a
+  rule before final acute stress"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v174**, 11,199 data rows. Translator tests 71/71 pass; Vite
-  build passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg`
-  (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli` (v172), `abú` (v173)
-  and `ábut` (v174) use hosted clips.
+  service-worker **v175**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
+  check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
+  (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
+  (v172), `abú` (v173) and `ábut` (v174) use hosted clips.
 - Owner K-headword rule (2026-12-24, live v170): **all Kapampangan headwords
   ending in `o` end in `u`** (`libro` → `libru`, `lipúro` → `lipúru`,
   `bato` → `bátu`, `anino` → `anínu`). Applied to 1,317 K headwords in
@@ -45,8 +46,13 @@ Updated 2026-12-24. Read this first in a new session.
 
 - IPA rules (owner-confirmed, shared in `src/g2p.js`; CLI wrapper
   `scripts/g2p.mjs`):
-  - unmarked vowels short (no `ː`); unmarked open-syllable `a` → `/ə/`;
-    unmarked closed-syllable `a` → `/a/`;
+  - unmarked vowels short (no `ː`), **except** an unmarked open penultimate
+    `a` before a final acute-stressed syllable → long `/aː/` (owner global
+    rule, v175: `papák` `/paː.ˈpaːk/`, `kabúd` `/kaː.ˈbuːd/`, `karát`
+    `/kaː.ˈraːt/`, `patakál` `/pə.taː.ˈkaːl/`);
+  - other unmarked open-syllable `a` → real short schwa `/ə/` (`animál`
+    `/ə.ni.ˈmaːl/`, `bába` `/ˈbaː.bə/`, `babâ` `/bə.ˈbaːʔ/`); unmarked
+    closed-syllable `a` → `/a/` (`sangguní` `/saŋ.ɡu.ˈniː/`);
   - `á é í ó ú` → long/stressed `ː`;
   - `â ê î ô û` → glottal `ʔ` (also stressed);
   - e.g. `bábâ` `/ˈbaː.ˈbaːʔ/`, `babâ` `/bə.ˈbaːʔ/`, `bába` `/ˈbaː.bə/`.
@@ -280,7 +286,7 @@ Updated 2026-12-24. Read this first in a new session.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v174; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v175; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`).
@@ -292,5 +298,6 @@ Updated 2026-12-24. Read this first in a new session.
 - `scripts/test-translator.mjs` — translator tests (71/71).
 - `scripts/check-audio-sharing.mjs` — duplicate-headword clip sharing check
   (`npm run test:audio-sharing`).
+- `scripts/test-g2p.mjs` — global IPA rule tests (`npm run test:g2p`).
 - `ORTHOGRAPHY.md`, `README.md` — orthography policy and project docs.
 - `/tmp/opencode/*` — ephemeral experiment files (do not rely on them).
