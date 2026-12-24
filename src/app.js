@@ -801,6 +801,50 @@ function groupEntries(grp) {
   return out;
 }
 
+function stripForSpeech(text) {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ñ/g, 'ny')
+    .replace(/Ñ/g, 'Ny');
+}
+
+function pickSpeechVoice() {
+  if (typeof speechSynthesis === 'undefined') return null;
+  const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+  for (const prefix of ['fil', 'tl', 'pag', 'en-ph', 'en']) {
+    const v = voices.find((x) => String(x.lang || '').toLowerCase().startsWith(prefix));
+    if (v) return v;
+  }
+  return voices[0] || null;
+}
+
+function listenButton(text) {
+  const supported = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+  const btn = h('button', { class: 'btn', type: 'button', title: 'Hear pronunciation (browser TTS)' }, '🔊', 'Listen');
+  if (!supported) {
+    btn.disabled = true;
+    btn.title = 'Speech synthesis is not available on this browser';
+    return btn;
+  }
+  btn.addEventListener('click', () => {
+    const spoken = stripForSpeech(text);
+    if (!spoken) return;
+    speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(spoken);
+    const voice = pickSpeechVoice();
+    if (voice) utilSetVoice(utter, voice);
+    else utter.lang = 'fil-PH';
+    utter.rate = 0.85;
+    speechSynthesis.speak(utter);
+  });
+  return btn;
+}
+function utilSetVoice(utter, voice) {
+  utter.voice = voice;
+  utter.lang = voice.lang || 'fil-PH';
+}
+
 function spellingToggle() {
   const btn = h(
     'button',
@@ -848,7 +892,7 @@ function renderWordGroup(route) {
     posNames.length ? h('p', { class: 'group-pos', text: posNames.join(', ') }) : null
   );
   wrap.append(head);
-  wrap.append(h('div', { class: 'actions' }, spellingToggle()));
+  wrap.append(h('div', { class: 'actions' }, listenButton(first.hw.k || word), spellingToggle()));
 
   if (posNames.length) {
     const list = h('dl', { class: 'pos-legend' });
@@ -1037,7 +1081,8 @@ async function renderWord(route, token) {
     copyText(`${text}\n${link}`, 'Link copied');
   });
 
-  wrap.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingToggle()));
+  const listenBtn = listenButton((entryHw && entryHw.k) || word);
+  wrap.append(h('div', { class: 'actions' }, listenBtn, starBtn, copyBtn, shareBtn, spellingToggle()));
   wrap.append(
     h('p', { class: 'note', text: 'Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
   );
