@@ -5,12 +5,19 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `4d08672` ("Use owner-picked salabadyúc audio
-  for salabadiúc"), pushed to GitHub.
+- Branch: `main`. Latest commit `893952a` ("Write final o as u in all
+  Kapampangan headwords"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v168**, 11,199 data rows. Translator tests 71/71 pass; Vite
+  service-worker **v170**, 11,199 data rows. Translator tests 71/71 pass; Vite
   build passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg`
   (v167) and `salabadiúc` (v168) use hosted clips.
+- Owner K-headword rule (2026-12-24, live v170): **all Kapampangan headwords
+  ending in `o` end in `u`** (`libro` → `libru`, `lipúro` → `lipúru`,
+  `bato` → `bátu`, `anino` → `anínu`). Applied to 1,317 K headwords in
+  `public/data/kapampangan.json`; printed source layer `w`/`d` untouched.
+  Zero K headwords end in `o` live (1,665 end in `u`); 19 new K spellings
+  share an existing K spelling and are grouped together by design.
+  `ORTHOGRAPHY.md` documents the rule.
 - `public/data/kapampangan.json` — **11,199 rows** (source for
   `scripts/make-runtime-data.mjs`, which writes
   `public/data/kapampangan-runtime.json` for the app):
@@ -117,12 +124,14 @@ Updated 2026-12-24. Read this first in a new session.
   approval. Owner clips/listening pages live outside the repo
   (`animal-schwa/`, `baba-glottal/`, `sumpung-samples/`,
   `sumpung-final-stress/`, `sumpung-near-ref/`, `karat-near-ref/`,
-  `kabug-near-ref/`, `salabadiuc-near-ref/`).
+  `kabug-near-ref/`, `salabadiuc-near-ref/`, `lipuru-near-ref/`).
   Reference-driven workflow: attach `Media Dictionary/<word>.mp3`, compute
   timing/pitch/loudness/formant/DTW match against Google fil candidates, pick
   the owner's best sample (`sumpung` → raw `soompong`; `karat` → raw
   `ka-raat`; `kabug` → raw `kabug?`; `salabadiuc` → raw `salabadyúc`), then
-  host it at 1.0× + fallback online TTS.
+  host it at 1.0× + fallback online TTS. `lipuru.mp3` reference done
+  (`lipúru` headword live; raw `lipuru` closest base, refmatch sample built;
+  waiting for owner's sample pick).
 
 ## App notes
 
@@ -201,7 +210,9 @@ Updated 2026-12-24. Read this first in a new session.
    touching.
 4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
    recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
-   `kabúg` and `salabadiúc` are done (hosted clips).
+   `kabúg` and `salabadiúc` are done (hosted clips). `lipúru` headword is
+   live; its audio is still default TTS (`lipúru`) pending owner pick from
+   `lipuru-near-ref/` (raw `lipuru` vs refmatch).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
 
