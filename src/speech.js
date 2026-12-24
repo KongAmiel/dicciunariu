@@ -196,10 +196,8 @@ export function playIpa(ipaText) {
 }
 
 // Owner-provided pronunciation recordings take priority over generated TTS.
-const RECORDED_AUDIO = {
-  animal: '/audio/animal.mp3',
-  patakal: '/audio/patakal.mp3',
-};
+// Disabled for now so animal and patakal use the app's IPA/TTS respelling.
+const RECORDED_AUDIO = {};
 
 function recordedAudio(text) {
   const key = String(text || '')
