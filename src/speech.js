@@ -111,14 +111,35 @@ export function playIpa(ipaText) {
   return true;
 }
 
+export function playOnlineTts(text, ipaText) {
+  if (typeof Audio === 'undefined' || navigator.onLine === false) return playIpa(ipaText);
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack) return;
+    fellBack = true;
+    playIpa(ipaText);
+  };
+  try {
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fil&q=' + encodeURIComponent(text);
+    const audio = new Audio(url);
+    audio.onerror = fallback;
+    audio.onstalled = fallback;
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(fallback);
+    return true;
+  } catch {
+    return fallback();
+  }
+}
+
 export function speakWord(spokenText, ipaText) {
   // Prime Web Audio inside the click gesture so the fallback can play later.
   const primed = ctx();
   if (primed && primed.state === 'suspended') primed.resume().catch(() => {});
   const supported = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
-  if (!supported) return playIpa(ipaText);
+  if (!supported) return playOnlineTts(spokenText, ipaText);
   const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-  if (!voices.length) return playIpa(ipaText);
+  if (!voices.length) return playOnlineTts(spokenText, ipaText);
   speechSynthesis.cancel();
   let started = false;
   let fallbackTimer = null;
@@ -142,7 +163,7 @@ export function speakWord(spokenText, ipaText) {
     started = true;
     clearTimeout(fallbackTimer);
     try { speechSynthesis.cancel(); } catch {}
-    playIpa(ipaText);
+    playOnlineTts(spokenText, ipaText);
   };
   utter.onstart = () => {
     started = true;
