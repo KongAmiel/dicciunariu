@@ -88,35 +88,29 @@ function syllabify(list) {
   return syllables;
 }
 
-// Owner-confirmed pronunciations that differ from the spelling rules.
-// Keys are lowercase, unaccented headwords.
-const WORD_IPA_OVERRIDES = {
-  karat: 'kə.ˈraːt',
-  animal: 'ə.ni.ˈmaːl',
-};
-
-function unaccentedKey(text) {
-  return String(text || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
-
 export function ipa(word) {
   const clean = String(word || '')
     .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[\s,;:.!?*_]+$/g, '');
-  const override = WORD_IPA_OVERRIDES[unaccentedKey(clean)];
-  if (override) return override;
   const syllables = syllabify(phonemes(clean));
   return syllables
     .map((syllable) => {
       const isStressed = syllable.some((p) => p.stress);
       const hasGlottal = syllable.some((p) => p.glottal);
-      const text = syllable.map((p) => p.ipa + (p.type === 'vowel' && p.stress ? 'ː' : '')).join('');
+      const vowelIndex = syllable.findIndex((p) => p.type === 'vowel');
+      const hasCoda = syllable.slice(vowelIndex + 1).some((p) => p.type === 'cons');
+      const text = syllable
+        .map((p) => {
+          if (p.type !== 'vowel') return p.ipa;
+          // Owner-confirmed short-vowel value: an unmarked open-syllable a is
+          // the short schwa /ə/ (animál, karát, patakál); a closed-syllable a
+          // stays short /a/ (sangguní). Marked vowels are long/stressed.
+          if (p.ipa === 'a' && !p.stress && !p.glottal && !hasCoda) return 'ə';
+          return p.ipa + (p.stress ? 'ː' : '');
+        })
+        .join('');
       return (isStressed ? 'ˈ' : '') + text + (hasGlottal ? 'ʔ' : '');
     })
     .join('.');
