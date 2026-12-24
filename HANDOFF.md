@@ -1,112 +1,183 @@
-# HANDOFF — Samson dictionary recovery
+# HANDOFF — Dicciunariu / Samson dictionary
 
 Updated 2026-12-24. Read this first in a new session.
 
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `recover-pdf-headwords` was fast-forward merged into `main` and
-  deployed 2026-12-24. Live `main` / `https://kapampangan.vercel.app` is
-  service-worker **v117** (verified live: 11,222 rows, 88 new rows + 4 page-11 entries; K headwords carry
-  owner-reviewed diacritics from the scanned underlines; glide rules documented in
-  `ORTHOGRAPHY.md`).
-- `public/data/kapampangan.json`: **11,222 rows**:
-  - positives `1..10997` sequential (the misplaced `cata` row with ord `10997`
-    was moved to the end of the positives).
-  - owner rows `-100001..-100007`.
-  - recovered rows `-200001..-200126` (117 recovered + 9 curated from the
-    owner's review; curated remapped from colliding `-200101..-200109` to
-    `-200118..-200126`).
-  - new verified rows `-200127..-200214` (88 rows).
-  - no duplicate ords; working tree clean.
-- Audit of the 86 unique missing candidates from the split extraction:
-  - **85 rows added** from the old split extraction: 79 clean single-word
-    entries (82 rows; `batic`, `bugo`, `wacwac` have two entries each) plus
-    `ara`, `ara, batung`, `Judas Iscariote`, `C, c`; `thesauil` was corrected
-    to the printed `sauil`.
-  - **3 more rows added** after regenerating parts with the fixed builder:
-    `calutu` (printed `calutu, n.`; the PDF text layer garbled it as
-    `calutu.v ft.`), `laguso`, `posforo`.
-  - **Rejected artifacts**: `achata, a corruption` and `ampón, con), and`
-    (fragments of entries already in the app), `bague.n.brine,pickle`
-    (`bague` in app), `lea, Pagcasusian, P` (continuation of `susî`),
-    `Paral (Sp` (duplicate of app row 7360 `Paral`), `up` (tail of a left
-    column line leaking past the gutter), `thesauil` (artifact; real `sauil`).
-- Owner finished the `PDF missing review` sheet earlier: 91 Keep = 28
-  duplicates in app + 63 fresh; 11 plausible headwords curated → 9 added
-  (`alug-gug`, `ampac-ampac`, `astaca`, `balit-tio`, `bal-lyan`, `binangal`,
-  `cab-bla`, `cab-bling`, `tumau`), 2 skipped (`arca`, `as-suas` — `as-suas`
-  is now added from the split extraction as `as-suas`).
-- Translator tests: 71/71 pass. Vite build passes.
+- Branch: `main`. Latest commit `302a2e6` ("Use owner-picked strong glottal
+  audio for bábâ"), pushed to GitHub.
+- Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
+  service-worker **v164**, 11,199 data rows. Translator tests 71/71 pass; Vite
+  build passes.
+- `public/data/kapampangan.json` — **11,199 rows** (source for
+  `scripts/make-runtime-data.mjs`, which writes
+  `public/data/kapampangan-runtime.json` for the app):
+  - positives `1..10997` with 23 gaps after junk-fragment deletions (10,974
+    rows). Remaining gaps: `269, 1376, 1891, 1892, 3082, 4721–4723,
+    5041–5042, 6751, 6891, 6934–6936, 8094–8097, 8307, 9407, 10846–10847`.
+  - owner rows `-100001..-100008` (8).
+  - recovered rows `-200001..-200126` (125; `-200010` was removed with the
+    junk rows).
+  - new verified rows `-200127..-200214` (88).
+  - page-11 rows `-200215..-200218` (`á.`, `à.`, `a-`, `à-â`; 4).
+  - no duplicate ords.
+- `README.md` still says "10,997 entries" (the highest positive ord); the
+  actual row count is 11,199.
+- Owner final authority on spelling, accents, translations, pronunciations.
+  Preserve exact corrections. Do not use third-party wordlists or Tagalog in
+  UI text. Translator tests are exact-match, not substring.
+- Reviews: spreadsheet
+  `1NylGP9LlWM-L3svANJbLiQD2ePlXfTZEhRTohlN2JOo`; review tabs cleared.
+  Service account key: `~/.config/dicciunariu/google-service-account.json`
+  (never print).
 
-## What worked (keep this)
+## Pronunciation + audio (current)
 
-- **Physical column split of the PDF** is the breakthrough. Every dictionary
+- IPA rules (owner-confirmed, shared in `src/g2p.js`; CLI wrapper
+  `scripts/g2p.mjs`):
+  - unmarked vowels short (no `ː`); unmarked open-syllable `a` → `/ə/`;
+    unmarked closed-syllable `a` → `/a/`;
+  - `á é í ó ú` → long/stressed `ː`;
+  - `â ê î ô û` → glottal `ʔ` (also stressed);
+  - e.g. `bábâ` `/ˈbaː.ˈbaːʔ/`, `babâ` `/bə.ˈbaːʔ/`, `bába` `/ˈbaː.bə/`.
+  - IPA is shown under headwords and in search rows.
+- Listen order in `src/speech.js`:
+  1. exact-word audio in `RECORDED_AUDIO` (owner-approved clips);
+  2. online Google Translate TTS (`tl=fil`, `playbackRate=1.2`,
+     `referrerPolicy='no-referrer'`, URL
+     `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fil&q=…`);
+  3. Web Audio IPA synth fallback (`playIpa`).
+  Local `speechSynthesis` is not used (device voices read Kapampangan with
+  English vowels). The online TTS host needs the no-referrer attribute.
+- TTS respelling (`ttsRespelling`): keep acute accents for stress/length;
+  strip circumflex/grave vowels (`babâ`→`baba`, `bábâ`→`bába`); keep full
+  syllables (do not drop vowels).
+- `SPEAK_OVERRIDES` (matched by exact accented form first, then accent-stripped
+  key):
+  - `'bábâ'`: `{ text: 'bábà', lang: 'fil' }` — fallback only if the hosted
+    clip fails; raw Google fil `bábà` has the B closest to a proper b (owner).
+  - `karat`: `{ text: 'krat', lang: 'fil' }` (covers `karát`/`karat`) — short
+    schwa-like start.
+  - `animal`: `{ text: 'uhnimál', lang: 'fil' }` (covers `animál`/`animal`) —
+    owner chose `uhnimál` as closest Google fil approximation of initial schwa.
+- `RECORDED_AUDIO`:
+  - `'bábâ': '/audio/baba.mp3'` — owner picked variant **14** from the
+    `baba-glottal` samples: built from raw Google fil `bábà` (B consonants and
+    syllable onset preserved sample-for-sample), final vowel stretched to
+    0.75×, cut sharply (~0.713 s) for a strong final glottal stop. Plays at
+    normal 1.0×. Lookup checks the exact accented `originalText` first so
+    `babâ` and `bába` keep their own pronunciations; then accent-stripped
+    spoken key for plain keys. `/audio/baba.mp3` is in `SHELL_FILES` for
+    offline use.
+  - `public/audio/animal.mp3` and `patakal.mp3` remain in the repo but are
+    NOT wired (disabled in `899f048`); `animál` and `patakál` use app TTS for
+    now.
+- TTS limits found: Google fil cannot render true schwa `/ə/`, vowel length
+  `ː`, or glottal stop `ʔ`; it ignores accents, punctuation, okina/prime,
+  hyphens etc. `bábâ`-like spellings all fade smoothly unless post-processed.
+  IPA Reader / Giorgio was tested and declined by the owner (ə→Italian e,
+  ignores `ː` and `ʔ`). True schwa via TTS would need another provider (e.g.
+  Azure `fil-PH-BlessicaNeural` SSML IPA) or owner recordings.
+- Owner chose the current Filipino girl TTS; do not swap voices without
+  approval. Owner clips/listening pages live outside the repo
+  (`animal-schwa/`, `baba-glottal/`).
+
+## App notes
+
+- Word pages are grouped by **accented K spelling** so `tákal` and `takál`
+  stay separate headwords. Loanwords show accented K only when it differs from
+  the printed spelling only by diacritics (`animál`); otherwise keep printed.
+- Entry page Listen passes `entryHw.k` as `originalText`
+  (`listenButton(entryHw.k, …)`), which is what exact-key audio overrides
+  rely on.
+- Data loading uses the lighter `/data/kapampangan-runtime.json`; service
+  worker caches `/data/` cache-first and shell/assets stale-while-revalidate.
+  Bump `public/sw.js` `VERSION` for every live change.
+- Deploy sequence (production is **`kapampangan.vercel.app`**, project
+  `dicciunariu`; repo-root `.vercel` points to the other project
+  `dicciunariu-github`!):
+  ```sh
+  npm run build:vercel
+  mkdir -p dist-vercel/.vercel
+  cp ../dicciunariu/.vercel/project.json dist-vercel/.vercel/project.json
+  cd dist-vercel && npx vercel@latest deploy --prod --yes
+  ```
+  Verify live `sw.js` version, `/audio/...`, and bundle references after deploy.
+
+## Recovery pipeline history (keep this)
+
+- **Physical column split of the PDF** was the breakthrough. Every dictionary
   page is cut vertically into two single-column pages at a per-page gutter line
   computed from the rendered ink image (144 dpi). Output:
   `~/Documents/Kapampangan_Dictionary_split_columns.pdf` (1649 pages; text layer
-  survives). Intro pages (20) are split horizontally first: full-width essay on
-  top, then the two headword columns.
+  survives). Intro pages (20) are split horizontally first.
 - Splitter pipeline lives in `scripts/pdf-split/` (see its README). Manifests
-  are committed: `data/source/samson/column-cuts.json` and
+  committed: `data/source/samson/column-cuts.json` and
   `data/source/samson/split-layout.json`.
-- `scripts/pdf-split/build_book_parts.py` builds `book_part01..06.txt` from the
-  split PDF + layout (source page markers, 6-space entry indent, drops
-  running heads/page numbers/footers and clipped gutter tails). Regenerated
-  extraction: **11,194 entries** (`/tmp/opencode/kp-py3.json`), clean at p.429
-  (`lipuro`/`liput`), p.692 (no `ability etc`), p.149 (`C, c`), p.697 (`T,t`),
-  p.647 (`sauil`, no `thesauil`).
-- Verified on the split PDF text layer: source p.429 yields clean `lipuro` and
-  `liput` entries; source p.692 no longer produces `ability etc`.
+  `scripts/pdf-split/build_book_parts.py` builds `book_part01..06.txt` from the
+  split PDF + layout (source page markers, 6-space entry indent, drops running
+  heads/page numbers/footers and clipped gutter tails).
+- Audit of the 86 unique missing candidates from split extraction: 85 rows
+  added; 3 more rows added after regenerating parts (`calutu`, `laguso`,
+  `posforo`); rejected artifacts (`achata`, `ampón`, `bague.n.brine,pickle`,
+  `lea`, `Paral (Sp`, `up`, `thesauil`).
+- Owner `PDF missing review` sheet done (91 Keep = 28 duplicates + 63 fresh;
+  11 curated → 9 added, 2 skipped). Page-11 entries added later
+  (`-200215..-200218`).
 - `scripts/sheet-fill.mjs` has `--audit-keeps` (list Keep decisions vs app
   duplicates).
 
 ## What failed (do not repeat)
 
 - JS text-layer heuristics on the original PDF (fixed gutter, mode margin,
-  segment gaps, hybrid gutter, font+margin, outdent heuristics): best was
-  10,708 entries but missed printed headwords (`lipuro`); the margin variant
-  gave 12,048 but still missed `lipuro`. Only the physical split is trustworthy.
-- Margins on split pages are not safe: real body lines can sit at y<40 or near
-  the strip top (e.g. `itinerario` p.364). Drop running heads/footers by shape
-  and content instead, and skip margin filters on intro column strips.
-- PyMuPDF span bboxes: leaked fragments of the other column can start just left
-  of the cut (e.g. `up.`, `the` before `sauil`). Drop spans with `x0 < 1`.
-- PyMuPDF y grows downward; the running-head gap check is `next.y - head.y > 18`.
+  segment gaps, hybrid gutter, font+margin, outdent): missed printed headwords
+  (`lipuro`). Only the physical split is trustworthy.
+- Margins on split pages are not safe: body lines can sit at y<40 or near strip
+  top (e.g. `itinerario` p.364). Drop running heads/footers by shape/content
+  instead; skip margin filters on intro column strips.
+- PyMuPDF span bboxes: leaked fragments from the other column can start just
+  left of the cut (`up.`, `the` before `sauil`); drop spans with `x0 < 1`.
+- PyMuPDF y grows downward; running-head gap check is `next.y - head.y > 18`.
 - Do not run `scripts/extract-book.mjs` directly against the branch data: it
   writes `public/data/kapampangan.json`. Use a copy with temp SRC/OUT.
 - The 198-word scraped IPA wordlist was noisy/non-scholarly and was deleted.
-  Do not use it or bring it back. G2P remains a sketch.
-- Do not use Tagalog in UI text. Translator tests are exact-match, not substring.
-  Never overwrite live dictionary data casually; work on the branch and keep the
-  owner's corrections/spellings intact.
+  Do not use it or bring it back. G2P rules require owner-confirmed
+  conventions.
 - `scripts/pdf-split/__pycache__/*.pyc` are tracked in git; do not delete them.
+- `HANDOFF`/data files: never overwrite live dictionary data casually; preserve
+  owner corrections/spellings.
 
-## Exact next step
+## Pending / next steps
 
-1. Deployed and pushed: `main` at `54ffbed` (service worker `v117`); live data
-   verified at 11,222 rows with diacritics applied.
-2. Optional owner-confirmed cleanups: app rows 1891 (`an`) and 1892 (`the`) are
-   old garbled fragments on page 149; row 10850 headword `wake._ft` on p.819 is
-   garbled (likely `wake`). Do not change these without owner confirmation.
-3. Still pending separately: IPA/G2P in `scripts/g2p.mjs` needs owner-confirmed
-   vowel/stress/length rules.
-4. For future deploys: bump `public/sw.js`, `npm run build:vercel`, copy
-   `../dicciunariu/.vercel/project.json` to `dist-vercel/.vercel/project.json`,
-   then `npx vercel@latest deploy --prod --yes` from `dist-vercel`.
+1. OCR `f` printed-headword cleanup still needs owner confirmation: e.g.
+   `bafictaon` (1157), `bangfi` (1280), plus `wake._ft` (10850) and `tala—`
+   (9551). Some owner-edited rows still carry old OCR `w` values in the printed
+   field. Do not bulk edit without owner review.
+2. Global glide-conversion pass (`w` rules in `ORTHOGRAPHY.md`) awaits owner
+   confirmation; do not bulk-convert `ll`, `ñ`, loanwords, or proper nouns.
+3. Old OCR essay fragments may remain in some definitions; verify before
+   touching.
+4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
+   recordings remain in `public/audio/` unwired. `bábâ` is done (hosted clip).
+5. README dictionary count could be clarified to total rows (11,199) when
+   convenient.
 
 ## Key files
 
-- `public/data/kapampangan.json` — app dictionary rows (11,218).
+- `public/data/kapampangan.json` — dictionary rows (11,199).
+- `public/data/kapampangan-runtime.json` — generated runtime rows.
+- `public/audio/baba.mp3` — owner-picked bábâ strong-glottal clip.
+- `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
+- `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
+- `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
+- `src/app.js` — Listen button and pages.
+- `public/sw.js` — service worker (currently v164; includes `/audio/baba.mp3`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
-- `data/source/samson/column-cuts.json` — per-page cut manifest.
-- `data/source/samson/split-layout.json` — source page -> output page mapping.
-- `scripts/pdf-split/` — splitter pipeline + `build_book_parts.py` (reproducible).
-- `scripts/pdf-to-text.mjs` — old JS extractor (produced the committed
-  `book_part*.txt`; superseded by the split-PDF approach).
-- `scripts/extract-book.mjs` — reads `book_part*.txt` -> app JSON tuples.
-- `scripts/g2p.mjs` — IPA sketch only.
-- `data/pdf-missing-review.json` — the 95 review candidates.
-- `/tmp/opencode/*` — ephemeral experiment files (do not rely on them; repo
-  copies above are authoritative).
+- `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
+- `scripts/pdf-split/` — splitter pipeline + `build_book_parts.py`.
+- `scripts/extract-book.mjs` — old JS extractor reading `book_part*.txt`.
+- `scripts/test-translator.mjs` — translator tests (71/71).
+- `ORTHOGRAPHY.md`, `README.md` — orthography policy and project docs.
+- `/tmp/opencode/*` — ephemeral experiment files (do not rely on them).
