@@ -156,43 +156,10 @@ export function playOnlineTts(text, ipaText) {
 }
 
 export function speakWord(spokenText, ipaText) {
-  const speech = resolveSpeech(spokenText);
-  // Prime Web Audio inside the click gesture so the fallback can play later.
+  // Always use the online voice: local device voices on some systems read
+  // Kapampangan spellings with English vowels. Fall back to the IPA synth
+  // only when the online voice cannot play.
   const primed = ctx();
   if (primed && primed.state === 'suspended') primed.resume().catch(() => {});
-  const supported = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
-  if (!supported) return playOnlineTts(spokenText, ipaText);
-  const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-  // Only a device voice in the right language is used. Never fall back to an
-  // English device voice for a Kapampangan word: use the online Filipino voice
-  // (or the override's language) instead.
-  const pref = speech.lang ? [speech.lang] : ['fil', 'tl', 'pag'];
-  let voice = null;
-  for (const p of pref) {
-    voice = voices.find((v) => String(v.lang || '').toLowerCase().startsWith(p));
-    if (voice) break;
-  }
-  if (!voice) return playOnlineTts(spokenText, ipaText);
-  speechSynthesis.cancel();
-  let started = false;
-  let fallbackTimer = null;
-  const utter = new SpeechSynthesisUtterance(speech.text);
-  utter.voice = voice;
-  utter.lang = voice.lang;
-  utter.rate = 1.0;
-  const fallback = () => {
-    if (started) return;
-    started = true;
-    clearTimeout(fallbackTimer);
-    try { speechSynthesis.cancel(); } catch {}
-    playOnlineTts(speech.original, ipaText);
-  };
-  utter.onstart = () => {
-    started = true;
-    clearTimeout(fallbackTimer);
-  };
-  utter.onerror = fallback;
-  fallbackTimer = setTimeout(fallback, 350);
-  try { speechSynthesis.speak(utter); } catch { fallback(); }
-  return true;
+  return playOnlineTts(spokenText, ipaText);
 }
