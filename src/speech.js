@@ -121,7 +121,7 @@ export function playIpa(ipaText) {
     }
     for (let i = 0; i < vowelIdx; i += 1) t += speakConsonant(c, chars[i], t);
     const form = VOWEL_FORMANTS[chars[vowelIdx]];
-    const dur = 0.11 + (stressed ? 0.1 : 0) + (longVowel ? 0.09 : 0);
+    const dur = 0.07 + (stressed ? 0.09 : 0) + (longVowel ? 0.08 : 0);
     tone(c, t, dur, form[0], form[1], stressed ? 0.15 : 0.11);
     t += dur;
     for (let i = vowelIdx + 1; i < chars.length; i += 1) t += speakConsonant(c, chars[i], t);
@@ -179,6 +179,8 @@ export function playOnlineTts(text, ipaText) {
     const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' +
       encodeURIComponent(speech.lang || 'fil') + '&q=' + encodeURIComponent(speech.text);
     const audio = new Audio(url);
+    // Kapampangan speech is fast: shorter vowels sound closer to natural pace.
+    try { audio.playbackRate = 1.2; } catch {}
     try { audio.referrerPolicy = 'no-referrer'; } catch {}
     audio.onerror = fallback;
     audio.onstalled = fallback;
