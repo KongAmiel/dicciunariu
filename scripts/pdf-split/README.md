@@ -50,8 +50,29 @@ Reading the split PDF directly with PyMuPDF shows clean entries:
 - source p.692 (output pp.1372-1373): the old `ability etc` cross-column merge
   is gone.
 
-## Next step
+## Build the book parts
 
-Build `book_part01..06.txt` from the **split PDF** using `split-layout.json`
-(source page markers, 6-space indent for entry-start lines; skip the `intro`
-essay page), then run `scripts/extract-book.mjs` and cross-check the app.
+```sh
+python3 scripts/pdf-split/build_book_parts.py [out_dir]
+```
+
+Reads the split PDF (`$SPLIT_PDF`, default
+`~/Documents/Kapampangan_Dictionary_split_columns.pdf`) and
+`split-layout.json`, then writes `book_part01..06.txt` (default out_dir:
+`data/source/samson-split`).
+
+- Each source page 11..832 becomes one `<<<PAGE n>>>` block with the **source**
+  page number; split pages contribute both columns under the same marker,
+  `intro` pages skip the essay page, `keep` pages contribute once.
+- Entry lines start at the column's left margin (6-space indent for
+  `scripts/extract-book.mjs`); continuation lines go flush left.
+- Clip-overflow fragments at the split edge (`x0 < 1`) are dropped, as are
+  running heads (shape rule), page numbers and "Kapampangan Dictionary" footers.
+
+Verified on the regenerated parts: source p.429 has clean `lipuro` and `liput`,
+p.692 has no `ability etc`, p.149 has the full `C, c` entry, p.697 the full
+`T,t` entry, and the p.647 entry is `sauil` (not `thesauil`).
+
+To extract entries without touching the app data, copy
+`scripts/extract-book.mjs` with `SRC`/`OUT` pointing at the generated parts and
+a temp JSON, then run it with `node`.
