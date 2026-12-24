@@ -831,6 +831,7 @@ function ipaRow(displayWord, speakText) {
   return h(
     'div',
     { class: 'word-ipa-row' },
+    h('span', { class: 'word-ipa-label', text: 'IPA' }),
     h('span', { class: 'word-ipa', text: '/' + ipaText + '/' }),
     listenButton(speakText || displayWord, ipaText)
   );
