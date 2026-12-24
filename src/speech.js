@@ -131,6 +131,41 @@ export function playIpa(ipaText) {
   return true;
 }
 
+// Owner-provided pronunciation recordings take priority over generated TTS.
+const RECORDED_AUDIO = {
+  animal: '/audio/animal.mp3',
+  patakal: '/audio/patakal.mp3',
+};
+
+function recordedAudio(text) {
+  const key = String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+  return RECORDED_AUDIO[key] || null;
+}
+
+function playRecorded(url, spokenText, ipaText) {
+  if (typeof Audio === 'undefined') return playOnlineTts(spokenText, ipaText);
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack) return;
+    fellBack = true;
+    playOnlineTts(spokenText, ipaText);
+  };
+  try {
+    const audio = new Audio(url);
+    audio.onerror = fallback;
+    audio.onstalled = fallback;
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(fallback);
+    return true;
+  } catch {
+    return fallback();
+  }
+}
+
 export function playOnlineTts(text, ipaText) {
   if (typeof Audio === 'undefined' || navigator.onLine === false) return playIpa(ipaText);
   let fellBack = false;
@@ -156,6 +191,8 @@ export function playOnlineTts(text, ipaText) {
 }
 
 export function speakWord(spokenText, ipaText) {
+  const recorded = recordedAudio(spokenText);
+  if (recorded) return playRecorded(recorded, spokenText, ipaText);
   // Always use the online voice: local device voices on some systems read
   // Kapampangan spellings with English vowels. Fall back to the IPA synth
   // only when the online voice cannot play.
