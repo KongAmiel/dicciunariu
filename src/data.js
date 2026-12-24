@@ -440,6 +440,32 @@ export function countDefinitionMatches(query) {
   return n;
 }
 
+// One pass for both the visible definition matches and the total count.
+export function searchDefinitionsWithCount(query, limit = 40) {
+  const nq = norm(query.trim());
+  if (nq.length < 2) return { matches: [], total: 0 };
+  const out = [];
+  let total = 0;
+  for (const rec of state.defIndex) {
+    let best = -1;
+    let bestDef = -1;
+    for (let i = 0; i < rec.nd.length; i++) {
+      const p = wholeWordIndex(rec.nd[i], nq);
+      if (p === -1) continue;
+      if (best === -1 || p < best) {
+        best = p;
+        bestDef = i;
+      }
+      if (p === 0) break;
+    }
+    if (best === -1) continue;
+    total += 1;
+    out.push({ hw: rec.hw, defIndex: bestDef, pos: best, normDef: rec.nd[bestDef] });
+  }
+  out.sort((a, b) => a.pos - b.pos || a.hw.w.length - b.hw.w.length || a.hw.ord - b.hw.ord);
+  return { matches: out.slice(0, limit), total };
+}
+
 // Map a normalized match position back to the original accented text.
 export function snippet(original, normPos, normLen, width = 72) {
   const map = [];

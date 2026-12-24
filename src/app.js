@@ -4,8 +4,7 @@ import {
   loadLetter,
   preloadAll,
   searchHeadwords,
-  searchDefinitions,
-  countDefinitionMatches,
+  searchDefinitionsWithCount,
   headwordByKey,
   findHeadwords,
   wordGroup,
@@ -460,8 +459,9 @@ function renderSearch(token) {
   const hwLimit = ui.expanded ? 150 : 40;
   const matches = searchHeadwords(q, hwLimit);
   const defsReady = state.defIndex.length > 0;
-  const defMatches = defsReady ? searchDefinitions(q, ui.expanded ? 80 : 16) : [];
-  const totalDefs = defsReady ? countDefinitionMatches(q) : 0;
+  const defResult = defsReady ? searchDefinitionsWithCount(q, ui.expanded ? 80 : 16) : { matches: [], total: 0 };
+  const defMatches = defResult.matches;
+  const totalDefs = defResult.total;
   const showDefs = defMatches.length > 0 && (ui.expanded || matches.length < 8 || totalDefs > matches.length);
 
   if (!matches.length && !defMatches.length) {
@@ -1589,7 +1589,7 @@ input.addEventListener('input', () => {
       window.history.replaceState(null, '', target);
       render();
     }
-  }, 70);
+  }, 35);
 });
 
 input.addEventListener('keydown', (e) => {
