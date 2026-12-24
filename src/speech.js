@@ -35,10 +35,13 @@ export function ttsRespelling(text) {
     .replace(/[\s,;:.!?*_]+$/g, '')
     .toLowerCase();
   if (!clean) return '';
+  const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u' };
   return clean
     .split(' ')
     .map((word) => {
-      const chars = [...word];
+      // Circumflex/grave vowels are misread by the TTS (babâ -> "bab");
+      // keep only the acute accents, which carry the stress/length.
+      const chars = [...word].map((c) => plain[c] || c);
       const out = [];
       for (let i = 0; i < chars.length; i += 1) {
         const ch = chars[i];
