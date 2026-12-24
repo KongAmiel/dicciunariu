@@ -27,6 +27,11 @@ const SPEAK_OVERRIDES = {
   // Animál sample: owner picked Google fil "uhnimál" for the short schwa-like
   // first vowel (/ə.ni.ˈmaːl/ -> "uh-ni-MAL") with final stress.
   animal: { text: 'uhnimál', lang: 'fil' },
+  // Kabúg fallback: owner picked raw Google fil "kabug?" after comparing with
+  // the Media Dictionary/kabug.mp3 reference (shorter raw sample; question
+  // intonation lifts the late pitch slightly). Hosted clip plays the same raw
+  // value at 1.0x.
+  kabug: { text: 'kabug?', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -174,12 +179,16 @@ export function playIpa(ipaText) {
 // 'karát': raw Google fil "ka-raat" — owner picked it as the best sample
 // after comparing with the attached Media Dictionary/karat.mp3 reference.
 // Played at 1.0x from the hosted file.
+// 'kabúg': raw Google fil "kabug?" — owner picked it as the best sample after
+// comparing with the attached Media Dictionary/kabug.mp3 reference. Played at
+// 1.0x from the hosted file.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
   'bábâ': '/audio/baba.mp3',
   'sumpúng': '/audio/sumpung.mp3',
   'karát': '/audio/karat.mp3',
+  'kabúg': '/audio/kabug.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
