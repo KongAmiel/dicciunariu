@@ -87,12 +87,28 @@ function syllabify(list) {
   return syllables;
 }
 
+// Owner-confirmed pronunciations that differ from the spelling rules.
+// Keys are lowercase, unaccented headwords.
+const WORD_IPA_OVERRIDES = {
+  karat: 'kə.ˈraːt',
+};
+
+function unaccentedKey(text) {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
 export function ipa(word) {
   const clean = String(word || '')
     .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[\s,;:.!?*_]+$/g, '');
+  const override = WORD_IPA_OVERRIDES[unaccentedKey(clean)];
+  if (override) return override;
   const syllables = syllabify(phonemes(clean));
   return syllables
     .map((syllable) => {

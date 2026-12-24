@@ -2,9 +2,23 @@
 // starts, synthesize an audible approximation from the IPA string with Web Audio.
 
 const VOWEL_FORMANTS = {
-  a: [750, 1200], ɛ: [550, 1800], e: [500, 1850], i: [300, 2300],
+  a: [750, 1200], ə: [500, 1500], ɛ: [550, 1800], e: [500, 1850], i: [300, 2300],
   o: [480, 900], ɔ: [550, 850], u: [340, 780],
 };
+
+// Owner-confirmed respellings for TTS voices that misread a Kapampangan word.
+const SPEAK_OVERRIDES = {
+  karat: 'kuh-raht',
+};
+
+function speakOverride(text) {
+  const key = String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+  return SPEAK_OVERRIDES[key] || text;
+}
 
 let audioCtx = null;
 function ctx() {
@@ -120,7 +134,8 @@ export function playOnlineTts(text, ipaText) {
     playIpa(ipaText);
   };
   try {
-    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fil&q=' + encodeURIComponent(text);
+    const say = speakOverride(text);
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fil&q=' + encodeURIComponent(say);
     const audio = new Audio(url);
     try { audio.referrerPolicy = 'no-referrer'; } catch {}
     audio.onerror = fallback;
@@ -134,6 +149,7 @@ export function playOnlineTts(text, ipaText) {
 }
 
 export function speakWord(spokenText, ipaText) {
+  spokenText = speakOverride(spokenText);
   // Prime Web Audio inside the click gesture so the fallback can play later.
   const primed = ctx();
   if (primed && primed.state === 'suspended') primed.resume().catch(() => {});
