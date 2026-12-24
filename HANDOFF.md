@@ -5,22 +5,25 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `d7168c7` ("Put Test IPA button beside the
-  admin IPA field"), pushed to GitHub.
+- Branch: `main`. Latest commit `9521bc4` ("Use online Google preview for
+  admin Test IPA"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v177**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v178**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
   check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
   (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
   (v172), `abú` (v173) and `ábut` (v174) use hosted clips.
-- Admin IPA override (v176, Test button v177): word editor and New word form
-  have an **IPA override** field stored in `word_edits.ipa`, with a clickable
-  **🔊 Test IPA** button right beside the field (plays the current field IPA
-  with the built-in IPA synth, even before saving). It changes displayed IPA
+- Admin IPA override (v176, Test button v177, Google preview v178): word
+  editor and New word form have an **IPA override** field stored in
+  `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
+  field. It previews the current field IPA with online Google fil via
+  `playIpaTest` / `ipaToRespelling` (`aː`→`aa`, `u`→`oo`, `ə`→`uh`,
+  syllables→hyphens; e.g. `kabúd` `/kaː.ˈbuːd/` → `kaa-bood`), falling back
+  to the built-in tones only when offline/blocked. It changes displayed IPA
   (search rows, word group, entry page) and the built-in IPA fallback audio;
-  hosted clips and Google TTS are unchanged (Google audio still follows the
-  headword / `SPEAK_OVERRIDES` / `ttsRespelling`). Admin also has **Listen**
-  (normal app audio with current form values). **Pending DB migration:**
+  saved Listen/hosted clips/Google TTS are unchanged (Google audio still
+  follows the headword / `SPEAK_OVERRIDES` / `ttsRespelling`). Admin also has
+  **Listen** (normal app audio with current form values). **Pending DB migration:**
   `supabase/schema.sql` now has `ipa text` on `word_edits`, but the live
   Supabase project does not have the column yet (`column word_edits.ipa does
   not exist`, verified via PostgREST). Owner must run:
@@ -298,7 +301,7 @@ Updated 2026-12-24. Read this first in a new session.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v177; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v178; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`).
