@@ -207,8 +207,15 @@ export function ipaToRespelling(ipaText) {
       const chars = [...syllable];
       for (let i = 0; i < chars.length; i += 1) {
         const ch = chars[i];
-        if (ch === 'ˈ' || ch === 'ʔ' || ch === ' ') continue;
-        if (ch === 'ː') continue;
+        if (ch === 'ˈ' || ch === 'ʔ' || ch === ' ' || ch === '̯') continue;
+        if (ch === 'ː' || ch === '̆') continue;
+        if (ch === 'ᵊ' || (ch === 'ə' && chars[i + 1] === '̆')) {
+          // Extra-short schwa: Google fil has no shorter syllable than a
+          // single open a, and it keeps "uh" too long.
+          out += 'a';
+          if (ch === 'ə') i += 1;
+          continue;
+        }
         const long = chars[i + 1] === 'ː';
         if (long) i += 1;
         if (ch === 'a') out += long ? 'aa' : 'a';
