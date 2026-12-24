@@ -32,6 +32,7 @@ create table if not exists public.word_edits (
   headword text,                        -- corrected spelling, empty = keep 2018
   definitions jsonb,                    -- ["first", "second"], empty = keep 2018
   pronunciation text,
+  ipa text,                             -- optional IPA override without slashes
   pos text,
   updated_at timestamptz not null default now()
 );
@@ -207,3 +208,5 @@ grant select, insert, update, delete on public.translation_corrections to authen
 -- an existing one.
 alter table public.word_edits add column if not exists is_addition boolean not null default false;
 alter table public.word_edits add column if not exists source text;
+-- Admin IPA override (displayed IPA and built-in IPA fallback audio).
+alter table public.word_edits add column if not exists ipa text;

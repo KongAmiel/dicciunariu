@@ -68,6 +68,7 @@ export function differsFromEntry(ed, entry) {
   if (hw && hw !== normText(entry.w)) return true;
   const pron = normText(ed.pronunciation);
   if (pron && pron !== normText(entry.p)) return true;
+  if (normText(ed.ipa)) return true;
   const pos = normText(ed.pos);
   if (pos && pos !== normText(entry.pos)) return true;
   const mine = (Array.isArray(ed.definitions) ? ed.definitions : []).map(normText).filter(Boolean);
@@ -80,6 +81,13 @@ export function differsFromEntry(ed, entry) {
 export function displayWord(hw) {
   const ed = editFor(wordKey(hw.l, hw.w));
   return (ed && ed.headword) || topWord(hw);
+}
+
+// Owner-entered IPA override from the admin (without surrounding slashes).
+// Empty means the app uses the automatic IPA from src/g2p.js.
+export function ipaOverrideFor(hw) {
+  const ed = editFor(wordKey(hw.l, hw.w));
+  return ed && ed.ipa ? String(ed.ipa).trim() : '';
 }
 
 function applyData(edits, images) {

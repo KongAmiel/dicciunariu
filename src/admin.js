@@ -5,6 +5,8 @@ import * as sb from './supabase.js';
 import { h, frag, toast, slugify } from './ui.js';
 import { state, loadLetter, searchHeadwords } from './data.js';
 import { editFor, imagesFor, imageUrl, loadEdits, wordKey, clearCache, differsFromEntry } from './edits.js';
+import { ipa } from './g2p.js';
+import { playIpa, speakWord } from './speech.js';
 
 let tab = 'words';
 let editorDirty = false;
@@ -68,6 +70,38 @@ function field(label, input, hint) {
     input,
     hint ? h('span', { class: 'field-hint', text: hint }) : null
   );
+}
+
+function cleanIpa(value) {
+  return String(value || '')
+    .trim()
+    .replace(/^\/+|\/+$/g, '')
+    .trim();
+}
+
+function stripForSpeech(text) {
+  return String(text || '')
+    .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ñ/g, 'ny')
+    .replace(/Ñ/g, 'Ny');
+}
+
+function previewListen(word, ipaText) {
+  const spoken = stripForSpeech(word);
+  if (!spoken) return;
+  speakWord(spoken, ipaText, word);
+}
+
+function previewIpaSound(ipaText) {
+  if (!ipaText) {
+    toast('Write an IPA first');
+    return;
+  }
+  if (!playIpa(ipaText)) toast('Audio is not available');
 }
 
 export async function renderAdmin(view, opts = {}) {
@@ -246,6 +280,7 @@ async function openWordEditor(box, hw, alive) {
       key: box.dataset.key,
       headword: f.headword.value,
       pron: f.pron.value,
+      ipa: f.ipa.value,
       pos: f.pos.value,
       defs: f.defs.value,
     };
@@ -272,8 +307,10 @@ async function openWordEditor(box, hw, alive) {
     editorDirty = false;
     const ed = editFor(key);
     const draft = editorDraft && editorDraft.key === key ? editorDraft : null;
+    const autoIpa = ipa(hw.k || entry.w);
     const headword = h('input', { class: 'field-input', type: 'text', value: draft ? draft.headword : (ed && ed.headword) || '' , placeholder: entry.w, autocapitalize: 'off', spellcheck: 'false' });
     const pron = h('input', { class: 'field-input', type: 'text', value: draft ? draft.pron : (ed && ed.pronunciation) || '', placeholder: entry.p || '' });
+    const ipaInput = h('input', { class: 'field-input', type: 'text', value: draft ? draft.ipa : (ed && ed.ipa) || '', placeholder: 'auto: /' + autoIpa + '/', autocapitalize: 'off', spellcheck: 'false' });
     const pos = h('input', { class: 'field-input', type: 'text', value: draft ? draft.pos : (ed && ed.pos) || '', placeholder: entry.pos || '' });
     const defs = h('textarea', { class: 'field-area', rows: '6' });
     defs.value = draft
@@ -281,11 +318,43 @@ async function openWordEditor(box, hw, alive) {
       : ed && Array.isArray(ed.definitions) && ed.definitions.length
         ? ed.definitions.join('\n')
         : (entry.d || []).join('\n');
-    box._fields = { headword, pron, pos, defs };
+    box._fields = { headword, pron, ipa: ipaInput, pos, defs };
     box.dataset.key = key;
-    for (const el of [headword, pron, pos, defs]) {
+    for (const el of [headword, pron, ipaInput, pos, defs]) {
       el.addEventListener('input', () => { editorDirty = true; });
     }
+    const refreshAutoIpa = () => {
+      const word = headword.value.trim() || hw.k || entry.w;
+      ipaInput.placeholder = 'auto: /' + ipa(word) + '/';
+    };
+    headword.addEventListener('input', refreshAutoIpa);
+    const previewState = () => {
+      const word = headword.value.trim() || hw.k || entry.w;
+      return { word, ipaText: cleanIpa(ipaInput.value) || ipa(word) };
+    };
+    const listenBtn = h(
+      'button',
+      {
+        class: 'btn',
+        type: 'button',
+        title: 'Play the current word audio',
+        onclick: () => {
+          const p = previewState();
+          previewListen(p.word, p.ipaText);
+        },
+      },
+      'Listen'
+    );
+    const hearIpaBtn = h(
+      'button',
+      {
+        class: 'btn',
+        type: 'button',
+        title: 'Play the IPA in this form with the built-in IPA audio',
+        onclick: () => previewIpaSound(previewState().ipaText),
+      },
+      'Hear IPA'
+    );
 
     const status = h('p', { class: 'field-status', text: draft ? 'Restored your unsaved draft.' : ed ? 'Edited. The word page shows this version.' : '' });
     const saveBtn = h('button', { class: 'btn primary', type: 'button' }, ed ? 'Save changes' : 'Save correction');
@@ -325,6 +394,7 @@ async function openWordEditor(box, hw, alive) {
         headword: headword.value.trim() || null,
         definitions: list.length ? list : null,
         pronunciation: pron.value.trim() || null,
+        ipa: cleanIpa(ipaInput.value) || null,
         pos: pos.value.trim() || null,
       };
       // Write nothing when the form matches the printed entry.
@@ -345,7 +415,10 @@ async function openWordEditor(box, hw, alive) {
         const s = box.querySelector('.field-status');
         if (s) s.textContent = 'Saved ✓  Readers will see this.';
       } catch (err) {
-        status.textContent = 'Not saved: ' + err.message;
+        const ipaHint = /ipa/i.test(err.message) && /column/i.test(err.message)
+          ? ' Run the ipa column migration in supabase/schema.sql first.'
+          : '';
+        status.textContent = 'Not saved: ' + err.message + ipaHint;
         saveBtn.disabled = false;
       }
     });
@@ -366,10 +439,11 @@ async function openWordEditor(box, hw, alive) {
         { class: 'form-grid' },
         field('Corrected headword', headword, 'Leave empty to keep the 2011 spelling.'),
         field('Pronunciation', pron),
+        field('IPA override', ipaInput, 'Optional. Leave empty for automatic IPA: /' + autoIpa + '/. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
         field('Part of speech', pos),
         field('Definitions', defs, 'One definition per line. Leave as it is to keep the 2011 text.')
       ),
-      h('div', { class: 'admin-actions' }, saveBtn, removeBtn),
+      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, hearIpaBtn, removeBtn),
       status,
       imgs
     );
@@ -741,13 +815,52 @@ function openNewWordEditor(box, alive) {
   );
   const word = h('input', { class: 'field-input', type: 'text', placeholder: 'Headword' });
   const pron = h('input', { class: 'field-input', type: 'text', placeholder: 'Pronunciation (optional)' });
+  const ipaInput = h('input', { class: 'field-input', type: 'text', placeholder: 'IPA override (optional)', autocapitalize: 'off', spellcheck: 'false' });
   const pos = h('input', { class: 'field-input', type: 'text', placeholder: 'n., adj., v. … (optional)' });
   const defs = h('textarea', { class: 'field-area', rows: '5', placeholder: 'One definition per line' });
-  for (const el of [letter, word, pron, pos, defs]) {
+  for (const el of [letter, word, pron, ipaInput, pos, defs]) {
     el.addEventListener('input', () => { editorDirty = true; });
   }
   const status = h('p', { class: 'field-status' });
   const save = h('button', { class: 'btn primary', type: 'submit' }, 'Save word');
+  const previewState = () => {
+    const w = word.value.trim();
+    return { word: w, ipaText: cleanIpa(ipaInput.value) || ipa(w) };
+  };
+  const listenBtn = h(
+    'button',
+    {
+      class: 'btn',
+      type: 'button',
+      title: 'Play the current word audio',
+      onclick: () => {
+        const p = previewState();
+        if (!p.word) {
+          status.textContent = 'Write the headword first.';
+          return;
+        }
+        previewListen(p.word, p.ipaText);
+      },
+    },
+    'Listen'
+  );
+  const hearIpaBtn = h(
+    'button',
+    {
+      class: 'btn',
+      type: 'button',
+      title: 'Play the IPA in this form with the built-in IPA audio',
+      onclick: () => {
+        const p = previewState();
+        if (!p.word) {
+          status.textContent = 'Write the headword first.';
+          return;
+        }
+        previewIpaSound(p.ipaText);
+      },
+    },
+    'Hear IPA'
+  );
 
   const form = h(
     'form',
@@ -778,6 +891,7 @@ function openNewWordEditor(box, alive) {
               headword,
               definitions: lines,
               pronunciation: pron.value.trim(),
+              ipa: cleanIpa(ipaInput.value) || null,
               pos: pos.value.trim(),
               is_addition: true,
               source: 'admin',
@@ -790,7 +904,10 @@ function openNewWordEditor(box, alive) {
           toast('Word added');
           form.reset();
         } catch (err) {
-          status.textContent = 'Could not save: ' + err.message;
+          const ipaHint = /ipa/i.test(err.message) && /column/i.test(err.message)
+            ? ' Run the ipa column migration in supabase/schema.sql first.'
+            : '';
+          status.textContent = 'Could not save: ' + err.message + ipaHint;
         } finally {
           save.disabled = false;
         }
@@ -801,9 +918,10 @@ function openNewWordEditor(box, alive) {
     field('Letter', letter),
     field('Headword', word),
     field('Pronunciation', pron),
+    field('IPA override', ipaInput, 'Optional. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
     field('Part of speech', pos),
     field('Definitions', defs, 'One definition per line.'),
-    h('div', { class: 'admin-actions' }, save),
+    h('div', { class: 'admin-actions' }, save, listenBtn, hearIpaBtn),
     status
   );
 

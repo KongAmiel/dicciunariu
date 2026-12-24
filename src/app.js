@@ -23,7 +23,7 @@ import { loadBergano, bSearch, bLetters, bRows, bLetterRows } from './bergano.js
 import { stars, recent, history } from './store.js';
 import { h, frag, toast, copyText } from './ui.js';
 import * as sb from './supabase.js';
-import { loadEdits, editFor, imagesFor, imageUrl, displayWord, wordKey, differsFromEntry } from './edits.js';
+import { loadEdits, editFor, imagesFor, imageUrl, displayWord, ipaOverrideFor, wordKey, differsFromEntry } from './edits.js';
 import { isNative, onBack } from './native.js';
 import { renderTranslate, renderTranslateTest } from './translate.js';
 import { segments } from './xref.js';
@@ -397,7 +397,7 @@ function headwordRow(hw) {
       'div',
       { class: 'row-head' },
       h('span', { class: 'row-word', text: displayWord(hw) }),
-      h('span', { class: 'row-ipa', text: '/' + ipa(displayWord(hw)) + '/' }),
+      h('span', { class: 'row-ipa', text: '/' + (ipaOverrideFor(hw) || ipa(displayWord(hw))) + '/' }),
       pron ? h('span', { class: 'row-pron', text: pron }) : null,
       pos ? h('span', { class: 'pos', text: pos }) : null
     ),
@@ -429,7 +429,7 @@ function defRow(match, token) {
       'div',
       { class: 'row-head' },
       h('span', { class: 'row-word', text: displayWord(hw) }),
-      h('span', { class: 'row-ipa', text: '/' + ipa(displayWord(hw)) + '/' }),
+      h('span', { class: 'row-ipa', text: '/' + (ipaOverrideFor(hw) || ipa(displayWord(hw))) + '/' }),
       pron ? h('span', { class: 'row-pron', text: pron }) : null,
       pos ? h('span', { class: 'pos', text: pos }) : null
     ),
@@ -825,9 +825,9 @@ function listenButton(text, ipaText) {
   return btn;
 }
 
-function ipaRow(displayWord, speakText) {
+function ipaRow(displayWord, speakText, hw) {
   if (!displayWord) return null;
-  const ipaText = ipa(displayWord);
+  const ipaText = (hw && ipaOverrideFor(hw)) || ipa(displayWord);
   return h(
     'div',
     { class: 'word-ipa-row' },
@@ -878,7 +878,7 @@ function renderWordGroup(route) {
     'div',
     { class: 'word-head group-head' },
     h('h1', { class: 'word-title', text: word }),
-    ipaRow(first.hw.k || word, first.hw.k || word),
+    ipaRow(first.hw.k || word, first.hw.k || word, first.hw),
     altLine(first.hw, true),
     h('p', { class: 'group-count', text: n + (n === 1 ? ' entry' : ' entries') }),
     posNames.length ? h('p', { class: 'group-pos', text: posNames.join(', ') }) : null
@@ -985,7 +985,7 @@ async function renderWord(route, token) {
       'div',
       { class: 'word-head' },
       h('h1', { class: 'word-title', text: word }),
-      ipaRow((entryHw && entryHw.k) || word, (entryHw && entryHw.k) || word),
+      ipaRow((entryHw && entryHw.k) || word, (entryHw && entryHw.k) || word, entryHw),
       entryHw ? altLine(entryHw, true) : null,
       h(
         'div',
