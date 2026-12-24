@@ -115,16 +115,22 @@ export function headwordByOrd(ord) {
   return hwByKey.get(String(ord)) || null;
 }
 
-// One page per exact word: all entries that print the same word, in the
-// original dictionary order. Accents and case are ignored when grouping.
+// One page per exact headword: entries with the same K spelling (accents
+// included) stay together, while different accents are separate headwords
+// even when the printed spelling is the same (e.g. tákal vs takál).
 export function slugFor(word) {
   return norm(String(word || '').trim())
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
 
+function groupKey(hw) {
+  return String((hw && (hw.k || hw.w)) || '').normalize('NFC').toLowerCase();
+}
+
 function groupFor(hw, word) {
-  let g = state.groups.get(hw.nw);
+  const key = groupKey(hw);
+  let g = state.groups.get(key);
   if (!g) {
     let slug = slugFor(word) || 'word';
     if (groupBySlug.has(slug)) {
@@ -132,8 +138,8 @@ function groupFor(hw, word) {
       while (groupBySlug.has(slug + '-' + n)) n++;
       slug = slug + '-' + n;
     }
-    g = { nw: hw.nw, slug, w: word, hws: [] };
-    state.groups.set(hw.nw, g);
+    g = { key, nw: hw.nw, slug, w: word, hws: [] };
+    state.groups.set(key, g);
     groupBySlug.set(slug, g);
   }
   hw.slug = g.slug;
@@ -147,7 +153,7 @@ export function wordGroup(slug) {
 }
 
 export function groupOf(hw) {
-  return (hw && state.groups.get(hw.nw)) || null;
+  return (hw && state.groups.get(groupKey(hw))) || null;
 }
 
 export function findHeadwords(word) {
