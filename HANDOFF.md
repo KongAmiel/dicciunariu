@@ -5,10 +5,10 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `9521bc4` ("Use online Google preview for
-  admin Test IPA"), pushed to GitHub.
+- Branch: `main`. Latest commit `f60610a` ("Shorten extra-short schwa in
+  admin IPA preview"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v178**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v179**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
   check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
   (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
@@ -18,8 +18,10 @@ Updated 2026-12-24. Read this first in a new session.
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
   field. It previews the current field IPA with online Google fil via
   `playIpaTest` / `ipaToRespelling` (`aː`→`aa`, `u`→`oo`, `ə`→`uh`,
-  syllables→hyphens; e.g. `kabúd` `/kaː.ˈbuːd/` → `kaa-bood`), falling back
-  to the built-in tones only when offline/blocked. It changes displayed IPA
+  syllables→hyphens; e.g. `kabúd` `/kaː.ˈbuːd/` → `kaa-bood`; extra-short
+  `ə̆`/`ᵊ` → short `a`, so `pə̆.ˈpaːːk` → `pa-paak`), falling back
+  to the built-in tones only when offline/blocked. Live DB has owner
+  override `P|papac` → `pə̆.ˈpaːːk`. It changes displayed IPA
   (search rows, word group, entry page) and the built-in IPA fallback audio;
   saved Listen/hosted clips/Google TTS are unchanged (Google audio still
   follows the headword / `SPEAK_OVERRIDES` / `ttsRespelling`). Admin also has
@@ -301,7 +303,7 @@ Updated 2026-12-24. Read this first in a new session.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v178; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v179; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`).
