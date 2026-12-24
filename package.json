@@ -13,7 +13,8 @@
     "android:icons": "toolchain/py/bin/python scripts/android-icons.py",
     "android:debug": "./scripts/build-android.sh debug",
     "android:release": "./scripts/build-android.sh release",
-    "test:translator": "node scripts/test-translator.mjs"
+    "test:translator": "node scripts/test-translator.mjs",
+    "test:audio-sharing": "node scripts/check-audio-sharing.mjs"
   },
   "devDependencies": {
     "pdfjs-dist": "^4.10.38",
