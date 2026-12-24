@@ -37,6 +37,10 @@ const SPEAK_OVERRIDES = {
   // closest in raw set, duration 0.80s near reference 0.78s). Hosted clip
   // plays the same raw value at 1.0x.
   salabadiuc: { text: 'salabadyúc', lang: 'fil' },
+  // Lipúru fallback: owner picked "leepúru refmatch tempo 1.12" from the
+  // lee-pú-ru samples (li = "lee", stress on pú; pitch ratio 1.30 like the
+  // Media Dictionary/lipuru.mp3 reference). Hosted clip plays it at 1.0x.
+  lipuru: { text: 'leepúru', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -190,6 +194,9 @@ export function playIpa(ipaText) {
 // 'salabadiúc': raw Google fil "salabadyúc" — owner picked Raw salabadyúc as
 // the baseline after comparing with Media Dictionary/salabadiuc.mp3. Played
 // at 1.0x from the hosted file.
+// 'lipúru': "leepúru refmatch tempo 1.12" — owner picked it from the
+// lee-pú-ru samples after comparing with Media Dictionary/lipuru.mp3. Hosted
+// as an MP3; plays at 1.0x.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
@@ -198,6 +205,7 @@ const RECORDED_AUDIO = {
   'karát': '/audio/karat.mp3',
   'kabúg': '/audio/kabug.mp3',
   'salabadiúc': '/audio/salabadiuc.mp3',
+  'lipúru': '/audio/lipuru.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
