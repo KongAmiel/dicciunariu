@@ -5,8 +5,8 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `41f074d` ("Use owner-picked uhhh-boot audio
-  for ábut"), pushed to GitHub.
+- Branch: `main`. Latest commit `251f822` ("Add duplicate-headword audio
+  sharing check"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
   service-worker **v174**, 11,199 data rows. Translator tests 71/71 pass; Vite
   build passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg`
@@ -170,6 +170,16 @@ Updated 2026-12-24. Read this first in a new session.
   `RECORDED_AUDIO` supports one clip for multiple headwords: map several keys
   to the same URL, and duplicate entries sharing the exact K spelling already
   share the clip automatically (e.g. `kabúg` entries 1931/1932).
+- Duplicate-headword audio sharing audit (`npm run test:audio-sharing`,
+  `scripts/check-audio-sharing.mjs`): lookup normalizes K with NFC + lowercase
+  + trim, matching `recordedAudio()`. There are **272 duplicate K groups / 577
+  entries**; simulated clip lookups resolve **577/577** to one URL per group.
+  Only owner-picked clip with duplicates today is `kabúg` (entries 1931/1932);
+  verified live both entry pages and the group page request
+  `/audio/kabug.mp3`. Accent-distinct `bábâ` / `babâ` / `bába` stay separate.
+  44 IPA-collision groups span different K spellings (94 entries), but G2P IPA
+  alone is not owner confirmation — do not auto-share different K spellings
+  without checking with the owner.
 
 ## App notes
 
@@ -280,5 +290,7 @@ Updated 2026-12-24. Read this first in a new session.
 - `scripts/pdf-split/` — splitter pipeline + `build_book_parts.py`.
 - `scripts/extract-book.mjs` — old JS extractor reading `book_part*.txt`.
 - `scripts/test-translator.mjs` — translator tests (71/71).
+- `scripts/check-audio-sharing.mjs` — duplicate-headword clip sharing check
+  (`npm run test:audio-sharing`).
 - `ORTHOGRAPHY.md`, `README.md` — orthography policy and project docs.
 - `/tmp/opencode/*` — ephemeral experiment files (do not rely on them).
