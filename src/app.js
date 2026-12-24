@@ -397,6 +397,7 @@ function headwordRow(hw) {
       'div',
       { class: 'row-head' },
       h('span', { class: 'row-word', text: displayWord(hw) }),
+      h('span', { class: 'row-ipa', text: '/' + ipa(displayWord(hw)) + '/' }),
       pron ? h('span', { class: 'row-pron', text: pron }) : null,
       pos ? h('span', { class: 'pos', text: pos }) : null
     ),
@@ -428,6 +429,7 @@ function defRow(match, token) {
       'div',
       { class: 'row-head' },
       h('span', { class: 'row-word', text: displayWord(hw) }),
+      h('span', { class: 'row-ipa', text: '/' + ipa(displayWord(hw)) + '/' }),
       pron ? h('span', { class: 'row-pron', text: pron }) : null,
       pos ? h('span', { class: 'pos', text: pos }) : null
     ),

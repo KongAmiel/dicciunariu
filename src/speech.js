@@ -158,7 +158,7 @@ export function speakWord(spokenText, ipaText) {
     utter.voice = voices[0];
     utter.lang = voices[0].lang || '';
   }
-  utter.rate = 0.85;
+  utter.rate = 1.0;
   const fallback = () => {
     if (started) return;
     started = true;
@@ -171,7 +171,7 @@ export function speakWord(spokenText, ipaText) {
     clearTimeout(fallbackTimer);
   };
   utter.onerror = fallback;
-  fallbackTimer = setTimeout(fallback, 700);
+  fallbackTimer = setTimeout(fallback, 350);
   try { speechSynthesis.speak(utter); } catch { fallback(); }
   return true;
 }
