@@ -7,17 +7,21 @@ const VOWEL_FORMANTS = {
 };
 
 // Owner-confirmed respellings for TTS voices that misread a Kapampangan word.
+// karát: short schwa in "ka" (/kə.ˈraːt/). An English voice reads "kuh-raht"
+// with a schwa-like first vowel; a Filipino voice would read "kuh" as /u/.
 const SPEAK_OVERRIDES = {
-  karat: 'kuh-raht',
+  karat: { text: 'kuh-raht', lang: 'en' },
 };
 
-function speakOverride(text) {
+function resolveSpeech(text) {
   const key = String(text || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim();
-  return SPEAK_OVERRIDES[key] || text;
+  const override = SPEAK_OVERRIDES[key];
+  if (override) return { ...override, original: text };
+  return { text, lang: null, original: text };
 }
 
 let audioCtx = null;
@@ -134,8 +138,9 @@ export function playOnlineTts(text, ipaText) {
     playIpa(ipaText);
   };
   try {
-    const say = speakOverride(text);
-    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fil&q=' + encodeURIComponent(say);
+    const speech = resolveSpeech(text);
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' +
+      encodeURIComponent(speech.lang || 'fil') + '&q=' + encodeURIComponent(speech.text);
     const audio = new Audio(url);
     try { audio.referrerPolicy = 'no-referrer'; } catch {}
     audio.onerror = fallback;
@@ -149,7 +154,7 @@ export function playOnlineTts(text, ipaText) {
 }
 
 export function speakWord(spokenText, ipaText) {
-  spokenText = speakOverride(spokenText);
+  const speech = resolveSpeech(spokenText);
   // Prime Web Audio inside the click gesture so the fallback can play later.
   const primed = ctx();
   if (primed && primed.state === 'suspended') primed.resume().catch(() => {});
@@ -160,8 +165,9 @@ export function speakWord(spokenText, ipaText) {
   speechSynthesis.cancel();
   let started = false;
   let fallbackTimer = null;
-  const utter = new SpeechSynthesisUtterance(spokenText);
+  const utter = new SpeechSynthesisUtterance(speech.text);
   const pref = ['fil', 'tl', 'pag', 'en-ph', 'en'];
+  if (speech.lang) pref.unshift(speech.lang);
   let voice = null;
   for (const p of pref) {
     voice = voices.find((v) => String(v.lang || '').toLowerCase().startsWith(p));
@@ -180,7 +186,7 @@ export function speakWord(spokenText, ipaText) {
     started = true;
     clearTimeout(fallbackTimer);
     try { speechSynthesis.cancel(); } catch {}
-    playOnlineTts(spokenText, ipaText);
+    playOnlineTts(speech.original, ipaText);
   };
   utter.onstart = () => {
     started = true;
