@@ -7,7 +7,7 @@ Updated 2026-12-24. Read this first in a new session.
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
 - Branch: `recover-pdf-headwords` was fast-forward merged into `main` and
   deployed 2026-12-24. Live `main` / `https://kapampangan.vercel.app` is
-  service-worker **v114** (verified live: 11,218 rows, 88 new rows; K headwords carry
+  service-worker **v115** (verified live: 11,218 rows, 88 new rows; K headwords carry
   owner-reviewed diacritics from the scanned underlines; glide rules documented in
   `ORTHOGRAPHY.md`).
 - `public/data/kapampangan.json`: **11,218 rows**:
@@ -84,7 +84,7 @@ Updated 2026-12-24. Read this first in a new session.
 
 ## Exact next step
 
-1. Deployed and pushed: `main` at `80b7da3` (service worker `v114`); live data
+1. Deployed and pushed: `main` at `4c2ccfa` (service worker `v115`); live data
    verified at 11,218 rows with diacritics applied.
 2. Optional owner-confirmed cleanups: app rows 1891 (`an`) and 1892 (`the`) are
    old garbled fragments on page 149; row 10850 headword `wake._ft` on p.819 is
