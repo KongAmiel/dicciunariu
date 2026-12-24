@@ -18,15 +18,11 @@ const SPEAK_OVERRIDES = {
   karat: { text: 'krat', lang: 'fil' },
 };
 
-const TTS_VOWELS = 'aeiouáéíóúàèìòùâêîôû';
-const ACCENTED_VOWELS = 'áéíóúàèìòùâêîôû';
-const TTS_CONS = 'bcdfghjklmnpqrstvwxyzñ';
-
-// Apply the karát respelling rule to every headword:
-// - keep the K accents so the Filipino voice hears stress/length;
-// - an unmarked open-syllable a (schwa) is dropped between consonants when
-//   that leaves a short two-consonant cluster (karát -> krat, takál -> tkál);
-// - otherwise letters stay as written.
+// Apply the headword pronunciation values across the dictionary for the
+// Filipino girl voice:
+// - keep the K acute accents so the TTS hears stress/length;
+// - strip circumflex/grave vowels, which the TTS misreads (babâ -> "bab");
+// - keep every syllable intact (no vowel dropping), like the owner's samples.
 export function ttsRespelling(text) {
   const clean = String(text || '')
     .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
@@ -36,45 +32,7 @@ export function ttsRespelling(text) {
     .toLowerCase();
   if (!clean) return '';
   const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u' };
-  return clean
-    .split(' ')
-    .map((word) => {
-      // Circumflex/grave vowels are misread by the TTS (babâ -> "bab");
-      // keep only the acute accents, which carry the stress/length.
-      const chars = [...word].map((c) => plain[c] || c);
-      const out = [];
-      for (let i = 0; i < chars.length; i += 1) {
-        const ch = chars[i];
-        if (ch !== 'a') {
-          out.push(ch);
-          continue;
-        }
-        // Find the next vowel to see whether this a is in an open syllable.
-        let nextVowel = -1;
-        for (let j = i + 1; j < chars.length; j += 1) {
-          if (TTS_VOWELS.includes(chars[j])) { nextVowel = j; break; }
-          if (!TTS_CONS.includes(chars[j])) break;
-        }
-        let consonantsAfter = 0;
-        for (let j = i + 1; j < chars.length && TTS_CONS.includes(chars[j]); j += 1) consonantsAfter += 1;
-        const open = nextVowel === -1 ? consonantsAfter === 0 : consonantsAfter <= 1;
-        if (!open) { out.push(ch); continue; }
-        // Need a consonant before and after to make a cluster.
-        let prevCons = 0;
-        for (let j = out.length - 1; j >= 0 && TTS_CONS.includes(out[j]); j -= 1) prevCons += 1;
-        const next = chars[i + 1] || '';
-        const nextIsCons = TTS_CONS.includes(next);
-        const nextIsNasal = 'mn'.includes(next) || (next === 'n' && chars[i + 2] === 'g');
-        // Two-consonant cluster only, not nasal clusters like bn, not double letters.
-        if (prevCons === 1 && nextIsCons && !nextIsNasal && next !== out[out.length - 1]) {
-          // Drop the a: the cluster is read with a short schwa.
-          continue;
-        }
-        out.push(ch);
-      }
-      return out.join('');
-    })
-    .join(' ');
+  return [...clean].map((c) => plain[c] || c).join('');
 }
 
 function resolveSpeech(text, originalText) {
