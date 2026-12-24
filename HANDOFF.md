@@ -5,14 +5,25 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `46af2ce` ("Apply global long open penult a
-  rule before final acute stress"), pushed to GitHub.
+- Branch: `main`. Latest commit `d593e60` ("Add admin IPA override with
+  preview audio"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v175**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v176**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
   check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
   (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
   (v172), `abú` (v173) and `ábut` (v174) use hosted clips.
+- Admin IPA override (v176): word editor and New word form have an **IPA
+  override** field stored in `word_edits.ipa`. It changes displayed IPA
+  (search rows, word group, entry page) and the built-in IPA fallback audio;
+  hosted clips and Google TTS are unchanged (Google audio still follows the
+  headword / `SPEAK_OVERRIDES` / `ttsRespelling`). Admin has **Listen** (normal
+  app audio with current form values) and **Hear IPA** (built-in IPA synth from
+  the current form IPA) for testing while editing. **Pending DB migration:**
+  `supabase/schema.sql` now has `ipa text` on `word_edits`, but the live
+  Supabase project does not have the column yet (`column word_edits.ipa does
+  not exist`, verified via PostgREST). Owner must run:
+  `alter table public.word_edits add column if not exists ipa text;`
 - Owner K-headword rule (2026-12-24, live v170): **all Kapampangan headwords
   ending in `o` end in `u`** (`libro` → `libru`, `lipúro` → `lipúru`,
   `bato` → `bátu`, `anino` → `anínu`). Applied to 1,317 K headwords in
@@ -286,7 +297,7 @@ Updated 2026-12-24. Read this first in a new session.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v175; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v176; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`).
