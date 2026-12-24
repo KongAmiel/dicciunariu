@@ -38,9 +38,11 @@ Spanish loanwords and personal or place names keep their source spelling
 
 ## W and U
 
-Modern K spelling writes `w` where the older print writes `u` as a glide:
-`balauis` → `balawis`. The printed form is kept in the source layer, and both
-spellings remain searchable.
+Modern K spelling writes glides before another vowel (owner-confirmed):
+`ua` → `wa`, `ui` → `wi`, `iu` → `yu`, `ia` → `ya`. Examples:
+`balauis` → `balawis`, `daliáuat` → `dalyáwat`. The printed form is kept in the
+source layer, and both spellings remain searchable. A stressed vowel keeps its
+vowel letter and diacritic (`banúa`).
 
 ## Diacritics
 
