@@ -2308,6 +2308,9 @@ body.tr-mode .alpha {
 .tr-inputs { display: grid; gap: 6px; }
 .field-password { position: relative; display: flex; }
 .field-password .field-input { flex: 1; padding-right: 2.6rem; }
+.field-inline { display: flex; gap: 8px; align-items: stretch; }
+.field-inline .field-input { flex: 1; min-width: 0; }
+.field-inline .btn { flex: 0 0 auto; white-space: nowrap; min-height: 44px; }
 .field-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
 .field-eye:hover { background: var(--bg-soft); color: var(--ink); }
 .tr-daily-tools { align-items: stretch; flex-wrap: wrap; }

@@ -72,6 +72,16 @@ function field(label, input, hint) {
   );
 }
 
+function ipaField(input, testButton, hint) {
+  return h(
+    'div',
+    { class: 'field' },
+    h('span', { class: 'field-label', text: 'IPA override' }),
+    h('div', { class: 'field-inline' }, input, testButton),
+    hint ? h('span', { class: 'field-hint', text: hint }) : null
+  );
+}
+
 function cleanIpa(value) {
   return String(value || '')
     .trim()
@@ -345,15 +355,18 @@ async function openWordEditor(box, hw, alive) {
       },
       'Listen'
     );
-    const hearIpaBtn = h(
+    const testIpaBtn = h(
       'button',
       {
         class: 'btn',
         type: 'button',
         title: 'Play the IPA in this form with the built-in IPA audio',
-        onclick: () => previewIpaSound(previewState().ipaText),
+        onclick: (ev) => {
+          ev.preventDefault();
+          previewIpaSound(previewState().ipaText);
+        },
       },
-      'Hear IPA'
+      '🔊 Test IPA'
     );
 
     const status = h('p', { class: 'field-status', text: draft ? 'Restored your unsaved draft.' : ed ? 'Edited. The word page shows this version.' : '' });
@@ -439,11 +452,11 @@ async function openWordEditor(box, hw, alive) {
         { class: 'form-grid' },
         field('Corrected headword', headword, 'Leave empty to keep the 2011 spelling.'),
         field('Pronunciation', pron),
-        field('IPA override', ipaInput, 'Optional. Leave empty for automatic IPA: /' + autoIpa + '/. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
+        ipaField(ipaInput, testIpaBtn, 'Optional. Leave empty for automatic IPA: /' + autoIpa + '/. Press Test IPA to hear the IPA currently in the field. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
         field('Part of speech', pos),
         field('Definitions', defs, 'One definition per line. Leave as it is to keep the 2011 text.')
       ),
-      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, hearIpaBtn, removeBtn),
+      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, removeBtn),
       status,
       imgs
     );
@@ -844,22 +857,23 @@ function openNewWordEditor(box, alive) {
     },
     'Listen'
   );
-  const hearIpaBtn = h(
+  const testIpaBtn = h(
     'button',
     {
       class: 'btn',
       type: 'button',
       title: 'Play the IPA in this form with the built-in IPA audio',
-      onclick: () => {
+      onclick: (ev) => {
+        ev.preventDefault();
         const p = previewState();
-        if (!p.word) {
-          status.textContent = 'Write the headword first.';
+        if (!p.ipaText) {
+          status.textContent = 'Write a headword or IPA first.';
           return;
         }
         previewIpaSound(p.ipaText);
       },
     },
-    'Hear IPA'
+    '🔊 Test IPA'
   );
 
   const form = h(
@@ -918,10 +932,10 @@ function openNewWordEditor(box, alive) {
     field('Letter', letter),
     field('Headword', word),
     field('Pronunciation', pron),
-    field('IPA override', ipaInput, 'Optional. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
+    ipaField(ipaInput, testIpaBtn, 'Optional. Press Test IPA to hear the IPA currently in the field. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
     field('Part of speech', pos),
     field('Definitions', defs, 'One definition per line.'),
-    h('div', { class: 'admin-actions' }, save, listenBtn, hearIpaBtn),
+    h('div', { class: 'admin-actions' }, save, listenBtn),
     status
   );
 
