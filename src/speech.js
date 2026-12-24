@@ -7,9 +7,8 @@ const VOWEL_FORMANTS = {
 };
 
 // Owner-confirmed respellings for TTS voices that misread a Kapampangan word.
-// karát (/kə.ˈraːt/) and animál (/ə.ni.ˈmaːl/) start with a short schwa.
-// Albanian writes schwa as ë: "kërat" and "ënimal" give the right short
-// schwa and final stress without the /u/ sound of "kuh" in Filipino voices.
+// Some words use owner-approved hosted clips (see RECORDED_AUDIO); these are
+// the online fallbacks and the active TTS values for the rest.
 const SPEAK_OVERRIDES = {
   // Accent-specific fallback if the hosted glottal clip cannot play. Raw Google
   // fil "bábà" has the B closest to a proper b (owner check); the hosted clip
@@ -20,9 +19,11 @@ const SPEAK_OVERRIDES = {
   // no English "sum", no "puang" glide). The hosted clip is the same raw value
   // played at 1.0x.
   'sumpúng': { text: 'soompong', lang: 'fil' },
-  // Karát sample: remove the short open a so the Filipino voice uses a short
-  // schwa in the resulting cluster (/kə.ˈraːt/ -> "krat").
-  karat: { text: 'krat', lang: 'fil' },
+  // Karát fallback: owner picked raw Google fil "ka-raat" as the best sample
+  // after comparing with the Media Dictionary/karat.mp3 reference (two
+  // syllables, formants closest to the reference). The hosted clip plays the
+  // same raw value at 1.0x.
+  karat: { text: 'ka-raat', lang: 'fil' },
   // Animál sample: owner picked Google fil "uhnimál" for the short schwa-like
   // first vowel (/ə.ni.ˈmaːl/ -> "uh-ni-MAL") with final stress.
   animal: { text: 'uhnimál', lang: 'fil' },
@@ -170,11 +171,15 @@ export function playIpa(ipaText) {
 // 'sumpúng': raw Google fil "soompong" — owner picked it as the best
 // representation of the attached Media Dictionary sumpung.mp3 reference
 // (timing and phonetics near-match). Played at 1.0x from the hosted file.
+// 'karát': raw Google fil "ka-raat" — owner picked it as the best sample
+// after comparing with the attached Media Dictionary/karat.mp3 reference.
+// Played at 1.0x from the hosted file.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
   'bábâ': '/audio/baba.mp3',
   'sumpúng': '/audio/sumpung.mp3',
+  'karát': '/audio/karat.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v165';
+const VERSION = 'v166';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -14,6 +14,7 @@ const SHELL_FILES = [
   '/icons/apple-touch-icon-180.png',
   '/audio/baba.mp3',
   '/audio/sumpung.mp3',
+  '/audio/karat.mp3',
 ];
 
 self.addEventListener('install', (event) => {
