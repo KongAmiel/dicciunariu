@@ -5,12 +5,12 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `fa03eef` ("Use owner-picked kabug? audio
-  for kabúg"), pushed to GitHub.
+- Branch: `main`. Latest commit `4d08672` ("Use owner-picked salabadyúc audio
+  for salabadiúc"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v167**, 11,199 data rows. Translator tests 71/71 pass; Vite
-  build passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166) and `kabúg`
-  (v167) use hosted clips.
+  service-worker **v168**, 11,199 data rows. Translator tests 71/71 pass; Vite
+  build passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg`
+  (v167) and `salabadiúc` (v168) use hosted clips.
 - `public/data/kapampangan.json` — **11,199 rows** (source for
   `scripts/make-runtime-data.mjs`, which writes
   `public/data/kapampangan-runtime.json` for the app):
@@ -69,6 +69,9 @@ Updated 2026-12-24. Read this first in a new session.
   - `kabug`: `{ text: 'kabug?', lang: 'fil' }` (covers `kabúg`) — fallback
     only if the hosted clip fails; owner picked raw Google fil `kabug?` after
     comparing with `Media Dictionary/kabug.mp3`.
+  - `salabadiuc`: `{ text: 'salabadyúc', lang: 'fil' }` (covers `salabadiúc`)
+    — fallback only if the hosted clip fails; owner picked Raw salabadyúc as
+    the baseline after comparing with `Media Dictionary/salabadiuc.mp3`.
 - `RECORDED_AUDIO`:
   - `'bábâ': '/audio/baba.mp3'` — owner picked variant **14** from the
     `baba-glottal` samples: built from raw Google fil `bábà` (B consonants and
@@ -92,6 +95,11 @@ Updated 2026-12-24. Read this first in a new session.
     with the attached `Media Dictionary/kabug.mp3` reference (both entries
     1931/1932 share K `kabúg`). Key exact accented `kabúg`; in `SHELL_FILES`
     for offline use.
+  - `'salabadiúc': '/audio/salabadiuc.mp3'` — raw Google fil `salabadyúc`
+    clip (unprocessed, played at 1.0×). Owner picked Raw salabadyúc as the
+    baseline after comparing with the attached
+    `Media Dictionary/salabadiuc.mp3` reference. Key exact accented
+    `salabadiúc`; in `SHELL_FILES` for offline use.
   - `public/audio/animal.mp3` and `patakal.mp3` remain in the repo but are
     NOT wired (disabled in `899f048`); `animál` and `patakál` use app TTS for
     now.
@@ -109,12 +117,12 @@ Updated 2026-12-24. Read this first in a new session.
   approval. Owner clips/listening pages live outside the repo
   (`animal-schwa/`, `baba-glottal/`, `sumpung-samples/`,
   `sumpung-final-stress/`, `sumpung-near-ref/`, `karat-near-ref/`,
-  `kabug-near-ref/`).
+  `kabug-near-ref/`, `salabadiuc-near-ref/`).
   Reference-driven workflow: attach `Media Dictionary/<word>.mp3`, compute
   timing/pitch/loudness/formant/DTW match against Google fil candidates, pick
   the owner's best sample (`sumpung` → raw `soompong`; `karat` → raw
-  `ka-raat`; `kabug` → raw `kabug?`), then host it at 1.0× + fallback online
-  TTS.
+  `ka-raat`; `kabug` → raw `kabug?`; `salabadiuc` → raw `salabadyúc`), then
+  host it at 1.0× + fallback online TTS.
 
 ## App notes
 
@@ -192,8 +200,8 @@ Updated 2026-12-24. Read this first in a new session.
 3. Old OCR essay fragments may remain in some definitions; verify before
    touching.
 4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
-   recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`
-   and `kabúg` are done (hosted clips).
+   recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
+   `kabúg` and `salabadiúc` are done (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
 
@@ -205,12 +213,14 @@ Updated 2026-12-24. Read this first in a new session.
 - `public/audio/sumpung.mp3` — owner-picked raw Google fil `soompong` clip.
 - `public/audio/karat.mp3` — owner-picked raw Google fil `ka-raat` clip.
 - `public/audio/kabug.mp3` — owner-picked raw Google fil `kabug?` clip.
+- `public/audio/salabadiuc.mp3` — owner-picked raw Google fil `salabadyúc` clip.
 - `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v167; includes `/audio/baba.mp3`,
-  `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`).
+- `public/sw.js` — service worker (currently v168; includes `/audio/baba.mp3`,
+  `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
+  `/audio/salabadiuc.mp3`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
