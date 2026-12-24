@@ -13,10 +13,66 @@ const VOWEL_FORMANTS = {
 const SPEAK_OVERRIDES = {
   // Accent-specific: long first syllable + final glottal, female Filipino voice.
   'bábâ': { text: 'báabâ', lang: 'fil' },
-  // Unaccented fallbacks; recordings cover animal/patakal when present.
+  // Karát sample: remove the short open a so the Filipino voice uses a short
+  // schwa in the resulting cluster (/kə.ˈraːt/ -> "krat").
   karat: { text: 'krat', lang: 'fil' },
-  animal: { text: 'enimal', lang: 'id' },
 };
+
+const TTS_VOWELS = 'aeiouáéíóúàèìòùâêîôû';
+const ACCENTED_VOWELS = 'áéíóúàèìòùâêîôû';
+const TTS_CONS = 'bcdfghjklmnpqrstvwxyzñ';
+
+// Apply the karát respelling rule to every headword:
+// - keep the K accents so the Filipino voice hears stress/length;
+// - an unmarked open-syllable a (schwa) is dropped between consonants when
+//   that leaves a short two-consonant cluster (karát -> krat, takál -> tkál);
+// - otherwise letters stay as written.
+export function ttsRespelling(text) {
+  const clean = String(text || '')
+    .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\s,;:.!?*_]+$/g, '')
+    .toLowerCase();
+  if (!clean) return '';
+  return clean
+    .split(' ')
+    .map((word) => {
+      const chars = [...word];
+      const out = [];
+      for (let i = 0; i < chars.length; i += 1) {
+        const ch = chars[i];
+        if (ch !== 'a') {
+          out.push(ch);
+          continue;
+        }
+        // Find the next vowel to see whether this a is in an open syllable.
+        let nextVowel = -1;
+        for (let j = i + 1; j < chars.length; j += 1) {
+          if (TTS_VOWELS.includes(chars[j])) { nextVowel = j; break; }
+          if (!TTS_CONS.includes(chars[j])) break;
+        }
+        let consonantsAfter = 0;
+        for (let j = i + 1; j < chars.length && TTS_CONS.includes(chars[j]); j += 1) consonantsAfter += 1;
+        const open = nextVowel === -1 ? consonantsAfter === 0 : consonantsAfter <= 1;
+        if (!open) { out.push(ch); continue; }
+        // Need a consonant before and after to make a cluster.
+        let prevCons = 0;
+        for (let j = out.length - 1; j >= 0 && TTS_CONS.includes(out[j]); j -= 1) prevCons += 1;
+        const next = chars[i + 1] || '';
+        const nextIsCons = TTS_CONS.includes(next);
+        const nextIsNasal = 'mn'.includes(next) || (next === 'n' && chars[i + 2] === 'g');
+        // Two-consonant cluster only, not nasal clusters like bn, not double letters.
+        if (prevCons === 1 && nextIsCons && !nextIsNasal && next !== out[out.length - 1]) {
+          // Drop the a: the cluster is read with a short schwa.
+          continue;
+        }
+        out.push(ch);
+      }
+      return out.join('');
+    })
+    .join(' ');
+}
 
 function resolveSpeech(text, originalText) {
   const exact = String(originalText || text || '').normalize('NFC').toLowerCase().trim();
@@ -27,7 +83,8 @@ function resolveSpeech(text, originalText) {
     .trim();
   const override = SPEAK_OVERRIDES[exact] || SPEAK_OVERRIDES[key];
   if (override) return { ...override, original: text };
-  return { text, lang: null, original: text };
+  const respelled = ttsRespelling(originalText || text) || text;
+  return { text: respelled, lang: null, original: text };
 }
 
 let audioCtx = null;
