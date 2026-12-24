@@ -115,7 +115,7 @@ def column_lines(page, filter_edges):
     if len(kept) >= 2:
         head, nxt = kept[0], kept[1]
         if (
-            head["y"] - nxt["y"] > 18
+            nxt["y"] - head["y"] > 18  # PyMuPDF y grows downward
             and not re.search(r"[.,;:!?]", head["text"])
             and len(head["text"].split()) <= 3
         ):
