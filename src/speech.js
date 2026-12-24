@@ -12,7 +12,7 @@ const VOWEL_FORMANTS = {
 // schwa and final stress without the /u/ sound of "kuh" in Filipino voices.
 const SPEAK_OVERRIDES = {
   // Accent-specific: long first syllable + final glottal, female Filipino voice.
-  'bábâ': { text: 'báabâ', lang: 'fil' },
+  'bábâ': { text: 'bába', lang: 'fil' },
   // Karát sample: remove the short open a so the Filipino voice uses a short
   // schwa in the resulting cluster (/kə.ˈraːt/ -> "krat").
   karat: { text: 'krat', lang: 'fil' },
