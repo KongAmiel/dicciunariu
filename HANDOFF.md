@@ -5,12 +5,12 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `893952a` ("Write final o as u in all
-  Kapampangan headwords"), pushed to GitHub.
+- Branch: `main`. Latest commit `a5a654e` ("Use owner-picked leepúru refmatch
+  audio for lipúru"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v170**, 11,199 data rows. Translator tests 71/71 pass; Vite
+  service-worker **v171**, 11,199 data rows. Translator tests 71/71 pass; Vite
   build passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg`
-  (v167) and `salabadiúc` (v168) use hosted clips.
+  (v167), `salabadiúc` (v168) and `lipúru` (v171) use hosted clips.
 - Owner K-headword rule (2026-12-24, live v170): **all Kapampangan headwords
   ending in `o` end in `u`** (`libro` → `libru`, `lipúro` → `lipúru`,
   `bato` → `bátu`, `anino` → `anínu`). Applied to 1,317 K headwords in
@@ -79,6 +79,10 @@ Updated 2026-12-24. Read this first in a new session.
   - `salabadiuc`: `{ text: 'salabadyúc', lang: 'fil' }` (covers `salabadiúc`)
     — fallback only if the hosted clip fails; owner picked Raw salabadyúc as
     the baseline after comparing with `Media Dictionary/salabadiuc.mp3`.
+  - `lipuru`: `{ text: 'leepúru', lang: 'fil' }` (covers `lipúru`) —
+    fallback only if the hosted clip fails; owner picked “leepúru refmatch
+    tempo 1.12” from the lee-pú-ru samples (`li` = “lee”, stress on `pú`;
+    pitch ratio 1.30 like `Media Dictionary/lipuru.mp3`).
 - `RECORDED_AUDIO`:
   - `'bábâ': '/audio/baba.mp3'` — owner picked variant **14** from the
     `baba-glottal` samples: built from raw Google fil `bábà` (B consonants and
@@ -107,6 +111,12 @@ Updated 2026-12-24. Read this first in a new session.
     baseline after comparing with the attached
     `Media Dictionary/salabadiuc.mp3` reference. Key exact accented
     `salabadiúc`; in `SHELL_FILES` for offline use.
+  - `'lipúru': '/audio/lipuru.mp3'` — “leepúru refmatch tempo 1.12” clip:
+    built from raw Google fil `leepúru` (lee = li, stress on pú), final
+    syllable pitch boosted ×1.12 and volume ×1.15, tempo ×1.12; 0.86 s,
+    pitch ratio 1.30, loudness +0.3 dB. Owner picked it from
+    `leepuru-samples/` after comparing with `Media Dictionary/lipuru.mp3`.
+    Key exact accented `lipúru`; in `SHELL_FILES` for offline use.
   - `public/audio/animal.mp3` and `patakal.mp3` remain in the repo but are
     NOT wired (disabled in `899f048`); `animál` and `patakál` use app TTS for
     now.
@@ -124,14 +134,17 @@ Updated 2026-12-24. Read this first in a new session.
   approval. Owner clips/listening pages live outside the repo
   (`animal-schwa/`, `baba-glottal/`, `sumpung-samples/`,
   `sumpung-final-stress/`, `sumpung-near-ref/`, `karat-near-ref/`,
-  `kabug-near-ref/`, `salabadiuc-near-ref/`, `lipuru-near-ref/`).
+  `kabug-near-ref/`, `salabadiuc-near-ref/`, `lipuru-near-ref/`,
+  `leepuru-samples/`).
   Reference-driven workflow: attach `Media Dictionary/<word>.mp3`, compute
   timing/pitch/loudness/formant/DTW match against Google fil candidates, pick
   the owner's best sample (`sumpung` → raw `soompong`; `karat` → raw
-  `ka-raat`; `kabug` → raw `kabug?`; `salabadiuc` → raw `salabadyúc`), then
-  host it at 1.0× + fallback online TTS. `lipuru.mp3` reference done
-  (`lipúru` headword live; raw `lipuru` closest base, refmatch sample built;
-  waiting for owner's sample pick).
+  `ka-raat`; `kabug` → raw `kabug?`; `salabadiuc` → raw `salabadyúc`;
+  `lipuru` → “leepúru refmatch tempo 1.12”), then host it at 1.0× + fallback
+  online TTS.
+  `RECORDED_AUDIO` supports one clip for multiple headwords: map several keys
+  to the same URL, and duplicate entries sharing the exact K spelling already
+  share the clip automatically (e.g. `kabúg` entries 1931/1932).
 
 ## App notes
 
@@ -210,9 +223,7 @@ Updated 2026-12-24. Read this first in a new session.
    touching.
 4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
    recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
-   `kabúg` and `salabadiúc` are done (hosted clips). `lipúru` headword is
-   live; its audio is still default TTS (`lipúru`) pending owner pick from
-   `lipuru-near-ref/` (raw `lipuru` vs refmatch).
+   `kabúg`, `salabadiúc` and `lipúru` are done (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
 
@@ -225,13 +236,14 @@ Updated 2026-12-24. Read this first in a new session.
 - `public/audio/karat.mp3` — owner-picked raw Google fil `ka-raat` clip.
 - `public/audio/kabug.mp3` — owner-picked raw Google fil `kabug?` clip.
 - `public/audio/salabadiuc.mp3` — owner-picked raw Google fil `salabadyúc` clip.
+- `public/audio/lipuru.mp3` — owner-picked “leepúru refmatch tempo 1.12” clip.
 - `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v168; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v171; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
-  `/audio/salabadiuc.mp3`).
+  `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
