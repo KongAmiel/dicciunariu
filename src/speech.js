@@ -45,6 +45,10 @@ const SPEAK_OVERRIDES = {
   // comparing with the Media Dictionary/kawali.mp3 reference — 0.74s, natural
   // raw sample. Hosted clip plays the same raw value at 1.0x.
   kawali: { text: 'kawali', lang: 'fil' },
+  // Abú fallback: owner picked raw Google fil "ah-bú" after comparing with
+  // the Media Dictionary/abu.mp3 reference — formants closest, best raw DTW.
+  // Hosted clip plays the same raw value at 1.0x.
+  'abú': { text: 'ah-bú', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -204,6 +208,8 @@ export function playIpa(ipaText) {
 // 'kawáli': raw Google fil "kawali" — owner picked the raw kawali sample
 // after comparing with Media Dictionary/kawali.mp3. Played at 1.0x from the
 // hosted file.
+// 'abú': raw Google fil "ah-bú" — owner picked Raw ah-bú after comparing
+// with Media Dictionary/abu.mp3. Played at 1.0x from the hosted file.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
@@ -214,6 +220,7 @@ const RECORDED_AUDIO = {
   'salabadiúc': '/audio/salabadiuc.mp3',
   'lipúru': '/audio/lipuru.mp3',
   'kawáli': '/audio/kawali.mp3',
+  'abú': '/audio/abu.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
