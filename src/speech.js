@@ -15,6 +15,11 @@ const SPEAK_OVERRIDES = {
   // fil "bábà" has the B closest to a proper b (owner check); the hosted clip
   // adds the strong final glottal stop on top of that base.
   'bábâ': { text: 'bábà', lang: 'fil' },
+  // Sumpúng fallback: owner picked raw Google fil "soompong" as the best
+  // representation (soo first vowel, stable rounded final, clear p closure;
+  // no English "sum", no "puang" glide). The hosted clip is the same raw value
+  // played at 1.0x.
+  'sumpúng': { text: 'soompong', lang: 'fil' },
   // Karát sample: remove the short open a so the Filipino voice uses a short
   // schwa in the resulting cluster (/kə.ˈraːt/ -> "krat").
   karat: { text: 'krat', lang: 'fil' },
@@ -161,11 +166,15 @@ export function playIpa(ipaText) {
 // Owner-approved pronunciation recordings take priority over generated TTS.
 // 'bábâ': built from the raw Google fil "bábà" clip (B closest to proper b),
 // final vowel lengthened (0.75x) and cut sharply for a strong final glottal
-// stop; owner picked it from the baba-glottal samples. The exact accented key
-// keeps babâ and bába on their own pronunciations. animal and patakal stay on
-// the app TTS for now.
+// stop; owner picked it from the baba-glottal samples.
+// 'sumpúng': raw Google fil "soompong" — owner picked it as the best
+// representation of the attached Media Dictionary sumpung.mp3 reference
+// (timing and phonetics near-match). Played at 1.0x from the hosted file.
+// Exact accented keys keep babâ and bába on their own pronunciations. animal
+// and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
   'bábâ': '/audio/baba.mp3',
+  'sumpúng': '/audio/sumpung.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
