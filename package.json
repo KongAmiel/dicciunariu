@@ -14,6 +14,7 @@
     "android:debug": "./scripts/build-android.sh debug",
     "android:release": "./scripts/build-android.sh release",
     "test:translator": "node scripts/test-translator.mjs",
+    "test:g2p": "node scripts/test-g2p.mjs",
     "test:audio-sharing": "node scripts/check-audio-sharing.mjs"
   },
   "devDependencies": {

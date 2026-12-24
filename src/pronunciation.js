@@ -1,7 +1,7 @@
 import { h } from './ui.js';
 
 const MARKS = [
-  ['a e i o u (no mark)', 'Short vowel (no length mark in IPA); an unmarked a in an open syllable is the short schwa /ə/'],
+  ['a e i o u (no mark)', 'Short vowel (no length mark in IPA). An unmarked open-syllable a is the short schwa /ə/, except an open penult a before a final acute vowel, which is long /aː/ (papák, kabúd)'],
   ['á é í ó ú', 'Long or stressed vowel'],
   ['â ê î ô û', 'Guttural vowel with a glottal stop'],
   ['ğ', 'The nasal in nğ + vowel'],

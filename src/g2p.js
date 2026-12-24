@@ -4,7 +4,8 @@
  * It reads the diacritics the dictionary prints:
  *   á é í ó ú  stressed (long) vowel
  *   â ê î ô û  vowel with a glottal stop
- *   unmarked   short vowel (no length mark)
+ *   unmarked   short vowel (no length mark), except open penult a before a
+ *              final acute vowel is long /aː/ (papák, kabúd)
  *   ñ          velar nasal in the old spelling
  * and writes a syllable-divided IPA string.
  *
@@ -95,19 +96,27 @@ export function ipa(word) {
     .trim()
     .replace(/[\s,;:.!?*_]+$/g, '');
   const syllables = syllabify(phonemes(clean));
+  // Owner global rule: an unmarked open-syllable a is long /aː/ in the
+  // penultimate syllable when the final syllable has an acute stress
+  // (papák /paː.ˈpaːk/, kabúd /kaː.ˈbuːd/); elsewhere it is the real short
+  // schwa /ə/ (animál /ə.ni.ˈmaːl/, bába /ˈbaː.bə/, babâ /bə.ˈbaːʔ/).
+  const last = syllables[syllables.length - 1] || [];
+  const finalAcute = last.some((p) => p.type === 'vowel' && p.stress && !p.glottal);
   return syllables
-    .map((syllable) => {
+    .map((syllable, index) => {
       const isStressed = syllable.some((p) => p.stress);
       const hasGlottal = syllable.some((p) => p.glottal);
       const vowelIndex = syllable.findIndex((p) => p.type === 'vowel');
       const hasCoda = syllable.slice(vowelIndex + 1).some((p) => p.type === 'cons');
+      const isPenult = syllables.length > 1 && index === syllables.length - 2;
       const text = syllable
         .map((p) => {
           if (p.type !== 'vowel') return p.ipa;
-          // Owner-confirmed short-vowel value: an unmarked open-syllable a is
-          // the short schwa /ə/ (animál, karát, patakál); a closed-syllable a
-          // stays short /a/ (sangguní). Marked vowels are long/stressed.
-          if (p.ipa === 'a' && !p.stress && !p.glottal && !hasCoda) return 'ə';
+          if (p.ipa === 'a' && !p.stress && !p.glottal && !hasCoda) {
+            return isPenult && finalAcute ? 'aː' : 'ə';
+          }
+          // Closed-syllable a stays short /a/ (sangguní); marked vowels are
+          // long/stressed.
           return p.ipa + (p.stress ? 'ː' : '');
         })
         .join('');

@@ -51,9 +51,12 @@ vowel letter and diacritic (`banúa`).
 ## Diacritics
 
 - `á é í ó ú` mark long/stressed vowels.
-- Vowels without a diacritic are short (no length mark `ː`); an unmarked `a`
-  in an open syllable is the short schwa `/ə/` (`animál` → `/ə.ni.ˈmaːl/`,
-  `patakál` → `/pə.tə.ˈkaːl/`), while a closed-syllable `a` stays `/a/`
+- Vowels without a diacritic are short (no length mark `ː`). An unmarked
+  open-syllable `a` is the real short schwa `/ə/` (`animál` → `/ə.ni.ˈmaːl/`,
+  `bába` → `/ˈbaː.bə/`, `babâ` → `/bə.ˈbaːʔ/`), **except** an unmarked open
+  penultimate `a` before a final acute-stressed syllable, which is long
+  `/aː/` (`papák` → `/paː.ˈpaːk/`, `kabúd` → `/kaː.ˈbuːd/`,
+  `patakál` → `/pə.taː.ˈkaːl/`). A closed-syllable `a` stays `/a/`
   (`sangguní` → `/saŋ.ɡu.ˈniː/`).
 - `â ê î ô û` mark a guttural vowel with a glottal stop.
 - `ğ` is the nasal in `nğ` + vowel.
