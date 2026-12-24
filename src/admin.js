@@ -6,7 +6,7 @@ import { h, frag, toast, slugify } from './ui.js';
 import { state, loadLetter, searchHeadwords } from './data.js';
 import { editFor, imagesFor, imageUrl, loadEdits, wordKey, clearCache, differsFromEntry } from './edits.js';
 import { ipa } from './g2p.js';
-import { playIpa, speakWord } from './speech.js';
+import { playIpaTest, speakWord } from './speech.js';
 
 let tab = 'words';
 let editorDirty = false;
@@ -111,7 +111,7 @@ function previewIpaSound(ipaText) {
     toast('Write an IPA first');
     return;
   }
-  if (!playIpa(ipaText)) toast('Audio is not available');
+  if (!playIpaTest(ipaText)) toast('Audio is not available');
 }
 
 export async function renderAdmin(view, opts = {}) {
@@ -360,7 +360,7 @@ async function openWordEditor(box, hw, alive) {
       {
         class: 'btn',
         type: 'button',
-        title: 'Play the IPA in this form with the built-in IPA audio',
+        title: 'Hear the IPA in this form with online Google audio (built-in tones if offline)',
         onclick: (ev) => {
           ev.preventDefault();
           previewIpaSound(previewState().ipaText);
@@ -452,7 +452,7 @@ async function openWordEditor(box, hw, alive) {
         { class: 'form-grid' },
         field('Corrected headword', headword, 'Leave empty to keep the 2011 spelling.'),
         field('Pronunciation', pron),
-        ipaField(ipaInput, testIpaBtn, 'Optional. Leave empty for automatic IPA: /' + autoIpa + '/. Press Test IPA to hear the IPA currently in the field. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
+        ipaField(ipaInput, testIpaBtn, 'Optional. Leave empty for automatic IPA: /' + autoIpa + '/. Press Test IPA to hear the IPA currently in the field (online Google preview; tones if offline). Used for display and the IPA fallback audio; saved Google audio still uses the headword.'),
         field('Part of speech', pos),
         field('Definitions', defs, 'One definition per line. Leave as it is to keep the 2011 text.')
       ),
@@ -862,7 +862,7 @@ function openNewWordEditor(box, alive) {
     {
       class: 'btn',
       type: 'button',
-      title: 'Play the IPA in this form with the built-in IPA audio',
+      title: 'Hear the IPA in this form with online Google audio (built-in tones if offline)',
       onclick: (ev) => {
         ev.preventDefault();
         const p = previewState();
@@ -932,7 +932,7 @@ function openNewWordEditor(box, alive) {
     field('Letter', letter),
     field('Headword', word),
     field('Pronunciation', pron),
-    ipaField(ipaInput, testIpaBtn, 'Optional. Press Test IPA to hear the IPA currently in the field. Used for display and the IPA fallback audio; Google audio still uses the headword.'),
+    ipaField(ipaInput, testIpaBtn, 'Optional. Press Test IPA to hear the IPA currently in the field (online Google preview; tones if offline). Used for display and the IPA fallback audio; saved Google audio still uses the headword.'),
     field('Part of speech', pos),
     field('Definitions', defs, 'One definition per line.'),
     h('div', { class: 'admin-actions' }, save, listenBtn),

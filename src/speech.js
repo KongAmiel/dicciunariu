@@ -190,6 +190,68 @@ export function playIpa(ipaText) {
   return true;
 }
 
+// Turn a short IPA string from the admin into a Google-fil-friendly respelling
+// for previewing the IPA with the online voice. Approximate only: Google TTS
+// does not read IPA symbols or true length/glottal marks.
+export function ipaToRespelling(ipaText) {
+  const map = {
+    a: 'a', e: 'e', ɛ: 'e', i: 'i', o: 'o', u: 'oo', ə: 'uh',
+    p: 'p', b: 'b', t: 't', d: 'd', k: 'k', ɡ: 'g', g: 'g', s: 's',
+    m: 'm', n: 'n', ŋ: 'ng', l: 'l', r: 'r', w: 'w', j: 'y', h: 'h',
+  };
+  return String(ipaText || '')
+    .replace(/^\/+|\/+$/g, '')
+    .split('.')
+    .map((syllable) => {
+      let out = '';
+      const chars = [...syllable];
+      for (let i = 0; i < chars.length; i += 1) {
+        const ch = chars[i];
+        if (ch === 'ˈ' || ch === 'ʔ' || ch === ' ') continue;
+        if (ch === 'ː') continue;
+        const long = chars[i + 1] === 'ː';
+        if (long) i += 1;
+        if (ch === 'a') out += long ? 'aa' : 'a';
+        else if (ch === 'e' || ch === 'ɛ') out += long ? 'ee' : 'e';
+        else if (ch === 'i') out += long ? 'ee' : 'i';
+        else if (ch === 'o') out += long ? 'oo' : 'o';
+        else if (ch === 'u') out += 'oo';
+        else if (ch === 'ə') out += 'uh';
+        else out += map[ch] || ch;
+      }
+      return out.trim();
+    })
+    .filter(Boolean)
+    .join('-');
+}
+
+// Admin "Test IPA": hear the edited IPA via Google fil when online, using the
+// respelling above; fall back to the built-in IPA tones when offline/blocked.
+export function playIpaTest(ipaText) {
+  const say = ipaToRespelling(ipaText);
+  if (!say || typeof Audio === 'undefined' || navigator.onLine === false) return playIpa(ipaText);
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack) return;
+    fellBack = true;
+    playIpa(ipaText);
+  };
+  try {
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fil&q=' +
+      encodeURIComponent(say);
+    const audio = new Audio(url);
+    try { audio.playbackRate = 1.2; } catch {}
+    try { audio.referrerPolicy = 'no-referrer'; } catch {}
+    audio.onerror = fallback;
+    audio.onstalled = fallback;
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(fallback);
+    return true;
+  } catch {
+    return fallback();
+  }
+}
+
 // Owner-approved pronunciation recordings take priority over generated TTS.
 // 'bábâ': built from the raw Google fil "bábà" clip (B closest to proper b),
 // final vowel lengthened (0.75x) and cut sharply for a strong final glottal
