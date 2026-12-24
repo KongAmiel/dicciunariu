@@ -29,6 +29,7 @@ import { isNative, onBack } from './native.js';
 import { renderTranslate, renderTranslateTest } from './translate.js';
 import { segments } from './xref.js';
 import { ipa } from './g2p.js';
+import { playIpa, speakWord } from './speech.js';
 import { POEM_TITLE, POEM_AUTHOR, POEM_STANZAS } from './poem.js';
 
 const view = document.getElementById('view');
@@ -809,49 +810,24 @@ function stripForSpeech(text) {
     .replace(/Ñ/g, 'Ny');
 }
 
-function pickSpeechVoice() {
-  if (typeof speechSynthesis === 'undefined') return null;
-  const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-  for (const prefix of ['fil', 'tl', 'pag', 'en-ph', 'en']) {
-    const v = voices.find((x) => String(x.lang || '').toLowerCase().startsWith(prefix));
-    if (v) return v;
-  }
-  return voices[0] || null;
-}
-
-function listenButton(text) {
-  const supported = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
-  const btn = h('button', { class: 'btn', type: 'button', title: 'Hear pronunciation (browser TTS)' }, '🔊', 'Listen');
-  if (!supported) {
-    btn.disabled = true;
-    btn.title = 'Speech synthesis is not available on this browser';
-    return btn;
-  }
+function listenButton(text, ipaText) {
+  const btn = h('button', { class: 'btn', type: 'button', title: 'Hear pronunciation' }, '🔊', 'Listen');
   btn.addEventListener('click', () => {
     const spoken = stripForSpeech(text);
     if (!spoken) return;
-    speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(spoken);
-    const voice = pickSpeechVoice();
-    if (voice) utilSetVoice(utter, voice);
-    else utter.lang = 'fil-PH';
-    utter.rate = 0.85;
-    speechSynthesis.speak(utter);
+    speakWord(spoken, ipaText || ipa(text));
   });
   return btn;
-}
-function utilSetVoice(utter, voice) {
-  utter.voice = voice;
-  utter.lang = voice.lang || 'fil-PH';
 }
 
 function ipaRow(displayWord, speakText) {
   if (!displayWord) return null;
+  const ipaText = ipa(displayWord);
   return h(
     'div',
     { class: 'word-ipa-row' },
-    h('span', { class: 'word-ipa', text: '/' + ipa(displayWord) + '/' }),
-    listenButton(speakText || displayWord)
+    h('span', { class: 'word-ipa', text: '/' + ipaText + '/' }),
+    listenButton(speakText || displayWord, ipaText)
   );
 }
 
