@@ -820,7 +820,7 @@ function listenButton(text, ipaText) {
   btn.addEventListener('click', () => {
     const spoken = stripForSpeech(text);
     if (!spoken) return;
-    speakWord(spoken, ipaText || ipa(text));
+    speakWord(spoken, ipaText || ipa(text), text);
   });
   return btn;
 }

@@ -11,17 +11,21 @@ const VOWEL_FORMANTS = {
 // Albanian writes schwa as ë: "kërat" and "ënimal" give the right short
 // schwa and final stress without the /u/ sound of "kuh" in Filipino voices.
 const SPEAK_OVERRIDES = {
-  karat: { text: 'kërat', lang: 'sq' },
-  animal: { text: 'ënimal', lang: 'sq' },
+  // Accent-specific: long first syllable + final glottal, female Filipino voice.
+  'bábâ': { text: 'báabâ', lang: 'fil' },
+  // Unaccented fallbacks; recordings cover animal/patakal when present.
+  karat: { text: 'kerat', lang: 'ms' },
+  animal: { text: 'enimal', lang: 'id' },
 };
 
-function resolveSpeech(text) {
+function resolveSpeech(text, originalText) {
+  const exact = String(originalText || text || '').normalize('NFC').toLowerCase().trim();
   const key = String(text || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim();
-  const override = SPEAK_OVERRIDES[key];
+  const override = SPEAK_OVERRIDES[exact] || SPEAK_OVERRIDES[key];
   if (override) return { ...override, original: text };
   return { text, lang: null, original: text };
 }
@@ -146,13 +150,13 @@ function recordedAudio(text) {
   return RECORDED_AUDIO[key] || null;
 }
 
-function playRecorded(url, spokenText, ipaText) {
-  if (typeof Audio === 'undefined') return playOnlineTts(spokenText, ipaText);
+function playRecorded(url, spokenText, ipaText, originalText) {
+  if (typeof Audio === 'undefined') return playOnlineTts(spokenText, ipaText, originalText);
   let fellBack = false;
   const fallback = () => {
     if (fellBack) return;
     fellBack = true;
-    playOnlineTts(spokenText, ipaText);
+    playOnlineTts(spokenText, ipaText, originalText);
   };
   try {
     const audio = new Audio(url);
@@ -166,7 +170,7 @@ function playRecorded(url, spokenText, ipaText) {
   }
 }
 
-export function playOnlineTts(text, ipaText) {
+export function playOnlineTts(text, ipaText, originalText) {
   if (typeof Audio === 'undefined' || navigator.onLine === false) return playIpa(ipaText);
   let fellBack = false;
   const fallback = () => {
@@ -175,7 +179,7 @@ export function playOnlineTts(text, ipaText) {
     playIpa(ipaText);
   };
   try {
-    const speech = resolveSpeech(text);
+    const speech = resolveSpeech(text, originalText);
     const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' +
       encodeURIComponent(speech.lang || 'fil') + '&q=' + encodeURIComponent(speech.text);
     const audio = new Audio(url);
@@ -192,13 +196,13 @@ export function playOnlineTts(text, ipaText) {
   }
 }
 
-export function speakWord(spokenText, ipaText) {
+export function speakWord(spokenText, ipaText, originalText) {
   const recorded = recordedAudio(spokenText);
-  if (recorded) return playRecorded(recorded, spokenText, ipaText);
+  if (recorded) return playRecorded(recorded, spokenText, ipaText, originalText);
   // Always use the online voice: local device voices on some systems read
   // Kapampangan spellings with English vowels. Fall back to the IPA synth
   // only when the online voice cannot play.
   const primed = ctx();
   if (primed && primed.state === 'suspended') primed.resume().catch(() => {});
-  return playOnlineTts(spokenText, ipaText);
+  return playOnlineTts(spokenText, ipaText, originalText);
 }
