@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v163';
+const VERSION = 'v164';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -12,6 +12,7 @@ const SHELL_FILES = [
   '/icons/icon-512.png',
   '/icons/maskable-512.png',
   '/icons/apple-touch-icon-180.png',
+  '/audio/baba.mp3',
 ];
 
 self.addEventListener('install', (event) => {

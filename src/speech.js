@@ -11,8 +11,10 @@ const VOWEL_FORMANTS = {
 // Albanian writes schwa as ë: "kërat" and "ënimal" give the right short
 // schwa and final stress without the /u/ sound of "kuh" in Filipino voices.
 const SPEAK_OVERRIDES = {
-  // Accent-specific: long first syllable + final glottal, female Filipino voice.
-  'bábâ': { text: 'bába', lang: 'fil' },
+  // Accent-specific fallback if the hosted glottal clip cannot play. Raw Google
+  // fil "bábà" has the B closest to a proper b (owner check); the hosted clip
+  // adds the strong final glottal stop on top of that base.
+  'bábâ': { text: 'bábà', lang: 'fil' },
   // Karát sample: remove the short open a so the Filipino voice uses a short
   // schwa in the resulting cluster (/kə.ˈraːt/ -> "krat").
   karat: { text: 'krat', lang: 'fil' },
@@ -156,12 +158,23 @@ export function playIpa(ipaText) {
   return true;
 }
 
-// Owner-provided pronunciation recordings take priority over generated TTS.
-// Disabled for now so animal and patakal use the app's IPA/TTS respelling.
-const RECORDED_AUDIO = {};
+// Owner-approved pronunciation recordings take priority over generated TTS.
+// 'bábâ': built from the raw Google fil "bábà" clip (B closest to proper b),
+// final vowel lengthened (0.75x) and cut sharply for a strong final glottal
+// stop; owner picked it from the baba-glottal samples. The exact accented key
+// keeps babâ and bába on their own pronunciations. animal and patakal stay on
+// the app TTS for now.
+const RECORDED_AUDIO = {
+  'bábâ': '/audio/baba.mp3',
+};
 
-function recordedAudio(text) {
-  const key = String(text || '')
+function recordedAudio(spokenText, originalText) {
+  const exact = String(originalText || '')
+    .normalize('NFC')
+    .toLowerCase()
+    .trim();
+  if (exact && RECORDED_AUDIO[exact]) return RECORDED_AUDIO[exact];
+  const key = String(spokenText || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
@@ -216,7 +229,7 @@ export function playOnlineTts(text, ipaText, originalText) {
 }
 
 export function speakWord(spokenText, ipaText, originalText) {
-  const recorded = recordedAudio(spokenText);
+  const recorded = recordedAudio(spokenText, originalText);
   if (recorded) return playRecorded(recorded, spokenText, ipaText, originalText);
   // Always use the online voice: local device voices on some systems read
   // Kapampangan spellings with English vowels. Fall back to the IPA synth
