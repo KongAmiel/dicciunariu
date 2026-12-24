@@ -5,17 +5,36 @@ Updated 2026-12-24. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `recover-pdf-headwords` (pushed; **not merged/deployed**). Live `main`
-  is still service-worker `v112`.
-- `public/data/kapampangan.json` on the branch: **11,130 rows** (includes the
-  117 recovered headwords + 9 curated from the owner's review).
-- Working tree is clean after this handoff commit.
-- Owner finished the `PDF missing review` sheet. Audit result (`--audit-keeps`):
-  91 Keep = 28 duplicates already in the app (auto-reject) + 63 fresh; most fresh
-  rows were fragments. Curated 11 plausible headwords: 9 added (`alug-gug`,
-  `ampac-ampac`, `astaca`, `balit-tio`, `bal-lyan`, `binangal`, `cab-bla`,
-  `cab-bling`, `tumau`), 2 skipped because there was no source row (`arca`,
-  `as-suas`). No further owner action is pending on the sheet.
+- Branch: `recover-pdf-headwords` (**not merged/deployed**). Live `main` is
+  still service-worker `v112`.
+- `public/data/kapampangan.json` on the branch: **11,218 rows**:
+  - positives `1..10997` sequential (the misplaced `cata` row with ord `10997`
+    was moved to the end of the positives).
+  - owner rows `-100001..-100007`.
+  - recovered rows `-200001..-200126` (117 recovered + 9 curated from the
+    owner's review; curated remapped from colliding `-200101..-200109` to
+    `-200118..-200126`).
+  - new verified rows `-200127..-200214` (88 rows).
+  - no duplicate ords; working tree clean.
+- Audit of the 86 unique missing candidates from the split extraction:
+  - **85 rows added** from the old split extraction: 79 clean single-word
+    entries (82 rows; `batic`, `bugo`, `wacwac` have two entries each) plus
+    `ara`, `ara, batung`, `Judas Iscariote`, `C, c`; `thesauil` was corrected
+    to the printed `sauil`.
+  - **3 more rows added** after regenerating parts with the fixed builder:
+    `calutu` (printed `calutu, n.`; the PDF text layer garbled it as
+    `calutu.v ft.`), `laguso`, `posforo`.
+  - **Rejected artifacts**: `achata, a corruption` and `ampón, con), and`
+    (fragments of entries already in the app), `bague.n.brine,pickle`
+    (`bague` in app), `lea, Pagcasusian, P` (continuation of `susî`),
+    `Paral (Sp` (duplicate of app row 7360 `Paral`), `up` (tail of a left
+    column line leaking past the gutter), `thesauil` (artifact; real `sauil`).
+- Owner finished the `PDF missing review` sheet earlier: 91 Keep = 28
+  duplicates in app + 63 fresh; 11 plausible headwords curated → 9 added
+  (`alug-gug`, `ampac-ampac`, `astaca`, `balit-tio`, `bal-lyan`, `binangal`,
+  `cab-bla`, `cab-bling`, `tumau`), 2 skipped (`arca`, `as-suas` — `as-suas`
+  is now added from the split extraction as `as-suas`).
+- Translator tests: 71/71 pass. Vite build passes.
 
 ## What worked (keep this)
 
@@ -28,61 +47,61 @@ Updated 2026-12-24. Read this first in a new session.
 - Splitter pipeline lives in `scripts/pdf-split/` (see its README). Manifests
   are committed: `data/source/samson/column-cuts.json` and
   `data/source/samson/split-layout.json`.
+- `scripts/pdf-split/build_book_parts.py` builds `book_part01..06.txt` from the
+  split PDF + layout (source page markers, 6-space entry indent, drops
+  running heads/page numbers/footers and clipped gutter tails). Regenerated
+  extraction: **11,194 entries** (`/tmp/opencode/kp-py3.json`), clean at p.429
+  (`lipuro`/`liput`), p.692 (no `ability etc`), p.149 (`C, c`), p.697 (`T,t`),
+  p.647 (`sauil`, no `thesauil`).
 - Verified on the split PDF text layer: source p.429 yields clean `lipuro` and
-  `liput` entries (output p.848); source p.692 no longer produces `ability etc`
-  (output pp.1372-1373).
-- `scripts/sheet-fill.mjs` now has `--audit-keeps` (list Keep decisions vs app
+  `liput` entries; source p.692 no longer produces `ability etc`.
+- `scripts/sheet-fill.mjs` has `--audit-keeps` (list Keep decisions vs app
   duplicates).
 
 ## What failed (do not repeat)
 
-- JS text-layer heuristics (fixed gutter, mode margin, segment gaps, hybrid
-  gutter, font+margin, outdent heuristics): best was 10,708 entries but missed
-  printed headwords (`lipuro`); the margin variant gave 12,048 but still missed
-  `lipuro`. Only the physical split is trustworthy.
-- Increasing DPI does not help text-layer extraction (embedded 150 dpi colour +
-  300 dpi JBIG2 mask is fixed).
+- JS text-layer heuristics on the original PDF (fixed gutter, mode margin,
+  segment gaps, hybrid gutter, font+margin, outdent heuristics): best was
+  10,708 entries but missed printed headwords (`lipuro`); the margin variant
+  gave 12,048 but still missed `lipuro`. Only the physical split is trustworthy.
+- Margins on split pages are not safe: real body lines can sit at y<40 or near
+  the strip top (e.g. `itinerario` p.364). Drop running heads/footers by shape
+  and content instead, and skip margin filters on intro column strips.
+- PyMuPDF span bboxes: leaked fragments of the other column can start just left
+  of the cut (e.g. `up.`, `the` before `sauil`). Drop spans with `x0 < 1`.
+- PyMuPDF y grows downward; the running-head gap check is `next.y - head.y > 18`.
+- Do not run `scripts/extract-book.mjs` directly against the branch data: it
+  writes `public/data/kapampangan.json`. Use a copy with temp SRC/OUT.
 - The 198-word scraped IPA wordlist was noisy/non-scholarly and was deleted.
   Do not use it or bring it back. G2P remains a sketch.
 - Do not use Tagalog in UI text. Translator tests are exact-match, not substring.
   Never overwrite live dictionary data casually; work on the branch and keep the
   owner's corrections/spellings intact.
+- `scripts/pdf-split/__pycache__/*.pyc` are tracked in git; do not delete them.
 
 ## Exact next step
 
-1. Write a split-PDF-to-`book_part` builder (Python/PyMuPDF is easiest):
-   iterate `layout` in `data/source/samson/split-layout.json` in order and emit
-   `<<<PAGE n>>>` blocks with the **source** page number `n`:
-   - `split`: emit output page `out_start` then `out_start + 1` (both as page `n`);
-   - `intro`: skip `out_start` (essay), emit `out_start + 1` then `out_start + 2`;
-   - `keep`: emit `out_start` only.
-   In each single-column page, lines at the column's left margin start a new
-   entry (prefix 6 spaces, matching `scripts/extract-book.mjs`); continuation
-   lines are indented ~17 pt and go flush left. Drop running heads/page numbers.
-   Check `lipuro`/`liput` (p.429) and the absence of `ability etc` (p.692) in
-   the generated parts.
-2. Run `node scripts/extract-book.mjs` on the regenerated parts into a temp
-   output first (back up `public/data/kapampangan.json` or copy the script like
-   earlier `/tmp/opencode/extract-book-tmp2.mjs`). Inspect count, entries, and
-   broken/merged samples with `--report`.
-3. Cross-check split extraction vs branch app data (headwords + variant fields,
-   normalized NFD/no accents) for the final A–Z missing list. Curate real printed
-   headwords only. Add confirmed ones to the branch data, preserving existing
-   rows and owner entries, then rebuild and commit.
-4. When clean, run tests/build and deploy by the usual flow (bump
-   `public/sw.js`, `npm run build:vercel`, copy `.vercel/project.json`, deploy
-   `dist-vercel`), or leave deploy for the owner's go-ahead.
-5. Still pending separately: IPA/G2P in `scripts/g2p.mjs` needs owner-confirmed
+1. Review the branch (`git log --oneline -6`, currently `13c749f`; predecessor
+   commits `0d27f8b`, `11e120c`, `b2b34aa`, `c14beff`). Push the branch if not
+   already pushed.
+2. Deploy only when the owner gives the go-ahead: bump `public/sw.js`,
+   `npm run build:vercel`, copy `../dicciunariu/.vercel/project.json` to
+   `dist-vercel/.vercel/project.json`, then
+   `npx vercel@latest deploy --prod --yes` from `dist-vercel`.
+3. Optional owner-confirmed cleanups: app rows 1891 (`an`) and 1892 (`the`) are
+   old garbled fragments on page 149; row 10850 headword `wake._ft` on p.819 is
+   garbled (likely `wake`). Do not change these without owner confirmation.
+4. Still pending separately: IPA/G2P in `scripts/g2p.mjs` needs owner-confirmed
    vowel/stress/length rules.
 
 ## Key files
 
-- `public/data/kapampangan.json` — app dictionary rows.
+- `public/data/kapampangan.json` — app dictionary rows (11,218).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json` — per-page cut manifest.
 - `data/source/samson/split-layout.json` — source page -> output page mapping.
-- `scripts/pdf-split/` — splitter pipeline (reproducible).
+- `scripts/pdf-split/` — splitter pipeline + `build_book_parts.py` (reproducible).
 - `scripts/pdf-to-text.mjs` — old JS extractor (produced the committed
   `book_part*.txt`; superseded by the split-PDF approach).
 - `scripts/extract-book.mjs` — reads `book_part*.txt` -> app JSON tuples.
