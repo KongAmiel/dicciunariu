@@ -4,6 +4,7 @@
  * It reads the diacritics the dictionary prints:
  *   á é í ó ú  stressed (long) vowel
  *   â ê î ô û  vowel with a glottal stop
+ *   unmarked   short vowel (no length mark)
  *   ñ          velar nasal in the old spelling
  * and writes a syllable-divided IPA string.
  *

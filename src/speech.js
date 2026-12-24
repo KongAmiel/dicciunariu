@@ -163,30 +163,22 @@ export function speakWord(spokenText, ipaText) {
   const supported = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
   if (!supported) return playOnlineTts(spokenText, ipaText);
   const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-  if (!voices.length) return playOnlineTts(spokenText, ipaText);
-  // A respelling for a specific language must not be read by an unrelated
-  // device voice; use the online voice for that language instead.
-  if (speech.lang && !voices.some((v) => String(v.lang || '').toLowerCase().startsWith(speech.lang))) {
-    return playOnlineTts(spokenText, ipaText);
-  }
-  speechSynthesis.cancel();
-  let started = false;
-  let fallbackTimer = null;
-  const utter = new SpeechSynthesisUtterance(speech.text);
-  const pref = ['fil', 'tl', 'pag', 'en-ph', 'en'];
-  if (speech.lang) pref.unshift(speech.lang);
+  // Only a device voice in the right language is used. Never fall back to an
+  // English device voice for a Kapampangan word: use the online Filipino voice
+  // (or the override's language) instead.
+  const pref = speech.lang ? [speech.lang] : ['fil', 'tl', 'pag'];
   let voice = null;
   for (const p of pref) {
     voice = voices.find((v) => String(v.lang || '').toLowerCase().startsWith(p));
     if (voice) break;
   }
-  if (voice) {
-    utter.voice = voice;
-    utter.lang = voice.lang;
-  } else {
-    utter.voice = voices[0];
-    utter.lang = voices[0].lang || '';
-  }
+  if (!voice) return playOnlineTts(spokenText, ipaText);
+  speechSynthesis.cancel();
+  let started = false;
+  let fallbackTimer = null;
+  const utter = new SpeechSynthesisUtterance(speech.text);
+  utter.voice = voice;
+  utter.lang = voice.lang;
   utter.rate = 1.0;
   const fallback = () => {
     if (started) return;

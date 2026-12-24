@@ -47,6 +47,7 @@ vowel letter and diacritic (`banúa`).
 ## Diacritics
 
 - `á é í ó ú` mark long/stressed vowels.
+- Vowels without a diacritic are short (no length mark `ː`).
 - `â ê î ô û` mark a guttural vowel with a glottal stop.
 - `ğ` is the nasal in `nğ` + vowel.
 
