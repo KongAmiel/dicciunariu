@@ -28,6 +28,7 @@ import { loadEdits, editFor, imagesFor, imageUrl, displayWord, wordKey, differsF
 import { isNative, onBack } from './native.js';
 import { renderTranslate, renderTranslateTest } from './translate.js';
 import { segments } from './xref.js';
+import { ipa } from './g2p.js';
 import { POEM_TITLE, POEM_AUTHOR, POEM_STANZAS } from './poem.js';
 
 const view = document.getElementById('view');
@@ -841,6 +842,7 @@ function renderWordGroup(route) {
     'div',
     { class: 'word-head group-head' },
     h('h1', { class: 'word-title', text: word }),
+    word ? h('p', { class: 'word-ipa', text: '/' + ipa(first.hw.k || word) + '/' }) : null,
     altLine(first.hw, true),
     h('p', { class: 'group-count', text: n + (n === 1 ? ' entry' : ' entries') }),
     posNames.length ? h('p', { class: 'group-pos', text: posNames.join(', ') }) : null
@@ -947,6 +949,7 @@ async function renderWord(route, token) {
       'div',
       { class: 'word-head' },
       h('h1', { class: 'word-title', text: word }),
+      word ? h('p', { class: 'word-ipa', text: '/' + ipa((entryHw && entryHw.k) || word) + '/' }) : null,
       entryHw ? altLine(entryHw, true) : null,
       h(
         'div',

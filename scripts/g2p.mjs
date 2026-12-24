@@ -1,106 +1,11 @@
 #!/usr/bin/env node
 /**
- * A small rule-based pronunciation sketch for Kapampangan.
- *
- * It reads the diacritics the dictionary prints:
- *   á é í ó ú  stressed (long) vowel
- *   â ê î ô û  vowel with a glottal stop
- *   ñ          velar nasal in the old spelling
- * and writes a syllable-divided IPA string.
- *
- * This is a sketch, not an authoritative phonology. Vowel quality and some
- * clusters need the owner's check.
+ * CLI wrapper for the shared Kapampangan G2P sketch (src/g2p.js).
  *
  * Usage: node scripts/g2p.mjs [word ...]
  */
-const VOWELS = 'aeiou';
-const ACCENTED = {
-  á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u',
-  à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u',
-  â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u',
-};
-const VOWEL_IPA = { a: 'a', e: 'ɛ', i: 'i', o: 'o', u: 'u' };
-const CONS_IPA = {
-  p: 'p', b: 'b', t: 't', d: 'd', k: 'k', g: 'ɡ', s: 's', m: 'm', n: 'n',
-  l: 'l', r: 'r', w: 'w', y: 'j', h: 'h', j: 'h',
-};
-
-const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);
-const stressed = (ch) => 'áéíóú'.includes(ch);
-const glottal = (ch) => 'âêîôû'.includes(ch);
-
-function phonemes(word) {
-  const w = String(word).toLowerCase();
-  const out = [];
-  for (let i = 0; i < w.length; i += 1) {
-    const ch = w[i];
-    const vowel = baseVowel(ch);
-    if (vowel) {
-      out.push({ type: 'vowel', ipa: VOWEL_IPA[vowel], stress: stressed(ch) || glottal(ch), glottal: glottal(ch) });
-    } else if (ch === 'n' && w[i + 1] === 'g') {
-      out.push({ type: 'cons', ipa: 'ŋ' });
-      i += 1;
-    } else if (ch === 'ñ') {
-      out.push({ type: 'cons', ipa: 'ŋ' });
-    } else if (ch === 'c') {
-      const next = baseVowel(w[i + 1] || '');
-      out.push({ type: 'cons', ipa: next && 'ei'.includes(next) ? 's' : 'k' });
-    } else if (ch === 'q' && w[i + 1] === 'u') {
-      out.push({ type: 'cons', ipa: 'k' });
-      i += 1;
-    } else if (CONS_IPA[ch]) {
-      out.push({ type: 'cons', ipa: CONS_IPA[ch] });
-    }
-  }
-  return out;
-}
-
-// A syllable is an onset, one vowel and an optional coda. In a VCCV run the
-// last consonant goes with the next syllable.
-function syllabify(list) {
-  const syllables = [];
-  let current = [];
-  for (let i = 0; i < list.length; i += 1) {
-    const item = list[i];
-    if (item.type !== 'vowel') {
-      current.push(item);
-      continue;
-    }
-    current.push(item);
-    const cluster = [];
-    let j = i + 1;
-    while (j < list.length && list[j].type === 'cons') {
-      cluster.push(list[j]);
-      j += 1;
-    }
-    if (j < list.length) {
-      current.push(...cluster.slice(0, Math.max(0, cluster.length - 1)));
-      syllables.push(current);
-      current = cluster.length ? [cluster[cluster.length - 1]] : [];
-    } else {
-      current.push(...cluster);
-      syllables.push(current);
-      current = [];
-    }
-    i = j - 1;
-  }
-  if (current.length) syllables.push(current);
-  return syllables;
-}
-
-export function ipa(word) {
-  const syllables = syllabify(phonemes(word));
-  return syllables
-    .map((syllable) => {
-      const isStressed = syllable.some((p) => p.stress);
-      const hasGlottal = syllable.some((p) => p.glottal);
-      const text = syllable.map((p) => p.ipa + (p.type === 'vowel' && p.stress ? 'ː' : '')).join('');
-      return (isStressed ? 'ˈ' : '') + text + (hasGlottal ? 'ʔ' : '');
-    })
-    .join('.');
-}
-
 import { pathToFileURL } from 'node:url';
+import { ipa } from '../src/g2p.js';
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const words = process.argv.slice(2);
