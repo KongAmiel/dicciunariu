@@ -19,6 +19,10 @@ Pangilinan paper on the orthography dispute):
 - `k` for the old `c` before `a`, `o`, `u`: `cauali` → `kauali`, `cu` → `ku`.
 - `k` for `qu` before `e`, `i`: `quing` → `king`.
 - `ce`, `ci` → `se`, `si`: `abecede` → `abesede`.
+- Final `o` in a K headword → `u` (owner-confirmed, 2026-12-24): all
+  Kapampangan headwords ending in `o` are written with `u`, e.g. `libro` →
+  `libru`, `lipúro` → `lipúru`, `bato` → `bátu`. The printed source layer
+  keeps its original `o` spelling.
 - `ll` is **not** converted automatically.
 - `ñ` is **not** converted automatically.
 
