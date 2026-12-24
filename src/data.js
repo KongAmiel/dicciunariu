@@ -317,7 +317,7 @@ export async function loadIndex() {
   if (state.ready) return state;
   // No force-cache: a new data file must replace the old one on the next visit.
   // Offline use comes from the service worker cache, not from this call.
-  const rows = await fetch(url('data/kapampangan.json')).then((r) => {
+  const rows = await fetch(url('data/kapampangan-runtime.json')).then((r) => {
     if (!r.ok) throw new Error('kapampangan ' + r.status);
     return r.json();
   });
