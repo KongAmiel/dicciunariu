@@ -122,6 +122,7 @@ export function playOnlineTts(text, ipaText) {
   try {
     const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fil&q=' + encodeURIComponent(text);
     const audio = new Audio(url);
+    try { audio.referrerPolicy = 'no-referrer'; } catch {}
     audio.onerror = fallback;
     audio.onstalled = fallback;
     const p = audio.play();
