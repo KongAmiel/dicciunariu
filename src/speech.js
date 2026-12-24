@@ -7,11 +7,12 @@ const VOWEL_FORMANTS = {
 };
 
 // Owner-confirmed respellings for TTS voices that misread a Kapampangan word.
-// karát: short schwa in "ka" (/kə.ˈraːt/). An English voice reads "kuh-raht"
-// with a schwa-like first vowel; a Filipino voice would read "kuh" as /u/.
+// karát (/kə.ˈraːt/) and animál (/ə.ni.ˈmaːl/) start with a short schwa.
+// Albanian writes schwa as ë: "kërat" and "ënimal" give the right short
+// schwa and final stress without the /u/ sound of "kuh" in Filipino voices.
 const SPEAK_OVERRIDES = {
-  karat: { text: 'kuh-raht', lang: 'en' },
-  animal: { text: 'uh-nee-mahl', lang: 'en' },
+  karat: { text: 'kërat', lang: 'sq' },
+  animal: { text: 'ënimal', lang: 'sq' },
 };
 
 function resolveSpeech(text) {
@@ -163,6 +164,11 @@ export function speakWord(spokenText, ipaText) {
   if (!supported) return playOnlineTts(spokenText, ipaText);
   const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
   if (!voices.length) return playOnlineTts(spokenText, ipaText);
+  // A respelling for a specific language must not be read by an unrelated
+  // device voice; use the online voice for that language instead.
+  if (speech.lang && !voices.some((v) => String(v.lang || '').toLowerCase().startsWith(speech.lang))) {
+    return playOnlineTts(spokenText, ipaText);
+  }
   speechSynthesis.cancel();
   let started = false;
   let fallbackTimer = null;
