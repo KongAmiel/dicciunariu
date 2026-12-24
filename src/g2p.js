@@ -91,6 +91,7 @@ function syllabify(list) {
 // Keys are lowercase, unaccented headwords.
 const WORD_IPA_OVERRIDES = {
   karat: 'kə.ˈraːt',
+  animal: 'ə.ni.ˈmaːl',
 };
 
 function unaccentedKey(text) {

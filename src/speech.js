@@ -11,6 +11,7 @@ const VOWEL_FORMANTS = {
 // with a schwa-like first vowel; a Filipino voice would read "kuh" as /u/.
 const SPEAK_OVERRIDES = {
   karat: { text: 'kuh-raht', lang: 'en' },
+  animal: { text: 'uh-nee-mahl', lang: 'en' },
 };
 
 function resolveSpeech(text) {
