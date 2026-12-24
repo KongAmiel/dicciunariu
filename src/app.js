@@ -845,6 +845,16 @@ function utilSetVoice(utter, voice) {
   utter.lang = voice.lang || 'fil-PH';
 }
 
+function ipaRow(displayWord, speakText) {
+  if (!displayWord) return null;
+  return h(
+    'div',
+    { class: 'word-ipa-row' },
+    h('span', { class: 'word-ipa', text: '/' + ipa(displayWord) + '/' }),
+    listenButton(speakText || displayWord)
+  );
+}
+
 function spellingToggle() {
   const btn = h(
     'button',
@@ -886,13 +896,13 @@ function renderWordGroup(route) {
     'div',
     { class: 'word-head group-head' },
     h('h1', { class: 'word-title', text: word }),
-    word ? h('p', { class: 'word-ipa', text: '/' + ipa(first.hw.k || word) + '/' }) : null,
+    ipaRow(first.hw.k || word, first.hw.k || word),
     altLine(first.hw, true),
     h('p', { class: 'group-count', text: n + (n === 1 ? ' entry' : ' entries') }),
     posNames.length ? h('p', { class: 'group-pos', text: posNames.join(', ') }) : null
   );
   wrap.append(head);
-  wrap.append(h('div', { class: 'actions' }, listenButton(first.hw.k || word), spellingToggle()));
+  wrap.append(h('div', { class: 'actions' }, spellingToggle()));
 
   if (posNames.length) {
     const list = h('dl', { class: 'pos-legend' });
@@ -993,7 +1003,7 @@ async function renderWord(route, token) {
       'div',
       { class: 'word-head' },
       h('h1', { class: 'word-title', text: word }),
-      word ? h('p', { class: 'word-ipa', text: '/' + ipa((entryHw && entryHw.k) || word) + '/' }) : null,
+      ipaRow((entryHw && entryHw.k) || word, (entryHw && entryHw.k) || word),
       entryHw ? altLine(entryHw, true) : null,
       h(
         'div',
@@ -1081,8 +1091,7 @@ async function renderWord(route, token) {
     copyText(`${text}\n${link}`, 'Link copied');
   });
 
-  const listenBtn = listenButton((entryHw && entryHw.k) || word);
-  wrap.append(h('div', { class: 'actions' }, listenBtn, starBtn, copyBtn, shareBtn, spellingToggle()));
+  wrap.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingToggle()));
   wrap.append(
     h('p', { class: 'note', text: 'Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
   );
