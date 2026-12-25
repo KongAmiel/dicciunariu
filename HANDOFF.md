@@ -5,17 +5,17 @@ Updated 2026-12-25. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `f34ba98` ("Apply hard /gr/ rule globally and
-  sound-matched IPAs"), pushed to GitHub.
+- Branch: `main`. Latest feature commit `794fbf0` ("Host owner-picked Raw
+  enggranahi clip for engranáhe"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v184**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v185**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg` (v167),
   `salabadiúc` (v168), `lipúru` (v171), `kawáli` (v172), `abú` (v173), `ábut`
-  (v174), `papák` (v180) and `gangréna` (v183) use hosted clips. Word pages
-  (v181) have a continuous scroll feed into the next words of the same letter
-  (full entries appended below the opened word).
+  (v174), `papák` (v180), `gangréna` (v183) and `engranáhe` (v185) use hosted
+  clips. Word pages (v181) have a continuous scroll feed into the next words of
+  the same letter (full entries appended below the opened word).
 - Inline admin word editor (v182, live): when signed in, every entry block on
   group word pages, single-entry pages (`#/w/<L>/<i>`) and feed items has an
   **Edit** button. Tapping Edit switches that entry itself into editing mode
@@ -66,11 +66,26 @@ Updated 2026-12-25. Read this first in a new session.
   `/ˈbaː.ˈbaːʔ/`, `sumpúng` `/sum.ˈpuːŋ/`, `karát` `/kə.ˈraːt/`, `kabúg`
   `/kə.ˈbuːɡ/`, `salabadiúc` `/sə.lə.bə.di.ˈuːk/`, `lipúru` `/li.ˈpuː.ru/`,
   `kawáli` `/kə.ˈwaː.li/`, `abú` `/ə.ˈbuː/`, `ábut` `/ˈaː.but/`, `papák`
-  `/paː.ˈpaːk/`, `gangréna` `/ɡaŋ.ˈɡrɛː.nə/`, plus `animál`
+  `/paː.ˈpaːk/`, `gangréna` `/ɡaŋ.ˈɡrɛː.nə/`, `engranáhe`
+  `/ɛŋ.ɡrə.ˈnaː.hi/` (v185, final /hi/ matching the chosen clip), plus `animál`
   `/ə.ni.ˈmaːl/` and `patakál` `/pə.taː.ˈkaːl/`. Note the chosen clips for
   `karát`, `kabúg`, `abú` have a short first syllable, so those overrides
   supersede the v175 open-penult-a rule; `kabúd` and other regular headwords
   still follow the global long `/aː/` rule.
+- Engranáhe (v185, live): owner attached reference `Media Dictionary/engranahi.mp3`
+  (0.865 s active, 166.7 Hz male-range, 4 syllables eng·gra·ná·hi, final /hi/).
+  Test rounds live in `engranahe-samples/` (61 raw Google fil variants in
+  E/S/J series, `reference-fit.html`) and the reusable K-bin reference-fit
+  script/report in `audio-fit/` (`fit_reference.py`, `REPORT.md`). The nearest
+  raw engine candidate was `test_49_enggranahi.mp3` (`enggranahi`: compact
+  double-g hard /gr/, final /hi/; proximity score 0.141, 0.855 s active,
+  242.4 Hz). Owner chose that raw clip over the register-matched
+  transformations. Hosted `/audio/engranahe.mp3` is the raw
+  `test_49_enggranahi.mp3` (unprocessed, played at 1.0×; 9,792 bytes, 1.224 s
+  file). `SPEAK_OVERRIDES.engranahe` fallback = `enggranahi`;
+  `RECORDED_AUDIO['engranáhe'] = '/audio/engranahe.mp3'`. Displayed IPA uses
+  `WORD_IPA`: `engranáhe` / `engranahe` → `/ɛŋ.ɡrə.ˈnaː.hi/` (final /hi/
+  matching the clip; replaces automatic `/ɛŋ.ɡrə.ˈnaː.hɛ/`). In `SHELL_FILES`.
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
@@ -195,6 +210,11 @@ Updated 2026-12-25. Read this first in a new session.
     fallback only if the hosted clip fails; owner picked Raw `ganggrenah`
     from the strong-gre round (`gangrena-samples/gre.html`) for the hard
     `/gr/` pronunciation `/ɡaŋ.ˈɡrɛː.nə/`.
+  - `engranahe`: `{ text: 'enggranahi', lang: 'fil' }` (covers `engranáhe`) —
+    fallback only if the hosted clip fails; owner picked Raw `enggranahi`
+    (nearest raw engine candidate against `Media Dictionary/engranahi.mp3`:
+    compact double-g hard /gr/, final /hi/) over the register-matched
+    alternatives in `engranahe-samples/reference-fit.html`.
 - `RECORDED_AUDIO`:
   - `'bábâ': '/audio/baba.mp3'` — owner picked variant **14** from the
     `baba-glottal` samples: built from raw Google fil `bábà` (B consonants and
@@ -253,6 +273,13 @@ Updated 2026-12-25. Read this first in a new session.
     `ganggrenah` from the `gangrena-samples/gre.html` strong-gre round for
     `/ɡaŋ.ˈɡrɛː.nə/`. Key exact accented `gangréna`; in `SHELL_FILES` for
     offline use.
+  - `'engranáhe': '/audio/engranahe.mp3'` — raw Google fil `enggranahi` clip
+    (unprocessed, played at 1.0×; 9,792 bytes, 1.224 s file, 0.855 s active
+    speech, 242.4 Hz Google fil voice, compact double-g hard `/gr/`, final
+    `/hi/`). Owner picked it as the nearest raw engine candidate against
+    `Media Dictionary/engranahi.mp3` (reference 0.865 s active, 166.7 Hz);
+    register-matched alternatives were not selected. Key exact accented
+    `engranáhe`; in `SHELL_FILES` for offline use.
   - `public/audio/animal.mp3` and `patakal.mp3` remain in the repo but are
     NOT wired (disabled in `899f048`); `animál` and `patakál` use app TTS for
     now.
@@ -273,14 +300,17 @@ Updated 2026-12-25. Read this first in a new session.
   `kabug-near-ref/`, `salabadiuc-near-ref/`, `lipuru-near-ref/`,
   `leepuru-samples/`, `kawali-near-ref/`, `abu-near-ref/`, `abut-near-ref/`,
   `abut-long-uh/`, `papak-samples/`, `gangrena-samples/` incl.
-  `gangrena-samples/gre.html` for the strong-“gre” round).
+  `gangrena-samples/gre.html` for the strong-“gre” round,
+  `engranahe-samples/` incl. `reference-fit.html` + `audio-fit/` for the
+  reference-fit algorithm/report).
   Reference-driven workflow: attach `Media Dictionary/<word>.mp3`, compute
   timing/pitch/loudness/formant/DTW match against Google fil candidates, pick
   the owner's best sample (`sumpung` → raw `soompong`; `karat` → raw
   `ka-raat`; `kabug` → raw `kabug?`; `salabadiuc` → raw `salabadyúc`;
   `lipuru` → “leepúru refmatch tempo 1.12”; `kawali` → raw `kawali`;
-  `abu` → raw `ah-bú`; `abut` → raw `uhhh-boot`), then host it at 1.0× +
-  fallback online TTS.
+  `abu` → raw `ah-bú`; `abut` → raw `uhhh-boot`; `engranahe` → raw
+  `enggranahi` nearest engine candidate), then host it at 1.0× + fallback
+  online TTS.
   `RECORDED_AUDIO` supports one clip for multiple headwords: map several keys
   to the same URL, and duplicate entries sharing the exact K spelling already
   share the clip automatically (e.g. `kabúg` entries 1931/1932).
@@ -392,14 +422,26 @@ Updated 2026-12-25. Read this first in a new session.
    touching.
 4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
    recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
-   `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut`, `papák` and
-   `gangréna` are done (hosted clips).
+   `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut`, `papák`,
+   `gangréna` and `engranáhe` are done (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
 6. Non-native consonants outside the current G2P inventory (e.g. `f`, `v`,
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v185 verification
+
+- `npm run build:vercel` passes; `npm run test:g2p`: 28/28 IPA cases, 6/6 TTS
+  `ngr` cases, 11,199 headwords checked, 0 long schwa, 0 missing `/gr/`;
+  translator 71/71; audio-sharing: 12 RECORDED_AUDIO keys, 0 mismatches;
+  deployed `dist-vercel/` to production with SW v185.
+- Live checked: `https://kapampangan.vercel.app/sw.js` VERSION `v185` and
+  `/audio/engranahe.mp3` in SHELL_FILES; `/audio/engranahe.mp3` returns 200
+  with md5 `abe8426355b42125527d2f2f8c8e930f` (identical to
+  `engranahe-samples/test_49_enggranahi.mp3`); `/word/engranahe` shows IPA
+  `/ɛŋ.ɡrə.ˈnaː.hi/` and Listen constructs/plays `/audio/engranahe.mp3`.
 
 ## Recent v184 verification
 
@@ -428,6 +470,8 @@ Updated 2026-12-25. Read this first in a new session.
 - `public/audio/papak.mp3` — owner-picked raw Google fil `pa-paak` clip.
 - `public/audio/gangrena.mp3` — owner-picked raw Google fil `ganggrenah` clip
   (strong hard `/gr/`).
+- `public/audio/engranahe.mp3` — owner-picked raw Google fil `enggranahi` clip
+  (nearest raw engine candidate for engranáhe; final `/hi/`).
 - `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
 - `src/g2p.js` — shared IPA rules, global `gr` cluster rule, `WORD_IPA`
   sound-matched overrides; `scripts/g2p.mjs` CLI.
@@ -435,11 +479,11 @@ Updated 2026-12-25. Read this first in a new session.
 - `src/app.js` — Listen button and pages.
 - `src/edit-fields.js` — shared word-edit fields, IPA cleaning, audio previews.
 - `src/inline-edit.js` — in-place admin editor on word pages and feed.
-- `public/sw.js` — service worker (currently v184; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v185; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`,
-  `/audio/gangrena.mp3`).
+  `/audio/gangrena.mp3`, `/audio/engranahe.mp3`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
