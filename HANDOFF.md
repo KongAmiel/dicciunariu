@@ -1,18 +1,18 @@
 # HANDOFF — Dicciunariu / Samson dictionary
 
-Updated 2026-12-24. Read this first in a new session.
+Updated 2026-12-25. Read this first in a new session.
 
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `f60610a` ("Shorten extra-short schwa in
-  admin IPA preview"), pushed to GitHub.
+- Branch: `main`. Latest commit `1f72642` ("Host owner-picked raw pa-paak
+  clip for papák"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v179**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v180**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
   check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
   (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
-  (v172), `abú` (v173) and `ábut` (v174) use hosted clips.
+  (v172), `abú` (v173), `ábut` (v174) and `papák` (v180) use hosted clips.
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
@@ -115,6 +115,9 @@ Updated 2026-12-24. Read this first in a new session.
   - `'ábut'`: `{ text: 'uhhh-boot', lang: 'fil' }` — fallback only if the
     hosted clip fails; owner picked Raw uhhh-boot (long “uh” + boot; formants
     close) after comparing with `Media Dictionary/abut.mp3`.
+  - `'papák'`: `{ text: 'pa-paak', lang: 'fil' }` — fallback only if the
+    hosted clip fails; owner picked Raw pa-paak from `papak-samples/`
+    (target IPA `/paː.ˈpaːk/`, no owner reference recording).
 - `RECORDED_AUDIO`:
   - `'bábâ': '/audio/baba.mp3'` — owner picked variant **14** from the
     `baba-glottal` samples: built from raw Google fil `bábà` (B consonants and
@@ -162,6 +165,11 @@ Updated 2026-12-24. Read this first in a new session.
     reference). Owner picked Raw uhhh-boot after comparing with the attached
     `Media Dictionary/abut.mp3` reference. Key exact accented `ábut`; in
     `SHELL_FILES` for offline use.
+  - `'papák': '/audio/papak.mp3'` — raw Google fil `pa-paak` clip
+    (unprocessed, played at 1.0×; 0.888 s file, 0.445 s active speech, first
+    vowel 0.14 s / final 0.21 s). Owner picked Raw pa-paak from the
+    `papak-samples/` candidates for `/paː.ˈpaːk/`. Key exact accented `papák`;
+    in `SHELL_FILES` for offline use.
   - `public/audio/animal.mp3` and `patakal.mp3` remain in the repo but are
     NOT wired (disabled in `899f048`); `animál` and `patakál` use app TTS for
     now.
@@ -280,8 +288,8 @@ Updated 2026-12-24. Read this first in a new session.
    touching.
 4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
    recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
-   `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú` and `ábut` are done
-   (hosted clips).
+   `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut` and `papák` are
+   done (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
 
@@ -298,14 +306,15 @@ Updated 2026-12-24. Read this first in a new session.
 - `public/audio/kawali.mp3` — owner-picked raw Google fil `kawali` clip.
 - `public/audio/abu.mp3` — owner-picked raw Google fil `ah-bú` clip.
 - `public/audio/abut.mp3` — owner-picked raw Google fil `uhhh-boot` clip.
+- `public/audio/papak.mp3` — owner-picked raw Google fil `pa-paak` clip.
 - `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v179; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v180; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
-  `/audio/abu.mp3`, `/audio/abut.mp3`).
+  `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
