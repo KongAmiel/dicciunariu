@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v196';
+const VERSION = 'v197';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -47,6 +47,12 @@ const SHELL_FILES = [
   '/audio/gamgam.mp3',
   '/audio/damak.mp3',
   '/audio/lumbe.mp3',
+  '/audio/bakuku.mp3',
+  '/audio/bangle.mp3',
+  '/audio/babayi.mp3',
+  '/audio/balawis.mp3',
+  '/audio/granolitik.mp3',
+  '/audio/alimpungatan.mp3',
 ];
 
 self.addEventListener('install', (event) => {

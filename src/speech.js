@@ -91,6 +91,13 @@ const SPEAK_OVERRIDES = {
   gamgam: { text: 'gam-gáám', lang: 'fil' },
   damak: { text: 'dámak', lang: 'fil' },
   lumbe: { text: 'loom-bé', lang: 'fil' },
+  // Representative 10 batch 2 approved clips (2026-12-25).
+  bakuku: { text: 'ba-ku-ku', lang: 'fil' },
+  bangle: { text: 'bang-le', lang: 'fil' },
+  babayi: { text: 'babáyi', lang: 'fil' },
+  balawis: { text: 'baláwis', lang: 'fil' },
+  granolitik: { text: 'gra-no-li-tik', lang: 'fil' },
+  alimpungatan: { text: 'alimpungatan', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -375,6 +382,12 @@ const RECORDED_AUDIO = {
   'gamgám': '/audio/gamgam.mp3',
   'dámak': '/audio/damak.mp3',
   'lumbé': '/audio/lumbe.mp3',
+  'bakukû': '/audio/bakuku.mp3',
+  'banglé': '/audio/bangle.mp3',
+  'babáyi': '/audio/babayi.mp3',
+  'baláwis': '/audio/balawis.mp3',
+  'granolítik': '/audio/granolitik.mp3',
+  'alimpungátan': '/audio/alimpungatan.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
