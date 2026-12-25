@@ -267,7 +267,7 @@ function renderAudioReviewTab(body) {
     const rejected = all.filter((r) => r.status === 'rejected').length;
     summary.textContent = all.length
       ? all.length + ' decided · ' + approved + ' approved · ' + rejected + ' rejected (queued for review)'
-      : 'No audio review decisions yet. Search a word in Words, press Listen, then Approve or Reject.';
+      : 'No audio review decisions yet. Search a word in Words, press Listen, then Reject if the audio is not good.';
     exportBtn.disabled = !all.length;
     clearBtn.disabled = !all.length;
     queue.replaceChildren();
@@ -360,7 +360,7 @@ function renderAudioReviewTab(body) {
   body.append(
     h('p', {
       class: 'note',
-      text: 'Listen to the production audio in Words, then press Approve or Reject right after Listen. Rejected words are queued for review. Decisions stay in this browser; Export CSV copies the queue.',
+      text: 'Listen to the production audio in Words, then press Reject right after Listen if it is not good. Rejected words are queued for review. Decisions stay in this browser; Export CSV copies the queue.',
     }),
     h('div', { class: 'audio-queue-toolbar' }, exportBtn, clearBtn),
     summary,
@@ -486,15 +486,6 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
             'Source'
           )
         : null;
-    const approveBtn = h(
-      'button',
-      {
-        class: 'btn review-approve',
-        type: 'button',
-        title: 'Mark the production audio as approved',
-      },
-      '✓ Approve'
-    );
     const rejectBtn = h(
       'button',
       {
@@ -507,26 +498,20 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
     const reviewStatus = h('span', { class: 'audio-review-status' });
     const paintReview = () => {
       const rev = audioReviewFor(key);
-      approveBtn.classList.toggle('active', Boolean(rev && rev.status === 'approved'));
-      rejectBtn.classList.toggle('active', Boolean(rev && rev.status === 'rejected'));
-      reviewStatus.className = 'audio-review-status' + (rev ? ' ' + rev.status : '');
-      reviewStatus.textContent = rev
-        ? rev.status === 'approved'
-          ? 'Audio approved'
-          : 'Audio rejected — queued for review'
-        : '';
-      approveBtn.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'approved')));
-      rejectBtn.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'rejected')));
+      const rejected = Boolean(rev && rev.status === 'rejected');
+      rejectBtn.classList.toggle('active', rejected);
+      reviewStatus.className = 'audio-review-status' + (rejected ? ' rejected' : '');
+      reviewStatus.textContent = rejected ? 'Audio rejected — queued for review' : '';
+      rejectBtn.setAttribute('aria-pressed', String(rejected));
     };
-    const decideAudio = (statusValue) => {
+    const rejectAudio = () => {
       const p = previewState();
-      setAudioReview({ key, word: p.word, ipa: p.ipaText, status: statusValue });
+      setAudioReview({ key, word: p.word, ipa: p.ipaText, status: 'rejected' });
       paintReview();
       if (typeof onReviewChange === 'function') onReviewChange();
-      toast(statusValue === 'approved' ? 'Audio approved' : 'Audio rejected — queued for review');
+      toast('Audio rejected — queued for review');
     };
-    approveBtn.addEventListener('click', () => decideAudio('approved'));
-    rejectBtn.addEventListener('click', () => decideAudio('rejected'));
+    rejectBtn.addEventListener('click', rejectAudio);
     paintReview();
 
     const status = h('p', { class: 'field-status', text: draft ? 'Restored your unsaved draft.' : ed ? 'Edited. The word page shows this version.' : '' });
@@ -616,7 +601,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
         field('Part of speech', pos),
         field('Definitions', defs, 'One definition per line. Leave as it is to keep the 2011 text.')
       ),
-      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, approveBtn, rejectBtn, sourceBtn, removeBtn),
+      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, rejectBtn, sourceBtn, removeBtn),
       h('div', { class: 'audio-review-line' }, reviewStatus),
       status,
       imgs

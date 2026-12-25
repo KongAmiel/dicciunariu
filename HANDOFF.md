@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v232**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v233**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,20 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v233 verification
+
+- Owner clarified: “ibig kong sabihin may reject option pa rin … kung ok na sa
+  pandinig ko hindi na dapat approve - reject na lang” → **Reject only**;
+  removed all ✓ Approve buttons (word page, inline editor, admin console
+  editor) while keeping word-page **✗ Reject** beside Listen
+  (`audioRejectButton` in `src/app.js`, admin-only via `canInlineEdit`).
+  Clicking Reject queues the word (`status: 'rejected'`) in
+  `dic.audioReview.v1`; status text only shows rejected message. Existing
+  approved queue records remain as history; Audio review tab copy updated to
+  say “press Reject right after Listen if it is not good”. Tests 71/71,
+  34/34 + 16/16, build passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v233`.
 
 ## Recent v232 verification
 

@@ -25,6 +25,7 @@ import { h, frag, toast, copyText } from './ui.js';
 import * as sb from './supabase.js';
 import { loadEdits, editFor, editKeyFor, imagesFor, imageUrl, displayWord, ipaOverrideFor, wordKey, differsFromEntry } from './edits.js';
 import { canInlineEdit, inlineEditorOpen, closeInlineEditor, openInlineEditor } from './inline-edit.js';
+import { audioReviewFor, setAudioReview } from './audio-review.js';
 import { openSourceSnapshot } from './snapshot.js';
 import { isNative, onBack } from './native.js';
 import { renderTranslate, renderTranslateTest } from './translate.js';
@@ -835,6 +836,30 @@ function listenButton(text, ipaText, useIpaOverride = false, originalKey = '', f
   return btn;
 }
 
+function audioRejectButton(hw, word, ipaText) {
+  if (!hw || !canInlineEdit()) return null;
+  const key = editKeyFor(hw);
+  if (!key) return null;
+  const reject = h(
+    'button',
+    { class: 'btn review-reject', type: 'button', title: 'Reject the production audio and queue it for review' },
+    '✗ Reject'
+  );
+  const paint = () => {
+    const rev = audioReviewFor(key);
+    const rejected = Boolean(rev && rev.status === 'rejected');
+    reject.classList.toggle('active', rejected);
+    reject.setAttribute('aria-pressed', String(rejected));
+  };
+  reject.addEventListener('click', () => {
+    setAudioReview({ key, word: displayWord(hw) || word, ipa: ipaText, status: 'rejected' });
+    paint();
+    toast('Audio rejected — queued for review');
+  });
+  paint();
+  return reject;
+}
+
 function ipaRow(shownWord, speakText, hw) {
   if (!shownWord) return null;
   // When the owner saved a corrected headword (inline/admin edit), the app
@@ -875,7 +900,8 @@ function ipaRow(shownWord, speakText, hw) {
       Boolean(ipaOverride),
       diacriticEdit ? '' : originalKey,
       diacriticEdit
-    )
+    ),
+    audioRejectButton(hw, displayWord(hw) || shownWord, ipaText)
   );
 }
 
