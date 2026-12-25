@@ -80,6 +80,16 @@ const SPEAK_OVERRIDES = {
   binangal: { text: 'bi-naá-ngal', lang: 'fil' },
   buklat: { text: 'booklat', lang: 'fil' },
   biray: { text: 'bíráy', lang: 'fil' },
+  // Owner-approved random-10 syllable-aware review clips (2026-12-25).
+  tutug: { text: 'tú-túg', lang: 'fil' },
+  pabusta: { text: 'pa-bus-ta', lang: 'fil' },
+  yukub: { text: 'yukúb', lang: 'fil' },
+  alangan: { text: 'uh-la-ngán', lang: 'fil' },
+  saldak: { text: 'sal-dak', lang: 'fil' },
+  kalawat: { text: 'kaláwat', lang: 'fil' },
+  musal: { text: 'mu-sál', lang: 'fil' },
+  gamgam: { text: 'gam-gáám', lang: 'fil' },
+  damak: { text: 'dámak', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -354,6 +364,15 @@ const RECORDED_AUDIO = {
   'binángal': '/audio/binangal.mp3',
   'buklát': '/audio/buklat.mp3',
   'bíray': '/audio/biray.mp3',
+  'tútug': '/audio/tutug.mp3',
+  'pabústa': '/audio/pabusta.mp3',
+  'yukúb': '/audio/yukub.mp3',
+  'alangán': '/audio/alangan.mp3',
+  'saldák': '/audio/saldak.mp3',
+  'kaláwat': '/audio/kalawat.mp3',
+  'musál': '/audio/musal.mp3',
+  'gamgám': '/audio/gamgam.mp3',
+  'dámak': '/audio/damak.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
