@@ -122,6 +122,10 @@ const SPEAK_OVERRIDES = {
   alimbuke: { text: 'alimb-bú-ke', lang: 'fil' },
   birang: { text: 'bi-rang', lang: 'fil' },
   alimbuyu: { text: 'uh-lim-BBú-yu', lang: 'fil' },
+  // Production reject alimít approved 2026-12-25: plain Google fil single-i
+  // base 'ah li mít' (owner: "good na ito"; no extra i before T). Hosted clip
+  // is the same trimmed+levelled single-i base played at 1.0x.
+  alimit: { text: 'ah-li-mít', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -434,6 +438,7 @@ const RECORDED_AUDIO = {
   'alimbúke': '/audio/alimbuke.mp3',
   'biráng': '/audio/birang.mp3',
   'alimbúyu': '/audio/alimbuyu.mp3',
+  'alimít': '/audio/alimit.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
