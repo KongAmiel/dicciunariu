@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v218**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v219**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,36 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v219 verification
+
+- Source-snapshot viewer for OCR checking (owner request: view a snippet of the
+  whole definition of a headword without opening the whole Samson PDF):
+  - `scripts/build-source-snapshots.py` reads the Samson 2011 PDF text layer +
+    `column-cuts.json` + `split-layout.json` and writes
+    `public/data/source-snapshots.json` (~450 KB): every dictionary row with
+    page 11–832 (11,191 rows) gets `boxes[ord] = [page, u0, v0, u1, v1]`
+    normalized crop coordinates (headword top to just before the next entry
+    in the same column, full column width; includes headword + whole
+    definition). 11,116 rows (99.3%) matched headwords in the text layer; 75
+    fallbacks use the full source page. Run: `python3
+    scripts/build-source-snapshots.py` (needs pymupdf, ~5 s).
+  - `src/snapshot.js` renders the crop on demand with PDF.js from the already
+    hosted `/bergano/Kapampangan_Dictionary.pdf` (dynamic import + worker;
+    range requests supported, 206), shown in a modal with title
+    "word — page N" and close/Escape/backdrop. No cropped image files are
+    stored (PDF.js chunk + worker only).
+  - Admin-only **📖 Source** button: next to **✎ Edit** on each entry block
+    (word page/feed), and inside the inline editor + admin console word editor
+    actions. Uses `openSourceSnapshot({ ord, word, page })`. Dev check on
+    `rnaldá` (ord 6192, page 457) rendered the crop in ~1 s (canvas 679×115).
+  - Styles `.snap-modal`/`.snap-box`/`.snap-canvas` etc. in `src/style.css`.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  13/13 TTS cases, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run build:vercel` passes (pdf chunk + worker emitted).
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v219`;
+  `/data/source-snapshots.json` 200 and `/bergano/Kapampangan_Dictionary.pdf`
+  supports range requests (206).
 
 ## Recent v218 verification
 

@@ -9,6 +9,7 @@ import { ipa } from './g2p.js';
 import { isNative } from './native.js';
 import { field, ipaPalette, cleanIpa, previewListen, previewIpaSound, editErrorMessage } from './edit-fields.js';
 import { audioReviewFor, setAudioReview } from './audio-review.js';
+import { openSourceSnapshot } from './snapshot.js';
 
 let active = null;
 
@@ -181,6 +182,25 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
     },
     '🔊 Test IPA'
   );
+  const sourceBtn =
+    entry && entry.pg
+      ? h(
+          'button',
+          {
+            class: 'btn',
+            type: 'button',
+            title: 'View the original 2011 page snippet',
+          },
+          '📖',
+          'Source'
+        )
+      : null;
+  if (sourceBtn) {
+    sourceBtn.addEventListener('click', () => {
+      const p = previewState();
+      openSourceSnapshot({ ord: (hw && hw.ord) || entry.ord, word: p.word, page: entry.pg });
+    });
+  }
   const approveBtn = h(
     'button',
     { class: 'btn review-approve', type: 'button', title: 'Mark the production audio as approved' },
@@ -260,7 +280,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
   function setBusy(on) {
     busy = on;
     if (active && active.el === form) active.busy = on;
-    for (const b of [saveBtn, listenBtn, approveBtn, rejectBtn, testIpaBtn, cancelBtn, closeBtn, removeBtn]) {
+    for (const b of [saveBtn, listenBtn, approveBtn, rejectBtn, testIpaBtn, sourceBtn, cancelBtn, closeBtn, removeBtn]) {
       if (b) b.disabled = on;
     }
   }
@@ -437,7 +457,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
         isAddition ? 'One definition per line.' : 'One definition per line. Leave as it is to keep the 2011 text.'
       )
     ),
-    h('div', { class: 'admin-actions' }, saveBtn, listenBtn, approveBtn, rejectBtn, removeBtn, cancelBtn),
+    h('div', { class: 'admin-actions' }, saveBtn, listenBtn, approveBtn, rejectBtn, sourceBtn, removeBtn, cancelBtn),
     h('div', { class: 'audio-review-line' }, reviewStatus),
     status
   );

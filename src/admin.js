@@ -7,6 +7,7 @@ import { state, loadLetter, searchHeadwords } from './data.js';
 import { editFor, editKeyFor, imagesFor, imageUrl, loadEdits, clearCache, differsFromEntry } from './edits.js';
 import { ipa } from './g2p.js';
 import { field, ipaField, cleanIpa, previewListen, previewIpaSound } from './edit-fields.js';
+import { openSourceSnapshot } from './snapshot.js';
 import {
   audioReviewItems,
   audioReviewFor,
@@ -436,6 +437,25 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
       },
       '🔊 Test IPA'
     );
+    const sourceBtn =
+      entry && entry.pg
+        ? h(
+            'button',
+            {
+              class: 'btn',
+              type: 'button',
+              title: 'View the original 2011 page snippet',
+              onclick: () =>
+                openSourceSnapshot({
+                  ord: (hw && hw.ord) || entry.ord,
+                  word: hw.k || entry.w,
+                  page: entry.pg,
+                }),
+            },
+            '📖',
+            'Source'
+          )
+        : null;
     const approveBtn = h(
       'button',
       {
@@ -566,7 +586,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
         field('Part of speech', pos),
         field('Definitions', defs, 'One definition per line. Leave as it is to keep the 2011 text.')
       ),
-      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, approveBtn, rejectBtn, removeBtn),
+      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, approveBtn, rejectBtn, sourceBtn, removeBtn),
       h('div', { class: 'audio-review-line' }, reviewStatus),
       status,
       imgs

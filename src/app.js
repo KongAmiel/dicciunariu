@@ -25,6 +25,7 @@ import { h, frag, toast, copyText } from './ui.js';
 import * as sb from './supabase.js';
 import { loadEdits, editFor, editKeyFor, imagesFor, imageUrl, displayWord, ipaOverrideFor, wordKey, differsFromEntry } from './edits.js';
 import { canInlineEdit, inlineEditorOpen, closeInlineEditor, openInlineEditor } from './inline-edit.js';
+import { openSourceSnapshot } from './snapshot.js';
 import { isNative, onBack } from './native.js';
 import { renderTranslate, renderTranslateTest } from './translate.js';
 import { segments } from './xref.js';
@@ -972,6 +973,23 @@ function wordGroupContent(grp, { heading = 'h2', actions = false, onEdit = null 
       en.e && en.e.pg ? h('span', { class: 'entry-page', text: 'page ' + en.e.pg }) : null
     );
     if (onEdit && en.e && en.hw) {
+      if (en.e.pg) {
+        const sourceBtn = h(
+          'button',
+          {
+            class: 'btn small inline-edit-btn',
+            type: 'button',
+            title: 'View the original 2011 page snippet',
+            'aria-label': 'View source snapshot for ' + (en.word || word),
+          },
+          '📖',
+          'Source'
+        );
+        sourceBtn.addEventListener('click', () =>
+          openSourceSnapshot({ ord: en.e.ord, word: en.word || word, page: en.e.pg })
+        );
+        entryTop.append(sourceBtn);
+      }
       const editBtn = h(
         'button',
         {
