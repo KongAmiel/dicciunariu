@@ -2669,11 +2669,3 @@ body.tr-mode .alpha {
   color: #666;
   font-size: 0.78rem;
 }
-.snap-fallback {
-  margin-top: 10px;
-  font-size: .82rem;
-}
-.snap-fallback a {
-  color: var(--maroon);
-  font-weight: 600;
-}

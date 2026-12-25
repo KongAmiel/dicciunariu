@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v226**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v227**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,16 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v227 verification
+
+- Source snapshot dialog cleanup (owner: “close na kaagad, wag mo na bigyan
+  ng another option”): removed the “Open page N in the PDF instead” fallback
+  link entirely from `src/snapshot.js` and its `.snap-fallback` CSS. If the
+  index/PDF/page/render fails or times out (PDF 15 s, page 10 s), the modal
+  now closes itself right away with no extra option. ✕ / Escape / backdrop
+  still close immediately. Tested live; owner confirmed “ok na”.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v227`.
 
 ## Recent v226 verification
 

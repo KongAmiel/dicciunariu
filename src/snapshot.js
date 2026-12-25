@@ -74,30 +74,11 @@ function ensureModal() {
   return modalEl;
 }
 
-function showLoading(title, text, seq, fallbackPage) {
+function showLoading(title, text, seq) {
   if (seq !== openSeq) return;
   const m = ensureModal();
   m.title.textContent = title;
-  const msg = h('div', { class: 'snap-loading' });
-  msg.append(h('div', { text }));
-  if (fallbackPage) {
-    msg.append(
-      h(
-        'div',
-        { class: 'snap-fallback' },
-        h(
-          'a',
-          {
-            href: '/bergano/Kapampangan_Dictionary.pdf#page=' + fallbackPage,
-            target: '_blank',
-            rel: 'noopener',
-            text: 'Open page ' + fallbackPage + ' in the PDF instead',
-          }
-        )
-      )
-    );
-  }
-  m.body.replaceChildren(msg);
+  m.body.replaceChildren(h('div', { class: 'snap-loading', text }));
 }
 
 function withTimeout(promise, ms, message) {
@@ -139,32 +120,35 @@ export async function openSourceSnapshot({ ord, word, page }) {
   const alive = () => seq === openSeq;
   const label = (word || 'Entry') + (page ? ' — page ' + page : '');
   showLoading(label, 'Loading source snapshot…', seq);
+  const fail = () => {
+    if (alive()) closeSnapshot();
+  };
   let idx;
   try {
     idx = await loadIndex();
   } catch {
-    showLoading(label, 'Could not load the snapshot index.', seq);
+    fail();
     return;
   }
   if (!alive()) return;
   const box = (idx && idx.boxes && idx.boxes[String(ord)]) || null;
   if (!box || !Array.isArray(box) || box.length !== 5) {
-    showLoading(label, 'No source snapshot is available for this entry.', seq);
+    fail();
     return;
   }
   const [srcPage, u0, v0, u1, v1] = box;
   const effectiveLabel = (word || 'Entry') + ' — page ' + srcPage;
-  showLoading(effectiveLabel, 'Loading Samson PDF page ' + srcPage + '…', seq, srcPage);
+  showLoading(effectiveLabel, 'Loading Samson PDF page ' + srcPage + '…', seq);
   let pdf;
   try {
-    pdf = await withTimeout(loadPdf(), 30000, 'PDF load timed out');
+    pdf = await withTimeout(loadPdf(), 15000, 'PDF load timed out');
   } catch {
-    showLoading(effectiveLabel, 'Could not load the source PDF.', seq, srcPage);
+    fail();
     return;
   }
   if (!alive()) return;
   try {
-    const pageObj = await withTimeout(pdf.getPage(srcPage), 15000, 'Page load timed out');
+    const pageObj = await withTimeout(pdf.getPage(srcPage), 10000, 'Page load timed out');
     if (!alive()) return;
     const base = pageObj.getViewport({ scale: 1 });
     const cropW = Math.max(1, (u1 - u0) * base.width);
@@ -195,6 +179,7 @@ export async function openSourceSnapshot({ ord, word, page }) {
       h('div', { class: 'snap-note', text: note })
     );
   } catch {
-    showLoading(effectiveLabel, 'Could not render this page snapshot.', seq, srcPage);
+    // No fallback link: if the snapshot cannot load, close the box right away.
+    fail();
   }
 }
