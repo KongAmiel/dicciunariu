@@ -53,6 +53,9 @@ const SPEAK_OVERRIDES = {
   // after comparing with the Media Dictionary/abut.mp3 reference — formants
   // close. Hosted clip plays the same raw value at 1.0x.
   'ábut': { text: 'uhhh-boot', lang: 'fil' },
+  // Papák fallback: owner picked raw Google fil "pa-paak" from the papák
+  // candidates (plain hyphen). Hosted clip plays the same raw value at 1.0x.
+  'papák': { text: 'pa-paak', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -286,6 +289,8 @@ export function playIpaTest(ipaText) {
 // 'ábut': raw Google fil "uhhh-boot" — owner picked Raw uhhh-boot after
 // comparing with Media Dictionary/abut.mp3. Played at 1.0x from the hosted
 // file.
+// 'papák': raw Google fil "pa-paak" — owner picked Raw pa-paak from the papák
+// candidates. Played at 1.0x from the hosted file.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
@@ -298,6 +303,7 @@ const RECORDED_AUDIO = {
   'kawáli': '/audio/kawali.mp3',
   'abú': '/audio/abu.mp3',
   'ábut': '/audio/abut.mp3',
+  'papák': '/audio/papak.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
