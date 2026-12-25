@@ -5,14 +5,16 @@ Updated 2026-12-25. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `1f72642` ("Host owner-picked raw pa-paak
-  clip for papák"), pushed to GitHub.
+- Branch: `main`. Latest commit `aee6c82` ("Add continuous next-word scroll
+  feed to word pages"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v180**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v181**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
   check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
   (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
   (v172), `abú` (v173), `ábut` (v174) and `papák` (v180) use hosted clips.
+  Word pages (v181) have a continuous scroll feed into the next words of the
+  same letter (full entries appended below the opened word).
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
@@ -216,6 +218,16 @@ Updated 2026-12-25. Read this first in a new session.
 - Word pages are grouped by **accented K spelling** so `tákal` and `takál`
   stay separate headwords. Loanwords show accented K only when it differs from
   the printed spelling only by diacritics (`animál`); otherwise keep printed.
+- Continuous word feed on word pages (v181): after the opened word, scrolling
+  down appends the next word of the same letter as a full entry (6 at a time
+  via `IntersectionObserver`, 900px margin) so the reader can keep scrolling
+  without going back to the browse list. Group pages (`/word/<slug>`) feed the
+  next distinct headword groups in letter order; single-entry pages
+  (`#/w/<L>/<i>`) feed the next entries by index. Feed items use full entry
+  markup (IPA/Listen, definitions, xrefs; Save/Copy/Share on entry pages) with
+  a "Next word · L" divider, and the letter ends with
+  "End of letter L · Browse L · Next letter …". `render()` disconnects the old
+  observer. About page notes the feature.
 - Entry page Listen passes `entryHw.k` as `originalText`
   (`listenButton(entryHw.k, …)`), which is what exact-key audio overrides
   rely on.
@@ -311,7 +323,7 @@ Updated 2026-12-25. Read this first in a new session.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v180; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v181; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`).
