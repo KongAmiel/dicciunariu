@@ -44,15 +44,24 @@ for (const [word, expected] of cases) {
   }
 }
 
-// "ngr" headwords are respelled ng-gr for Google fil so the online voice says
-// a hard /gr/; plain "gr" words are unchanged.
+// Syllable-aware rollout (v216): K headwords are split into syllables with
+// hyphens (G2P-aligned, onset clusters kept), "ngr" still respelled ng-gr for
+// a hard /gr/, "-ging" -> "-ghing" for hard g, and word-final "-ngu" -> "-ngú"
+// so Google fil says the syllable instead of spelling N G U.
 const ttsCases = [
-  ['kongrésu', 'kong-grésu'],
-  ['ingrátu', 'ing-grátu'],
-  ['engranáhe', 'eng-granáhe'],
-  ['Ungría', 'ung-gría'],
-  ['agresívu', 'agresívu'],
-  ['prográma', 'prográma'],
+  ['kongrésu', 'kong-gré-su'],
+  ['ingrátu', 'ing-grá-tu'],
+  ['engranáhe', 'eng-gra-ná-he'],
+  ['Ungría', 'ung-grí-a'],
+  ['agresívu', 'a-gre-sí-vu'],
+  ['prográma', 'pro-grá-ma'],
+  ['danúm', 'da-núm'],
+  ['alangán', 'a-la-ngán'],
+  ['alipís', 'a-li-pís'],
+  ['kasundwan', 'ka-sun-dwan'],
+  ['balintwád', 'ba-lin-twád'],
+  ['alíngging', 'a-líng-ghing'],
+  ['alingóngu', 'a-li-ngó-ngú'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {

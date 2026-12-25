@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v215**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v216**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,34 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v216 verification
+
+- Syllable-aware sound algorithm rolled out to all unreviewed headwords
+  (`src/speech.js` `ttsRespelling`):
+  - K spelling is split into G2P-aligned syllables and hyphenated for the
+    online Filipino girl TTS (e.g. `danúm` → `da-núm`, `alangán` →
+    `a-la-ngán`, `alimpungátan` → `a-lim-pu-ngá-tan`,
+    `salabadiúc` → `sa-la-ba-di-úc`). Glides (`bw`, `tw`, `dw`, `ly`, `py`…)
+    and stop+liquid onsets (`gr`, `tr`, `pl`, `kl`…) stay together as onset
+    clusters (`alim-bwág`, `ba-lin-twád`, `ka-sun-dwan`); `ngr` still becomes
+    `ng-gr` (`kong-gré-su`, `eng-gra-ná-he`).
+  - Hard-g rule for the English-looking `-ging` syllable: `ging`/`gíng` →
+    `ghing`/`ghíng` (`alíngging` → `a-líng-ghing`, `báging` → `bá-ghing`,
+    `maging` → `ma-ghing`, 6 headwords).
+  - Word-final unaccented `-ngu` → `-ngú` so the TTS says the syllable instead
+    of spelling N G U (`alingóngu` → `a-li-ngó-ngú`, `bángu` → `bá-ngú`,
+    `dungu` → `du-ngú`); applies to ~20 final-`ngu` headwords.
+  - Hosted owner-approved clips (`RECORDED_AUDIO`) and `SPEAK_OVERRIDES`
+    fallbacks are unchanged; 10,669 of 11,199 rows gain syllable hyphens;
+    letter-level validation showed only the intended `gh`/`ngú` changes.
+  - `scripts/test-g2p.mjs` TTS cases updated to the syllable-aware expected
+    values and expanded to 13 cases (`danúm`, `alangán`, `alipís`,
+    `kasundwan`, `balintwád`, `alíngging`, `alingóngu`).
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  13/13 TTS cases, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v216`.
 
 ## Recent v215 verification
 

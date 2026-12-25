@@ -152,7 +152,87 @@ const SPEAK_OVERRIDES = {
 // Filipino girl voice:
 // - keep the K acute accents so the TTS hears stress/length;
 // - strip circumflex/grave vowels, which the TTS misreads (babâ -> "bab");
-// - keep every syllable intact (no vowel dropping), like the owner's samples.
+// - keep every syllable intact (no vowel dropping), like the owner's samples;
+// - syllable-aware rollout (v216, from the owner's critical-mass review
+//   corpus): split the K spelling into syllables with G2P-aligned rules and
+//   join them with hyphens so the TTS says each syllable cleanly
+//   (e.g. danúm -> da-núm, alangán -> a-la-ngán, alingóngu -> a-li-ngó-ngú);
+// - hard g in the English-looking "-ging" syllable: ging -> ghing
+//   (alíngging -> a-líng-ghing, owner-approved gh spelling);
+// - word-final unaccented "-ngu" -> "-ngú" so the TTS says the syllable
+//   instead of spelling the letters N G U.
+const TTS_VOWELS = 'aeiouáéíóú';
+const TTS_LIQUID_STOPS = 'bpdfgtk';
+
+function ttsTokens(word) {
+  const tokens = [];
+  for (let i = 0; i < word.length; ) {
+    const ch = word[i];
+    const next = word[i + 1] || '';
+    if (TTS_VOWELS.includes(ch)) {
+      tokens.push({ t: ch, vowel: true });
+      i += 1;
+    } else if (ch === 'n' && next === 'g' && word[i + 2] !== 'r') {
+      tokens.push({ t: 'ng', vowel: false });
+      i += 2;
+    } else if (ch === 'q' && next === 'u') {
+      tokens.push({ t: 'qu', vowel: false });
+      i += 2;
+    } else if (next && ('wy'.includes(next) || ('rl'.includes(next) && TTS_LIQUID_STOPS.includes(ch)))) {
+      // Keep glides (bw, tw, dw, ly, py...) and stop+liquid onsets (gr, tr,
+      // pl, kl...) together like the owner-approved syllable respellings
+      // (alim-bwág, ba-lin-twád, ka-sun-dwan).
+      tokens.push({ t: ch + next, vowel: false });
+      i += 2;
+    } else {
+      tokens.push({ t: ch, vowel: false });
+      i += 1;
+    }
+  }
+  return tokens;
+}
+
+// Same syllable split as src/g2p.js syllabify(): a single consonant between
+// vowels goes with the next syllable; in a cluster the last consonant goes
+// with the next syllable and the rest stay as coda.
+function ttsSyllables(word) {
+  const tokens = ttsTokens(word);
+  const syllables = [];
+  let current = [];
+  for (let i = 0; i < tokens.length; i += 1) {
+    const item = tokens[i];
+    if (!item.vowel) {
+      current.push(item);
+      continue;
+    }
+    current.push(item);
+    const cluster = [];
+    let j = i + 1;
+    while (j < tokens.length && !tokens[j].vowel) {
+      cluster.push(tokens[j]);
+      j += 1;
+    }
+    if (j < tokens.length) {
+      current.push(...cluster.slice(0, Math.max(0, cluster.length - 1)));
+      syllables.push(current);
+      current = cluster.length ? [cluster[cluster.length - 1]] : [];
+    } else {
+      current.push(...cluster);
+      syllables.push(current);
+      current = [];
+    }
+    i = j - 1;
+  }
+  if (current.length) syllables.push(current);
+  return syllables.map((syll) => {
+    const text = syll.map((tok) => tok.t).join('');
+    // Hard g in the English-looking "-ging" syllable (owner: dzing -> g).
+    if (text === 'ging') return 'ghing';
+    if (text === 'gíng') return 'ghíng';
+    return text;
+  });
+}
+
 export function ttsRespelling(text) {
   const clean = String(text || '')
     .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
@@ -167,7 +247,27 @@ export function ttsRespelling(text) {
   // "ng" as /ŋ/ and drops the hard /g/ before r. Split ng-gr so it says a
   // clear hard /gr/ onset, matching the IPA rule; plain "gr" words already
   // get a hard /gr/ from the spelling.
-  return respelled.replace(/ngr/g, 'ng-gr');
+  const linked = respelled.replace(/ngr/g, 'ng-gr');
+  // Syllable-aware hyphenation for every letter run (words, including words
+  // inside phrases and hyphenated headwords). Non-letter punctuation, spaces
+  // and existing hyphens are kept as separators.
+  const parts = linked.split(/(\p{L}+)/u);
+  const letterRuns = [];
+  parts.forEach((part, index) => {
+    if (part && /^\p{L}+$/u.test(part)) letterRuns.push(index);
+  });
+  const lastRun = letterRuns[letterRuns.length - 1];
+  return parts
+    .map((part, index) => {
+      if (!part || !/^\p{L}+$/u.test(part)) return part;
+      const syllables = ttsSyllables(part);
+      if (!syllables.length) return part;
+      if (index === lastRun && syllables[syllables.length - 1] === 'ngu') {
+        syllables[syllables.length - 1] = 'ngú';
+      }
+      return syllables.join('-');
+    })
+    .join('');
 }
 
 function resolveSpeech(text, originalText) {
