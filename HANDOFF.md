@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v225**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v226**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,19 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v226 verification
+
+- Source snapshot close bug (owner: still “ayaw mag close”): root cause was
+  `ensureModal()` checking `modalEl.isConnected` (undefined on our wrapper
+  object) so every `showLoading()` call created and appended a new stacked
+  `.snap-modal`; clicking ✕ closed the newest hidden overlay while the visible
+  one stayed forever. Fixed: check `modalEl.overlay.isConnected`, remove any
+  previous overlay before creating a new one, and `closeSnapshot()` clears
+  every `.snap-modal` as a safety net. Dev test confirmed: only 1 modal during
+  loading, close during loading stays closed after 1.8 s, full render ~300 ms
+  (canvas 679×115), close after render leaves 0 modals.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v226`.
 
 ## Recent v225 verification
 

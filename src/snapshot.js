@@ -41,7 +41,12 @@ async function loadPdf() {
 }
 
 function ensureModal() {
-  if (modalEl && modalEl.isConnected) return modalEl;
+  if (modalEl && modalEl.overlay && modalEl.overlay.isConnected) return modalEl;
+  if (modalEl) {
+    if (modalEl.onKey) document.removeEventListener('keydown', modalEl.onKey);
+    if (modalEl.overlay) modalEl.overlay.remove();
+    modalEl = null;
+  }
   const title = h('div', { class: 'snap-title' });
   const closeBtn = h('button', { class: 'snap-close', type: 'button', 'aria-label': 'Close snapshot' }, '✕');
   const body = h('div', { class: 'snap-body' });
@@ -122,10 +127,11 @@ function withTimeout(promise, ms, message) {
 
 export function closeSnapshot() {
   openSeq += 1;
-  if (!modalEl) return;
-  if (modalEl.onKey) document.removeEventListener('keydown', modalEl.onKey);
-  modalEl.overlay.remove();
+  if (modalEl && modalEl.onKey) document.removeEventListener('keydown', modalEl.onKey);
+  if (modalEl && modalEl.overlay) modalEl.overlay.remove();
   modalEl = null;
+  // Safety: never leave a stacked snapshot overlay behind.
+  document.querySelectorAll('.snap-modal').forEach((el) => el.remove());
 }
 
 export async function openSourceSnapshot({ ord, word, page }) {
