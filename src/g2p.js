@@ -68,6 +68,10 @@ const WORD_IPA = {
   animal: 'ə.ni.ˈmaːl',
   'patakál': 'pə.taː.ˈkaːl',
   patacal: 'pə.taː.ˈkaːl',
+  'maldà': 'mal.ˈdaʔ',
+  malda: 'mal.ˈdaʔ',
+  'mitlà': 'mit.ˈlaʔ',
+  mitla: 'mit.ˈlaʔ',
 };
 
 const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);

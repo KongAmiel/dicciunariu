@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v221**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v222**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,30 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v222 verification
+
+- maldà / mitlà audio + IPA approved in `soundbyte-pilot/malda-mitla/index.html`
+  (submitted `2026-12-25T20:09:39.512Z`; backup
+  `soundbyte-pilot/malda-mitla-submitted.json` / `.csv`): 2 approve, 0 reject.
+  - `maldà` → **`mal-dà (TTS grave)`** (raw Google fil TTS `mal-dà`,
+    `malda__01_malda_clip.mp3`, md5 `50d151bea3f55b3e8f1c2238365f087e`)
+    hosted as `public/audio/malda.mp3`.
+  - `mitlà` → **`mit-là (TTS grave)`** (raw Google fil TTS `mit-là`,
+    `mitla__01_mitla_clip.mp3`, md5 `499e183f2f23c112058a8f35d061cab6`)
+    hosted as `public/audio/mitla.mp3`.
+  - `src/speech.js`: `SPEAK_OVERRIDES.malda = 'mal-dà'`, `mitla = 'mit-là'`;
+    `RECORDED_AUDIO['maldà'] = '/audio/malda.mp3'`,
+    `RECORDED_AUDIO['mitlà'] = '/audio/mitla.mp3'`; both clips added to
+    `public/sw.js` `SHELL_FILES`.
+  - `src/g2p.js` `WORD_IPA`: `maldà`/`malda` → `mal.ˈdaʔ`, `mitlà`/`mitla` →
+    `mit.ˈlaʔ` (owner-confirmed sound-matched IPA; matches automatic grave
+    rule).
+- `npm run test:g2p`: 34/34 IPA cases, 13/13 TTS cases, 11,199 headwords,
+  0 long schwa, 0 missing `/gr/`; `npm run test:translator`: 71/71 pass;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v222`; live
+  `/audio/malda.mp3` and `/audio/mitla.mp3` return 200 with matching md5.
 
 ## Recent v221 verification
 

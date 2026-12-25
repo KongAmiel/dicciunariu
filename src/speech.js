@@ -146,6 +146,10 @@ const SPEAK_OVERRIDES = {
   // alipís ('ah lee pees') and proper -ngu alingóngu ('ah-li-ngó-ngú' short).
   alipis: { text: 'ah-lee-pees', lang: 'fil' },
   alingongo: { text: 'ah-li-ngó-ngú', lang: 'fil' },
+  // maldà / mitlà review approved 2026-12-26: owner picked raw Google fil
+  // "mal-dà" and "mit-là" (grave spelling, short stressed final a + glottal).
+  malda: { text: 'mal-dà', lang: 'fil' },
+  mitla: { text: 'mit-là', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -493,6 +497,9 @@ export function playIpaTest(ipaText) {
 // 'engranáhe': raw Google fil "enggranahi" — owner picked the nearest raw
 // engine candidate against Media Dictionary/engranahi.mp3 (compact double g
 // hard /gr/, final /hi/). Played at 1.0x from the hosted file.
+// 'maldà' / 'mitlà': raw Google fil "mal-dà" / "mit-là" — owner approved both
+// in the malda-mitla review page (2026-12-26). Played at 1.0x from the hosted
+// files.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
@@ -570,6 +577,8 @@ const RECORDED_AUDIO = {
   'alimpuyút': '/audio/alimpuyut.mp3',
   'alipís': '/audio/alipis.mp3',
   'alingóngu': '/audio/alingongo.mp3',
+  'maldà': '/audio/malda.mp3',
+  'mitlà': '/audio/mitla.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
