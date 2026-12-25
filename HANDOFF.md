@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v212**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v213**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,33 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v213 verification
+
+- Production rejects batch 2 round 2 (`soundbyte-pilot/prod-rejects-2-fix`)
+  decisions as of 19:09 (submission blocked: `alimpuyút` had comment + selected
+  alternate but no ✓/✗ decision yet): approved rows applied:
+  - `alíngging` → `uh-líng-ghing` (hard G candidate) → `/audio/alingging.mp3`
+    (md5 `5c4475f871f434b006bc8667ad88b714`, 1.113 s); fallback
+    `alingging` → `uh-líng-ghing`.
+  - `alimpúyu` → `girl pitch alternate (same rhythm)` (natural girl pitch,
+    no pitch-matching to owner register) → `/audio/alimpuyu.mp3` (md5
+    `b88c7c46753865be135f5e56758c0175`, 1.050 s); fallback `alimpuyu` →
+    `ah-lim-pú-yu`.
+  - `alimúm` → `plain TTS base` (`ah li múm`) → `/audio/alimum.mp3` (md5
+    `9c5fdad6f2d9e9ad9b0da94a5d412bb3`, 1.023 s); fallback `alimum` →
+    `ah-li-múm`.
+  Owner feedback on rejected own-voice cards: `alipís`, `alingóngu` comment
+  “have the girl copy exactly”; `alingíng` “have the girl copy exactly just
+  the girl do not superimpose my voice”; `alimpuyút` selected girl-pitch
+  alternate + same comment but no decision. Direction: natural girl voice
+  only, copying the owner recording's rhythm/pronunciation; do not pitch-match
+  the girl onto the owner's voice/melody register.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v213`; the
+  three clips return 200 with matching md5.
 
 ## Recent v212 verification
 

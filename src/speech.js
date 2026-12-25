@@ -131,6 +131,12 @@ const SPEAK_OVERRIDES = {
   alipatpat: { text: 'alipatpat', lang: 'fil' },
   alinlangan: { text: 'alinlangan', lang: 'fil' },
   alinggatung: { text: 'alinggatung', lang: 'fil' },
+  // Production rejects batch 2 round 2 (2026-12-25): owner approved the
+  // hard-G alíngging candidate (uh-líng-ghing), the girl-pitch rhythm-matched
+  // alimpúyu alternate, and the plain TTS base alimúm.
+  alingging: { text: 'uh-líng-ghing', lang: 'fil' },
+  alimpuyu: { text: 'ah-lim-pú-yu', lang: 'fil' },
+  alimum: { text: 'ah-li-múm', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -447,6 +453,9 @@ const RECORDED_AUDIO = {
   'alipátpat': '/audio/alipatpat.mp3',
   'alinlángan': '/audio/alinlangan.mp3',
   'alinggatúng': '/audio/alinggatung.mp3',
+  'alíngging': '/audio/alingging.mp3',
+  'alimpúyu': '/audio/alimpuyu.mp3',
+  'alimúm': '/audio/alimum.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
