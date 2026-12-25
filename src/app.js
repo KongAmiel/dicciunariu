@@ -215,6 +215,10 @@ async function render() {
   setNoindex(route.name === 'admin');
   const token = ++ui.token;
   closePoemPanel();
+  if (ui.currentObserver) {
+    ui.currentObserver.disconnect();
+    ui.currentObserver = null;
+  }
   view.replaceChildren();
   try {
     if (route.name === 'home') renderHome(token);
@@ -705,6 +709,7 @@ async function renderBrowse(route, token) {
       const b = document.getElementById('more-btn');
       if (b) b.remove();
       observer.disconnect();
+      if (ui.currentObserver === observer) ui.currentObserver = null;
     }
   }
 
@@ -850,26 +855,30 @@ function spellingToggle() {
   return btn;
 }
 
-function renderWordGroup(route) {
-  const grp = wordGroup(route.slug);
-  if (!grp) {
-    view.append(
-      h('a', { class: 'back', href: '#/', text: '← Search' }),
-      h('p', { class: 'empty', text: 'No word page for “' + route.slug + '”.' }),
-      h('p', { class: 'note' }, 'Search the word, or tap a letter above.')
-    );
-    return;
+// The word pages of one letter, once per exact headword, in first-appearance
+// order. Used by the continuous word feed after an opened entry.
+function orderedLetterGroups(letter) {
+  const arr = state.byLetter.get(letter) || [];
+  const seen = new Set();
+  const out = [];
+  for (const e of arr) {
+    const hw = headwordByKey(e.ord);
+    const grp = hw && groupOf(hw);
+    if (!grp || seen.has(grp.slug)) continue;
+    seen.add(grp.slug);
+    out.push(grp);
   }
+  return out;
+}
 
+function wordGroupContent(grp, { heading = 'h2', actions = false } = {}) {
   const entries = groupEntries(grp);
+  const f = frag();
+  if (!entries.length) return f;
 
   const first = entries[0];
   const word = first.word;
-  const letter = first.hw.l;
   const n = entries.length;
-
-  const wrap = frag();
-  wrap.append(h('a', { class: 'back', href: '#/l/' + letter, text: '← ' + letter + ' · browse' }));
 
   const posNames = [];
   for (const en of entries) for (const p of posList(en.posText)) if (!posNames.includes(p)) posNames.push(p);
@@ -877,14 +886,14 @@ function renderWordGroup(route) {
   const head = h(
     'div',
     { class: 'word-head group-head' },
-    h('h1', { class: 'word-title', text: word }),
+    h(heading, { class: 'word-title', text: word }),
     ipaRow(first.hw.k || word, first.hw.k || word, first.hw),
     altLine(first.hw, true),
     h('p', { class: 'group-count', text: n + (n === 1 ? ' entry' : ' entries') }),
     posNames.length ? h('p', { class: 'group-pos', text: posNames.join(', ') }) : null
   );
-  wrap.append(head);
-  wrap.append(h('div', { class: 'actions' }, spellingToggle()));
+  f.append(head);
+  if (actions) f.append(h('div', { class: 'actions' }, spellingToggle()));
 
   if (posNames.length) {
     const list = h('dl', { class: 'pos-legend' });
@@ -894,11 +903,14 @@ function renderWordGroup(route) {
         h('dd', { text: POS_INFO[p] || 'the kind of word, as printed in this entry' })
       );
     }
-    wrap.append(list);
+    f.append(list);
   }
 
   const imgs = imagesFor(wordKey(first.hw.l, first.hw.w));
-  if (imgs.length) wrap.append(gallery(imgs));
+  if (imgs.length) {
+    const g = gallery(imgs);
+    if (g) f.append(g);
+  }
 
   entries.forEach((en, i) => {
     const label = posLabel(en.posText);
@@ -916,10 +928,110 @@ function renderWordGroup(route) {
     const defsEl = defsNode(en.defs);
     if (defsEl) block.append(defsEl);
     if (en.e && en.e.s) block.append(seeAlsoNode(en.e.s));
-    wrap.append(block);
+    f.append(block);
   });
+  return f;
+}
 
-  view.append(wrap);
+function appendFeedEnd(letter) {
+  const letters = state.index ? state.index.letters : [];
+  const at = letters.findIndex((x) => x.letter === letter);
+  const next = at >= 0 ? letters[at + 1] : null;
+  const end = h(
+    'p',
+    { class: 'note feed-end' },
+    'End of letter ' + letter + ' · ',
+    h('a', { href: '#/l/' + letter, text: 'Browse ' + letter })
+  );
+  if (next) end.append(' · ', h('a', { href: '#/l/' + next.letter, text: 'Next letter ' + next.letter + ' →' }));
+  view.append(end);
+}
+
+const FEED_CHUNK = 6;
+
+// After an opened word page, scrolling down brings the next word of the same
+// letter as a full entry, so the reader can keep going without going back to
+// the browse list. More entries arrive as the sentinel nears the viewport.
+function mountWordFeed(letter, items, start, buildContent) {
+  if (!items || start >= items.length) {
+    appendFeedEnd(letter);
+    return;
+  }
+  const feed = h('div', { class: 'word-feed' });
+  const sentinel = h('div', { class: 'feed-sentinel', 'aria-hidden': 'true' });
+  view.append(feed, sentinel);
+  let pos = start;
+  let done = false;
+  let observer = null;
+
+  function finish() {
+    if (done) return;
+    done = true;
+    if (observer) observer.disconnect();
+    if (ui.currentObserver === observer) ui.currentObserver = null;
+    sentinel.remove();
+    appendFeedEnd(letter);
+  }
+
+  function more() {
+    if (done) return;
+    const stop = Math.min(items.length, pos + FEED_CHUNK);
+    const batch = frag();
+    for (let i = pos; i < stop; i++) {
+      const content = buildContent(items[i], i);
+      if (!content || !content.childNodes.length) continue;
+      batch.append(
+        h(
+          'article',
+          { class: 'word-feed-item' },
+          h('div', { class: 'word-feed-label', text: 'Next word · ' + letter }),
+          content
+        )
+      );
+    }
+    feed.append(batch);
+    pos = stop;
+    if (pos >= items.length) finish();
+  }
+
+  more();
+  if (!done) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((en) => en.isIntersecting)) more();
+      },
+      { rootMargin: '900px' }
+    );
+    observer.observe(sentinel);
+    ui.currentObserver = observer;
+  }
+}
+
+function renderWordGroup(route) {
+  const grp = wordGroup(route.slug);
+  if (!grp) {
+    view.append(
+      h('a', { class: 'back', href: '#/', text: '← Search' }),
+      h('p', { class: 'empty', text: 'No word page for “' + route.slug + '”.' }),
+      h('p', { class: 'note' }, 'Search the word, or tap a letter above.')
+    );
+    return;
+  }
+
+  const entries = groupEntries(grp);
+  if (!entries.length) {
+    view.append(h('p', { class: 'empty', text: 'No entries on this page.' }));
+    return;
+  }
+
+  const letter = entries[0].hw.l;
+  view.append(h('a', { class: 'back', href: '#/l/' + letter, text: '← ' + letter + ' · browse' }));
+  view.append(wordGroupContent(grp, { heading: 'h1', actions: true }));
+
+  const groups = orderedLetterGroups(letter);
+  const at = groups.findIndex((g) => g.slug === grp.slug);
+  if (at < 0) return;
+  mountWordFeed(letter, groups, at + 1, (g) => wordGroupContent(g, { heading: 'h2', actions: false }));
 }
 
 function seeAlsoNode(text) {
@@ -947,29 +1059,8 @@ function splitSeeAlso(text) {
     .filter(Boolean);
 }
 
-async function renderWord(route, token) {
-  const { letter, index } = route;
-  let arr = state.byLetter.get(letter);
-  if (!arr) {
-    view.append(h('p', { class: 'empty', text: 'Loading entry…' }));
-    try {
-      arr = await loadLetter(letter);
-    } catch {
-      view.replaceChildren(h('p', { class: 'empty', text: 'Could not load this entry.' }));
-      return;
-    }
-    if (token !== ui.token) return;
-    view.replaceChildren();
-  }
-  const e = arr[index];
-  if (!e) {
-    view.append(h('p', { class: 'empty', text: 'Entry not found.' }));
-    return;
-  }
-
+function wordEntryContent(e, letter, index, { heading = 'h2', sourceNote = false } = {}) {
   const key = String(e.ord);
-  recent.add(key);
-
   const ed = editFor(wordKey(letter, e.w));
   const edited = differsFromEntry(ed, e);
   const entryHw = headwordByKey(e.ord);
@@ -978,13 +1069,12 @@ async function renderWord(route, token) {
   const pos = (ed && ed.pos) || e.pos;
   const defs = ed && Array.isArray(ed.definitions) && ed.definitions.length ? ed.definitions : e.d || [];
 
-  const wrap = frag();
-  wrap.append(h('a', { class: 'back', href: '#/l/' + letter }, '← ' + letter + ' · browse'));
-  wrap.append(
+  const f = frag();
+  f.append(
     h(
       'div',
       { class: 'word-head' },
-      h('h1', { class: 'word-title', text: word }),
+      h(heading, { class: 'word-title', text: word }),
       ipaRow((entryHw && entryHw.k) || word, (entryHw && entryHw.k) || word, entryHw),
       entryHw ? altLine(entryHw, true) : null,
       h(
@@ -998,11 +1088,11 @@ async function renderWord(route, token) {
     )
   );
 
-  const grp = groupOf(entryHw);
+  const grp = entryHw && groupOf(entryHw);
   if (grp) {
     const total = groupEntries(grp).length;
     if (total > 1) {
-      wrap.append(
+      f.append(
         h(
           'a',
           { class: 'group-link', href: wordHref(grp.slug) },
@@ -1013,10 +1103,10 @@ async function renderWord(route, token) {
   }
 
   const defsEl = defsNode(defs);
-  if (defsEl) wrap.append(defsEl);
+  if (defsEl) f.append(defsEl);
 
   if (edited) {
-    wrap.append(
+    f.append(
       h(
         'section',
         { class: 'original' },
@@ -1035,9 +1125,12 @@ async function renderWord(route, token) {
   }
 
   const imgs = imagesFor(wordKey(letter, e.w));
-  if (imgs.length) wrap.append(gallery(imgs));
+  if (imgs.length) {
+    const g = gallery(imgs);
+    if (g) f.append(g);
+  }
 
-  if (e.s) wrap.append(seeAlsoNode(e.s));
+  if (e.s) f.append(seeAlsoNode(e.s));
 
   const starred = stars.has(key);
   const starBtn = h(
@@ -1073,11 +1166,44 @@ async function renderWord(route, token) {
     copyText(`${text}\n${link}`, 'Link copied');
   });
 
-  wrap.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingToggle()));
-  wrap.append(
-    h('p', { class: 'note', text: 'Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
+  f.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingToggle()));
+  if (sourceNote) {
+    f.append(
+      h('p', { class: 'note', text: 'Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
+    );
+  }
+  return f;
+}
+
+async function renderWord(route, token) {
+  const { letter, index } = route;
+  let arr = state.byLetter.get(letter);
+  if (!arr) {
+    view.append(h('p', { class: 'empty', text: 'Loading entry…' }));
+    try {
+      arr = await loadLetter(letter);
+    } catch {
+      view.replaceChildren(h('p', { class: 'empty', text: 'Could not load this entry.' }));
+      return;
+    }
+    if (token !== ui.token) return;
+    view.replaceChildren();
+  }
+  const e = arr[index];
+  if (!e) {
+    view.append(h('p', { class: 'empty', text: 'Entry not found.' }));
+    return;
+  }
+
+  const key = String(e.ord);
+  recent.add(key);
+
+  view.append(h('a', { class: 'back', href: '#/l/' + letter }, '← ' + letter + ' · browse'));
+  view.append(wordEntryContent(e, letter, index, { heading: 'h1', sourceNote: true }));
+
+  mountWordFeed(letter, arr, index + 1, (entry, i) =>
+    wordEntryContent(entry, letter, i, { heading: 'h2', sourceNote: false })
   );
-  view.append(wrap);
 }
 
 // A cross-reference points at a real entry only. Everything else stays text.
@@ -1496,6 +1622,7 @@ function renderAbout() {
         h('li', {}, 'Type a Kapampangan word. Suggestions appear as you type and ignore accents, so “asa” finds “asá”.'),
         h('li', {}, 'Press ', h('span', { class: 'kbd', text: 'Enter' }), ' to search an English word. Entries whose definitions contain that word are listed, with the match marked.'),
         h('li', {}, 'Tap a letter in the A–Z bar to browse a letter. Tap a word to open the full entry.'),
+        h('li', {}, 'On a word page, scroll down to read the next word of the same letter as a full entry.'),
         h('li', {}, 'Tap “Save word” to keep a word on this device. Your saved words, recent searches and recently viewed words stay on your device only.'),
         h('li', {}, 'To install: open the browser menu and choose “Add to Home screen” (or “Install app”).')
       ),
