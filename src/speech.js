@@ -430,8 +430,9 @@ export function ipaToRespelling(ipaText) {
     .join('-');
 }
 
-// Admin "Test IPA": hear the edited IPA via Google fil when online, using the
-// respelling above; fall back to the built-in IPA tones when offline/blocked.
+// Hear an IPA string via Google fil when online, using the respelling above;
+// fall back to the built-in IPA tones when offline/blocked. Used by admin
+// "Test IPA" and by Listen when an IPA override is saved/typed.
 export function playIpaTest(ipaText) {
   const say = ipaToRespelling(ipaText);
   if (!say || typeof Audio === 'undefined' || navigator.onLine === false) return playIpa(ipaText);
@@ -631,13 +632,16 @@ export function playOnlineTts(text, ipaText, originalText) {
   }
 }
 
-export function speakWord(spokenText, ipaText, originalText) {
+export function speakWord(spokenText, ipaText, originalText, useIpaOverride = false) {
   const recorded = recordedAudio(spokenText, originalText);
+  // Owner-approved hosted clips always win (reviewed words).
   if (recorded) return playRecorded(recorded, spokenText, ipaText, originalText);
   // Always use the online voice: local device voices on some systems read
   // Kapampangan spellings with English vowels. Fall back to the IPA synth
   // only when the online voice cannot play.
   const primed = ctx();
   if (primed && primed.state === 'suspended') primed.resume().catch(() => {});
+  // A saved/typed IPA override is spoken as written (same path as Test IPA).
+  if (useIpaOverride && String(ipaText || '').trim()) return playIpaTest(ipaText);
   return playOnlineTts(spokenText, ipaText, originalText);
 }

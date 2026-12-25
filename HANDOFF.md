@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v217**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v218**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,29 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v218 verification
+
+- IPA override now drives **Listen** (owner: “IPA edit nakasulat na yon at
+  ready to listen, unless ire-respell ko”):
+  - `speakWord(spoken, ipaText, originalText, useIpaOverride)` keeps
+    owner-approved hosted clips first (`RECORDED_AUDIO`). For words without a
+    hosted clip, when an explicit IPA override is saved (word page `ipaRow`
+    reads `ipaOverrideFor(hw)`) or typed in the admin editor, Listen hears
+    the IPA via `playIpaTest` (`ipaToRespelling` → Google fil girl voice;
+    built-in IPA tones if offline). With no IPA override, Listen still uses
+    `SPEAK_OVERRIDES` / syllable-aware `ttsRespelling` (v216).
+  - Admin inline editor (word pages/feed), admin console word editor, and
+    New-word form: Listen previews typed IPA when the IPA field is non-empty;
+    Test IPA already previews the current IPA field before save.
+  - Audio-review queue Listen unchanged (plays production audio).
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  13/13 TTS cases, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; mock Audio check confirmed
+  override path (`rnalˈda` → `q=rnalda`, `kun.di.ˈman` → `koon-di-man`),
+  headword path (`rnaldá` → `rnal-dá`), and hosted clip priority (`alipís` →
+  `/audio/alipis.mp3`). `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v218`.
 
 ## Recent v217 verification
 

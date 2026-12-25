@@ -115,7 +115,8 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
 
   const previewState = () => {
     const word = headword.value.trim() || (hw && hw.k) || entry.w;
-    return { word, ipaText: cleanIpa(ipaInput.value) || ipa(word) };
+    const typedIpa = cleanIpa(ipaInput.value);
+    return { word, ipaText: typedIpa || ipa(word), ipaOverride: Boolean(typedIpa) };
   };
 
   // Diacritic buttons insert at the cursor in the last field the owner touched.
@@ -443,7 +444,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
 
   listenBtn.addEventListener('click', () => {
     const p = previewState();
-    previewListen(p.word, p.ipaText);
+    previewListen(p.word, p.ipaText, p.ipaOverride);
   });
   testIpaBtn.addEventListener('click', () => {
     previewIpaSound(previewState().ipaText);

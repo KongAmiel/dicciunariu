@@ -825,12 +825,12 @@ function stripForSpeech(text) {
     .replace(/Ñ/g, 'Ny');
 }
 
-function listenButton(text, ipaText) {
+function listenButton(text, ipaText, useIpaOverride = false) {
   const btn = h('button', { class: 'btn', type: 'button', title: 'Hear pronunciation' }, '🔊', 'Listen');
   btn.addEventListener('click', () => {
     const spoken = stripForSpeech(text);
     if (!spoken) return;
-    speakWord(spoken, ipaText || ipa(text), text);
+    speakWord(spoken, ipaText || ipa(text), text, useIpaOverride);
   });
   return btn;
 }
@@ -869,13 +869,14 @@ function audioReviewButtons(hw, word, ipaText) {
 
 function ipaRow(shownWord, speakText, hw) {
   if (!shownWord) return null;
-  const ipaText = (hw && ipaOverrideFor(hw)) || ipa(shownWord);
+  const ipaOverride = (hw && ipaOverrideFor(hw)) || '';
+  const ipaText = ipaOverride || ipa(shownWord);
   return h(
     'div',
     { class: 'word-ipa-row' },
     h('span', { class: 'word-ipa-label', text: 'IPA' }),
     h('span', { class: 'word-ipa', text: '/' + ipaText + '/' }),
-    listenButton(speakText || shownWord, ipaText),
+    listenButton(speakText || shownWord, ipaText, Boolean(ipaOverride)),
     ...audioReviewButtons(hw, displayWord(hw) || shownWord, ipaText)
   );
 }

@@ -407,7 +407,8 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
     headword.addEventListener('input', refreshAutoIpa);
     const previewState = () => {
       const word = headword.value.trim() || hw.k || entry.w;
-      return { word, ipaText: cleanIpa(ipaInput.value) || ipa(word) };
+      const typedIpa = cleanIpa(ipaInput.value);
+      return { word, ipaText: typedIpa || ipa(word), ipaOverride: Boolean(typedIpa) };
     };
     const listenBtn = h(
       'button',
@@ -417,7 +418,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
         title: 'Play the current word audio',
         onclick: () => {
           const p = previewState();
-          previewListen(p.word, p.ipaText);
+          previewListen(p.word, p.ipaText, p.ipaOverride);
         },
       },
       'Listen'
@@ -948,7 +949,8 @@ function openNewWordEditor(box, alive) {
   const save = h('button', { class: 'btn primary', type: 'submit' }, 'Save word');
   const previewState = () => {
     const w = word.value.trim();
-    return { word: w, ipaText: cleanIpa(ipaInput.value) || ipa(w) };
+    const typedIpa = cleanIpa(ipaInput.value);
+    return { word: w, ipaText: typedIpa || ipa(w), ipaOverride: Boolean(typedIpa) };
   };
   const listenBtn = h(
     'button',
@@ -962,7 +964,7 @@ function openNewWordEditor(box, alive) {
           status.textContent = 'Write the headword first.';
           return;
         }
-        previewListen(p.word, p.ipaText);
+        previewListen(p.word, p.ipaText, p.ipaOverride);
       },
     },
     'Listen'
