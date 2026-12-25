@@ -8,10 +8,18 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v186**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v187**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
-  passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg` (v167),
+  passes.
+- Admin audio review (v187, live): in Admin → Words search, open a word,
+  press **Listen**, then **✓ Approve** or **✗ Reject** right after Listen.
+  Approve marks production audio as ok; Reject queues it for review. Decisions
+  persist in this browser (`localStorage` key `dic.audioReview.v1`), show as
+  badges in search results, and appear in the new **Audio review** admin tab
+  (summary counts, per-row Listen/Remove, Export CSV, Clear queue; CSV columns
+  `word, headword_key, ipa, status, decided_at`). The obsolete signed-in
+  “Audio pilot sheet” header link was removed. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg` (v167),
   `salabadiúc` (v168), `lipúru` (v171), `kawáli` (v172), `abú` (v173), `ábut`
   (v174), `papák` (v180), `gangréna` (v183) and `engranáhe` (v185) use hosted
   clips. Word pages (v181) have a continuous scroll feed into the next words of
@@ -483,6 +491,27 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v187 verification
+
+- Admin audio review buttons added: `src/audio-review.js` (localStorage queue
+  `dic.audioReview.v1`, CSV export) + `src/admin.js` (Approve/Reject buttons
+  after Listen in the word editor, search-result audio badges, **Audio
+  review** tab) + `src/style.css`; removed the stale “Audio pilot sheet”
+  header link. `public/sw.js` bumped to v187.
+- Local browser verification (built `dist-vercel/`): Admin showed tabs
+  `Words`, `Audio review`, `Blog`, `Account`; editor actions order
+  `Save correction`, `Listen`, `✓ Approve`, `✗ Reject`; Approve set
+  `Audio approved` + green active button + `audio approved` search badge;
+  Reject set `Audio rejected — queued for review` + red active button;
+  queue tab showed summary counts, queue row, Listen/Remove, Export CSV and
+  Clear queue; Remove emptied queue and disabled Export/Clear. Test data
+  cleared.
+- `npm run test:translator`: 71/71 exact pass. `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`.
+  `npm run test:audio-sharing`: 0 mismatches. `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v187` and
+  admin bundle includes the audio review module/buttons.
 
 ## Recent v186 verification
 

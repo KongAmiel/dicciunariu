@@ -1620,6 +1620,74 @@ body.zoomed {
   gap: 8px;
   margin-top: 12px;
 }
+.admin-actions .review-approve.active {
+  background: #2f8f4e;
+  border-color: #2f8f4e;
+  color: #fff;
+  font-weight: 600;
+}
+.admin-actions .review-reject.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+  font-weight: 600;
+}
+.audio-review-line {
+  min-height: 1.2em;
+}
+.audio-review-status {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.audio-review-status.approved {
+  color: #2f8f4e;
+}
+.audio-review-status.rejected {
+  color: var(--maroon);
+}
+.badge.audio-approved {
+  color: #2f8f4e;
+  border-color: #2f8f4e;
+}
+.badge.audio-rejected {
+  color: var(--maroon);
+  border-color: var(--maroon);
+}
+.audio-queue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+.audio-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.audio-queue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.audio-queue-meta {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.audio-queue-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 .btn.primary {
   background: var(--maroon);
   border-color: var(--maroon);

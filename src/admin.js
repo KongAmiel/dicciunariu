@@ -7,15 +7,18 @@ import { state, loadLetter, searchHeadwords } from './data.js';
 import { editFor, editKeyFor, imagesFor, imageUrl, loadEdits, clearCache, differsFromEntry } from './edits.js';
 import { ipa } from './g2p.js';
 import { field, ipaField, cleanIpa, previewListen, previewIpaSound } from './edit-fields.js';
+import {
+  audioReviewItems,
+  audioReviewFor,
+  setAudioReview,
+  removeAudioReview,
+  clearAudioReview,
+  audioReviewCsv,
+} from './audio-review.js';
 
 let tab = 'words';
 let editorDirty = false;
 let editorDraft = null;
-
-// Owner-only link to the 100-word sound-byte pilot review sheet (signed-in
-// admin header only; signed-out/public UI stays unchanged).
-const PILOT_SHEET_URL =
-  'https://docs.google.com/spreadsheets/d/1NylGP9LlWM-L3svANJbLiQD2ePlXfTZEhRTohlN2JOo/edit#gid=1633436990';
 
 function confirmDiscard() {
   if (!editorDirty) return true;
@@ -82,16 +85,6 @@ export async function renderAdmin(view, opts = {}) {
             'div',
             { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' },
             h(
-              'a',
-              {
-                class: 'btn',
-                href: PILOT_SHEET_URL,
-                target: '_blank',
-                rel: 'noopener',
-              },
-              'Audio pilot sheet'
-            ),
-            h(
               'button',
               {
                 class: 'btn',
@@ -126,6 +119,7 @@ export async function renderAdmin(view, opts = {}) {
   const tabs = h('div', { class: 'tabs' });
   for (const [id, label] of [
     ['words', 'Words'],
+    ['audio', 'Audio review'],
     ['blog', 'Blog'],
     ['account', 'Account'],
   ]) {
@@ -150,6 +144,7 @@ export async function renderAdmin(view, opts = {}) {
   view.append(wrap, tabs, body);
 
   if (tab === 'words') renderWords(body, alive);
+  else if (tab === 'audio') renderAudioReviewTab(body);
   else if (tab === 'blog') renderBlogTab(body, alive);
   else renderAccount(body);
 }
@@ -204,7 +199,7 @@ function renderWords(body, alive) {
     spellcheck: 'false',
   });
 
-  search.addEventListener('input', () => {
+  function paintMatches() {
     const q = search.value.trim();
     results.replaceChildren();
     if (!q) return;
@@ -215,22 +210,32 @@ function renderWords(body, alive) {
     }
     for (const m of matches) {
       const hw = m.hw;
-      const ed = editFor(editKeyFor(hw));
+      const key = editKeyFor(hw);
+      const ed = editFor(key);
+      const rev = audioReviewFor(key);
       results.append(
         h(
           'button',
-          { class: 'row admin-row', type: 'button', onclick: () => openWordEditor(editor, hw, alive) },
+          { class: 'row admin-row', type: 'button', onclick: () => openWordEditor(editor, hw, alive, paintMatches) },
           h(
             'div',
             { class: 'row-head' },
             h('span', { class: 'row-word', text: (ed && ed.headword) || hw.w }),
             hw.pos ? h('span', { class: 'pos', text: hw.pos }) : null,
-            ed ? h('span', { class: 'badge', text: 'edited' }) : null
+            ed ? h('span', { class: 'badge', text: 'edited' }) : null,
+            rev
+              ? h('span', {
+                  class: 'badge audio-' + rev.status,
+                  text: rev.status === 'approved' ? 'audio approved' : 'audio rejected',
+                })
+              : null
           )
         )
       );
     }
-  });
+  }
+
+  search.addEventListener('input', paintMatches);
 
   body.append(
     h('p', { class: 'note', text: 'Find a word by its original or corrected spelling, then correct it. Readers always see the corrected version, with the printed 2011 entry below it. You can also add a word that the 2011 dictionary does not print.' }),
@@ -249,7 +254,102 @@ function renderWords(body, alive) {
   );
 }
 
-async function openWordEditor(box, hw, alive) {
+function renderAudioReviewTab(body) {
+  const summary = h('p', { class: 'note' });
+  const queue = h('div', { class: 'audio-queue' });
+  const exportBtn = h('button', { class: 'btn', type: 'button' }, 'Export CSV');
+  const clearBtn = h('button', { class: 'btn', type: 'button' }, 'Clear queue');
+
+  function paint() {
+    const all = audioReviewItems();
+    const approved = all.filter((r) => r.status === 'approved').length;
+    const rejected = all.filter((r) => r.status === 'rejected').length;
+    summary.textContent = all.length
+      ? all.length + ' decided · ' + approved + ' approved · ' + rejected + ' rejected (queued for review)'
+      : 'No audio review decisions yet. Search a word in Words, press Listen, then Approve or Reject.';
+    exportBtn.disabled = !all.length;
+    clearBtn.disabled = !all.length;
+    queue.replaceChildren();
+    if (!all.length) return;
+    for (const r of all) {
+      const when = new Date(r.decided_at).toLocaleString();
+      queue.append(
+        h(
+          'div',
+          { class: 'audio-queue-row' },
+          h(
+            'div',
+            { class: 'audio-queue-main' },
+            h(
+              'div',
+              { class: 'row-head' },
+              h('strong', { text: r.word || r.key }),
+              h('span', {
+                class: 'badge audio-' + r.status,
+                text: r.status === 'approved' ? 'Approved' : 'Rejected',
+              })
+            ),
+            h('div', {
+              class: 'audio-queue-meta',
+              text: (r.key ? r.key + ' · ' : '') + when + (r.status === 'rejected' ? ' · queued for review' : ''),
+            })
+          ),
+          h(
+            'div',
+            { class: 'audio-queue-actions' },
+            h(
+              'button',
+              { class: 'btn small', type: 'button', onclick: () => previewListen(r.word || r.key, r.ipa || '') },
+              'Listen'
+            ),
+            h(
+              'button',
+              {
+                class: 'btn small',
+                type: 'button',
+                onclick: () => {
+                  removeAudioReview(r.key);
+                  paint();
+                },
+              },
+              'Remove'
+            )
+          )
+        )
+      );
+    }
+  }
+
+  exportBtn.addEventListener('click', () => {
+    const csv = audioReviewCsv();
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'audio-review-queue.csv';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  clearBtn.addEventListener('click', () => {
+    if (!confirm('Clear the audio review queue?')) return;
+    clearAudioReview();
+    paint();
+  });
+
+  body.append(
+    h('p', {
+      class: 'note',
+      text: 'Listen to the production audio in Words, then press Approve or Reject right after Listen. Rejected words are queued for review. Decisions stay in this browser; Export CSV copies the queue.',
+    }),
+    h('div', { class: 'audio-queue-toolbar' }, exportBtn, clearBtn),
+    summary,
+    queue
+  );
+  paint();
+}
+
+async function openWordEditor(box, hw, alive, onReviewChange) {
   // Keep the text before the editor is replaced, so nothing typed is lost.
   if (editorDirty && box.dataset.key && box._fields) {
     const f = box._fields;
@@ -335,6 +435,48 @@ async function openWordEditor(box, hw, alive) {
       },
       '🔊 Test IPA'
     );
+    const approveBtn = h(
+      'button',
+      {
+        class: 'btn review-approve',
+        type: 'button',
+        title: 'Mark the production audio as approved',
+      },
+      '✓ Approve'
+    );
+    const rejectBtn = h(
+      'button',
+      {
+        class: 'btn review-reject',
+        type: 'button',
+        title: 'Reject the production audio and queue it for review',
+      },
+      '✗ Reject'
+    );
+    const reviewStatus = h('span', { class: 'audio-review-status' });
+    const paintReview = () => {
+      const rev = audioReviewFor(key);
+      approveBtn.classList.toggle('active', Boolean(rev && rev.status === 'approved'));
+      rejectBtn.classList.toggle('active', Boolean(rev && rev.status === 'rejected'));
+      reviewStatus.className = 'audio-review-status' + (rev ? ' ' + rev.status : '');
+      reviewStatus.textContent = rev
+        ? rev.status === 'approved'
+          ? 'Audio approved'
+          : 'Audio rejected — queued for review'
+        : '';
+      approveBtn.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'approved')));
+      rejectBtn.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'rejected')));
+    };
+    const decideAudio = (statusValue) => {
+      const p = previewState();
+      setAudioReview({ key, word: p.word, ipa: p.ipaText, status: statusValue });
+      paintReview();
+      if (typeof onReviewChange === 'function') onReviewChange();
+      toast(statusValue === 'approved' ? 'Audio approved' : 'Audio rejected — queued for review');
+    };
+    approveBtn.addEventListener('click', () => decideAudio('approved'));
+    rejectBtn.addEventListener('click', () => decideAudio('rejected'));
+    paintReview();
 
     const status = h('p', { class: 'field-status', text: draft ? 'Restored your unsaved draft.' : ed ? 'Edited. The word page shows this version.' : '' });
     const saveBtn = h('button', { class: 'btn primary', type: 'button' }, ed ? 'Save changes' : 'Save correction');
@@ -423,7 +565,8 @@ async function openWordEditor(box, hw, alive) {
         field('Part of speech', pos),
         field('Definitions', defs, 'One definition per line. Leave as it is to keep the 2011 text.')
       ),
-      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, removeBtn),
+      h('div', { class: 'admin-actions' }, saveBtn, listenBtn, approveBtn, rejectBtn, removeBtn),
+      h('div', { class: 'audio-review-line' }, reviewStatus),
       status,
       imgs
     );
