@@ -107,6 +107,12 @@ const SPEAK_OVERRIDES = {
   balintwad: { text: 'ba-lin-twád', lang: 'fil' },
   kasundwan: { text: 'ka-sun-dwan', lang: 'fil' },
   klasifika: { text: 'klasífika', lang: 'fil' },
+  // Representative 10 batch 3 fixes approved (2026-12-25).
+  absi: { text: 'absi', lang: 'fil' },
+  asdo: { text: 'as-do', lang: 'fil' },
+  alimbwag: { text: 'alim-bwág', lang: 'fil' },
+  kapunt: { text: 'ka-pu-rit', lang: 'fil' },
+  kundant: { text: 'kun-da-rit', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -405,6 +411,11 @@ const RECORDED_AUDIO = {
   'balintwád': '/audio/balintwad.mp3',
   'kasundwan': '/audio/kasundwan.mp3',
   'klasífika': '/audio/klasifika.mp3',
+  'absî': '/audio/absi.mp3',
+  'asdô': '/audio/asdo.mp3',
+  'alimbwág': '/audio/alimbwag.mp3',
+  'kapunt': '/audio/kapurit.mp3',
+  'kundant': '/audio/kundarit.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
