@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v227**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v228**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,21 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v228 verification
+
+- Audio review queue notes (owner: “sa audio review add ka edit note / or edit
+  button”): each row in Admin → **Audio review** now has an **Edit note**
+  button opening an inline textarea + Save note / Cancel (Escape cancels,
+  Ctrl/Cmd+Enter saves). Saved notes show under the row as “Note: …” and stay
+  in localStorage `dic.audioReview.v1` (`note` field); re-approving/rejecting
+  preserves the note (`setAudioReview` merges existing note). Export CSV now
+  has a `note` column at the end (`word,headword_key,ipa,status,decided_at,note`).
+  New helper `setAudioReviewNote(key, note)` in `src/audio-review.js`; styles
+  `.audio-queue-note`, `.audio-note-editor`, `.audio-note-input`,
+  `.audio-note-actions` in `src/style.css`. Unit check confirmed note persists
+  across re-review and CSV escaping; tests 71/71, 34/34 + 16/16, build pass.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v228`.
 
 ## Recent v227 verification
 
