@@ -31,8 +31,9 @@ const CONS_IPA = {
 // Owner-confirmed sound-matched IPA for the words whose audio/pronunciation was
 // reviewed with the owner. These supersede the automatic rules (e.g. the short
 // first syllable of karát /kə.ˈraːt/, kabúg /kə.ˈbuːɡ/, abú /ə.ˈbuː/ from the
-// chosen clips, and the hard /gr/ of gangréna). Include K and printed spellings
-// where the spelling differs. bába/babâ stay on the automatic rules.
+// chosen clips, the hard /gr/ of gangréna, and the final /hi/ of engranáhe
+// from the chosen "enggranahi" clip). Include K and printed spellings where
+// the spelling differs. bába/babâ stay on the automatic rules.
 const WORD_IPA = {
   'bábâ': 'ˈbaː.ˈbaːʔ',
   'sumpúng': 'sum.ˈpuːŋ',
@@ -59,6 +60,8 @@ const WORD_IPA = {
   papac: 'paː.ˈpaːk',
   'gangréna': 'ɡaŋ.ˈɡrɛː.nə',
   gangrena: 'ɡaŋ.ˈɡrɛː.nə',
+  'engranáhe': 'ɛŋ.ɡrə.ˈnaː.hi',
+  engranahe: 'ɛŋ.ɡrə.ˈnaː.hi',
   'animál': 'ə.ni.ˈmaːl',
   animal: 'ə.ni.ˈmaːl',
   'patakál': 'pə.taː.ˈkaːl',

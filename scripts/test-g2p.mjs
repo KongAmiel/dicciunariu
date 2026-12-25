@@ -27,7 +27,7 @@ const cases = [
   ['gangréna', 'ɡaŋ.ˈɡrɛː.nə'],
   ['kongrésu', 'koŋ.ˈɡrɛː.su'],
   ['ingrátu', 'iŋ.ˈɡraː.tu'],
-  ['engranáhe', 'ɛŋ.ɡrə.ˈnaː.hɛ'],
+  ['engranáhe', 'ɛŋ.ɡrə.ˈnaː.hi'],
   ['agresívu', 'ə.ɡrɛ.ˈsiː.u'],
   ['prográma', 'pro.ˈɡraː.mə'],
   ['konsagrá', 'kon.saː.ˈɡraː'],
