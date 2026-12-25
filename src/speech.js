@@ -65,6 +65,16 @@ const SPEAK_OVERRIDES = {
   // Media Dictionary/engranahi.mp3. Hosted clip plays the same raw value at
   // 1.0x; the register-matched alternatives were not selected.
   engranahe: { text: 'enggranahi', lang: 'fil' },
+  // Owner-approved B-word review clips (2026-12-25 admin audio review / local
+  // candidate pages). Hosted clips play the exact chosen candidate files.
+  bira: { text: 'biraá', lang: 'fil' },
+  binulu: { text: 'binúlu', lang: 'fil' },
+  biu: { text: 'biyu', lang: 'fil' },
+  bingut: { text: 'bi-ngut', lang: 'fil' },
+  'batic-cuas': { text: 'batik-kuas', lang: 'fil' },
+  baticola: { text: 'ba-ti-ko-la', lang: 'fil' },
+  baticobre: { text: 'batikób-re', lang: 'fil' },
+  batea: { text: 'bat-yaâ', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -326,6 +336,14 @@ const RECORDED_AUDIO = {
   'papák': '/audio/papak.mp3',
   'gangréna': '/audio/gangrena.mp3',
   'engranáhe': '/audio/engranahe.mp3',
+  'birá': '/audio/bira.mp3',
+  'binulû': '/audio/binulu.mp3',
+  'bíu': '/audio/biu.mp3',
+  'bíngut': '/audio/bingut.mp3',
+  'batic-cuás': '/audio/baticcuas.mp3',
+  'baticóla': '/audio/baticola.mp3',
+  'baticóbre': '/audio/baticobre.mp3',
+  'bateâ': '/audio/batya.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
