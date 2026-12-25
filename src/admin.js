@@ -3,7 +3,7 @@
 // only for that account by Row Level Security in Postgres.
 import * as sb from './supabase.js';
 import { h, frag, toast, slugify } from './ui.js';
-import { state, loadLetter, searchHeadwords } from './data.js';
+import { state, loadLetter, searchHeadwords, findHeadwordsLoose, slugFor, url } from './data.js';
 import { editFor, editKeyFor, imagesFor, imageUrl, loadEdits, clearCache, differsFromEntry } from './edits.js';
 import { ipa } from './g2p.js';
 import { field, ipaField, cleanIpa, previewListen, previewIpaSound } from './edit-fields.js';
@@ -294,6 +294,15 @@ function renderAudioReviewTab(body) {
         })
       );
       if (r.note) main.append(h('div', { class: 'audio-queue-note', text: 'Note: ' + r.note }));
+      const wordText = r.word || (String(r.key || '').split('|')[1] || r.key || '');
+      let wordHref = '#/?q=' + encodeURIComponent(wordText);
+      try {
+        const matches = findHeadwordsLoose(wordText).matches || [];
+        const found = matches.find((h) => editKeyFor(h) === r.key) || matches[0];
+        if (found) {
+          wordHref = url('word/' + encodeURIComponent(found.slug || slugFor(found.k || found.w || wordText)));
+        }
+      } catch {}
       const row = h(
         'div',
         { class: 'audio-queue-row' },
@@ -301,6 +310,15 @@ function renderAudioReviewTab(body) {
         h(
           'div',
           { class: 'audio-queue-actions' },
+          h(
+            'a',
+            {
+              class: 'btn small',
+              href: wordHref,
+              title: 'Open the headword page',
+            },
+            'Go to headword'
+          ),
           h(
             'button',
             { class: 'btn small', type: 'button', onclick: () => previewListen(r.word || r.key, r.ipa || '') },

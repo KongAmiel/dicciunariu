@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v228**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v229**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,16 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v229 verification
+
+- Audio review row **Go to headword** link (`src/admin.js`): each row in
+  Admin → Audio review now has a `Go to headword` link before Listen, using
+  `findHeadwordsLoose(word)` + `editKeyFor(hw) === r.key` and
+  `url('word/' + slug)` (fallback `#/?q=word`). Anchor styled as `.btn.small`
+  (`text-decoration: none`). Works with row **Edit note** (v228) and notes
+  shown under rows. Tests 71/71, 34/34 + 16/16, build pass.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v229`.
 
 ## Recent v228 verification
 

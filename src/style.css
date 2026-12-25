@@ -2695,3 +2695,6 @@ body.tr-mode .alpha {
   gap: 6px;
   flex-wrap: wrap;
 }
+.audio-queue-actions a.btn {
+  text-decoration: none;
+}
