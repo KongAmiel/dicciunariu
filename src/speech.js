@@ -114,6 +114,7 @@ const SPEAK_OVERRIDES = {
   kapunt: { text: 'ka-pu-rit', lang: 'fil' },
   kundant: { text: 'kun-da-rit', lang: 'fil' },
   dambwala: { text: 'dambuALa', lang: 'fil' },
+  birador: { text: 'bi-ra-dór', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -418,6 +419,7 @@ const RECORDED_AUDIO = {
   'kapunt': '/audio/kapurit.mp3',
   'kundant': '/audio/kundarit.mp3',
   'dambwála': '/audio/dambwala.mp3',
+  'biradór': '/audio/birador.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
