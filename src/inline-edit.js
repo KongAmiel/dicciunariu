@@ -8,6 +8,7 @@ import { editFor, wordKey, editKeyFor, differsFromEntry, loadEdits, applyLocalEd
 import { ipa } from './g2p.js';
 import { isNative } from './native.js';
 import { field, cleanIpa, previewListen, previewIpaSound, editErrorMessage } from './edit-fields.js';
+import { audioReviewFor, setAudioReview } from './audio-review.js';
 
 let active = null;
 
@@ -179,6 +180,39 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
     },
     '🔊 Test IPA'
   );
+  const approveBtn = h(
+    'button',
+    { class: 'btn review-approve', type: 'button', title: 'Mark the production audio as approved' },
+    '✓ Approve'
+  );
+  const rejectBtn = h(
+    'button',
+    { class: 'btn review-reject', type: 'button', title: 'Reject the production audio and queue it for review' },
+    '✗ Reject'
+  );
+  const reviewStatus = h('span', { class: 'audio-review-status' });
+  const paintReview = () => {
+    const rev = audioReviewFor(key);
+    approveBtn.classList.toggle('active', Boolean(rev && rev.status === 'approved'));
+    rejectBtn.classList.toggle('active', Boolean(rev && rev.status === 'rejected'));
+    reviewStatus.className = 'audio-review-status' + (rev ? ' ' + rev.status : '');
+    reviewStatus.textContent = rev
+      ? rev.status === 'approved'
+        ? 'Audio approved'
+        : 'Audio rejected — queued for review'
+      : '';
+    approveBtn.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'approved')));
+    rejectBtn.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'rejected')));
+  };
+  const decideAudio = (statusValue) => {
+    const p = previewState();
+    setAudioReview({ key, word: p.word, ipa: p.ipaText, status: statusValue });
+    paintReview();
+    toast(statusValue === 'approved' ? 'Audio approved' : 'Audio rejected — queued for review');
+  };
+  approveBtn.addEventListener('click', () => decideAudio('approved'));
+  rejectBtn.addEventListener('click', () => decideAudio('rejected'));
+  paintReview();
 
   const initialEdited = differsFromEntry(ed, entry);
   const status = h('p', {
@@ -225,7 +259,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
   function setBusy(on) {
     busy = on;
     if (active && active.el === form) active.busy = on;
-    for (const b of [saveBtn, listenBtn, testIpaBtn, cancelBtn, closeBtn, removeBtn]) {
+    for (const b of [saveBtn, listenBtn, approveBtn, rejectBtn, testIpaBtn, cancelBtn, closeBtn, removeBtn]) {
       if (b) b.disabled = on;
     }
   }
@@ -401,7 +435,8 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
         isAddition ? 'One definition per line.' : 'One definition per line. Leave as it is to keep the 2011 text.'
       )
     ),
-    h('div', { class: 'admin-actions' }, saveBtn, listenBtn, removeBtn, cancelBtn),
+    h('div', { class: 'admin-actions' }, saveBtn, listenBtn, approveBtn, rejectBtn, removeBtn, cancelBtn),
+    h('div', { class: 'audio-review-line' }, reviewStatus),
     status
   );
 
