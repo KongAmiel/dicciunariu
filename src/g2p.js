@@ -4,6 +4,8 @@
  * It reads the diacritics the dictionary prints:
  *   á é í ó ú  stressed (long) vowel
  *   â ê î ô û  vowel with a glottal stop
+ *   à è ì ò ù  stressed short vowel (no length mark); word-final grave
+ *              also carries a glottal stop (maldà /mal.ˈdaʔ/, mitlà /mit.ˈlaʔ/)
  *   unmarked   short vowel (no length mark), except open penult a before a
  *              final acute vowel is long /aː/ (papák, kabúd)
  *   ñ          velar nasal in the old spelling
@@ -69,7 +71,8 @@ const WORD_IPA = {
 };
 
 const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);
-const stressed = (ch) => 'áéíóú'.includes(ch);
+const acute = (ch) => 'áéíóú'.includes(ch);
+const grave = (ch) => 'àèìòù'.includes(ch);
 const glottal = (ch) => 'âêîôû'.includes(ch);
 
 function phonemes(word) {
@@ -79,7 +82,15 @@ function phonemes(word) {
     const ch = w[i];
     const vowel = baseVowel(ch);
     if (vowel) {
-      out.push({ type: 'vowel', ipa: VOWEL_IPA[vowel], stress: stressed(ch) || glottal(ch), glottal: glottal(ch) });
+      const finalGrave = grave(ch) && i === w.length - 1;
+      out.push({
+        type: 'vowel',
+        ipa: VOWEL_IPA[vowel],
+        stress: acute(ch) || glottal(ch) || grave(ch),
+        glottal: glottal(ch) || finalGrave,
+        long: acute(ch) || glottal(ch),
+        acute: acute(ch),
+      });
     } else if (ch === 'n' && w[i + 1] === 'g') {
       out.push({ type: 'cons', ipa: 'ŋ' });
       // In "ngr" (kongrésu, gangréna...) the g belongs to the following /gr/
@@ -152,7 +163,7 @@ export function ipa(word) {
   // (papák /paː.ˈpaːk/, kabúd /kaː.ˈbuːd/); elsewhere it is the real short
   // schwa /ə/ (animál /ə.ni.ˈmaːl/, bába /ˈbaː.bə/, babâ /bə.ˈbaːʔ/).
   const last = syllables[syllables.length - 1] || [];
-  const finalAcute = last.some((p) => p.type === 'vowel' && p.stress && !p.glottal);
+  const finalAcute = last.some((p) => p.type === 'vowel' && p.acute);
   return syllables
     .map((syllable, index) => {
       const isStressed = syllable.some((p) => p.stress);
@@ -166,9 +177,9 @@ export function ipa(word) {
           if (p.ipa === 'a' && !p.stress && !p.glottal && !hasCoda) {
             return isPenult && finalAcute ? 'aː' : 'ə';
           }
-          // Closed-syllable a stays short /a/ (sangguní); marked vowels are
-          // long/stressed.
-          return p.ipa + (p.stress ? 'ː' : '');
+          // Closed-syllable a stays short /a/ (sangguní); acute/circumflex
+          // vowels are long/stressed, grave vowels are stressed but short.
+          return p.ipa + (p.long ? 'ː' : '');
         })
         .join('');
       return (isStressed ? 'ˈ' : '') + text + (hasGlottal ? 'ʔ' : '');

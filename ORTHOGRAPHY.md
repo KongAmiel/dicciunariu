@@ -59,6 +59,10 @@ vowel letter and diacritic (`banúa`).
   `patakál` → `/pə.taː.ˈkaːl/`). A closed-syllable `a` stays `/a/`
   (`sangguní` → `/saŋ.ɡu.ˈniː/`).
 - `â ê î ô û` mark a guttural vowel with a glottal stop.
+- `à è ì ò ù` mark a stressed short vowel (no length mark). A word-final
+  grave vowel also carries a glottal stop: `maldà` `/mal.ˈdaʔ/`, `mitlà`
+  `/mit.ˈlaʔ/`, `salà` `/sə.ˈlaʔ/` vs `salâ` `/sə.ˈlaːʔ/`. A non-final
+  grave has no glottal stop: `tàlanan` `/ˈta.lə.nan/`, `abàd` `/ə.ˈbad/`.
 - `ğ` is the nasal in `nğ` + vowel.
 
 The printed book marks stress with an underline. The underline rescan proposes

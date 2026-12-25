@@ -33,6 +33,12 @@ const cases = [
   ['konsagrá', 'kon.saː.ˈɡraː'],
   ['négra', 'ˈnɛː.ɡrə'],
   ['Ungría', 'uŋ.ˈɡriː.ə'],
+  ['maldà', 'mal.ˈdaʔ'],
+  ['mitlà', 'mit.ˈlaʔ'],
+  ['salà', 'sə.ˈlaʔ'],
+  ['salâ', 'sə.ˈlaːʔ'],
+  ['tàlanan', 'ˈta.lə.nan'],
+  ['abàd', 'ə.ˈbad'],
 ];
 
 let failed = 0;

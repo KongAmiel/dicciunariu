@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v220**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v221**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,36 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v221 verification
+
+- Owner confirmed word spelling **`maldà` / `mitlà`** (grave `à`, short
+  stressed final a + glottal stop) and asked for IPA + the usual
+  Approve/Reject review:
+  - `public/data/kapampangan.json` K field updated: ord 6192 `maldá` →
+    `maldà`, ord 6608 `mitlá` → `mitlà` (printed source `w` stays
+    `malda`/`mitla`); runtime regenerated.
+  - `src/g2p.js`: grave `à è ì ò ù` now means stressed short vowel (no `ː`);
+    word-final grave adds glottal `ʔ` (`maldà` `/mal.ˈdaʔ/`, `mitlà`
+    `/mit.ˈlaʔ/`, `salà` `/sə.ˈlaʔ/` vs `salâ` `/sə.ˈlaːʔ/`), while
+    non-final grave stays glottal-free (`tàlanan` `/ˈta.lə.nan/`, `abàd`
+    `/ə.ˈbad/`). `finalAcute` now checks acute only, so closed final grave
+    does not trigger the penult-a length rule. Added 6 cases to
+    `scripts/test-g2p.mjs`; documented in `ORTHOGRAPHY.md`.
+  - Audio review page `soundbyte-pilot/malda-mitla/index.html` (2 words,
+  keys `dicciunariu.maldamitla.v1` / `.submitted.v1`, upload option patched;
+  build scripts `audio-fit/pilot/build_malda_mitla.py` +
+  `build_malda_mitla_custom.py`): IPA `/mal.ˈdaʔ/` `/mit.ˈlaʔ/`, 6 raw
+  Google fil TTS variants + 3 custom final-stress/glottal candidates per
+  word; FINAL PICK = `mal-dà final-stress strong + glottal (custom)` /
+  `mit-là final-stress strong + glottal (custom)`; also notes printed book
+  circumflex `maldâ` `/mal.ˈdaːʔ/`, `mitlâ` `/mit.ˈlaːʔ/` candidates.
+  Opened in browser; submission still pending, no audio hosted yet.
+- `npm run test:g2p`: 34/34 IPA cases, 13/13 TTS cases, 11,199 headwords,
+  0 long schwa, 0 missing `/gr/`; `npm run test:translator`: 71/71 pass;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v221`; live
+  runtime shows ord 6192 `maldà` and ord 6608 `mitlà` under M.
 
 ## Recent v220 verification
 
