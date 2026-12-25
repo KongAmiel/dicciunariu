@@ -115,9 +115,19 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
   headword.addEventListener('input', refreshAutoIpa);
 
   const previewState = () => {
-    const word = headword.value.trim() || (hw && hw.k) || entry.w;
+    const originalWord = (hw && hw.k) || entry.w || '';
+    const typedWord = headword.value.trim();
+    const word = typedWord || originalWord;
     const typedIpa = cleanIpa(ipaInput.value);
-    return { word, ipaText: typedIpa || ipa(word), ipaOverride: Boolean(typedIpa) };
+    const sameWord =
+      !typedWord ||
+      typedWord.normalize('NFC').toLowerCase() === String(originalWord).normalize('NFC').toLowerCase();
+    return {
+      word,
+      ipaText: typedIpa || ipa(word),
+      ipaOverride: Boolean(typedIpa),
+      originalKey: sameWord ? originalWord : '',
+    };
   };
 
   // Diacritic buttons insert at the cursor in the last field the owner touched.
@@ -464,7 +474,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
 
   listenBtn.addEventListener('click', () => {
     const p = previewState();
-    previewListen(p.word, p.ipaText, p.ipaOverride);
+    previewListen(p.word, p.ipaText, p.ipaOverride, p.originalKey);
   });
   testIpaBtn.addEventListener('click', () => {
     previewIpaSound(previewState().ipaText);

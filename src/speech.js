@@ -641,9 +641,12 @@ export function playOnlineTts(text, ipaText, originalText) {
   }
 }
 
-export function speakWord(spokenText, ipaText, originalText, useIpaOverride = false) {
-  const recorded = recordedAudio(spokenText, originalText);
-  // Owner-approved hosted clips always win (reviewed words).
+export function speakWord(spokenText, ipaText, originalText, useIpaOverride = false, originalKey = '') {
+  const recorded =
+    recordedAudio(spokenText, originalText) ||
+    (originalKey ? recordedAudio(spokenText, originalKey) : null);
+  // Owner-approved hosted clips always win (reviewed words). The original K
+  // key is kept as a fallback when an owner edit changes the displayed word.
   if (recorded) return playRecorded(recorded, spokenText, ipaText, originalText);
   // Always use the online voice: local device voices on some systems read
   // Kapampangan spellings with English vowels. Fall back to the IPA synth

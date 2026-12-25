@@ -407,9 +407,19 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
     };
     headword.addEventListener('input', refreshAutoIpa);
     const previewState = () => {
-      const word = headword.value.trim() || hw.k || entry.w;
+      const originalWord = hw.k || entry.w || '';
+      const typedWord = headword.value.trim();
+      const word = typedWord || originalWord;
       const typedIpa = cleanIpa(ipaInput.value);
-      return { word, ipaText: typedIpa || ipa(word), ipaOverride: Boolean(typedIpa) };
+      const sameWord =
+        !typedWord ||
+        typedWord.normalize('NFC').toLowerCase() === String(originalWord).normalize('NFC').toLowerCase();
+      return {
+        word,
+        ipaText: typedIpa || ipa(word),
+        ipaOverride: Boolean(typedIpa),
+        originalKey: sameWord ? originalWord : '',
+      };
     };
     const listenBtn = h(
       'button',
@@ -419,7 +429,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
         title: 'Play the current word audio',
         onclick: () => {
           const p = previewState();
-          previewListen(p.word, p.ipaText, p.ipaOverride);
+          previewListen(p.word, p.ipaText, p.ipaOverride, p.originalKey);
         },
       },
       'Listen'

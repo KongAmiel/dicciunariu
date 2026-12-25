@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v222**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v223**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,31 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v223 verification
+
+- Edited headword now drives automatic IPA + Listen sound (owner: “kapag
+  inedit ko ang word at nadetect ng app dapat mag update ang IPA sound”):
+  - `src/app.js` `ipaRow()` now reads the saved owner edit for the entry
+    (`editFor(editKeyFor(hw))`); if a corrected headword exists and no explicit
+    IPA override is set, the displayed automatic IPA is recomputed from the
+    edited headword (`ipa(editedHeadword)`), and Listen speaks the edited
+    headword (`ttsRespelling` of the edited spelling) instead of the old K
+    spelling. Works on single-entry pages, group pages and feed.
+  - `speakWord(..., originalKey)` keeps a fallback lookup by the original K
+    key so owner-approved hosted clips still play (e.g. edited display
+    `kapurit` → original key `kapunt` → `/audio/kapurit.mp3`; an edited word
+    with its own hosted mapping e.g. `maldà` → `/audio/malda.mp3` plays that).
+  - Inline/admin editor preview: `previewState` now also carries
+    `originalKey`; Listen uses the typed/corrected headword sound while it
+    differs from the original K spelling, and uses the original key/hosted
+    clip when unchanged. Typed IPA override still drives Listen as in v218.
+  - Search rows already used `displayWord(hw)` for IPA; unchanged.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 34/34 IPA
+  cases, 13/13 TTS cases, 11,199 headwords; `npm run test:audio-sharing`:
+  0 mismatches; mock Audio check confirmed edited-word TTS, hosted `maldà`
+  clip, and original-K fallback `kapurit`. `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v223`.
 
 ## Recent v222 verification
 

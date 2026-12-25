@@ -826,12 +826,12 @@ function stripForSpeech(text) {
     .replace(/Ñ/g, 'Ny');
 }
 
-function listenButton(text, ipaText, useIpaOverride = false) {
+function listenButton(text, ipaText, useIpaOverride = false, originalKey = '') {
   const btn = h('button', { class: 'btn', type: 'button', title: 'Hear pronunciation' }, '🔊', 'Listen');
   btn.addEventListener('click', () => {
     const spoken = stripForSpeech(text);
     if (!spoken) return;
-    speakWord(spoken, ipaText || ipa(text), text, useIpaOverride);
+    speakWord(spoken, ipaText || ipa(text), text, useIpaOverride, originalKey);
   });
   return btn;
 }
@@ -870,14 +870,23 @@ function audioReviewButtons(hw, word, ipaText) {
 
 function ipaRow(shownWord, speakText, hw) {
   if (!shownWord) return null;
+  // When the owner saved a corrected headword (inline/admin edit), the app
+  // detects it here: the automatic IPA and the Listen sound follow the edited
+  // spelling unless an explicit IPA override is saved. The original K key
+  // stays as a fallback for owner-approved hosted clips.
+  const ed = hw ? editFor(editKeyFor(hw)) : null;
+  const editedHeadword = (ed && ed.headword && String(ed.headword).trim()) || '';
+  const wordForIpa = editedHeadword || shownWord;
   const ipaOverride = (hw && ipaOverrideFor(hw)) || '';
-  const ipaText = ipaOverride || ipa(shownWord);
+  const ipaText = ipaOverride || ipa(wordForIpa);
+  const speak = editedHeadword || speakText || shownWord;
+  const originalKey = (hw && hw.k) || '';
   return h(
     'div',
     { class: 'word-ipa-row' },
     h('span', { class: 'word-ipa-label', text: 'IPA' }),
     h('span', { class: 'word-ipa', text: '/' + ipaText + '/' }),
-    listenButton(speakText || shownWord, ipaText, Boolean(ipaOverride)),
+    listenButton(speak, ipaText, Boolean(ipaOverride), originalKey),
     ...audioReviewButtons(hw, displayWord(hw) || shownWord, ipaText)
   );
 }
