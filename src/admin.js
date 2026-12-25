@@ -326,12 +326,13 @@ function renderAudioReviewTab(body) {
             {
               class: 'btn small',
               type: 'button',
+              title: 'Remove this word from the audio review queue (it stays in the dictionary)',
               onclick: () => {
                 removeAudioReview(r.key);
                 paint();
               },
             },
-            'Remove'
+            'Remove from queue'
           )
         )
       );
