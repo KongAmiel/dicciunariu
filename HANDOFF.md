@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v231**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v232**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,16 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v232 verification
+
+- Audio review buttons on word pages removed (owner: “tanggalin mo na approve
+  reject na lang” → clarified “Alisin sa word page”): `ipaRow()` in
+  `src/app.js` no longer renders `✓ Approve` / `✗ Reject` beside Listen; the
+  unused `audioReviewButtons()` helper and `audio-review.js` imports were
+  removed from `app.js`. Approve/Reject stay inside the inline Edit editor
+  (word pages/feed) and Admin console word editor, feeding the same
+  `dic.audioReview.v1` queue/audio review tab. Live `/sw.js` VERSION `v232`.
 
 ## Recent v231 verification
 

@@ -31,7 +31,6 @@ import { renderTranslate, renderTranslateTest } from './translate.js';
 import { segments } from './xref.js';
 import { ipa } from './g2p.js';
 import { playIpa, speakWord } from './speech.js';
-import { audioReviewFor, setAudioReview } from './audio-review.js';
 import { POEM_TITLE, POEM_AUTHOR, POEM_STANZAS } from './poem.js';
 
 const view = document.getElementById('view');
@@ -836,38 +835,6 @@ function listenButton(text, ipaText, useIpaOverride = false, originalKey = '', f
   return btn;
 }
 
-function audioReviewButtons(hw, word, ipaText) {
-  if (!hw || !canInlineEdit()) return [];
-  const key = editKeyFor(hw);
-  if (!key) return [];
-  const approve = h(
-    'button',
-    { class: 'btn review-approve', type: 'button', title: 'Mark the production audio as approved' },
-    '✓ Approve'
-  );
-  const reject = h(
-    'button',
-    { class: 'btn review-reject', type: 'button', title: 'Reject the production audio and queue it for review' },
-    '✗ Reject'
-  );
-  const paint = () => {
-    const rev = audioReviewFor(key);
-    approve.classList.toggle('active', Boolean(rev && rev.status === 'approved'));
-    reject.classList.toggle('active', Boolean(rev && rev.status === 'rejected'));
-    approve.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'approved')));
-    reject.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'rejected')));
-  };
-  const decide = (status) => {
-    setAudioReview({ key, word: displayWord(hw) || word, ipa: ipaText, status });
-    paint();
-    toast(status === 'approved' ? 'Audio approved' : 'Audio rejected — queued for review');
-  };
-  approve.addEventListener('click', () => decide('approved'));
-  reject.addEventListener('click', () => decide('rejected'));
-  paint();
-  return [approve, reject];
-}
-
 function ipaRow(shownWord, speakText, hw) {
   if (!shownWord) return null;
   // When the owner saved a corrected headword (inline/admin edit), the app
@@ -908,8 +875,7 @@ function ipaRow(shownWord, speakText, hw) {
       Boolean(ipaOverride),
       diacriticEdit ? '' : originalKey,
       diacriticEdit
-    ),
-    ...audioReviewButtons(hw, displayWord(hw) || shownWord, ipaText)
+    )
   );
 }
 
