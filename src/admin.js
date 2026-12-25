@@ -12,6 +12,11 @@ let tab = 'words';
 let editorDirty = false;
 let editorDraft = null;
 
+// Owner-only link to the 100-word sound-byte pilot review sheet (signed-in
+// admin header only; signed-out/public UI stays unchanged).
+const PILOT_SHEET_URL =
+  'https://docs.google.com/spreadsheets/d/1NylGP9LlWM-L3svANJbLiQD2ePlXfTZEhRTohlN2JOo/edit#gid=1633436990';
+
 function confirmDiscard() {
   if (!editorDirty) return true;
   const ok = confirm('You have unsaved changes. Discard them?');
@@ -74,17 +79,31 @@ export async function renderAdmin(view, opts = {}) {
       h('h1', { class: 'admin-title', text: 'Admin' }),
       sb.signedIn()
         ? h(
-            'button',
-            {
-              class: 'btn',
-              type: 'button',
-              onclick: async () => {
-                await sb.signOut();
-                clearCache();
-                refresh();
+            'div',
+            { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' },
+            h(
+              'a',
+              {
+                class: 'btn',
+                href: PILOT_SHEET_URL,
+                target: '_blank',
+                rel: 'noopener',
               },
-            },
-            'Sign out'
+              'Audio pilot sheet'
+            ),
+            h(
+              'button',
+              {
+                class: 'btn',
+                type: 'button',
+                onclick: async () => {
+                  await sb.signOut();
+                  clearCache();
+                  refresh();
+                },
+              },
+              'Sign out'
+            )
           )
         : null
     )
