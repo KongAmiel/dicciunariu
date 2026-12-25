@@ -5,16 +5,34 @@ Updated 2026-12-25. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `aee6c82` ("Add continuous next-word scroll
-  feed to word pages"), pushed to GitHub.
+- Branch: `main`. Latest commit `e7b95ea` ("Add in-place admin word editing
+  while scrolling"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v181**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v182**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
   check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
   (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
   (v172), `abú` (v173), `ábut` (v174) and `papák` (v180) use hosted clips.
   Word pages (v181) have a continuous scroll feed into the next words of the
   same letter (full entries appended below the opened word).
+- Inline admin word editor (v182, live): when signed in, every entry block on
+  group word pages, single-entry pages (`#/w/<L>/<i>`) and feed items has an
+  **Edit** button. Tapping Edit switches that entry itself into editing mode
+  in the same card/block (no form added below; the display is hidden while
+  editing). Fields: Corrected headword, three diacritic quick-insert rows
+  (`áéíóú`, `âêîôû`, `àèìòù`) inserting at the cursor in the last-touched
+  field, Pronunciation, IPA override + **🔊 Test IPA**, Part of speech,
+  Definitions, plus Save, Listen, Remove correction (hidden for owner-added
+  words), Cancel and ✕. Mobile inputs are 16px to avoid iOS zoom. Saving
+  anchors the corrected entry and repaints only that word unit, keeping the
+  loaded feed and scroll context; global `onChange` re-render is skipped while
+  the editor is open or `ui.inlineSaving` is true. Editing fields back to the
+  printed 2011 text asks to remove the correction instead of storing a no-op
+  row. Owner-added entries keep their original edit key (`editKey`) so
+  correcting an added headword updates the same row without duplicates.
+  Public signed-out UI is unchanged (no Edit buttons). Shared field helpers
+  were extracted to `src/edit-fields.js`; inline logic lives in
+  `src/inline-edit.js`.
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
@@ -228,6 +246,16 @@ Updated 2026-12-25. Read this first in a new session.
   a "Next word · L" divider, and the letter ends with
   "End of letter L · Browse L · Next letter …". `render()` disconnects the old
   observer. About page notes the feature.
+- Inline admin editing (v182): `src/inline-edit.js` mounts a form inside the
+  same `.entry-block` / `.word-entry` that was tapped; `.entry-display` and
+  `.word-display` wrappers let Cancel restore the display without rebuilding,
+  while Save repaints only that `wordGroupUnit` / `wordEntryUnit` through an
+  `onEdit` callback and scrolls the corrected entry head/card into view under
+  the sticky search bar (`scroll-margin-top: 84px`). Added entries carry
+  `editKey` from `src/data.js`, and `editKeyFor` in `src/edits.js` is used for
+  all edit lookups (search, browse, word pages, poem, admin console). The
+  admin console still has its full editor and New word form, using the shared
+  helpers in `src/edit-fields.js`.
 - Entry page Listen passes `entryHw.k` as `originalText`
   (`listenButton(entryHw.k, …)`), which is what exact-key audio overrides
   rely on.
@@ -323,7 +351,9 @@ Updated 2026-12-25. Read this first in a new session.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
-- `public/sw.js` — service worker (currently v181; includes `/audio/baba.mp3`,
+- `src/edit-fields.js` — shared word-edit fields, IPA cleaning, audio previews.
+- `src/inline-edit.js` — in-place admin editor on word pages and feed.
+- `public/sw.js` — service worker (currently v182; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`).
