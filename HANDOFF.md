@@ -5,16 +5,16 @@ Updated 2026-12-25. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `e7b95ea` ("Add in-place admin word editing
-  while scrolling"), pushed to GitHub.
+- Branch: `main`. Latest commit `c580bac` ("Host owner-picked Raw ganggrenah
+  clip for gangréna"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v182**, 11,199 data rows. Translator tests 71/71 pass, G2P
-  tests pass (14/14 cases + 11,199 headword long-schwa check), audio-sharing
+  service-worker **v183**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  tests pass (15/15 cases + 11,199 headword long-schwa check), audio-sharing
   check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
   (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
-  (v172), `abú` (v173), `ábut` (v174) and `papák` (v180) use hosted clips.
-  Word pages (v181) have a continuous scroll feed into the next words of the
-  same letter (full entries appended below the opened word).
+  (v172), `abú` (v173), `ábut` (v174), `papák` (v180) and `gangréna` (v183)
+  use hosted clips. Word pages (v181) have a continuous scroll feed into the
+  next words of the same letter (full entries appended below the opened word).
 - Inline admin word editor (v182, live): when signed in, every entry block on
   group word pages, single-entry pages (`#/w/<L>/<i>`) and feed items has an
   **Edit** button. Tapping Edit switches that entry itself into editing mode
@@ -33,6 +33,19 @@ Updated 2026-12-25. Read this first in a new session.
   Public signed-out UI is unchanged (no Edit buttons). Shared field helpers
   were extracted to `src/edit-fields.js`; inline logic lives in
   `src/inline-edit.js`.
+- Strong-“gre” gangréna (v183, live): owner asked to make the stressed `gre`
+  in **gangréna** sound with a strong hard `/gr/` and picked Raw
+  `ganggrenah` from the strong-gre sample round (`gangrena-samples/gre.html`:
+  extra-g spellings `gang-gre-nah`, `ganggrénah`, `ganggrenah` etc.; see
+  `gangrena-samples/gre-overview.png`). Hosted clip `/audio/gangrena.mp3` is
+  that raw Google fil `ganggrenah` clip (unprocessed, played at 1.0×;
+  10,560 bytes, 1.32 s file, ~1.02 s active speech, open `nah` final, compact
+  hard /gr/). `SPEAK_OVERRIDES.gangrena` fallback = `ganggrenah`;
+  `RECORDED_AUDIO['gangréna'] = '/audio/gangrena.mp3'`. Displayed IPA now uses
+  the owner-confirmed word override in `src/g2p.js` `WORD_IPA`:
+  `gangréna` / `gangrena` → `/ɡaŋ.ˈɡrɛː.nə/` (hard `/gr/`), so the displayed
+  IPA, Test IPA fallback and built-in IPA synth all match the chosen clip.
+  Other `ngr` loanwords still use the old automatic IPA pending owner review.
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
@@ -92,6 +105,9 @@ Updated 2026-12-25. Read this first in a new session.
   - `á é í ó ú` → long/stressed `ː`;
   - `â ê î ô û` → glottal `ʔ` (also stressed);
   - e.g. `bábâ` `/ˈbaː.ˈbaːʔ/`, `babâ` `/bə.ˈbaːʔ/`, `bába` `/ˈbaː.bə/`.
+  - Owner-confirmed word-specific override (v183): `gangréna` → `/ɡaŋ.ˈɡrɛː.nə/`
+    (hard `/gr/` in the stressed syllable; applies to both K and printed
+    `gangrena` spellings). Implemented in `src/g2p.js` `WORD_IPA`.
   - IPA is shown under headwords and in search rows.
 - Listen order in `src/speech.js`:
   1. exact-word audio in `RECORDED_AUDIO` (owner-approved clips);
@@ -138,6 +154,10 @@ Updated 2026-12-25. Read this first in a new session.
   - `'papák'`: `{ text: 'pa-paak', lang: 'fil' }` — fallback only if the
     hosted clip fails; owner picked Raw pa-paak from `papak-samples/`
     (target IPA `/paː.ˈpaːk/`, no owner reference recording).
+  - `gangrena`: `{ text: 'ganggrenah', lang: 'fil' }` (covers `gangréna`) —
+    fallback only if the hosted clip fails; owner picked Raw `ganggrenah`
+    from the strong-gre round (`gangrena-samples/gre.html`) for the hard
+    `/gr/` pronunciation `/ɡaŋ.ˈɡrɛː.nə/`.
 - `RECORDED_AUDIO`:
   - `'bábâ': '/audio/baba.mp3'` — owner picked variant **14** from the
     `baba-glottal` samples: built from raw Google fil `bábà` (B consonants and
@@ -190,6 +210,12 @@ Updated 2026-12-25. Read this first in a new session.
     vowel 0.14 s / final 0.21 s). Owner picked Raw pa-paak from the
     `papak-samples/` candidates for `/paː.ˈpaːk/`. Key exact accented `papák`;
     in `SHELL_FILES` for offline use.
+  - `'gangréna': '/audio/gangrena.mp3'` — raw Google fil `ganggrenah` clip
+    (unprocessed, played at 1.0×; 10,560 bytes, 1.32 s file, ~1.02 s active
+    speech, compact hard `/gr/`, open `nah` final). Owner picked Raw
+    `ganggrenah` from the `gangrena-samples/gre.html` strong-gre round for
+    `/ɡaŋ.ˈɡrɛː.nə/`. Key exact accented `gangréna`; in `SHELL_FILES` for
+    offline use.
   - `public/audio/animal.mp3` and `patakal.mp3` remain in the repo but are
     NOT wired (disabled in `899f048`); `animál` and `patakál` use app TTS for
     now.
@@ -209,7 +235,8 @@ Updated 2026-12-25. Read this first in a new session.
   `sumpung-final-stress/`, `sumpung-near-ref/`, `karat-near-ref/`,
   `kabug-near-ref/`, `salabadiuc-near-ref/`, `lipuru-near-ref/`,
   `leepuru-samples/`, `kawali-near-ref/`, `abu-near-ref/`, `abut-near-ref/`,
-  `abut-long-uh/`).
+  `abut-long-uh/`, `papak-samples/`, `gangrena-samples/` incl.
+  `gangrena-samples/gre.html` for the strong-“gre” round).
   Reference-driven workflow: attach `Media Dictionary/<word>.mp3`, compute
   timing/pitch/loudness/formant/DTW match against Google fil candidates, pick
   the owner's best sample (`sumpung` → raw `soompong`; `karat` → raw
@@ -328,10 +355,14 @@ Updated 2026-12-25. Read this first in a new session.
    touching.
 4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
    recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
-   `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut` and `papák` are
-   done (hosted clips).
+   `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut`, `papák` and
+   `gangréna` are done (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
+6. Other `ngr` loanwords (`kongrésu`, `kongregasión`, `Kongregasionalísmu`,
+   `engranáhe`, `engránde`, `ingrátu`, `ingrésu`, `Ungría`) still get the old
+   automatic IPA without a hard `/g/` before r. Owner confirmed only
+   `gangréna` so far; ask before applying a global `ngr` rule.
 
 ## Key files
 
@@ -347,16 +378,19 @@ Updated 2026-12-25. Read this first in a new session.
 - `public/audio/abu.mp3` — owner-picked raw Google fil `ah-bú` clip.
 - `public/audio/abut.mp3` — owner-picked raw Google fil `uhhh-boot` clip.
 - `public/audio/papak.mp3` — owner-picked raw Google fil `pa-paak` clip.
+- `public/audio/gangrena.mp3` — owner-picked raw Google fil `ganggrenah` clip
+  (strong hard `/gr/`).
 - `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
 - `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
 - `src/edit-fields.js` — shared word-edit fields, IPA cleaning, audio previews.
 - `src/inline-edit.js` — in-place admin editor on word pages and feed.
-- `public/sw.js` — service worker (currently v182; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v183; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
-  `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`).
+  `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`,
+  `/audio/gangrena.mp3`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
