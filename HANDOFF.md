@@ -111,9 +111,22 @@ Updated 2026-12-25. Read this first in a new session.
   errors; scripts/data in `audio-fit/pilot/` (`select_pilot.mjs`,
   `fetch_pilot_tts.py`, `fit_pilot.py`, `publish_pilot_sheet.mjs`,
   `pilot-selection.json`, `fit-stats.json`, `pilot-sheet.json`).
-  The `comment` column is adjacent to `decision` (J→K); a true onEdit
-  auto-jump could not be attached because the service account has no Google
-  Apps Script API access (API returned 404/HTML).
+  **In-sheet player (owner browser, bound Apps Script):** raw/fit hyperlink
+  cells were cleared so no separate window opens. The sheet now has a
+  container-bound Apps Script project (owner `koyang.amiel@gmail.com`, project
+  id `1-uIwXW43JvRCrugCebMQNG37dV7uyDFpPjwVzbhaEdH0sLB03UOImhZA`) installed
+  through the owner's signed-in browser: `onOpen` adds menu **▶ Pilot player**
+  → **Open player**, which opens a sidebar inside the same sheet tab (HTML
+  audio player, 100 words, search; source template in
+  `audio-fit/pilot/build_sheet_sidebar.py`, paste-ready copy in
+  `<project>/soundbyte-pilot/sheet-sidebar/PilotSidebar.gs`). Sidebar audio
+  playback inside Apps Script was verified with a temporary auto-play test
+  (audio loaded to 0.764 s and played); test snippet removed and original
+  saved. `onEdit` simple trigger jumps to the comment cell (K same row) when
+  `decision` (J) is set to `comment`. The service account itself cannot call
+  the Apps Script API (404/HTML), so installation was done via the owner's
+  browser session; sidebar MP3s come from
+  `https://kapampangan.vercel.app/audio/pilot/`.
   Local offline review page for the same 100 words lives in the PC project
   folder at `<project>/soundbyte-pilot/index.html` (outside git), built by
   `audio-fit/pilot/build_local_review.py`: 100 raw + 100 fit MP3 copies in
