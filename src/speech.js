@@ -100,6 +100,7 @@ const SPEAK_OVERRIDES = {
   alimpungatan: { text: 'alimpungatan', lang: 'fil' },
   balisusu: { text: 'balisusu', lang: 'fil' },
   aklat: { text: 'ak-lat', lang: 'fil' },
+  ungria: { text: 'ong-gri-ya', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -392,6 +393,7 @@ const RECORDED_AUDIO = {
   'alimpungátan': '/audio/alimpungatan.mp3',
   'balisusû': '/audio/balisusu.mp3',
   'aklát': '/audio/aklat.mp3',
+  'ungría': '/audio/ungria.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
