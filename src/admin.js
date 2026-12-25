@@ -15,7 +15,6 @@ import {
   removeAudioReview,
   clearAudioReview,
   audioReviewCsv,
-  setAudioReviewNote,
 } from './audio-review.js';
 
 let tab = 'words';
@@ -261,7 +260,6 @@ function renderAudioReviewTab(body) {
   const queue = h('div', { class: 'audio-queue' });
   const exportBtn = h('button', { class: 'btn', type: 'button' }, 'Export CSV');
   const clearBtn = h('button', { class: 'btn', type: 'button' }, 'Clear queue');
-  let editingKey = null;
 
   function paint() {
     const all = audioReviewItems();
@@ -293,7 +291,6 @@ function renderAudioReviewTab(body) {
           text: (r.key ? r.key + ' · ' : '') + when + (r.status === 'rejected' ? ' · queued for review' : ''),
         })
       );
-      if (r.note) main.append(h('div', { class: 'audio-queue-note', text: 'Note: ' + r.note }));
       const wordText = r.word || (String(r.key || '').split('|')[1] || r.key || '');
       let wordHref = '#/?q=' + encodeURIComponent(wordText);
       try {
@@ -329,21 +326,7 @@ function renderAudioReviewTab(body) {
             {
               class: 'btn small',
               type: 'button',
-              title: 'Add or edit a note for this word',
               onclick: () => {
-                editingKey = editingKey === r.key ? null : r.key;
-                paint();
-              },
-            },
-            'Edit note'
-          ),
-          h(
-            'button',
-            {
-              class: 'btn small',
-              type: 'button',
-              onclick: () => {
-                if (editingKey === r.key) editingKey = null;
                 removeAudioReview(r.key);
                 paint();
               },
@@ -352,51 +335,6 @@ function renderAudioReviewTab(body) {
           )
         )
       );
-      if (editingKey === r.key) {
-        const noteInput = h('textarea', {
-          class: 'field-area audio-note-input',
-          rows: '2',
-          placeholder: 'Note for this word — e.g. pronunciation, IPA, spelling…',
-          'aria-label': 'Note for ' + (r.word || r.key),
-        });
-        noteInput.value = r.note || '';
-        const saveNote = () => {
-          setAudioReviewNote(r.key, noteInput.value);
-          editingKey = null;
-          paint();
-        };
-        const cancelNote = () => {
-          editingKey = null;
-          paint();
-        };
-        const saveBtn = h('button', { class: 'btn small primary', type: 'button' }, 'Save note');
-        const cancelBtn = h('button', { class: 'btn small', type: 'button' }, 'Cancel');
-        saveBtn.addEventListener('click', saveNote);
-        cancelBtn.addEventListener('click', cancelNote);
-        noteInput.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Escape') {
-            ev.preventDefault();
-            cancelNote();
-          } else if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
-            ev.preventDefault();
-            saveNote();
-          }
-        });
-        row.append(
-          h(
-            'div',
-            { class: 'audio-note-editor' },
-            noteInput,
-            h('div', { class: 'audio-note-actions' }, saveBtn, cancelBtn)
-          )
-        );
-        setTimeout(() => {
-          if (noteInput.isConnected) {
-            noteInput.focus();
-            noteInput.setSelectionRange(noteInput.value.length, noteInput.value.length);
-          }
-        }, 0);
-      }
       queue.append(row);
     }
   }
@@ -421,7 +359,7 @@ function renderAudioReviewTab(body) {
   body.append(
     h('p', {
       class: 'note',
-      text: 'Listen to the production audio in Words, then press Approve or Reject right after Listen. Rejected words are queued for review. Use Edit note to add a note for a word. Decisions and notes stay in this browser; Export CSV copies the queue.',
+      text: 'Listen to the production audio in Words, then press Approve or Reject right after Listen. Rejected words are queued for review. Decisions stay in this browser; Export CSV copies the queue.',
     }),
     h('div', { class: 'audio-queue-toolbar' }, exportBtn, clearBtn),
     summary,

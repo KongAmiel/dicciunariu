@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v229**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v230**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,18 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v230 verification
+
+- Owner correction: “tanggalin mo na pala yung edit note sorry wrong
+  instruction” — removed the v228 audio-review note feature entirely:
+  `Edit note` button, note display, inline textarea/editor and note CSS;
+  `setAudioReviewNote` removed; `audioReviewCsv` back to
+  `word,headword_key,ipa,status,decided_at` (no `note` column);
+  `setAudioReview` no longer writes `note`. Kept v229 **Go to headword** link,
+  Listen and Remove in each Audio review row. Tests 71/71, 34/34 + 16/16,
+  audio-sharing 0 mismatches, build passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v230`.
 
 ## Recent v229 verification
 

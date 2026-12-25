@@ -2670,31 +2670,6 @@ body.tr-mode .alpha {
   font-size: 0.78rem;
 }
 
-.audio-queue-note {
-  margin-top: 6px;
-  padding: 6px 8px;
-  border-left: 3px solid var(--maroon);
-  border-radius: 4px;
-  background: var(--bg-soft);
-  color: var(--ink);
-  font-size: 0.82rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.audio-note-editor {
-  flex: 1 0 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.audio-note-input {
-  min-height: 64px;
-}
-.audio-note-actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
 .audio-queue-actions a.btn {
   text-decoration: none;
 }

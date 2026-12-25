@@ -29,27 +29,16 @@ export function audioReviewFor(key) {
 }
 
 export function setAudioReview(entry) {
-  const i = items.findIndex((r) => r.key === entry.key);
-  const prev = i >= 0 ? items[i] : null;
   const rec = {
     key: entry.key,
     word: entry.word || entry.key,
     ipa: entry.ipa || '',
     status: entry.status === 'rejected' ? 'rejected' : 'approved',
     decided_at: new Date().toISOString(),
-    note: entry.note !== undefined ? String(entry.note || '') : (prev && prev.note) || '',
   };
+  const i = items.findIndex((r) => r.key === rec.key);
   if (i >= 0) items = items.map((r, j) => (j === i ? rec : r));
   else items = [rec, ...items];
-  write(items);
-  return rec;
-}
-
-export function setAudioReviewNote(key, note) {
-  const i = items.findIndex((r) => r.key === key);
-  if (i < 0) return null;
-  const rec = { ...items[i], note: String(note || '') };
-  items = items.map((r, j) => (j === i ? rec : r));
   write(items);
   return rec;
 }
@@ -66,7 +55,7 @@ export function clearAudioReview() {
 
 export function audioReviewCsv() {
   const esc = (v) => (/[",\n\r]/.test(String(v)) ? '"' + String(v).replaceAll('"', '""') + '"' : String(v));
-  const lines = [['word', 'headword_key', 'ipa', 'status', 'decided_at', 'note']];
-  for (const r of items) lines.push([r.word, r.key, r.ipa, r.status, r.decided_at, r.note || '']);
+  const lines = [['word', 'headword_key', 'ipa', 'status', 'decided_at']];
+  for (const r of items) lines.push([r.word, r.key, r.ipa, r.status, r.decided_at]);
   return lines.map((row) => row.map(esc).join(',')).join('\r\n') + '\r\n';
 }
