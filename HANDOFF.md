@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v191**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v192**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,21 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v192 verification
+
+- B words batch 2 submitted: 1 approve (`bal-lyán` selected `balyán`), 2
+  reject (`binángal` “make na longer”; `buklát` “booklat”). Hosted
+  `/audio/ballyan.mp3`, mapped exact K key `bal-lyán` in `RECORDED_AUDIO` and
+  `bal-lyan` → `balyán` in `SPEAK_OVERRIDES`.
+- Round-2 candidates for `binángal` (incl. custom long-`na` clip from
+  `bi-ná-ngal`, `na` vowel stretched 2.2×) and `buklát` (`book-lát` etc.) added
+  to the 4-word fix page `soundbyte-pilot/bwords-rejects-fix/index.html`
+  together with bíray and batíbut.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v192`.
 
 ## Recent v191 verification
 

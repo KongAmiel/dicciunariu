@@ -75,6 +75,7 @@ const SPEAK_OVERRIDES = {
   baticola: { text: 'ba-ti-ko-la', lang: 'fil' },
   baticobre: { text: 'batikób-re', lang: 'fil' },
   batea: { text: 'bat-yaâ', lang: 'fil' },
+  'bal-lyan': { text: 'balyán', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -344,6 +345,7 @@ const RECORDED_AUDIO = {
   'baticóla': '/audio/baticola.mp3',
   'baticóbre': '/audio/baticobre.mp3',
   'bateâ': '/audio/batya.mp3',
+  'bal-lyán': '/audio/ballyan.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
