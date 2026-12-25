@@ -102,6 +102,11 @@ const SPEAK_OVERRIDES = {
   aklat: { text: 'ak-lat', lang: 'fil' },
   ungria: { text: 'ong-gri-ya', lang: 'fil' },
   alata: { text: 'uh-là-ta', lang: 'fil' },
+  // Representative 10 batch 3 approved clips (2026-12-25).
+  bwagan: { text: 'bwágan', lang: 'fil' },
+  balintwad: { text: 'ba-lin-twád', lang: 'fil' },
+  kasundwan: { text: 'ka-sun-dwan', lang: 'fil' },
+  klasifika: { text: 'klasífika', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -396,6 +401,10 @@ const RECORDED_AUDIO = {
   'aklát': '/audio/aklat.mp3',
   'ungría': '/audio/ungria.mp3',
   'alatâ': '/audio/alata.mp3',
+  'bwágan': '/audio/bwagan.mp3',
+  'balintwád': '/audio/balintwad.mp3',
+  'kasundwan': '/audio/kasundwan.mp3',
+  'klasífika': '/audio/klasifika.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

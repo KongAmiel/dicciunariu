@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v202';
+const VERSION = 'v203';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -57,6 +57,10 @@ const SHELL_FILES = [
   '/audio/aklat.mp3',
   '/audio/ungria.mp3',
   '/audio/alata.mp3',
+  '/audio/bwagan.mp3',
+  '/audio/balintwad.mp3',
+  '/audio/kasundwan.mp3',
+  '/audio/klasifika.mp3',
 ];
 
 self.addEventListener('install', (event) => {
