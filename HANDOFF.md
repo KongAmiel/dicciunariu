@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v188**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v189**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -492,6 +492,32 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v189 verification
+
+- Owner correction (2026-12-25): there is no word `buksan`; the word is
+  **buklat**. The recovered entry ord `-200061` (printed source `buclat`,
+  B page 131, “to open, e.g., a purse”) had unconverted K layer `buclát`, so
+  searching `buklat` returned no entries. Fixed K layer row[10] to
+  **`buklát`** in `public/data/kapampangan.json` (printed `buclat` untouched;
+  `make-runtime-data` regenerated). Search `buklat` now finds the entry;
+  owner-confirmed spelling.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v189`.
+
+## Recent v188 verification
+
+- Added the same **✓ Approve / ✗ Reject** audio-review buttons (right after
+  Listen, with status line) to the signed-in inline word editor on word pages
+  (`src/inline-edit.js`), using the shared `src/audio-review.js` queue; bumped
+  SW to v188. Live test earlier confirmed admin console editor actions order
+  `Save correction`, `Listen`, `✓ Approve`, `✗ Reject`.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v188`.
 
 ## Recent v187 verification
 
