@@ -30,6 +30,7 @@ import { renderTranslate, renderTranslateTest } from './translate.js';
 import { segments } from './xref.js';
 import { ipa } from './g2p.js';
 import { playIpa, speakWord } from './speech.js';
+import { audioReviewFor, setAudioReview } from './audio-review.js';
 import { POEM_TITLE, POEM_AUTHOR, POEM_STANZAS } from './poem.js';
 
 const view = document.getElementById('view');
@@ -834,15 +835,48 @@ function listenButton(text, ipaText) {
   return btn;
 }
 
-function ipaRow(displayWord, speakText, hw) {
-  if (!displayWord) return null;
-  const ipaText = (hw && ipaOverrideFor(hw)) || ipa(displayWord);
+function audioReviewButtons(hw, word, ipaText) {
+  if (!hw || !canInlineEdit()) return [];
+  const key = editKeyFor(hw);
+  if (!key) return [];
+  const approve = h(
+    'button',
+    { class: 'btn review-approve', type: 'button', title: 'Mark the production audio as approved' },
+    '✓ Approve'
+  );
+  const reject = h(
+    'button',
+    { class: 'btn review-reject', type: 'button', title: 'Reject the production audio and queue it for review' },
+    '✗ Reject'
+  );
+  const paint = () => {
+    const rev = audioReviewFor(key);
+    approve.classList.toggle('active', Boolean(rev && rev.status === 'approved'));
+    reject.classList.toggle('active', Boolean(rev && rev.status === 'rejected'));
+    approve.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'approved')));
+    reject.setAttribute('aria-pressed', String(Boolean(rev && rev.status === 'rejected')));
+  };
+  const decide = (status) => {
+    setAudioReview({ key, word: displayWord(hw) || word, ipa: ipaText, status });
+    paint();
+    toast(status === 'approved' ? 'Audio approved' : 'Audio rejected — queued for review');
+  };
+  approve.addEventListener('click', () => decide('approved'));
+  reject.addEventListener('click', () => decide('rejected'));
+  paint();
+  return [approve, reject];
+}
+
+function ipaRow(shownWord, speakText, hw) {
+  if (!shownWord) return null;
+  const ipaText = (hw && ipaOverrideFor(hw)) || ipa(shownWord);
   return h(
     'div',
     { class: 'word-ipa-row' },
     h('span', { class: 'word-ipa-label', text: 'IPA' }),
     h('span', { class: 'word-ipa', text: '/' + ipaText + '/' }),
-    listenButton(speakText || displayWord, ipaText)
+    listenButton(speakText || shownWord, ipaText),
+    ...audioReviewButtons(hw, displayWord(hw) || shownWord, ipaText)
   );
 }
 

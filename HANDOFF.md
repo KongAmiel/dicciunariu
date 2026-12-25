@@ -8,19 +8,21 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v189**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v190**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
-- Admin audio review (v187–v188, live): in Admin → Words search, open a word,
+- Admin audio review (v187–v190, live): in Admin → Words search, open a word,
   press **Listen**, then **✓ Approve** or **✗ Reject** right after Listen.
   The same buttons are also in the signed-in inline word editor on word pages
-  (v188), right after Listen. Approve marks production audio as ok; Reject
-  queues it for review. Decisions persist in this browser (`localStorage` key
-  `dic.audioReview.v1`), show as badges in search results, and appear in the
-  new **Audio review** admin tab (summary counts, per-row Listen/Remove, Export
-  CSV, Clear queue; CSV columns `word, headword_key, ipa, status, decided_at`).
-  The obsolete signed-in “Audio pilot sheet” header link was removed. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg` (v167),
+  (v188) and directly after the main **Listen** button in the word page IPA row
+  (v190; owner asked for this with a word-page screenshot). Approve marks
+  production audio as ok; Reject queues it for review. Decisions persist in
+  this browser (`localStorage` key `dic.audioReview.v1`), show as badges in
+  search results, and appear in the new **Audio review** admin tab (summary
+  counts, per-row Listen/Remove, Export CSV, Clear queue; CSV columns
+  `word, headword_key, ipa, status, decided_at`). The obsolete signed-in
+  “Audio pilot sheet” header link was removed. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg` (v167),
   `salabadiúc` (v168), `lipúru` (v171), `kawáli` (v172), `abú` (v173), `ábut`
   (v174), `papák` (v180), `gangréna` (v183) and `engranáhe` (v185) use hosted
   clips. Word pages (v181) have a continuous scroll feed into the next words of
@@ -492,6 +494,18 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v190 verification
+
+- Owner showed a word-page screenshot (`buclát`, IPA row with Listen) and
+  asked to put **Approve** and **Reject** after Listen. Added signed-in admin
+  **✓ Approve / ✗ Reject** buttons immediately after the word-page Listen
+  button (`ipaRow` in `src/app.js`, styled in `src/style.css`), sharing the
+  `dic.audioReview.v1` queue with the admin console and inline editor.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v190`.
 
 ## Recent v189 verification
 

@@ -581,6 +581,18 @@ mark {
   min-height: 34px;
   font-size: 0.8rem;
 }
+.word-ipa-row .review-approve.active {
+  background: #2f8f4e;
+  border-color: #2f8f4e;
+  color: #fff;
+  font-weight: 600;
+}
+.word-ipa-row .review-reject.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+  font-weight: 600;
+}
 .word-meta {
   display: flex;
   flex-wrap: wrap;
