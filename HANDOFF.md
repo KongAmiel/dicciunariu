@@ -5,17 +5,19 @@ Updated 2026-12-25. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest feature commit `794fbf0` ("Host owner-picked Raw
-  enggranahi clip for engranáhe"), pushed to GitHub.
+- Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
+  pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v185**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v186**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg` (v167),
   `salabadiúc` (v168), `lipúru` (v171), `kawáli` (v172), `abú` (v173), `ábut`
   (v174), `papák` (v180), `gangréna` (v183) and `engranáhe` (v185) use hosted
   clips. Word pages (v181) have a continuous scroll feed into the next words of
-  the same letter (full entries appended below the opened word).
+  the same letter (full entries appended below the opened word). The 100-word
+  sound-byte pilot batch (v186) is hosted under `/audio/pilot/` and listed in
+  the `Audio pilot` sheet tab (see below).
 - Inline admin word editor (v182, live): when signed in, every entry block on
   group word pages, single-entry pages (`#/w/<L>/<i>`) and feed items has an
   **Edit** button. Tapping Edit switches that entry itself into editing mode
@@ -86,6 +88,32 @@ Updated 2026-12-25. Read this first in a new session.
   `RECORDED_AUDIO['engranáhe'] = '/audio/engranahe.mp3'`. Displayed IPA uses
   `WORD_IPA`: `engranáhe` / `engranahe` → `/ɛŋ.ɡrə.ˈnaː.hi/` (final /hi/
   matching the clip; replaces automatic `/ɛŋ.ɡrə.ˈnaː.hɛ/`). In `SHELL_FILES`.
+- Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
+  4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
+  stratified letters) are listed in the existing review spreadsheet tab
+  **`Audio pilot`**:
+  `https://docs.google.com/spreadsheets/d/1NylGP9LlWM-L3svANJbLiQD2ePlXfTZEhRTohlN2JOo/edit#gid=1633436990`.
+  Columns: `#`, `ord`, `headword`, `printed_headword`, `ipa`, `syllables`,
+  `tts_respelling`, `raw_tts` link, `syllable_fit` link, `decision` dropdown
+  (**keep / reject / comment / check**), `comment` column immediately right of
+  decision (header note explains: if decision=comment, write in the comment
+  column), `pos`, `flags`, `n_syllables`, `stress_index`, raw/fit durations,
+  active durations, median pitch. Raw Google fil clips and zero-shot
+  syllable-prior fit clips are hosted at `/audio/pilot/raw/<file>` and
+  `/audio/pilot/fit/<file>` (200 files, ~2.0 MB, not in `SHELL_FILES`; SW
+  caches on demand). The signed-in Admin header has an owner-only
+  **Audio pilot sheet** button linking to the tab; signed-out/public UI is
+  unchanged. Fit algorithm: two-stage register match (`q=0.815, alpha=0.98`)
+  then automatic syllable segmentation (RMS-valley depth + spectral-flux DP,
+  min 10 frames) with target stress semantics +0.80 st, unstressed -0.84 st,
+  stress-vs-unstressed loudness contrast +3.40 dB, stretch weights 1.00/0.70
+  normalized to 0.88x duration. 100/100 raw fetched and fit rendered with no
+  errors; scripts/data in `audio-fit/pilot/` (`select_pilot.mjs`,
+  `fetch_pilot_tts.py`, `fit_pilot.py`, `publish_pilot_sheet.mjs`,
+  `pilot-selection.json`, `fit-stats.json`, `pilot-sheet.json`).
+  The `comment` column is adjacent to `decision` (J→K); a true onEdit
+  auto-jump could not be attached because the service account has no Google
+  Apps Script API access (API returned 404/HTML).
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
@@ -431,6 +459,20 @@ Updated 2026-12-25. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v186 verification
+
+- `npm run build:vercel` passes; `npm run test:g2p`: 28/28 IPA cases, 6/6 TTS
+  `ngr` cases, 11,199 headwords checked, 0 long schwa, 0 missing `/gr/`;
+  translator 71/71; audio-sharing 0 mismatches; deployed `dist-vercel/` to
+  production with SW v186.
+- Sheet `Audio pilot` created in the review spreadsheet: 101 rows written
+  (header + 100 words), 21 columns, decision dropdown `keep/reject/comment/check`
+  on J2:J101, comment column K, frozen header + first 3 columns, filter.
+- Live checked: `/sw.js` VERSION `v186`; 200 pilot audio URLs `/audio/pilot/raw/`
+  and `/audio/pilot/fit/` return 200 (md5 matches local for sampled clip);
+  signed-in admin bundle contains `Audio pilot sheet` link to sheet gid
+  `1633436990`.
+
 ## Recent v185 verification
 
 - `npm run build:vercel` passes; `npm run test:g2p`: 28/28 IPA cases, 6/6 TTS
@@ -479,11 +521,17 @@ Updated 2026-12-25. Read this first in a new session.
 - `src/app.js` — Listen button and pages.
 - `src/edit-fields.js` — shared word-edit fields, IPA cleaning, audio previews.
 - `src/inline-edit.js` — in-place admin editor on word pages and feed.
-- `public/sw.js` — service worker (currently v185; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v186; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`,
-  `/audio/gangrena.mp3`, `/audio/engranahe.mp3`).
+  `/audio/gangrena.mp3`, `/audio/engranahe.mp3`; pilot clips under
+  `/audio/pilot/` are cached on demand, not precached).
+- `public/audio/pilot/raw/` and `public/audio/pilot/fit/` — 100 raw Google fil
+  clips + 100 syllable-prior fit clips for the v186 pilot batch (filenames
+  `NNN-slug.mp3`; mapping in `audio-fit/pilot/pilot-selection.json`).
+- `src/admin.js` — signed-in admin header has the owner-only **Audio pilot
+  sheet** link (`PILOT_SHEET_URL`, gid `1633436990`).
 - `data/source/samson/samson-2011.pdf` — source PDF.
 - `~/Documents/Kapampangan_Dictionary_split_columns.pdf` — split PDF (outside git).
 - `data/source/samson/column-cuts.json`, `split-layout.json` — split manifests.
