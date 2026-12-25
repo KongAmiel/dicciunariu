@@ -119,6 +119,8 @@ const SPEAK_OVERRIDES = {
   bugnut: { text: 'boog-noot', lang: 'fil' },
   alimbuang: { text: 'alimbuáng', lang: 'fil' },
   bitasa: { text: 'bi-ta-sa', lang: 'fil' },
+  alimbuke: { text: 'alimb-bú-ke', lang: 'fil' },
+  birang: { text: 'bi-rang', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -428,6 +430,8 @@ const RECORDED_AUDIO = {
   'bugnút': '/audio/bugnut.mp3',
   'alímbwáng': '/audio/alimbuang.mp3',
   'bitasâ': '/audio/bitasa.mp3',
+  'alimbúke': '/audio/alimbuke.mp3',
+  'biráng': '/audio/birang.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
