@@ -142,6 +142,10 @@ const SPEAK_OVERRIDES = {
   // 'lim' vowel).
   alinging: { text: 'ah-li-nging', lang: 'fil' },
   alimpuyut: { text: 'ah-lim-pu-yut', lang: 'fil' },
+  // Production rejects batch 2 round 4 (2026-12-25): owner approved pure-i
+  // alipís ('ah lee pees') and proper -ngu alingóngu ('ah-li-ngó-ngú' short).
+  alipis: { text: 'ah-lee-pees', lang: 'fil' },
+  alingongo: { text: 'ah-li-ngó-ngú', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -463,6 +467,8 @@ const RECORDED_AUDIO = {
   'alimúm': '/audio/alimum.mp3',
   'alingíng': '/audio/alinging.mp3',
   'alimpuyút': '/audio/alimpuyut.mp3',
+  'alipís': '/audio/alipis.mp3',
+  'alingóngu': '/audio/alingongo.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
