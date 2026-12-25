@@ -114,6 +114,15 @@ Updated 2026-12-25. Read this first in a new session.
   The `comment` column is adjacent to `decision` (J→K); a true onEdit
   auto-jump could not be attached because the service account has no Google
   Apps Script API access (API returned 404/HTML).
+  Local offline review page for the same 100 words lives in the PC project
+  folder at `<project>/soundbyte-pilot/index.html` (outside git), built by
+  `audio-fit/pilot/build_local_review.py`: 100 raw + 100 fit MP3 copies in
+  `soundbyte-pilot/raw/` and `fit/`, **▶ Raw / ▶ Fit** buttons play immediately
+  through one shared audio player (no Sheet/network needed), local
+  decision dropdown (keep/reject/comment/check) + comment saved in
+  localStorage, Export decisions CSV, and when decision=`comment` the comment
+  input receives focus. Local page verified in browser: 100 rows / 200 buttons,
+  fit clip actually played (no console errors), comment auto-focus works.
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
