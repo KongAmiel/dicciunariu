@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v213';
+const VERSION = 'v214';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -82,6 +82,8 @@ const SHELL_FILES = [
   '/audio/alingging.mp3',
   '/audio/alimpuyu.mp3',
   '/audio/alimum.mp3',
+  '/audio/alinging.mp3',
+  '/audio/alimpuyut.mp3',
 ];
 
 self.addEventListener('install', (event) => {

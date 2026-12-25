@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v213**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v214**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -495,11 +495,34 @@ Updated 2026-12-25. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v214 verification
+
+- Production rejects batch 2 round 3 (`soundbyte-pilot/prod-rejects-2-fix2`)
+  submitted 19:15: 2 approve, 2 reject.
+  - Approved hosted: `alingíng` → plain TTS base `ah li nging` →
+    `/audio/alinging.mp3` (md5 `0ad7c0adf44649c532766f687b74df37`, 1.023 s);
+    `alimpuyút` → plain TTS base `ah lim pu yut` (clear “lim” vowel) →
+    `/audio/alimpuyut.mp3` (md5 `7bdc2623dd05293ba39621ce2515a4e7`, 1.167 s);
+    exact K keys, fallbacks `ah-li-nging` / `ah-lim-pu-yut`, clips added to
+    `SHELL_FILES`.
+  - Rejected with new comments: `alipís` “i can still here girls say alipays
+    it should be alipis” (selected plain TTS base) → next round must make
+    clear a-li-PIS with pure i (no “ays” glide); `alingóngu` “it is saying
+    alingo N G U spelling the last three letters” (selected girl copy exact
+    0.72× slow, whose base `ah li ngó ngu` has TTS spelling out “N G U” after
+    a pause) → next round needs a better TTS base for the final `-ngu` and
+    rebuilt natural-girl-pitch copy.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v214`; both
+  clips return 200 with matching md5.
+
 ## Recent v213 verification
 
 - Production rejects batch 2 round 2 (`soundbyte-pilot/prod-rejects-2-fix`)
-  decisions as of 19:09 (submission blocked: `alimpuyút` had comment + selected
-  alternate but no ✓/✗ decision yet): approved rows applied:
+  decisions submitted 19:11:57 (3 approve; `alimpuyút` later rejected in round 3):
+  approved rows applied:
   - `alíngging` → `uh-líng-ghing` (hard G candidate) → `/audio/alingging.mp3`
     (md5 `5c4475f871f434b006bc8667ad88b714`, 1.113 s); fallback
     `alingging` → `uh-líng-ghing`.

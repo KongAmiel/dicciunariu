@@ -137,6 +137,11 @@ const SPEAK_OVERRIDES = {
   alingging: { text: 'uh-líng-ghing', lang: 'fil' },
   alimpuyu: { text: 'ah-lim-pú-yu', lang: 'fil' },
   alimum: { text: 'ah-li-múm', lang: 'fil' },
+  // Production rejects batch 2 round 3 (2026-12-25): owner approved the plain
+  // TTS bases alingíng ('ah li nging') and alimpuyút ('ah lim pu yut', clear
+  // 'lim' vowel).
+  alinging: { text: 'ah-li-nging', lang: 'fil' },
+  alimpuyut: { text: 'ah-lim-pu-yut', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -456,6 +461,8 @@ const RECORDED_AUDIO = {
   'alíngging': '/audio/alingging.mp3',
   'alimpúyu': '/audio/alimpuyu.mp3',
   'alimúm': '/audio/alimum.mp3',
+  'alingíng': '/audio/alinging.mp3',
+  'alimpuyút': '/audio/alimpuyut.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
