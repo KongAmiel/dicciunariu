@@ -5,16 +5,17 @@ Updated 2026-12-25. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest commit `c580bac` ("Host owner-picked Raw ganggrenah
-  clip for gangréna"), pushed to GitHub.
+- Branch: `main`. Latest commit `f34ba98` ("Apply hard /gr/ rule globally and
+  sound-matched IPAs"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v183**, 11,199 data rows. Translator tests 71/71 pass, G2P
-  tests pass (15/15 cases + 11,199 headword long-schwa check), audio-sharing
-  check passes; Vite build passes. `bábâ` (v164), `sumpúng` (v165), `karát`
-  (v166), `kabúg` (v167), `salabadiúc` (v168), `lipúru` (v171), `kawáli`
-  (v172), `abú` (v173), `ábut` (v174), `papák` (v180) and `gangréna` (v183)
-  use hosted clips. Word pages (v181) have a continuous scroll feed into the
-  next words of the same letter (full entries appended below the opened word).
+  service-worker **v184**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
+  0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
+  passes. `bábâ` (v164), `sumpúng` (v165), `karát` (v166), `kabúg` (v167),
+  `salabadiúc` (v168), `lipúru` (v171), `kawáli` (v172), `abú` (v173), `ábut`
+  (v174), `papák` (v180) and `gangréna` (v183) use hosted clips. Word pages
+  (v181) have a continuous scroll feed into the next words of the same letter
+  (full entries appended below the opened word).
 - Inline admin word editor (v182, live): when signed in, every entry block on
   group word pages, single-entry pages (`#/w/<L>/<i>`) and feed items has an
   **Edit** button. Tapping Edit switches that entry itself into editing mode
@@ -45,7 +46,31 @@ Updated 2026-12-25. Read this first in a new session.
   the owner-confirmed word override in `src/g2p.js` `WORD_IPA`:
   `gangréna` / `gangrena` → `/ɡaŋ.ˈɡrɛː.nə/` (hard `/gr/`), so the displayed
   IPA, Test IPA fallback and built-in IPA synth all match the chosen clip.
-  Other `ngr` loanwords still use the old automatic IPA pending owner review.
+- Global hard `/gr/` + sound-matched curated IPAs (v184, live): owner asked to
+  apply the hard `/gr/` rule to **all** headwords with `gr` and to update the
+  IPA spellings of all earlier audio-reviewed words to match their chosen
+  sound. In `src/g2p.js`, plain `gr` is now kept together as one onset unit (no
+  more coda `/g/` + onset `/r/`: `agresívu` `/ə.ɡrɛ.ˈsiː.u/`, `prográma`
+  `/pro.ˈɡraː.mə/`, `konsagrá` `/kon.saː.ˈɡraː/`, `négra` `/ˈnɛː.ɡrə/`), and
+  in `ngr` the `g` belongs to `/gr/`, not to the `ng` digraph (`kongrésu`
+  `/koŋ.ˈɡrɛː.su/`, `ingrátu` `/iŋ.ˈɡraː.tu/`, `engranáhe`
+  `/ɛŋ.ɡrə.ˈnaː.hɛ/`, `Ungría` `/uŋ.ˈɡriː.ə/`, `gangréna`
+  `/ɡaŋ.ˈɡrɛː.nə/`). 93 K headwords contain `gr` (84 plain-only + 9 `ngr`);
+  test-g2p verifies all 93 include `/ɡr/`. In `src/speech.js`,
+  `ttsRespelling` replaces `ngr` with `ng-gr` (`kongrésu` → `kong-grésu`,
+  `ingrátu` → `ing-grátu`, `engranáhe` → `eng-granáhe`) so Google fil says a
+  hard `/gr/`; plain `gr` spellings are unchanged (Google already says hard
+  `/gr/`). `gangréna` still uses the hosted `ganggrenah` clip / override.
+  `WORD_IPA` in `src/g2p.js` now explicitly lists every audio-reviewed word
+  with its sound-matched IPA (K + printed spellings): `bábâ`
+  `/ˈbaː.ˈbaːʔ/`, `sumpúng` `/sum.ˈpuːŋ/`, `karát` `/kə.ˈraːt/`, `kabúg`
+  `/kə.ˈbuːɡ/`, `salabadiúc` `/sə.lə.bə.di.ˈuːk/`, `lipúru` `/li.ˈpuː.ru/`,
+  `kawáli` `/kə.ˈwaː.li/`, `abú` `/ə.ˈbuː/`, `ábut` `/ˈaː.but/`, `papák`
+  `/paː.ˈpaːk/`, `gangréna` `/ɡaŋ.ˈɡrɛː.nə/`, plus `animál`
+  `/ə.ni.ˈmaːl/` and `patakál` `/pə.taː.ˈkaːl/`. Note the chosen clips for
+  `karát`, `kabúg`, `abú` have a short first syllable, so those overrides
+  supersede the v175 open-penult-a rule; `kabúd` and other regular headwords
+  still follow the global long `/aː/` rule.
 - Admin IPA override (v176, Test button v177, Google preview v178): word
   editor and New word form have an **IPA override** field stored in
   `word_edits.ipa`, with a clickable **🔊 Test IPA** button right beside the
@@ -97,17 +122,27 @@ Updated 2026-12-25. Read this first in a new session.
   `scripts/g2p.mjs`):
   - unmarked vowels short (no `ː`), **except** an unmarked open penultimate
     `a` before a final acute-stressed syllable → long `/aː/` (owner global
-    rule, v175: `papák` `/paː.ˈpaːk/`, `kabúd` `/kaː.ˈbuːd/`, `karát`
-    `/kaː.ˈraːt/`, `patakál` `/pə.taː.ˈkaːl/`);
+    rule, v175: `papák` `/paː.ˈpaːk/`, `kabúd` `/kaː.ˈbuːd/`, `patakál`
+    `/pə.taː.ˈkaːl/`);
   - other unmarked open-syllable `a` → real short schwa `/ə/` (`animál`
     `/ə.ni.ˈmaːl/`, `bába` `/ˈbaː.bə/`, `babâ` `/bə.ˈbaːʔ/`); unmarked
     closed-syllable `a` → `/a/` (`sangguní` `/saŋ.ɡu.ˈniː/`);
   - `á é í ó ú` → long/stressed `ː`;
   - `â ê î ô û` → glottal `ʔ` (also stressed);
   - e.g. `bábâ` `/ˈbaː.ˈbaːʔ/`, `babâ` `/bə.ˈbaːʔ/`, `bába` `/ˈbaː.bə/`.
-  - Owner-confirmed word-specific override (v183): `gangréna` → `/ɡaŋ.ˈɡrɛː.nə/`
-    (hard `/gr/` in the stressed syllable; applies to both K and printed
-    `gangrena` spellings). Implemented in `src/g2p.js` `WORD_IPA`.
+  - Owner-confirmed `WORD_IPA` sound-matched overrides (v183–v184) take
+    precedence over the automatic rules for the audio-reviewed words listed
+    above: `bábâ`, `sumpúng`, `karát` `/kə.ˈraːt/`, `kabúg` `/kə.ˈbuːɡ/`,
+    `salabadiúc`, `lipúru`, `kawáli`, `abú` `/ə.ˈbuː/`, `ábut`, `papák`,
+    `gangréna` `/ɡaŋ.ˈɡrɛː.nə/`, `animál`, `patakál` (both K and printed
+    spellings where they differ). In particular `karát`, `kabúg`, `abú` keep
+    the short first syllable of their chosen clips (`/ə/`), overriding the
+    v175 open-penult-a rule for those words only.
+  - Global hard `/gr/` rule (v184): `gr` is one onset unit (`agresívu`
+    `/ə.ɡrɛ.ˈsiː.u/`, `prográma` `/pro.ˈɡraː.mə/`, `konsagrá`
+    `/kon.saː.ˈɡraː/`, `négra` `/ˈnɛː.ɡrə/`); in `ngr` the `g` is part of
+    `/gr/`, not the `ng` digraph (`kongrésu` `/koŋ.ˈɡrɛː.su/`, `Ungría`
+    `/uŋ.ˈɡriː.ə/`, `ingrátu` `/iŋ.ˈɡraː.tu/`).
   - IPA is shown under headwords and in search rows.
 - Listen order in `src/speech.js`:
   1. exact-word audio in `RECORDED_AUDIO` (owner-approved clips);
@@ -119,7 +154,9 @@ Updated 2026-12-25. Read this first in a new session.
   English vowels). The online TTS host needs the no-referrer attribute.
 - TTS respelling (`ttsRespelling`): keep acute accents for stress/length;
   strip circumflex/grave vowels (`babâ`→`baba`, `bábâ`→`bába`); keep full
-  syllables (do not drop vowels).
+  syllables (do not drop vowels). Since v184, `ngr` → `ng-gr` so Google fil
+  says a hard `/gr/` (`kongrésu`→`kong-grésu`, `ingrátu`→`ing-grátu`,
+  `engranáhe`→`eng-granáhe`); plain `gr` words unchanged.
 - `SPEAK_OVERRIDES` (matched by exact accented form first, then accent-stripped
   key):
   - `'bábâ'`: `{ text: 'bábà', lang: 'fil' }` — fallback only if the hosted
@@ -359,10 +396,21 @@ Updated 2026-12-25. Read this first in a new session.
    `gangréna` are done (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
    convenient.
-6. Other `ngr` loanwords (`kongrésu`, `kongregasión`, `Kongregasionalísmu`,
-   `engranáhe`, `engránde`, `ingrátu`, `ingrésu`, `Ungría`) still get the old
-   automatic IPA without a hard `/g/` before r. Owner confirmed only
-   `gangréna` so far; ask before applying a global `ngr` rule.
+6. Non-native consonants outside the current G2P inventory (e.g. `f`, `v`,
+   `ch`) are still dropped in some loanwords (`fotográfiku` →
+   `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
+   ask the owner before adding loanword consonant rules.
+
+## Recent v184 verification
+
+- `npm run test:g2p`: 28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headwords
+  checked, 0 long schwa, 0 missing `/gr/`; translator 71/71; audio-sharing
+  0 mismatches; built and deployed `dist-vercel/` to production with SW v184.
+- Live checked: `/word/gangrena` IPA `/ɡaŋ.ˈɡrɛː.nə/` + Listens to
+  `/audio/gangrena.mp3`; `/word/congreso` IPA `/koŋ.ˈɡrɛː.su/` + online TTS URL
+  `q=kong-grésu`; `/word/carat` IPA `/kə.ˈraːt/` + hosted `/audio/karat.mp3`;
+  `/word/cabug` IPA `/kə.ˈbuːɡ/`; `/word/abu` IPA `/ə.ˈbuː/` + hosted
+  `/audio/abu.mp3`.
 
 ## Key files
 
@@ -381,12 +429,13 @@ Updated 2026-12-25. Read this first in a new session.
 - `public/audio/gangrena.mp3` — owner-picked raw Google fil `ganggrenah` clip
   (strong hard `/gr/`).
 - `src/speech.js` — `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, TTS respelling, audio.
-- `src/g2p.js` — shared IPA rules; `scripts/g2p.mjs` CLI.
+- `src/g2p.js` — shared IPA rules, global `gr` cluster rule, `WORD_IPA`
+  sound-matched overrides; `scripts/g2p.mjs` CLI.
 - `src/data.js` — runtime fetch, topWord loanword rule, grouping/search.
 - `src/app.js` — Listen button and pages.
 - `src/edit-fields.js` — shared word-edit fields, IPA cleaning, audio previews.
 - `src/inline-edit.js` — in-place admin editor on word pages and feed.
-- `public/sw.js` — service worker (currently v183; includes `/audio/baba.mp3`,
+- `public/sw.js` — service worker (currently v184; includes `/audio/baba.mp3`,
   `/audio/sumpung.mp3`, `/audio/karat.mp3`, `/audio/kabug.mp3`,
   `/audio/salabadiuc.mp3`, `/audio/lipuru.mp3`, `/audio/kawali.mp3`,
   `/audio/abu.mp3`, `/audio/abut.mp3`, `/audio/papak.mp3`,
