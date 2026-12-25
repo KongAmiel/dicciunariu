@@ -88,6 +88,9 @@ Updated 2026-12-25. Read this first in a new session.
   `RECORDED_AUDIO['engranáhe'] = '/audio/engranahe.mp3'`. Displayed IPA uses
   `WORD_IPA`: `engranáhe` / `engranahe` → `/ɛŋ.ɡrə.ˈnaː.hi/` (final /hi/
   matching the clip; replaces automatic `/ɛŋ.ɡrə.ˈnaː.hɛ/`). In `SHELL_FILES`.
+- **Owner preference (2026-12-25):** for audio review use the local offline
+  page `<project>/soundbyte-pilot/index.html` (direct ▶ Raw / ▶ Fit playback,
+  decisions/comments in browser, CSV export). No more Google Sheet work.
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab
