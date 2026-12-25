@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v216**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v217**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,24 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v217 verification
+
+- IPA quick-insert palette added under the **IPA override** field + **Test IPA**
+  button (owner request): `ipaPalette(input)` in `src/edit-fields.js` shows the
+  exact 25 IPA symbols emitted by `src/g2p.js` across the dictionary data set
+  in three rows — vowels `a ə ɛ i o u`, consonants
+  `p b t d k ɡ s m n ŋ l r w j h ʔ`, marks `ˈ ː .` — and tapping a symbol
+  inserts it at the cursor in the IPA input (appends if the field is not
+  focused; keeps focus on mobile via `pointerdown` preventDefault). Wired into
+  `ipaField()` (admin console word editor + new-word form) and the inline
+  editor on word pages/feed (`src/inline-edit.js`). Styles: `.ipa-palette`,
+  `.ipa-row`, `.ipa-btn` in `src/style.css`. Palette buttons dispatch `input`
+  so the admin dirty-state flag still works; Test IPA reads the current field.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  13/13 TTS cases, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run build:vercel` passes (palette present in built bundle).
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v217`.
 
 ## Recent v216 verification
 

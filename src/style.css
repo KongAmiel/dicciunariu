@@ -2567,3 +2567,33 @@ body.tr-mode .alpha {
   border-color: var(--maroon);
   background: var(--bg);
 }
+
+.ipa-palette {
+  display: grid;
+  gap: 4px;
+  margin-top: 2px;
+}
+.ipa-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ipa-btn {
+  min-width: 38px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ipa-btn:hover,
+.ipa-btn:focus-visible {
+  border-color: var(--maroon);
+  background: var(--bg);
+}

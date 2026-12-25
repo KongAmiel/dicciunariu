@@ -7,7 +7,7 @@ import { h, toast } from './ui.js';
 import { editFor, wordKey, editKeyFor, differsFromEntry, loadEdits, applyLocalEdit } from './edits.js';
 import { ipa } from './g2p.js';
 import { isNative } from './native.js';
-import { field, cleanIpa, previewListen, previewIpaSound, editErrorMessage } from './edit-fields.js';
+import { field, ipaPalette, cleanIpa, previewListen, previewIpaSound, editErrorMessage } from './edit-fields.js';
 import { audioReviewFor, setAudioReview } from './audio-review.js';
 
 let active = null;
@@ -426,6 +426,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
         { class: 'field' },
         h('span', { class: 'field-label', text: 'IPA override' }),
         h('div', { class: 'field-inline' }, ipaInput, testIpaBtn),
+        ipaPalette(ipaInput),
         ipaHint
       ),
       field('Part of speech', pos),
