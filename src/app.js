@@ -826,12 +826,12 @@ function stripForSpeech(text) {
     .replace(/Ñ/g, 'Ny');
 }
 
-function listenButton(text, ipaText, useIpaOverride = false, originalKey = '') {
+function listenButton(text, ipaText, useIpaOverride = false, originalKey = '', forceEdited = false) {
   const btn = h('button', { class: 'btn', type: 'button', title: 'Hear pronunciation' }, '🔊', 'Listen');
   btn.addEventListener('click', () => {
     const spoken = stripForSpeech(text);
     if (!spoken) return;
-    speakWord(spoken, ipaText || ipa(text), text, useIpaOverride, originalKey);
+    speakWord(spoken, ipaText || ipa(text), text, useIpaOverride, originalKey, forceEdited);
   });
   return btn;
 }
@@ -881,12 +881,34 @@ function ipaRow(shownWord, speakText, hw) {
   const ipaText = ipaOverride || ipa(wordForIpa);
   const speak = editedHeadword || speakText || shownWord;
   const originalKey = (hw && hw.k) || '';
+  const baseLetters = (value) =>
+    String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  // Diacritic-only edit (birá -> birà): pronunciation changed, so do not reuse
+  // the old hosted clip or the old stripped-key TTS override; let the edited
+  // spelling drive Listen. Letter edits (kapunt -> kapurit) keep the original
+  // K clip fallback.
+  const diacriticEdit = Boolean(
+    editedHeadword &&
+      originalKey &&
+      editedHeadword.normalize('NFC').toLowerCase() !== originalKey.normalize('NFC').toLowerCase() &&
+      baseLetters(editedHeadword) === baseLetters(originalKey)
+  );
   return h(
     'div',
     { class: 'word-ipa-row' },
     h('span', { class: 'word-ipa-label', text: 'IPA' }),
     h('span', { class: 'word-ipa', text: '/' + ipaText + '/' }),
-    listenButton(speak, ipaText, Boolean(ipaOverride), originalKey),
+    listenButton(
+      speak,
+      ipaText,
+      Boolean(ipaOverride),
+      diacriticEdit ? '' : originalKey,
+      diacriticEdit
+    ),
     ...audioReviewButtons(hw, displayWord(hw) || shownWord, ipaText)
   );
 }

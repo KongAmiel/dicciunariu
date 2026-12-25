@@ -8,6 +8,7 @@ import { url } from './data.js';
 let indexPromise = null;
 let pdfPromise = null;
 let modalEl = null;
+let openSeq = 0;
 
 function loadIndex() {
   if (!indexPromise) {
@@ -68,46 +69,97 @@ function ensureModal() {
   return modalEl;
 }
 
+function showLoading(title, text, seq, fallbackPage) {
+  if (seq !== openSeq) return;
+  const m = ensureModal();
+  m.title.textContent = title;
+  const msg = h('div', { class: 'snap-loading' });
+  msg.append(h('div', { text }));
+  if (fallbackPage) {
+    msg.append(
+      h(
+        'div',
+        { class: 'snap-fallback' },
+        h(
+          'a',
+          {
+            href: '/bergano/Kapampangan_Dictionary.pdf#page=' + fallbackPage,
+            target: '_blank',
+            rel: 'noopener',
+            text: 'Open page ' + fallbackPage + ' in the PDF instead',
+          }
+        )
+      )
+    );
+  }
+  m.body.replaceChildren(msg);
+}
+
+function withTimeout(promise, ms, message) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const timer = setTimeout(() => {
+      if (done) return;
+      done = true;
+      reject(new Error(message));
+    }, ms);
+    promise.then(
+      (value) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
+
 export function closeSnapshot() {
+  openSeq += 1;
   if (!modalEl) return;
   if (modalEl.onKey) document.removeEventListener('keydown', modalEl.onKey);
   modalEl.overlay.remove();
   modalEl = null;
 }
 
-function showLoading(title, text) {
-  const m = ensureModal();
-  m.title.textContent = title;
-  m.body.replaceChildren(h('div', { class: 'snap-loading', text }));
-}
-
 export async function openSourceSnapshot({ ord, word, page }) {
+  const seq = ++openSeq;
+  const alive = () => seq === openSeq;
   const label = (word || 'Entry') + (page ? ' — page ' + page : '');
-  showLoading(label, 'Loading source snapshot…');
+  showLoading(label, 'Loading source snapshot…', seq);
   let idx;
   try {
     idx = await loadIndex();
   } catch {
-    showLoading(label, 'Could not load the snapshot index.');
+    showLoading(label, 'Could not load the snapshot index.', seq);
     return;
   }
+  if (!alive()) return;
   const box = (idx && idx.boxes && idx.boxes[String(ord)]) || null;
   if (!box || !Array.isArray(box) || box.length !== 5) {
-    showLoading(label, 'No source snapshot is available for this entry.');
+    showLoading(label, 'No source snapshot is available for this entry.', seq);
     return;
   }
   const [srcPage, u0, v0, u1, v1] = box;
   const effectiveLabel = (word || 'Entry') + ' — page ' + srcPage;
-  showLoading(effectiveLabel, 'Loading Samson PDF page ' + srcPage + '…');
+  showLoading(effectiveLabel, 'Loading Samson PDF page ' + srcPage + '…', seq, srcPage);
   let pdf;
   try {
-    pdf = await loadPdf();
+    pdf = await withTimeout(loadPdf(), 30000, 'PDF load timed out');
   } catch {
-    showLoading(effectiveLabel, 'Could not load the source PDF.');
+    showLoading(effectiveLabel, 'Could not load the source PDF.', seq, srcPage);
     return;
   }
+  if (!alive()) return;
   try {
-    const pageObj = await pdf.getPage(srcPage);
+    const pageObj = await withTimeout(pdf.getPage(srcPage), 15000, 'Page load timed out');
+    if (!alive()) return;
     const base = pageObj.getViewport({ scale: 1 });
     const cropW = Math.max(1, (u1 - u0) * base.width);
     const full = u0 <= 0.001 && v0 <= 0.001 && u1 >= 0.999 && v1 >= 0.999;
@@ -117,6 +169,7 @@ export async function openSourceSnapshot({ ord, word, page }) {
     off.width = Math.max(1, Math.ceil(vp.width));
     off.height = Math.max(1, Math.ceil(vp.height));
     await pageObj.render({ canvasContext: off.getContext('2d'), viewport: vp }).promise;
+    if (!alive()) return;
     const sx = Math.max(0, Math.floor(u0 * vp.width));
     const sy = Math.max(0, Math.floor(v0 * vp.height));
     const sw = Math.max(1, Math.min(off.width - sx, Math.ceil((u1 - u0) * vp.width)));
@@ -136,6 +189,6 @@ export async function openSourceSnapshot({ ord, word, page }) {
       h('div', { class: 'snap-note', text: note })
     );
   } catch {
-    showLoading(effectiveLabel, 'Could not render this page snapshot.');
+    showLoading(effectiveLabel, 'Could not render this page snapshot.', seq, srcPage);
   }
 }

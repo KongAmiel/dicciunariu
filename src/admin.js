@@ -419,6 +419,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
         ipaText: typedIpa || ipa(word),
         ipaOverride: Boolean(typedIpa),
         originalKey: sameWord ? originalWord : '',
+        forceEdited: !sameWord,
       };
     };
     const listenBtn = h(
@@ -429,7 +430,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
         title: 'Play the current word audio',
         onclick: () => {
           const p = previewState();
-          previewListen(p.word, p.ipaText, p.ipaOverride, p.originalKey);
+          previewListen(p.word, p.ipaText, p.ipaOverride, p.originalKey, p.forceEdited);
         },
       },
       'Listen'

@@ -127,6 +127,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
       ipaText: typedIpa || ipa(word),
       ipaOverride: Boolean(typedIpa),
       originalKey: sameWord ? originalWord : '',
+      forceEdited: !sameWord,
     };
   };
 
@@ -474,7 +475,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
 
   listenBtn.addEventListener('click', () => {
     const p = previewState();
-    previewListen(p.word, p.ipaText, p.ipaOverride, p.originalKey);
+    previewListen(p.word, p.ipaText, p.ipaOverride, p.originalKey, p.forceEdited);
   });
   testIpaBtn.addEventListener('click', () => {
     previewIpaSound(previewState().ipaText);

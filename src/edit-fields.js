@@ -101,10 +101,10 @@ export function stripForSpeech(text) {
     .replace(/Ñ/g, 'Ny');
 }
 
-export function previewListen(word, ipaText, useIpaOverride = false, originalKey = '') {
+export function previewListen(word, ipaText, useIpaOverride = false, originalKey = '', forceEdited = false) {
   const spoken = stripForSpeech(word);
   if (!spoken) return;
-  speakWord(spoken, ipaText, word, useIpaOverride, originalKey);
+  speakWord(spoken, ipaText, word, useIpaOverride, originalKey, forceEdited);
 }
 
 export function previewIpaSound(ipaText) {

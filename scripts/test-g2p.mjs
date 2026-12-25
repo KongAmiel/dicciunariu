@@ -68,6 +68,9 @@ const ttsCases = [
   ['balintwád', 'ba-lin-twád'],
   ['alíngging', 'a-líng-ghing'],
   ['alingóngu', 'a-li-ngó-ngú'],
+  ['maldà', 'mal-dà'],
+  ['mitlà', 'mit-là'],
+  ['birà', 'bi-rà'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {

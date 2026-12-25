@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v223**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v225**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,35 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v225 verification
+
+- `birà` Listen fix (owner: “birà check mo nga bakit hindi nag-a-update ang
+  listen”): Supabase edit `B|bira` has headword `birà` (grave), IPA null; the
+  auto IPA already showed `/bi.ˈraʔ/`, but Listen still played the old hosted
+  `/audio/bira.mp3` (key `birá` via original-K fallback) and the old stripped
+  override `bira` → `biraá`. `ipaRow` now detects a diacritic-only edit
+  (`birá` → `birà`: same base letters, different diacritics) and disables the
+  original-K clip fallback + old stripped-key override (`forceEdited`), so the
+  edited spelling drives Listen. Letter edits (`kapunt` → `kapurit`,
+  `kundant` → `cundarìt`) keep original-K hosted fallback; exact hosted
+  mapping (`maldà` → `/audio/malda.mp3`) still wins. `ttsRespelling` now keeps
+  grave vowels (`à è ì ò ù`, vowel set includes them) and only strips
+  circumflex, giving `bi-rà`, `mal-dà`, `mit-là`; tokenizer no longer joins
+  `tl`/`dl` as onset (`mit-là`, not `mi-tlà`). Editor previews pass
+  `forceEdited`/`originalKey` the same way. `scripts/test-g2p.mjs` TTS cases
+  extended (`maldà`, `mitlà`, `birà`) → 16/16.
+- Source snapshot modal close fix (owner: source view stuck “Loading Samson PDF
+  page 125…”, “ayaw mag close”): `src/snapshot.js` now uses a cancellation
+  token (`openSeq`) so closing during a pending index/PDF/page load cannot
+  reopen the modal; adds 30 s PDF / 15 s page timeouts and a fallback link
+  “Open page N in the PDF instead”. Live PDF.js check on page 125 loaded in
+  ~168 ms (worker + range requests OK). Close (✕), Escape and backdrop all
+  cancel the in-flight open.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 34/34 IPA
+  cases, 16/16 TTS cases, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v225`.
 
 ## Recent v223 verification
 

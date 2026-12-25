@@ -165,8 +165,9 @@ const SPEAK_OVERRIDES = {
 //   (alíngging -> a-líng-ghing, owner-approved gh spelling);
 // - word-final unaccented "-ngu" -> "-ngú" so the TTS says the syllable
 //   instead of spelling the letters N G U.
-const TTS_VOWELS = 'aeiouáéíóú';
-const TTS_LIQUID_STOPS = 'bpdfgtk';
+const TTS_VOWELS = 'aeiouáéíóúàèìòù';
+const TTS_R_STOPS = 'bpdfgtk';
+const TTS_L_STOPS = 'bpdfgk';
 
 function ttsTokens(word) {
   const tokens = [];
@@ -182,10 +183,16 @@ function ttsTokens(word) {
     } else if (ch === 'q' && next === 'u') {
       tokens.push({ t: 'qu', vowel: false });
       i += 2;
-    } else if (next && ('wy'.includes(next) || ('rl'.includes(next) && TTS_LIQUID_STOPS.includes(ch)))) {
-      // Keep glides (bw, tw, dw, ly, py...) and stop+liquid onsets (gr, tr,
-      // pl, kl...) together like the owner-approved syllable respellings
-      // (alim-bwág, ba-lin-twád, ka-sun-dwan).
+    } else if (
+      next &&
+      ('wy'.includes(next) ||
+        (next === 'r' && TTS_R_STOPS.includes(ch)) ||
+        (next === 'l' && TTS_L_STOPS.includes(ch)))
+    ) {
+      // Keep glides (bw, tw, dw, ly, py...) and valid stop+liquid onsets
+      // (gr, tr, kl, pl...) together like the owner-approved syllable
+      // respellings (alim-bwág, ba-lin-twád, ka-sun-dwan). Do not join
+      // tl/dl (mit-là, not mi-tlà; at-lo).
       tokens.push({ t: ch + next, vowel: false });
       i += 2;
     } else {
@@ -245,7 +252,10 @@ export function ttsRespelling(text) {
     .replace(/[\s,;:.!?*_]+$/g, '')
     .toLowerCase();
   if (!clean) return '';
-  const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u' };
+  // Circumflex vowels are stripped (Google TTS misreads babâ as "bab");
+  // grave vowels are kept: à è ì ò ù mark a stressed short final vowel + glottal
+  // (owner-approved mal-dà / mit-là).
+  const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u' };
   const respelled = [...clean].map((c) => plain[c] || c).join('');
   // In "ngr" spellings (kongrésu, ingrátu, engranáhe...) Google fil reads
   // "ng" as /ŋ/ and drops the hard /g/ before r. Split ng-gr so it says a
@@ -274,14 +284,16 @@ export function ttsRespelling(text) {
     .join('');
 }
 
-function resolveSpeech(text, originalText) {
+function resolveSpeech(text, originalText, forceEdited = false) {
   const exact = String(originalText || text || '').normalize('NFC').toLowerCase().trim();
   const key = String(text || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim();
-  const override = SPEAK_OVERRIDES[exact] || SPEAK_OVERRIDES[key];
+  // When the owner edited the headword, ignore the old word's stripped-key
+  // override (e.g. old bira -> biraá) so the edited spelling drives the sound.
+  const override = SPEAK_OVERRIDES[exact] || (forceEdited ? null : SPEAK_OVERRIDES[key]);
   if (override) return { ...override, original: text };
   const respelled = ttsRespelling(originalText || text) || text;
   return { text: respelled, lang: null, original: text };
@@ -615,7 +627,7 @@ function playRecorded(url, spokenText, ipaText, originalText) {
   }
 }
 
-export function playOnlineTts(text, ipaText, originalText) {
+export function playOnlineTts(text, ipaText, originalText, forceEdited = false) {
   if (typeof Audio === 'undefined' || navigator.onLine === false) return playIpa(ipaText);
   let fellBack = false;
   const fallback = () => {
@@ -624,7 +636,7 @@ export function playOnlineTts(text, ipaText, originalText) {
     playIpa(ipaText);
   };
   try {
-    const speech = resolveSpeech(text, originalText);
+    const speech = resolveSpeech(text, originalText, forceEdited);
     const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' +
       encodeURIComponent(speech.lang || 'fil') + '&q=' + encodeURIComponent(speech.text);
     const audio = new Audio(url);
@@ -641,12 +653,14 @@ export function playOnlineTts(text, ipaText, originalText) {
   }
 }
 
-export function speakWord(spokenText, ipaText, originalText, useIpaOverride = false, originalKey = '') {
+export function speakWord(spokenText, ipaText, originalText, useIpaOverride = false, originalKey = '', forceEdited = false) {
   const recorded =
     recordedAudio(spokenText, originalText) ||
-    (originalKey ? recordedAudio(spokenText, originalKey) : null);
+    (!forceEdited && originalKey ? recordedAudio(spokenText, originalKey) : null);
   // Owner-approved hosted clips always win (reviewed words). The original K
-  // key is kept as a fallback when an owner edit changes the displayed word.
+  // key is kept as a fallback when an owner edit changes the displayed word
+  // (e.g. kapurit <- kapunt), but a diacritic edit (birá -> birà) updates the
+  // sound instead of reusing the old clip.
   if (recorded) return playRecorded(recorded, spokenText, ipaText, originalText);
   // Always use the online voice: local device voices on some systems read
   // Kapampangan spellings with English vowels. Fall back to the IPA synth
@@ -655,5 +669,5 @@ export function speakWord(spokenText, ipaText, originalText, useIpaOverride = fa
   if (primed && primed.state === 'suspended') primed.resume().catch(() => {});
   // A saved/typed IPA override is spoken as written (same path as Test IPA).
   if (useIpaOverride && String(ipaText || '').trim()) return playIpaTest(ipaText);
-  return playOnlineTts(spokenText, ipaText, originalText);
+  return playOnlineTts(spokenText, ipaText, originalText, forceEdited);
 }
