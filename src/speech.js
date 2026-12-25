@@ -76,7 +76,12 @@ export function ttsRespelling(text) {
     .toLowerCase();
   if (!clean) return '';
   const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u' };
-  return [...clean].map((c) => plain[c] || c).join('');
+  const respelled = [...clean].map((c) => plain[c] || c).join('');
+  // In "ngr" spellings (kongrésu, ingrátu, engranáhe...) Google fil reads
+  // "ng" as /ŋ/ and drops the hard /g/ before r. Split ng-gr so it says a
+  // clear hard /gr/ onset, matching the IPA rule; plain "gr" words already
+  // get a hard /gr/ from the spelling.
+  return respelled.replace(/ngr/g, 'ng-gr');
 }
 
 function resolveSpeech(text, originalText) {

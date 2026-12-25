@@ -7,6 +7,8 @@
  *   unmarked   short vowel (no length mark), except open penult a before a
  *              final acute vowel is long /aː/ (papák, kabúd)
  *   ñ          velar nasal in the old spelling
+ *   gr         hard /gr/ onset cluster kept together (in ngr, the g belongs
+ *              to gr, not to the ng digraph: kongrésu /koŋ.ˈɡrɛː.su/)
  * and writes a syllable-divided IPA string.
  *
  * This is a sketch, not an authoritative phonology. Vowel quality and some
@@ -26,11 +28,41 @@ const CONS_IPA = {
   l: 'l', r: 'r', w: 'w', y: 'j', h: 'h', j: 'h',
 };
 
-// Owner-confirmed word-specific IPA corrections. gangréna keeps the hard /gr/
-// of gre (strong-gre sample round, 2026-12-25), for both K and printed spellings.
+// Owner-confirmed sound-matched IPA for the words whose audio/pronunciation was
+// reviewed with the owner. These supersede the automatic rules (e.g. the short
+// first syllable of karát /kə.ˈraːt/, kabúg /kə.ˈbuːɡ/, abú /ə.ˈbuː/ from the
+// chosen clips, and the hard /gr/ of gangréna). Include K and printed spellings
+// where the spelling differs. bába/babâ stay on the automatic rules.
 const WORD_IPA = {
+  'bábâ': 'ˈbaː.ˈbaːʔ',
+  'sumpúng': 'sum.ˈpuːŋ',
+  sumpung: 'sum.ˈpuːŋ',
+  'karát': 'kə.ˈraːt',
+  karat: 'kə.ˈraːt',
+  carat: 'kə.ˈraːt',
+  'kabúg': 'kə.ˈbuːɡ',
+  kabug: 'kə.ˈbuːɡ',
+  cabug: 'kə.ˈbuːɡ',
+  'salabadiúc': 'sə.lə.bə.di.ˈuːk',
+  salabadiuc: 'sə.lə.bə.di.ˈuːk',
+  'lipúru': 'li.ˈpuː.ru',
+  lipuro: 'li.ˈpuː.ru',
+  'kawáli': 'kə.ˈwaː.li',
+  kawali: 'kə.ˈwaː.li',
+  cauali: 'kə.ˈwaː.li',
+  'abú': 'ə.ˈbuː',
+  abu: 'ə.ˈbuː',
+  'ábut': 'ˈaː.but',
+  abut: 'ˈaː.but',
+  'papák': 'paː.ˈpaːk',
+  papak: 'paː.ˈpaːk',
+  papac: 'paː.ˈpaːk',
   'gangréna': 'ɡaŋ.ˈɡrɛː.nə',
   gangrena: 'ɡaŋ.ˈɡrɛː.nə',
+  'animál': 'ə.ni.ˈmaːl',
+  animal: 'ə.ni.ˈmaːl',
+  'patakál': 'pə.taː.ˈkaːl',
+  patacal: 'pə.taː.ˈkaːl',
 };
 
 const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);
@@ -47,6 +79,13 @@ function phonemes(word) {
       out.push({ type: 'vowel', ipa: VOWEL_IPA[vowel], stress: stressed(ch) || glottal(ch), glottal: glottal(ch) });
     } else if (ch === 'n' && w[i + 1] === 'g') {
       out.push({ type: 'cons', ipa: 'ŋ' });
+      // In "ngr" (kongrésu, gangréna...) the g belongs to the following /gr/
+      // onset, not to the "ng" digraph; leave it for the /gr/ rule below.
+      if (w[i + 2] !== 'r') i += 1;
+    } else if (ch === 'g' && w[i + 1] === 'r') {
+      // Keep /gr/ together as one onset unit so syllabify never splits it into
+      // a coda /g/ + onset /r/ (agresívu, prográma, konsagrá, négra...).
+      out.push({ type: 'cons', ipa: 'ɡr' });
       i += 1;
     } else if (ch === 'ñ') {
       out.push({ type: 'cons', ipa: 'ŋ' });
