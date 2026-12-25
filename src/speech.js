@@ -90,6 +90,7 @@ const SPEAK_OVERRIDES = {
   musal: { text: 'mu-sál', lang: 'fil' },
   gamgam: { text: 'gam-gáám', lang: 'fil' },
   damak: { text: 'dámak', lang: 'fil' },
+  lumbe: { text: 'loom-bé', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -373,6 +374,7 @@ const RECORDED_AUDIO = {
   'musál': '/audio/musal.mp3',
   'gamgám': '/audio/gamgam.mp3',
   'dámak': '/audio/damak.mp3',
+  'lumbé': '/audio/lumbe.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
