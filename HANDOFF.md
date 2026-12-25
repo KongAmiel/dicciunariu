@@ -20,16 +20,15 @@ Updated 2026-12-24. Read this first in a new session.
   `playIpaTest` / `ipaToRespelling` (`aː`→`aa`, `u`→`oo`, `ə`→`uh`,
   syllables→hyphens; e.g. `kabúd` `/kaː.ˈbuːd/` → `kaa-bood`; extra-short
   `ə̆`/`ᵊ` → short `a`, so `pə̆.ˈpaːːk` → `pa-paak`), falling back
-  to the built-in tones only when offline/blocked. Live DB has owner
-  override `P|papac` → `pə̆.ˈpaːːk`. It changes displayed IPA
+  to the built-in tones only when offline/blocked. Live DB `word_edits.ipa`
+  column exists (owner ran the migration; PostgREST `select=ipa` returns 200).
+  The test override `P|papac` → `pə̆.ˈpaːːk` was cleared on owner request
+  (2026-12-25), so **papák** again shows the automatic IPA `/paː.ˈpaːk/`.
+  It changes displayed IPA
   (search rows, word group, entry page) and the built-in IPA fallback audio;
   saved Listen/hosted clips/Google TTS are unchanged (Google audio still
   follows the headword / `SPEAK_OVERRIDES` / `ttsRespelling`). Admin also has
-  **Listen** (normal app audio with current form values). **Pending DB migration:**
-  `supabase/schema.sql` now has `ipa text` on `word_edits`, but the live
-  Supabase project does not have the column yet (`column word_edits.ipa does
-  not exist`, verified via PostgREST). Owner must run:
-  `alter table public.word_edits add column if not exists ipa text;`
+  **Listen** (normal app audio with current form values).
 - Owner K-headword rule (2026-12-24, live v170): **all Kapampangan headwords
   ending in `o` end in `u`** (`libro` → `libru`, `lipúro` → `lipúru`,
   `bato` → `bátu`, `anino` → `anínu`). Applied to 1,317 K headwords in
