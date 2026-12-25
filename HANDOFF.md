@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v211**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v212**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,32 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v212 verification
+
+- Production rejects batch 2 (`soundbyte-pilot/prod-rejects-2`) submitted
+  2026-12-25 18:55: 3 approve, 7 reject.
+  - Approved hosted: `alipátpat` → plain `alipatpat` → `/audio/alipatpat.mp3`
+    (md5 `5437e976abdf3608df1268b2924186d8`, 1.272 s); `alinlángan` → plain
+    `alinlangan` → `/audio/alinlangan.mp3` (md5
+    `21c586b628a0ec0141c68cd684a66265`, 1.488 s); `alinggatúng` → plain
+    `alinggatung` → `/audio/alinggatung.mp3` (md5
+    `4a22d2e2cf87979cc0711363aae26ffc`, 1.536 s). Exact K keys, fallbacks in
+    `SPEAK_OVERRIDES` (plain spellings), clips added to `SHELL_FILES`.
+  - Rejected with owner own-voice uploads (Brave IndexedDB, copied to
+    `soundbyte-pilot/prod-rejects-2/own-voice/`): `alipís` (`alipis.mp3`,
+    1.80 s), `alingóngu` (`ALINGONGO.mp3`, 1.464 s), `alingíng`
+    (`ALINGING.mp3`, 1.104 s), `alimpuyút` (`alimpuyu.mp3`, 1.68 s; comment
+    “ang naririnig ko sa alim ay alam, palitan ng alim”), `alimúm`
+    (`alimum.mp3`, 2.04 s) — these become girl-voice imitation references.
+  - Rejected TTS picks (new round needed): `alíngging` selected `alingging`,
+    comment “yung last na ging dzing - palitan ng g” (hard g in final `ging`);
+    `alimpúyu` selected `alimpúyu`, no comment.
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v212`; the
+  three clips return 200 with matching md5.
 
 ## Recent v211 verification
 

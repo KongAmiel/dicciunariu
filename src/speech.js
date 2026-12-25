@@ -126,6 +126,11 @@ const SPEAK_OVERRIDES = {
   // base 'ah li mít' (owner: "good na ito"; no extra i before T). Hosted clip
   // is the same trimmed+levelled single-i base played at 1.0x.
   alimit: { text: 'ah-li-mít', lang: 'fil' },
+  // Production rejects batch 2 (2026-12-25): owner approved the plain spelling
+  // candidates alipatpat, alinlangan, alinggatung.
+  alipatpat: { text: 'alipatpat', lang: 'fil' },
+  alinlangan: { text: 'alinlangan', lang: 'fil' },
+  alinggatung: { text: 'alinggatung', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -439,6 +444,9 @@ const RECORDED_AUDIO = {
   'biráng': '/audio/birang.mp3',
   'alimbúyu': '/audio/alimbuyu.mp3',
   'alimít': '/audio/alimit.mp3',
+  'alipátpat': '/audio/alipatpat.mp3',
+  'alinlángan': '/audio/alinlangan.mp3',
+  'alinggatúng': '/audio/alinggatung.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
