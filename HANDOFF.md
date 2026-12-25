@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v233**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v234**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,30 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v234 verification
+
+- Audio review queue auto-cleanup (owner: “kapag natapos na review alisin sa
+  list ng audio review”): `src/audio-review.js` now has
+  `AUDIO_REVIEW_RESOLVED` (queue keys → resolved ISO time) and `read()` drops
+  (a) old `approved` entries and (b) rejected entries whose key was resolved
+  at/after their `decided_at`; cleaned list is written back to localStorage.
+  Later rejection timestamps still show again. Seeded 24 old resolved keys
+  (B words buclat, bal-lyan, batibut, baticobre, baticola, batic-cuas, bingut,
+  bio, binulû, bira, biray, birador, birang, bitasâ, bugnut; A words alimum,
+  alimpuyut, alinggatung, alingging, alinging, alinlangan, alingongo, alipis,
+  alipatpat) at `2026-12-25T21:30:00.000Z`; unit check kept only `A|alipit`
+  rejected from old sample queue. Future resolved review batches append their
+  queue keys + timestamp here. Live `/sw.js` VERSION `v234`.
+- New rejected batch from Brave `dic.audioReview.v1` (40 queue entries, 37
+  rejected; 13 unresolved rejects): alipúgpug, alípup, alipsusû, ális, alístu,
+  aliswág, balisúng, balis-swág, balisúngsung, balobálu (batch 3, 10 words)
+  and bálok, baltáng, alípit (batch 3b, 3 words). Local review pages built by
+  `audio-fit/pilot/prod_rejects_3.py`:
+  `soundbyte-pilot/prod-rejects-3/index.html` and
+  `soundbyte-pilot/prod-rejects-3b/index.html` (upload option patched, opened
+  in browser). Candidates from IPA syllables; old production clip = current
+  syllable-aware TTS respelling. Awaiting owner review.
 
 ## Recent v233 verification
 

@@ -3,10 +3,50 @@
 // current queue for review or processing elsewhere.
 const KEY = 'dic.audioReview.v1';
 
+// Rejected words whose review is finished (new hosted audio approved/processed)
+// are removed from the local queue automatically. Keys are queue keys (editKey).
+// A later rejection has a newer decided_at, so it still appears again.
+export const AUDIO_REVIEW_RESOLVED = {
+  'B|buclat': '2026-12-25T21:30:00.000Z',
+  'B|bal-lyan': '2026-12-25T21:30:00.000Z',
+  'B|batibut': '2026-12-25T21:30:00.000Z',
+  'B|baticobre': '2026-12-25T21:30:00.000Z',
+  'B|baticola': '2026-12-25T21:30:00.000Z',
+  'B|batic-cuas': '2026-12-25T21:30:00.000Z',
+  'B|bingut': '2026-12-25T21:30:00.000Z',
+  'B|bio': '2026-12-25T21:30:00.000Z',
+  'B|binulû': '2026-12-25T21:30:00.000Z',
+  'B|bira': '2026-12-25T21:30:00.000Z',
+  'B|biray': '2026-12-25T21:30:00.000Z',
+  'B|birador': '2026-12-25T21:30:00.000Z',
+  'B|birang': '2026-12-25T21:30:00.000Z',
+  'B|bitasâ': '2026-12-25T21:30:00.000Z',
+  'B|bugnut': '2026-12-25T21:30:00.000Z',
+  'A|alimum': '2026-12-25T21:30:00.000Z',
+  'A|alimpuyut': '2026-12-25T21:30:00.000Z',
+  'A|alinggatung': '2026-12-25T21:30:00.000Z',
+  'A|alingging': '2026-12-25T21:30:00.000Z',
+  'A|alinging': '2026-12-25T21:30:00.000Z',
+  'A|alinlangan': '2026-12-25T21:30:00.000Z',
+  'A|alingongo': '2026-12-25T21:30:00.000Z',
+  'A|alipis': '2026-12-25T21:30:00.000Z',
+  'A|alipatpat': '2026-12-25T21:30:00.000Z',
+};
+
 function read() {
   try {
     const rows = JSON.parse(localStorage.getItem(KEY) || '[]');
-    return Array.isArray(rows) ? rows.filter((r) => r && r.key) : [];
+    if (!Array.isArray(rows)) return [];
+    const kept = rows.filter((r) => {
+      if (!r || !r.key) return false;
+      // Approved entries from the old Approve/Reject flow are already reviewed.
+      if (r.status === 'approved') return false;
+      const resolvedAt = AUDIO_REVIEW_RESOLVED[r.key];
+      if (resolvedAt && String(resolvedAt) >= String(r.decided_at || '')) return false;
+      return true;
+    });
+    if (kept.length !== rows.length) write(kept);
+    return kept;
   } catch {
     return [];
   }
