@@ -1,6 +1,6 @@
 # HANDOFF — Dicciunariu / Samson dictionary
 
-Updated 2026-12-25. Read this first in a new session.
+Updated 2026-12-26. Read this first in a new session.
 
 ## Where things stand
 
@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v219**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v220**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,28 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v220 verification
+
+- Owner request (screenshot of search `rn`, “palitan ang rn ng m”): fixed the
+  two OCR `rn` headwords in `public/data/kapampangan.json`:
+  - ord 6192: letter `R` → `M`, printed `rnalda` → `malda`, K `rnaldá` →
+    `maldá` (printed page 457 reads `maldâ`).
+  - ord 6608: letter `R` → `M`, printed `rnitla` → `mitla`, K `rnitlá` →
+    `mitlá` (printed page 480 reads `mitlâ`).
+  Regenerated `public/data/kapampangan-runtime.json` (also brings the runtime
+  in sync with `buklát` for -200061), bumped SW to v220. Zero headwords now
+  start with `rn`; other legitimate `rn` spellings (`adorno`, `cisterna`,
+  `gobernador`, etc.) and definitions were left untouched. Note: the K forms
+  keep the existing acute accents (`maldá`, `mitlá`) per the literal rn → m
+  request; the printed book has circumflex (`maldâ`, `mitlâ`) if the owner
+  wants that adjusted later.
+- `npm run test:g2p`: 28/28 IPA, 13/13 TTS cases, 11,199 headwords, 0 long
+  schwa, 0 missing `/gr/`; `npm run test:translator`: 71/71 pass;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v220`; live
+  runtime data shows ord 6192 `M malda -> maldá`, ord 6608 `M mitla -> mitlá`,
+  0 headwords starting with `rn`.
 
 ## Recent v219 verification
 
