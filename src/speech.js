@@ -56,6 +56,10 @@ const SPEAK_OVERRIDES = {
   // Papák fallback: owner picked raw Google fil "pa-paak" from the papák
   // candidates (plain hyphen). Hosted clip plays the same raw value at 1.0x.
   'papák': { text: 'pa-paak', lang: 'fil' },
+  // Gangréna fallback: owner picked Raw ganggrenah from the strong-gre round
+  // (compact, no hyphen/accent, hard /gr/ in the stressed syllable). Hosted
+  // clip plays the same raw Google fil value at 1.0x.
+  gangrena: { text: 'ganggrenah', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -291,6 +295,9 @@ export function playIpaTest(ipaText) {
 // file.
 // 'papák': raw Google fil "pa-paak" — owner picked Raw pa-paak from the papák
 // candidates. Played at 1.0x from the hosted file.
+// 'gangréna': raw Google fil "ganggrenah" — owner picked Raw ganggrenah from
+// the strong-gre samples (compact, no hyphen, hard /gr/). Played at 1.0x from
+// the hosted file.
 // Exact accented keys keep babâ and bába on their own pronunciations. animal
 // and patakal stay on the app TTS for now.
 const RECORDED_AUDIO = {
@@ -304,6 +311,7 @@ const RECORDED_AUDIO = {
   'abú': '/audio/abu.mp3',
   'ábut': '/audio/abut.mp3',
   'papák': '/audio/papak.mp3',
+  'gangréna': '/audio/gangrena.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

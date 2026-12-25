@@ -26,6 +26,13 @@ const CONS_IPA = {
   l: 'l', r: 'r', w: 'w', y: 'j', h: 'h', j: 'h',
 };
 
+// Owner-confirmed word-specific IPA corrections. gangréna keeps the hard /gr/
+// of gre (strong-gre sample round, 2026-12-25), for both K and printed spellings.
+const WORD_IPA = {
+  'gangréna': 'ɡaŋ.ˈɡrɛː.nə',
+  gangrena: 'ɡaŋ.ˈɡrɛː.nə',
+};
+
 const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);
 const stressed = (ch) => 'áéíóú'.includes(ch);
 const glottal = (ch) => 'âêîôû'.includes(ch);
@@ -95,6 +102,8 @@ export function ipa(word) {
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[\s,;:.!?*_]+$/g, '');
+  const fixed = WORD_IPA[clean.normalize('NFC').toLowerCase()];
+  if (fixed) return fixed;
   const syllables = syllabify(phonemes(clean));
   // Owner global rule: an unmarked open-syllable a is long /aː/ in the
   // penultimate syllable when the final syllable has an acute stress

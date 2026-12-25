@@ -18,6 +18,7 @@ const cases = [
   ['salabadiúc', 'sə.lə.bə.di.ˈuːk'],
   ['sangguní', 'saŋ.ɡu.ˈniː'],
   ['lipúru', 'li.ˈpuː.ru'],
+  ['gangréna', 'ɡaŋ.ˈɡrɛː.nə'],
 ];
 
 let failed = 0;
