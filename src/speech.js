@@ -121,6 +121,7 @@ const SPEAK_OVERRIDES = {
   bitasa: { text: 'bi-ta-sa', lang: 'fil' },
   alimbuke: { text: 'alimb-bú-ke', lang: 'fil' },
   birang: { text: 'bi-rang', lang: 'fil' },
+  alimbuyu: { text: 'uh-lim-BBú-yu', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -432,6 +433,7 @@ const RECORDED_AUDIO = {
   'bitasâ': '/audio/bitasa.mp3',
   'alimbúke': '/audio/alimbuke.mp3',
   'biráng': '/audio/birang.mp3',
+  'alimbúyu': '/audio/alimbuyu.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
