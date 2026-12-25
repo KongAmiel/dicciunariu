@@ -8,7 +8,7 @@ Updated 2026-12-25. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v207**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v208**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,19 @@ Updated 2026-12-25. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v208 verification
+
+- Production rejects round 4 submitted: 2 approve (`alímbwáng` →
+  `alimbuáng` hosted `/audio/alimbuang.mp3`, `bitasâ` → short-bita 0.55× full sa
+  hosted `/audio/bitasa.mp3`), 3 reject (`alimbúyu` “make uh-lim faster”,
+  `alimbúke` “strong B”, `biráng` “make filipino rang”). Round-5 candidates
+  `/tmp/opencode/prodrejects5/` + custom fast-uhlim / strong-B-short-ke; page
+  `soundbyte-pilot/prod-rejects-fix4/index.html` (3 words).
+- `npm run test:translator`: 71/71 exact pass; `npm run test:g2p`: 28/28 IPA,
+  6/6 TTS `ngr`, 11,199 headwords, 0 long schwa, 0 missing `/gr/`;
+  `npm run test:audio-sharing`: 0 mismatches; `npm run build:vercel` passes.
+- Deployed `dist-vercel/` to production; live `/sw.js` VERSION `v208`.
 
 ## Recent v207 verification
 
