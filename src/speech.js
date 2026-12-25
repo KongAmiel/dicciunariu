@@ -79,6 +79,7 @@ const SPEAK_OVERRIDES = {
   batibut: { text: 'ba-tí-boot', lang: 'fil' },
   binangal: { text: 'bi-naá-ngal', lang: 'fil' },
   buklat: { text: 'booklat', lang: 'fil' },
+  biray: { text: 'bíráy', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -352,6 +353,7 @@ const RECORDED_AUDIO = {
   'batíbut': '/audio/batibut.mp3',
   'binángal': '/audio/binangal.mp3',
   'buklát': '/audio/buklat.mp3',
+  'bíray': '/audio/biray.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

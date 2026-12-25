@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v193';
+const VERSION = 'v194';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -36,6 +36,7 @@ const SHELL_FILES = [
   '/audio/batibut.mp3',
   '/audio/binangal.mp3',
   '/audio/buklat.mp3',
+  '/audio/biray.mp3',
 ];
 
 self.addEventListener('install', (event) => {
