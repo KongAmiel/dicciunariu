@@ -44,6 +44,17 @@ export function wordKey(letter, word) {
   return letter + '|' + String(word).toLowerCase();
 }
 
+// The edit row key for a headword. Owner-added words keep the key they were
+// created with even if the headword is later corrected, so editing an addition
+// updates the same row instead of creating a duplicate under a new key.
+export function editKeyFor(hw, entry) {
+  if (hw && hw.editKey) return hw.editKey;
+  if (entry && entry.editKey) return entry.editKey;
+  const letter = (hw && hw.l) || (entry && entry.letter) || '';
+  const word = (hw && hw.w) || (entry && entry.w) || '';
+  return letter && word ? wordKey(letter, word) : '';
+}
+
 export function editFor(key) {
   return editsState.edits.get(key) || null;
 }
@@ -79,15 +90,26 @@ export function differsFromEntry(ed, entry) {
 }
 
 export function displayWord(hw) {
-  const ed = editFor(wordKey(hw.l, hw.w));
+  const ed = editFor(editKeyFor(hw));
   return (ed && ed.headword) || topWord(hw);
 }
 
 // Owner-entered IPA override from the admin (without surrounding slashes).
 // Empty means the app uses the automatic IPA from src/g2p.js.
 export function ipaOverrideFor(hw) {
-  const ed = editFor(wordKey(hw.l, hw.w));
+  const ed = editFor(editKeyFor(hw));
   return ed && ed.ipa ? String(ed.ipa).trim() : '';
+}
+
+// A correction changed by this page after a successful write, if reloading the
+// table from the network failed. Applies it locally so the current page still
+// shows the saved value.
+export function applyLocalEdit(key, row) {
+  const edits = new Map(editsState.edits);
+  if (row) edits.set(key, row);
+  else edits.delete(key);
+  editsState.edits = edits;
+  applyEditSpellings(edits);
 }
 
 function applyData(edits, images) {

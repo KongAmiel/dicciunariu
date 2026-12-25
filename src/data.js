@@ -209,6 +209,7 @@ function addEntryFromEdit(key, ed) {
     definition_raw: [],
     s: "",
     added: true,
+    editKey: key,
   };
   const hw = {
     w: word,
@@ -221,6 +222,7 @@ function addEntryFromEdit(key, ed) {
     nw: norm(word),
     nk: norm(word),
     added: true,
+    editKey: key,
   };
 
   arr.push(entry);
@@ -248,7 +250,8 @@ function addEntryFromEdit(key, ed) {
 export function applyEditSpellings(editMap) {
   hwByAlt.clear();
   for (const hw of state.headwords) {
-    const ed = editMap ? editMap.get(hw.l + '|' + hw.w.toLowerCase()) : null;
+    const key = hw.editKey || hw.l + '|' + hw.w.toLowerCase();
+    const ed = editMap ? editMap.get(key) : null;
     const alt = ed && ed.headword ? norm(String(ed.headword).trim()) : '';
     hw.alt = alt;
     if (!alt) continue;
@@ -256,7 +259,9 @@ export function applyEditSpellings(editMap) {
     hwByAlt.get(alt).push(hw);
   }
   for (const rec of state.defIndex) {
-    const ed = editMap ? editMap.get(rec.hw.l + '|' + rec.hw.w.toLowerCase()) : null;
+    const hw = rec.hw;
+    const key = hw.editKey || hw.l + '|' + hw.w.toLowerCase();
+    const ed = editMap ? editMap.get(key) : null;
     if (ed && Array.isArray(ed.definitions) && ed.definitions.length) {
       rec.nd = ed.definitions.map(norm);
     }

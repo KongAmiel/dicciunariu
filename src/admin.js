@@ -4,9 +4,9 @@
 import * as sb from './supabase.js';
 import { h, frag, toast, slugify } from './ui.js';
 import { state, loadLetter, searchHeadwords } from './data.js';
-import { editFor, imagesFor, imageUrl, loadEdits, wordKey, clearCache, differsFromEntry } from './edits.js';
+import { editFor, editKeyFor, imagesFor, imageUrl, loadEdits, clearCache, differsFromEntry } from './edits.js';
 import { ipa } from './g2p.js';
-import { playIpaTest, speakWord } from './speech.js';
+import { field, ipaField, cleanIpa, previewListen, previewIpaSound } from './edit-fields.js';
 
 let tab = 'words';
 let editorDirty = false;
@@ -60,58 +60,6 @@ function passwordField(label, input, hint) {
     h('div', { class: 'field-password' }, input, toggle),
     hint ? h('span', { class: 'field-hint', text: hint }) : null
   );
-}
-
-function field(label, input, hint) {
-  return h(
-    'label',
-    { class: 'field' },
-    h('span', { class: 'field-label', text: label }),
-    input,
-    hint ? h('span', { class: 'field-hint', text: hint }) : null
-  );
-}
-
-function ipaField(input, testButton, hint) {
-  return h(
-    'div',
-    { class: 'field' },
-    h('span', { class: 'field-label', text: 'IPA override' }),
-    h('div', { class: 'field-inline' }, input, testButton),
-    hint ? h('span', { class: 'field-hint', text: hint }) : null
-  );
-}
-
-function cleanIpa(value) {
-  return String(value || '')
-    .trim()
-    .replace(/^\/+|\/+$/g, '')
-    .trim();
-}
-
-function stripForSpeech(text) {
-  return String(text || '')
-    .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/ñ/g, 'ny')
-    .replace(/Ñ/g, 'Ny');
-}
-
-function previewListen(word, ipaText) {
-  const spoken = stripForSpeech(word);
-  if (!spoken) return;
-  speakWord(spoken, ipaText, word);
-}
-
-function previewIpaSound(ipaText) {
-  if (!ipaText) {
-    toast('Write an IPA first');
-    return;
-  }
-  if (!playIpaTest(ipaText)) toast('Audio is not available');
 }
 
 export async function renderAdmin(view, opts = {}) {
@@ -248,7 +196,7 @@ function renderWords(body, alive) {
     }
     for (const m of matches) {
       const hw = m.hw;
-      const ed = editFor(wordKey(hw.l, hw.w));
+      const ed = editFor(editKeyFor(hw));
       results.append(
         h(
           'button',
@@ -310,7 +258,7 @@ async function openWordEditor(box, hw, alive) {
     box.replaceChildren(errBox('Entry not found.'));
     return;
   }
-  const key = wordKey(hw.l, entry.w);
+  const key = editKeyFor(hw, entry);
   paintEditor();
 
   function paintEditor() {

@@ -23,7 +23,8 @@ import { loadBergano, bSearch, bLetters, bRows, bLetterRows } from './bergano.js
 import { stars, recent, history } from './store.js';
 import { h, frag, toast, copyText } from './ui.js';
 import * as sb from './supabase.js';
-import { loadEdits, editFor, imagesFor, imageUrl, displayWord, ipaOverrideFor, wordKey, differsFromEntry } from './edits.js';
+import { loadEdits, editFor, editKeyFor, imagesFor, imageUrl, displayWord, ipaOverrideFor, wordKey, differsFromEntry } from './edits.js';
+import { canInlineEdit, inlineEditorOpen, closeInlineEditor, openInlineEditor } from './inline-edit.js';
 import { isNative, onBack } from './native.js';
 import { renderTranslate, renderTranslateTest } from './translate.js';
 import { segments } from './xref.js';
@@ -42,6 +43,7 @@ const ui = {
   expanded: false,
   browse: { letter: null, shown: 0 },
   token: 0,
+  inlineSaving: false,
 };
 
 // Saved words and history use the printed entry number (ord), so each of the
@@ -56,7 +58,7 @@ function entryOf(hw) {
 }
 
 function firstDef(hw) {
-  const ed = editFor(wordKey(hw.l, hw.w));
+  const ed = editFor(editKeyFor(hw));
   if (ed && Array.isArray(ed.definitions) && ed.definitions.length) return ed.definitions[0];
   const e = entryOf(hw);
   if (!e || !e.d || !e.d.length) return '';
@@ -215,6 +217,7 @@ async function render() {
   setNoindex(route.name === 'admin');
   const token = ++ui.token;
   closePoemPanel();
+  closeInlineEditor({ restore: false });
   if (ui.currentObserver) {
     ui.currentObserver.disconnect();
     ui.currentObserver = null;
@@ -389,7 +392,7 @@ function altLine(hw, asLink = false) {
 }
 
 function headwordRow(hw) {
-  const ed = editFor(wordKey(hw.l, hw.w));
+  const ed = editFor(editKeyFor(hw));
   const entry = entryOf(hw);
   const pron = (ed && ed.pronunciation) || (entry ? entry.p : '');
   const pos = (ed && ed.pos) || hw.pos;
@@ -413,7 +416,7 @@ function headwordRow(hw) {
 function defRow(match, token) {
   const hw = match.hw;
   const e = entryOf(hw);
-  const ed = editFor(wordKey(hw.l, hw.w));
+  const ed = editFor(editKeyFor(hw, e));
   const edDefs = ed && Array.isArray(ed.definitions) && ed.definitions.length ? ed.definitions : null;
   const original = edDefs ? edDefs[match.defIndex] || '' : e && e.d ? e.d[match.defIndex] || '' : '';
   const pron = (ed && ed.pronunciation) || (e && e.p);
@@ -633,11 +636,11 @@ function browseRow(letter, i) {
   const arr = state.byLetter.get(letter);
   const e = arr && arr[i];
   if (!e) return null;
-  const ed = editFor(wordKey(letter, e.w));
+  const hw = headwordByKey(e.ord);
+  const ed = editFor(hw ? editKeyFor(hw, e) : wordKey(letter, e.w));
   const pron = (ed && ed.pronunciation) || e.p;
   const pos = (ed && ed.pos) || e.pos;
   const defs = ed && Array.isArray(ed.definitions) && ed.definitions.length ? ed.definitions : e.d || [];
-  const hw = headwordByKey(e.ord);
   return h(
     'a',
     { class: 'row', href: wordHref((hw && hw.slug) || slugFor(e.w)) },
@@ -789,7 +792,8 @@ function groupEntries(grp) {
   const out = [];
   for (const hw of grp.hws) {
     const e = entryForHw(hw);
-    const ed = editFor(wordKey(hw.l, hw.w));
+    const ekey = editKeyFor(hw, e);
+    const ed = editFor(ekey);
     const posText = (ed && ed.pos) || hw.pos || (e && e.pos) || '';
     const pron = (ed && ed.pronunciation) || (e && e.p) || '';
     const defs = ed && Array.isArray(ed.definitions) && ed.definitions.length ? ed.definitions : (e && e.d) || [];
@@ -804,7 +808,7 @@ function groupEntries(grp) {
     ].join('\u0000');
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ hw, e, ed, posText, pron, defs, word });
+    out.push({ hw, e, ed, ekey, posText, pron, defs, word });
   }
   return out;
 }
@@ -871,7 +875,7 @@ function orderedLetterGroups(letter) {
   return out;
 }
 
-function wordGroupContent(grp, { heading = 'h2', actions = false } = {}) {
+function wordGroupContent(grp, { heading = 'h2', actions = false, onEdit = null } = {}) {
   const entries = groupEntries(grp);
   const f = frag();
   if (!entries.length) return f;
@@ -906,7 +910,7 @@ function wordGroupContent(grp, { heading = 'h2', actions = false } = {}) {
     f.append(list);
   }
 
-  const imgs = imagesFor(wordKey(first.hw.l, first.hw.w));
+  const imgs = imagesFor(editKeyFor(first.hw));
   if (imgs.length) {
     const g = gallery(imgs);
     if (g) f.append(g);
@@ -914,20 +918,44 @@ function wordGroupContent(grp, { heading = 'h2', actions = false } = {}) {
 
   entries.forEach((en, i) => {
     const label = posLabel(en.posText);
-    const block = h('article', { class: 'entry-block' });
-    block.append(
-      h(
-        'div',
-        { class: 'entry-top' },
-        h('span', { class: 'entry-num', text: 'Entry ' + (i + 1) + ' of ' + n }),
-        label ? h('span', { class: 'pos', text: label }) : null,
-        en.pron && en.pron !== word ? h('span', { class: 'word-pron', text: en.pron }) : null,
-        en.e && en.e.pg ? h('span', { class: 'entry-page', text: 'page ' + en.e.pg }) : null
-      )
+    const block = h('article', {
+      class: 'entry-block',
+      'data-ord': en.e ? String(en.e.ord) : '',
+    });
+    const display = h('div', { class: 'entry-display' });
+    const entryTop = h(
+      'div',
+      { class: 'entry-top' },
+      h('span', { class: 'entry-num', text: 'Entry ' + (i + 1) + ' of ' + n }),
+      // Signed-in admin: show an entry's own headword when it differs from
+      // the group title, so correcting a later entry is visible after saving.
+      onEdit && n > 1 && en.word && en.word !== word
+        ? h('span', { class: 'entry-word', text: en.word })
+        : null,
+      label ? h('span', { class: 'pos', text: label }) : null,
+      en.pron && en.pron !== word ? h('span', { class: 'word-pron', text: en.pron }) : null,
+      en.e && en.e.pg ? h('span', { class: 'entry-page', text: 'page ' + en.e.pg }) : null
     );
+    if (onEdit && en.e && en.hw) {
+      const editBtn = h(
+        'button',
+        {
+          class: 'btn small inline-edit-btn',
+          type: 'button',
+          title: 'Edit this entry in place',
+          'aria-label': 'Edit ' + (en.word || word),
+        },
+        '✎',
+        'Edit'
+      );
+      editBtn.addEventListener('click', () => onEdit(en, block, display));
+      entryTop.append(editBtn);
+    }
+    display.append(entryTop);
     const defsEl = defsNode(en.defs);
-    if (defsEl) block.append(defsEl);
-    if (en.e && en.e.s) block.append(seeAlsoNode(en.e.s));
+    if (defsEl) display.append(defsEl);
+    if (en.e && en.e.s) display.append(seeAlsoNode(en.e.s));
+    block.append(display);
     f.append(block);
   });
   return f;
@@ -952,7 +980,7 @@ const FEED_CHUNK = 6;
 // After an opened word page, scrolling down brings the next word of the same
 // letter as a full entry, so the reader can keep going without going back to
 // the browse list. More entries arrive as the sentinel nears the viewport.
-function mountWordFeed(letter, items, start, buildContent) {
+function mountWordFeed(letter, items, start, buildItem) {
   if (!items || start >= items.length) {
     appendFeedEnd(letter);
     return;
@@ -978,16 +1006,8 @@ function mountWordFeed(letter, items, start, buildContent) {
     const stop = Math.min(items.length, pos + FEED_CHUNK);
     const batch = frag();
     for (let i = pos; i < stop; i++) {
-      const content = buildContent(items[i], i);
-      if (!content || !content.childNodes.length) continue;
-      batch.append(
-        h(
-          'article',
-          { class: 'word-feed-item' },
-          h('div', { class: 'word-feed-label', text: 'Next word · ' + letter }),
-          content
-        )
-      );
+      const item = buildItem(items[i], i);
+      if (item) batch.append(item);
     }
     feed.append(batch);
     pos = stop;
@@ -1005,6 +1025,99 @@ function mountWordFeed(letter, items, start, buildContent) {
     observer.observe(sentinel);
     ui.currentObserver = observer;
   }
+}
+
+// Open the admin editor for one entry, replacing that entry's display inside
+// the same block. Saving repaints only that word unit in place.
+function openEntryInlineEditor({ entry, hw, letter, host, display, rebuild }) {
+  return openInlineEditor({
+    entry,
+    hw,
+    letter,
+    host,
+    display,
+    rebuild,
+    setSaving: (on) => {
+      ui.inlineSaving = on;
+    },
+  });
+}
+
+// One full group block (/word/<slug>): the group head and all its entries.
+// Repainting keeps the same container, so an inline save only redraws this
+// word and never resets the continuous feed.
+function wordGroupUnit(grp, { letter, heading = 'h2', actions = false, feedLabel = '' } = {}) {
+  const editable = canInlineEdit();
+  const body = h('div', { class: 'word-body' });
+  function paint() {
+    body.replaceChildren(
+      wordGroupContent(grp, {
+        heading,
+        actions,
+        onEdit: editable
+          ? (en, block, display) =>
+              openEntryInlineEditor({
+                entry: en.e,
+                hw: en.hw,
+                letter: en.hw.l || letter,
+                host: block,
+                display,
+                rebuild: () => {
+                  paint();
+                  const blocks = [...body.querySelectorAll('.entry-block')];
+                  const at = blocks.findIndex((b) => b.dataset.ord === String(en.e.ord));
+                  // The first entry sits right after the word head; later
+                  // entries scroll to their own card so the edited entry is visible.
+                  return (at > 0 ? blocks[at] : body.querySelector('.word-head')) || body;
+                },
+              })
+          : null,
+      })
+    );
+  }
+  paint();
+  if (!feedLabel) return body;
+  return h(
+    'article',
+    { class: 'word-feed-item' },
+    h('div', { class: 'word-feed-label', text: feedLabel }),
+    body
+  );
+}
+
+// One full entry block (#/w/<L>/<i>). Same in-place repaint rule as a group.
+function wordEntryUnit(e, letter, index, opts = {}) {
+  const editable = canInlineEdit();
+  const hw = headwordByKey(e.ord);
+  const host = h('article', { class: 'word-entry', 'data-ord': String(e.ord) });
+  const display = h('div', { class: 'word-display' });
+  host.append(display);
+  function paint() {
+    display.hidden = false;
+    host.classList.remove('is-editing');
+    display.replaceChildren(
+      wordEntryContent(e, letter, index, {
+        ...opts,
+        onEdit:
+          editable && hw
+            ? () =>
+                openEntryInlineEditor({
+                  entry: e,
+                  hw,
+                  letter: hw.l || letter,
+                  host,
+                  display,
+                  rebuild: () => {
+                    paint();
+                    return display.querySelector('.word-head') || host;
+                  },
+                })
+            : null,
+      })
+    );
+  }
+  paint();
+  return host;
 }
 
 function renderWordGroup(route) {
@@ -1026,12 +1139,19 @@ function renderWordGroup(route) {
 
   const letter = entries[0].hw.l;
   view.append(h('a', { class: 'back', href: '#/l/' + letter, text: '← ' + letter + ' · browse' }));
-  view.append(wordGroupContent(grp, { heading: 'h1', actions: true }));
+  view.append(wordGroupUnit(grp, { letter, heading: 'h1', actions: true }));
 
   const groups = orderedLetterGroups(letter);
   const at = groups.findIndex((g) => g.slug === grp.slug);
   if (at < 0) return;
-  mountWordFeed(letter, groups, at + 1, (g) => wordGroupContent(g, { heading: 'h2', actions: false }));
+  mountWordFeed(letter, groups, at + 1, (g) =>
+    wordGroupUnit(g, {
+      letter,
+      heading: 'h2',
+      actions: false,
+      feedLabel: 'Next word · ' + letter,
+    })
+  );
 }
 
 function seeAlsoNode(text) {
@@ -1059,11 +1179,14 @@ function splitSeeAlso(text) {
     .filter(Boolean);
 }
 
-function wordEntryContent(e, letter, index, { heading = 'h2', sourceNote = false } = {}) {
+function wordEntryContent(e, letter, index, { heading = 'h2', sourceNote = false, onEdit = null } = {}) {
   const key = String(e.ord);
-  const ed = editFor(wordKey(letter, e.w));
-  const edited = differsFromEntry(ed, e);
   const entryHw = headwordByKey(e.ord);
+  const ekey = (entryHw && editKeyFor(entryHw, e)) || e.editKey || wordKey(letter, e.w);
+  const ed = editFor(ekey);
+  // An owner-added word has no printed 2011 entry to show as "original".
+  const isAddition = Boolean(e.added || (ed && ed.is_addition));
+  const edited = !isAddition && differsFromEntry(ed, e);
   const word = (ed && ed.headword) || topWord(entryHw) || e.w;
   const pron = (ed && ed.pronunciation) || e.p;
   const pos = (ed && ed.pos) || e.pos;
@@ -1124,7 +1247,7 @@ function wordEntryContent(e, letter, index, { heading = 'h2', sourceNote = false
     );
   }
 
-  const imgs = imagesFor(wordKey(letter, e.w));
+  const imgs = imagesFor(ekey);
   if (imgs.length) {
     const g = gallery(imgs);
     if (g) f.append(g);
@@ -1166,7 +1289,19 @@ function wordEntryContent(e, letter, index, { heading = 'h2', sourceNote = false
     copyText(`${text}\n${link}`, 'Link copied');
   });
 
-  f.append(h('div', { class: 'actions' }, starBtn, copyBtn, shareBtn, spellingToggle()));
+  const actions = h('div', { class: 'actions' });
+  if (onEdit) {
+    const editBtn = h(
+      'button',
+      { class: 'btn inline-edit-btn', type: 'button', title: 'Edit this entry in place' },
+      '✎',
+      'Edit'
+    );
+    editBtn.addEventListener('click', () => onEdit());
+    actions.append(editBtn);
+  }
+  actions.append(starBtn, copyBtn, shareBtn, spellingToggle());
+  f.append(actions);
   if (sourceNote) {
     f.append(
       h('p', { class: 'note', text: 'Source: Fr. Venancio Q. Samson, Kapampangan Dictionary, Center for Kapampangan Studies, Holy Angel University, 2011.' })
@@ -1199,10 +1334,15 @@ async function renderWord(route, token) {
   recent.add(key);
 
   view.append(h('a', { class: 'back', href: '#/l/' + letter }, '← ' + letter + ' · browse'));
-  view.append(wordEntryContent(e, letter, index, { heading: 'h1', sourceNote: true }));
+  view.append(wordEntryUnit(e, letter, index, { heading: 'h1', sourceNote: true }));
 
   mountWordFeed(letter, arr, index + 1, (entry, i) =>
-    wordEntryContent(entry, letter, i, { heading: 'h2', sourceNote: false })
+    h(
+      'article',
+      { class: 'word-feed-item' },
+      h('div', { class: 'word-feed-label', text: 'Next word · ' + letter }),
+      wordEntryUnit(entry, letter, i, { heading: 'h2', sourceNote: false })
+    )
   );
 }
 
@@ -1360,7 +1500,7 @@ function poemLine(text) {
 
 function poemEntryBlock(hw) {
   const e = entryOf(hw);
-  const ed = editFor(wordKey(hw.l, hw.w));
+  const ed = editFor(editKeyFor(hw, e));
   const posText = (ed && ed.pos) || hw.pos || (e && e.pos) || '';
   const word = (ed && ed.headword) || topWord(hw);
   const defs = ed && Array.isArray(ed.definitions) && ed.definitions.length ? ed.definitions : (e && e.d) || [];
@@ -1798,7 +1938,11 @@ sb.subscribe(() => updateNav());
 onChange(() => {
   if (!state.ready) return;
   clearTimeout(window.__refresh);
+  // An inline save repaints just its own word block, and an open inline
+  // editor must not be wiped out by a background edit refresh.
+  if (ui.inlineSaving || inlineEditorOpen()) return;
   window.__refresh = setTimeout(() => {
+    if (ui.inlineSaving || inlineEditorOpen()) return;
     const r = parseRoute();
     if (r.name === 'word' || r.name === 'word-group' || r.name === 'starred' || r.name === 'letter') render();
     else if (r.name === 'home' && ui.query.trim()) render();

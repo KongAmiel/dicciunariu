@@ -808,6 +808,12 @@ mark {
   text-transform: uppercase;
   color: var(--muted);
 }
+.entry-top .entry-word {
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
 .entry-top .pos {
   font-size: 0.7rem;
   font-weight: 700;
@@ -2352,4 +2358,132 @@ body.tr-mode .alpha {
   .admin-split { grid-template-columns: 1fr; }
   .admin-edit-pane .form-grid { grid-template-columns: 1fr; }
   .admin-edit-pane .form-grid .field:last-child { grid-column: auto; }
+}
+
+/* inline admin editing on word pages ------------------------------------ */
+.word-head,
+.entry-block,
+.word-entry { scroll-margin-top: 84px; }
+.entry-display[hidden],
+.word-display[hidden] { display: none; }
+.inline-edit-btn { min-height: 44px; }
+.entry-top .btn.inline-edit-btn { min-height: 42px; padding: 6px 11px; margin-left: auto; }
+.entry-top .entry-page + .inline-edit-btn { margin-left: 0; }
+.inline-editor {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  scroll-margin-top: 84px;
+}
+/* On a group page the entry card itself switches to editing mode, so the form
+   sits inside the same card without a second border. */
+.entry-block.is-editing {
+  border-color: var(--gold);
+  background: var(--bg-soft);
+}
+.entry-block > .inline-editor {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.inline-editor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.inline-editor-kicker {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 2px;
+}
+.inline-editor-orig {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.inline-editor-orig .orig-meta {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.inline-editor-close {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.inline-editor-close:hover {
+  background: var(--bg);
+}
+.inline-editor-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.inline-editor .form-grid {
+  gap: 10px;
+  margin-top: 12px;
+}
+.inline-editor .field-label {
+  font-size: 0.68rem;
+}
+.inline-editor .field-input,
+.inline-editor .field-area {
+  font-size: 16px; /* stops iOS Safari zooming in when a field is focused */
+}
+.inline-editor .field-area {
+  min-height: 118px;
+}
+.inline-editor .field-hint {
+  line-height: 1.4;
+}
+.inline-editor .admin-actions {
+  margin-top: 12px;
+}
+.inline-editor .field-status {
+  margin-top: 6px;
+}
+.diacritic-grid {
+  display: grid;
+  gap: 4px;
+}
+.diacritic-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.diacritic-btn {
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.diacritic-btn:hover,
+.diacritic-btn:focus-visible {
+  border-color: var(--maroon);
+  background: var(--bg);
 }
