@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v239**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v240**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,27 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v240 verification
+
+- Sound algorithm gap survey + suspicious-IPA batch 1 (10 random words, one
+  per gap) reviewed 2026-12-26 02:51: 8 approve, 2 reject.
+  - Hosted approved clips: `fónda`←`foon-da`, `visíta`←`bisíta`,
+    `oxíhenu`←`oksíhenu`, `kaballéru`←`ka-bal-yé-ru`, `señora`←`señóra`,
+    `kampánia`←`kampánya`, `sóbra`←`sóbra`, `larawan`←`la-rá-wan`. Added to
+    `SPEAK_OVERRIDES`, exact-K `RECORDED_AUDIO`, and `SHELL_FILES`. Tests
+    71/71, 34/34 + 16/16, audio-sharing 0 mismatches; live `/sw.js` VERSION
+    `v240`, all 8 live clip md5s match.
+  - Rejected: `zaragáte` (selected `zaragáte`, comment “zaragá - not tey but
+    te”), `achára` (selected `a-cha-ra`, comment “uchara”) → fix page
+    `soundbyte-pilot/suspicious-ipa-1-fix/index.html` (2 cards, old production
+    + previous pick + 10 new samples each, FINAL `za-ra-gá-te` / `u-chá-ra`),
+    upload patched, opened in browser.
+  - Survey gaps still open for algorithm rules (pending owner confirmation):
+    g2p drops f/v/z/x (816 words), `ch` → /k.h/ (3), `ll` → /l.l/ (18),
+    `ñ` → /ŋ/ (21), vowel pairs split (766), unmarked final -a → /ə/ (1,648),
+    no stress mark for unaccented headwords (1,123), multi-headword entries
+    concatenated (394); TTS lacks f/v/z/x/ch/ll/ñ and vowel-glide rules.
 
 ## Recent v239 verification
 

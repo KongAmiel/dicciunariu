@@ -167,6 +167,15 @@ const SPEAK_OVERRIDES = {
   balisungsung: { text: 'ba-lis-soong-soong', lang: 'fil' },
   // Production rejects batch 3 fix 3 approved 2026-12-26.
   alipup: { text: 'ahlípoop', lang: 'fil' },
+  // Suspicious-IPA batch 1 approved 2026-12-26.
+  fonda: { text: 'foon-da', lang: 'fil' },
+  visita: { text: 'bisíta', lang: 'fil' },
+  oxihenu: { text: 'oksíhenu', lang: 'fil' },
+  kaballero: { text: 'ka-bal-yé-ru', lang: 'fil' },
+  senora: { text: 'señóra', lang: 'fil' },
+  kampania: { text: 'kampánya', lang: 'fil' },
+  sobra: { text: 'sóbra', lang: 'fil' },
+  larawan: { text: 'la-rá-wan', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -621,6 +630,14 @@ const RECORDED_AUDIO = {
   'balisúng': '/audio/balisung.mp3',
   'balisúngsung': '/audio/balisungsung.mp3',
   'alípup': '/audio/alipup.mp3',
+  'fónda': '/audio/fonda.mp3',
+  'visíta': '/audio/visita.mp3',
+  'oxíhenu': '/audio/oxihenu.mp3',
+  'kaballéru': '/audio/kaballero.mp3',
+  'señora': '/audio/senora.mp3',
+  'kampánia': '/audio/kampania.mp3',
+  'sóbra': '/audio/sobra.mp3',
+  'larawan': '/audio/larawan.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
