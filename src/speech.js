@@ -213,6 +213,9 @@ const SPEAK_OVERRIDES = {
   'pilì': { text: 'pí-li', lang: 'fil' },
   till: { text: 'ti-lí', lang: 'fil' },
   'tilî': { text: 'ti-lí', lang: 'fil' },
+  // Ñ words review 3/3 fix approved 2026-12-26: tañará -> tanarà.
+  tanara: { text: 'ta-na-ra', lang: 'fil' },
+  'tanarà': { text: 'ta-na-ra', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -699,6 +702,8 @@ const RECORDED_AUDIO = {
   'pilì': '/audio/pili.mp3',
   'till': '/audio/tili.mp3',
   'tilî': '/audio/tili.mp3',
+  'tañará': '/audio/tanara.mp3',
+  'tanarà': '/audio/tanara.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
