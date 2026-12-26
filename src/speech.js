@@ -181,6 +181,13 @@ const SPEAK_OVERRIDES = {
   // Suspicious-IPA batch 1 fix 6 approved 2026-12-26 (hosted custom clip:
   // long ga + abrupt té; TTS fallback uses long-ga spelling zaragáaté).
   zaragate: { text: 'zaragáaté', lang: 'fil' },
+  // Suspicious-IPA batch 2 approved 2026-12-26.
+  funsion: { text: 'foon-syón', lang: 'fil' },
+  zapote: { text: 'sa-pó-tè', lang: 'fil' },
+  fachada: { text: 'pa-tsá-da', lang: 'fil' },
+  senorita: { text: 'señoríta', lang: 'fil' },
+  pasiliu: { text: 'pasílyu', lang: 'fil' },
+  kami: { text: 'kami', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -645,6 +652,12 @@ const RECORDED_AUDIO = {
   'larawan': '/audio/larawan.mp3',
   'achára': '/audio/achara.mp3',
   'zaragáte': '/audio/zaragate.mp3',
+  'funsión': '/audio/funsion.mp3',
+  'zapóte': '/audio/zapote.mp3',
+  'facháda': '/audio/fachada.mp3',
+  'señorita': '/audio/senorita.mp3',
+  'pasíliu': '/audio/pasiliu.mp3',
+  'kami': '/audio/kami.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
