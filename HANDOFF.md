@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v245**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v246**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,18 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v246 verification
+
+- Auto-trigger fired on suspicious-ipa-2-fix4 submission 2026-12-26 03:27:42:
+  gerillia APPROVED `long ri 1.5x + gheh 0.65x (custom)` (hard-G gheh with
+  long ri, ya intact). Hosted `/audio/gerillia.mp3` (md5 `ee02ea5cd3…`,
+  24,599 B); TTS fallback `SPEAK_OVERRIDES.gerillia` = `gheh-ril-ya`; exact
+  `RECORDED_AUDIO['gerillia']`; added to `SHELL_FILES`. Tests 71/71, 34/34 +
+  16/16, audio-sharing 0 mismatches; live `/sw.js` VERSION `v246`, live clip
+  md5 matches. All 10 suspicious-IPA batch 2 words resolved (6 first-round
+  approvals + examin + tuliksa + voluntad + gerillia; gerillia needed 4 fix
+  rounds).
 
 ## Recent v245 verification
 

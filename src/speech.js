@@ -194,6 +194,9 @@ const SPEAK_OVERRIDES = {
   // Suspicious-IPA batch 2 fix 3 approved 2026-12-26 (custom abrupt voloon
   // 0.75x clip; TTS fallback is the owner respelling voloontád).
   voluntad: { text: 'voloontád', lang: 'fil' },
+  // Suspicious-IPA batch 2 fix 4 approved 2026-12-26 (custom hard-G long-ri
+  // clip; TTS fallback is the owner-selected gheh-ril-ya base).
+  gerillia: { text: 'gheh-ril-ya', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -667,6 +670,7 @@ const RECORDED_AUDIO = {
   'exámin': '/audio/examin.mp3',
   'tulíksa': '/audio/tuliksa.mp3',
   'voluntád': '/audio/voluntad.mp3',
+  'gerillia': '/audio/gerillia.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
