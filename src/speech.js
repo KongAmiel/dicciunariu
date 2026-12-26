@@ -234,6 +234,15 @@ const SPEAK_OVERRIDES = {
   'niño, santu': { text: 'ni-ño, san-tu', lang: 'fil' },
   senor: { text: 'señór', lang: 'fil' },
   senoritu: { text: 'se-ño-ri-tu', lang: 'fil' },
+  // LL words review 1/2 fix approved 2026-12-26.
+  ballgat: { text: 'ba-lí-gat', lang: 'fil' },
+  baligat: { text: 'ba-lí-gat', lang: 'fil' },
+  'balígat': { text: 'ba-lí-gat', lang: 'fil' },
+  kollektor: { text: 'ko-lek-tór', lang: 'fil' },
+  kubll: { text: 'kubli', lang: 'fil' },
+  kubli: { text: 'kubli', lang: 'fil' },
+  'kublì': { text: 'kubli', lang: 'fil' },
+  folletu: { text: 'pul-yé-tu', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -734,6 +743,12 @@ const RECORDED_AUDIO = {
   'niño, santu': '/audio/ninosantu.mp3',
   'señor': '/audio/senor.mp3',
   'señoritu': '/audio/senoritu.mp3',
+  'ballgat': '/audio/baligat.mp3',
+  'balígat': '/audio/baligat.mp3',
+  'kollektór': '/audio/kollektor.mp3',
+  'kubll': '/audio/kubli.mp3',
+  'kublì': '/audio/kubli.mp3',
+  'follétu': '/audio/folletu.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v253**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v255**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,23 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v254/v255 verification
+
+- Auto-trigger fired on ll-words-1-fix submission 2026-12-26 04:09:51 (4
+  approve, 3 reject).
+  - Hosted approved v254: `balígat`←`ba-lí-gat` → `/audio/baligat.mp3`
+    (md5 `b5a4fc2857…`), `kollektór`←`ko-lek-tór` → `/audio/kollektor.mp3`
+    (md5 `7916f22546…`), `kublì`←`kubli` → `/audio/kubli.mp3` (md5
+    `d66d8f10b6…`), `follétu`←`pul-yé-tu` → `/audio/folletu.mp3` (md5
+    `ec44fcbdba…`). v254 had RECORDED_AUDIO key `'kublL'` (uppercase L) which
+    failed exact lookup; v255 corrected to `'kubll'`; audio-sharing 0
+    mismatches; live `/sw.js` VERSION `v255`, live md5s match.
+  - Rejected → fix-2 page `soundbyte-pilot/ll-words-1-fix2/index.html`
+    (3 cards: ablì “abrupot ab long li to lee” 6 custom abrupt-ab + long-lee
+    cuts FINAL 0.60x/1.30x + 4 TTS; gerillia “geh-rel-ya” 10 TTS; gúlî
+    “guh lee” 10 TTS; old production + previous pick + 10 samples + 📖
+    Source modal; upload patched, verified/opened).
 
 ## Recent v253 verification
 
