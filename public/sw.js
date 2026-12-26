@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v234';
+const VERSION = 'v235';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -88,6 +88,14 @@ const SHELL_FILES = [
   '/audio/alingongo.mp3',
   '/audio/malda.mp3',
   '/audio/mitla.mp3',
+  '/audio/alipsusu.mp3',
+  '/audio/alistu.mp3',
+  '/audio/aliswag.mp3',
+  '/audio/balisswag.mp3',
+  '/audio/balobalu.mp3',
+  '/audio/balok.mp3',
+  '/audio/baltang.mp3',
+  '/audio/alipit.mp3',
 ];
 
 self.addEventListener('install', (event) => {

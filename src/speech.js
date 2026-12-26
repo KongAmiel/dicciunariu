@@ -150,6 +150,15 @@ const SPEAK_OVERRIDES = {
   // "mal-dà" and "mit-là" (grave spelling, short stressed final a + glottal).
   malda: { text: 'mal-dà', lang: 'fil' },
   mitla: { text: 'mit-là', lang: 'fil' },
+  // Production rejects batch 3 / 3b approved 2026-12-26.
+  alipsusu: { text: 'ah-lip-su-sú', lang: 'fil' },
+  alistu: { text: 'uhlístu', lang: 'fil' },
+  alisuag: { text: 'uhliswág', lang: 'fil' },
+  'balis-swag': { text: 'ba-liss-waag', lang: 'fil' },
+  balobalo: { text: 'ba-lo-báa-lu', lang: 'fil' },
+  baloc: { text: 'báa-lok', lang: 'fil' },
+  baltang: { text: 'baltang', lang: 'fil' },
+  alipit: { text: 'uhliipit', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -591,6 +600,14 @@ const RECORDED_AUDIO = {
   'alingóngu': '/audio/alingongo.mp3',
   'maldà': '/audio/malda.mp3',
   'mitlà': '/audio/mitla.mp3',
+  'alipsusû': '/audio/alipsusu.mp3',
+  'alístu': '/audio/alistu.mp3',
+  'aliswág': '/audio/aliswag.mp3',
+  'balis-swág': '/audio/balisswag.mp3',
+  'balobálu': '/audio/balobalu.mp3',
+  'bálok': '/audio/balok.mp3',
+  'baltáng': '/audio/baltang.mp3',
+  'alípit': '/audio/alipit.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

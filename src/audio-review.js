@@ -31,6 +31,14 @@ export const AUDIO_REVIEW_RESOLVED = {
   'A|alingongo': '2026-12-25T21:30:00.000Z',
   'A|alipis': '2026-12-25T21:30:00.000Z',
   'A|alipatpat': '2026-12-25T21:30:00.000Z',
+  'A|alipsusû': '2026-12-26T02:25:00.000Z',
+  'A|alistu': '2026-12-26T02:25:00.000Z',
+  'A|alisuag': '2026-12-26T02:25:00.000Z',
+  'B|balis-suag': '2026-12-26T02:25:00.000Z',
+  'B|balobalo': '2026-12-26T02:25:00.000Z',
+  'B|baloc': '2026-12-26T02:25:00.000Z',
+  'B|baltang': '2026-12-26T02:25:00.000Z',
+  'A|alipit': '2026-12-26T02:25:00.000Z',
 };
 
 function read() {

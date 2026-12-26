@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v234**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v235**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,29 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v235 verification
+
+- prod-rejects-3 / 3b submitted 2026-12-26 02:21/02:23: 8 approve, 5 reject.
+  - Hosted approved clips (v235): `alipsusû` ← `ah-lip-su-sú` →
+    `/audio/alipsusu.mp3`; `alístu` ← `uhlístu` → `/audio/alistu.mp3`;
+    `aliswág` ← `uhliswág` → `/audio/aliswag.mp3`; `balis-swág` ←
+    `ba-liss-waag` → `/audio/balisswag.mp3`; `balobálu` ← `ba-lo-báa-lu` →
+    `/audio/balobalu.mp3`; `bálok` ← `báa-lok` → `/audio/balok.mp3`;
+    `baltáng` ← `baltang` → `/audio/baltang.mp3`; `alípit` ← `uhliipit` →
+    `/audio/alipit.mp3`. Added to `SPEAK_OVERRIDES`, exact-K
+    `RECORDED_AUDIO`, `SHELL_FILES`, and `AUDIO_REVIEW_RESOLVED` at
+    `2026-12-26T02:25:00.000Z` (auto-removed from Audio review queue on next
+    load). Tests 71/71, 34/34 + 16/16, audio-sharing 0 mismatches; deployed
+    live `/sw.js` VERSION `v235`.
+  - 5 rejected words with owner comments preserved exactly: alipúgpug “last
+    pug must sound like the first pug ”; alípup “pup should sound short poop”;
+    ális “longer ah”; balisúng “ba-li-suung”; balisúngsung
+    “ba-liss-suungsung”. Fix page `soundbyte-pilot/prod-rejects-3-fix/index.html`
+    built by `audio-fit/pilot/build_prodrejects_3_fix.py`: each card has old
+    production + previous pick + 10 tailored samples (50 new TTS clips, 0
+    failed), upload option patched; verified 5 cards, 10 samples each,
+    comments incl. trailing space intact.
 
 ## Recent v234 verification
 
