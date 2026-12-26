@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v237**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v238**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,20 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v238 verification
+
+- Auto-trigger fired on prod-rejects-3-fix3 submission 2026-12-26 02:35:38
+  (1 approve, 1 reject).
+  - Hosted approved `alípup` ← `ahlípoop` → `/audio/alipup.mp3`; added to
+    `SPEAK_OVERRIDES`, exact-K `RECORDED_AUDIO`, `SHELL_FILES`,
+    `AUDIO_REVIEW_RESOLVED` at `2026-12-26T02:38:00.000Z`. Tests 71/71,
+    34/34 + 16/16, audio-sharing 0 mismatches; live `/sw.js` VERSION `v238`.
+  - Rejected `balisúng` selected `balisoong`, comment “balisoong” → fix-4 page
+    `soundbyte-pilot/prod-rejects-3-fix4/index.html` (1 word, keys
+    `dicciunariu.prodrejects3fix4.v1` / `.submitted.v1`, upload patched): old
+    production = current hosted `ba-li-soong`, previous pick `balisoong`, 10
+    new samples FINAL `balisóong`; verified/opened.
 
 ## Recent v237 verification
 

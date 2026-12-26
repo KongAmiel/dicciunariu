@@ -43,6 +43,7 @@ export const AUDIO_REVIEW_RESOLVED = {
   'A|alis': '2026-12-26T02:31:00.000Z',
   'B|balisung': '2026-12-26T02:36:00.000Z',
   'B|balisungsung': '2026-12-26T02:36:00.000Z',
+  'A|alipup': '2026-12-26T02:38:00.000Z',
 };
 
 function read() {
