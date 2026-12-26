@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v240**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v241**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,21 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v241 verification
+
+- Auto-trigger fired on suspicious-ipa-1-fix2 submission 2026-12-26 03:02:04
+  (1 approve, 1 reject).
+  - Approved `achára` ← `uh-tsara` → `/audio/achara.mp3` (md5 `e3f5c7b07b…`).
+    Added `SPEAK_OVERRIDES.achara` = `uh-tsara`, exact
+    `RECORDED_AUDIO['achára']`, `SHELL_FILES` entry, and g2p
+    `WORD_IPA['achára']` = `ə.ˈtʃaː.ra` (replaces wrong `/ak.ˈhaː.rə/`).
+    Tests 71/71, 34/34 + 16/16, audio-sharing 0 mismatches; live `/sw.js`
+    VERSION `v241`, live clip md5 matches.
+  - Rejected `zaragáte` (selected `saragátè`, comment “zaragátèh”) → fix-3
+    page `soundbyte-pilot/suspicious-ipa-1-fix3/index.html` (1 card: old
+    production + previous pick + 10 samples, FINAL `zaragátèh`, z/s and
+    hyphenated variants), upload patched, verified/opened.
 
 ## Recent v240 verification
 

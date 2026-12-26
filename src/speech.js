@@ -176,6 +176,8 @@ const SPEAK_OVERRIDES = {
   kampania: { text: 'kampánya', lang: 'fil' },
   sobra: { text: 'sóbra', lang: 'fil' },
   larawan: { text: 'la-rá-wan', lang: 'fil' },
+  // Suspicious-IPA batch 1 fix 2 approved 2026-12-26.
+  achara: { text: 'uh-tsara', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -638,6 +640,7 @@ const RECORDED_AUDIO = {
   'kampánia': '/audio/kampania.mp3',
   'sóbra': '/audio/sobra.mp3',
   'larawan': '/audio/larawan.mp3',
+  'achára': '/audio/achara.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

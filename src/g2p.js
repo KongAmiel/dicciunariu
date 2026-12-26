@@ -72,6 +72,8 @@ const WORD_IPA = {
   malda: 'mal.ˈdaʔ',
   'mitlà': 'mit.ˈlaʔ',
   mitla: 'mit.ˈlaʔ',
+  'achára': 'ə.ˈtʃaː.ra',
+  achara: 'ə.ˈtʃaː.ra',
 };
 
 const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);
