@@ -204,6 +204,14 @@ const SPEAK_OVERRIDES = {
   sill: { text: 'sí-li', lang: 'fil' },
   sobrepelliz: { text: 'sobrepélyiz', lang: 'fil' },
   valle: { text: 'bal-yé', lang: 'fil' },
+  // LL review 2/2 fix approved 2026-12-26: headword corrections ilóco (was
+  // llóku), pilì (was pill), tilî (was tíll). Original K keys kept as fallback.
+  lloku: { text: 'i-ló-co', lang: 'fil' },
+  'ilóco': { text: 'i-ló-co', lang: 'fil' },
+  pill: { text: 'pí-li', lang: 'fil' },
+  'pilì': { text: 'pí-li', lang: 'fil' },
+  till: { text: 'ti-lí', lang: 'fil' },
+  'tilî': { text: 'ti-lí', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -683,6 +691,12 @@ const RECORDED_AUDIO = {
   'sill': '/audio/sill.mp3',
   'sobrepélliz': '/audio/sobrepelliz.mp3',
   'valle': '/audio/valle.mp3',
+  'llóku': '/audio/iloco.mp3',
+  'ilóco': '/audio/iloco.mp3',
+  'pill': '/audio/pili.mp3',
+  'pilì': '/audio/pili.mp3',
+  'till': '/audio/tili.mp3',
+  'tilî': '/audio/tili.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

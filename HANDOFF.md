@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v247**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v248**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,21 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v248 verification
+
+- Auto-trigger fired on ll-words-2-fix submission 2026-12-26 03:41:21:
+  3 approve, 0 reject. Headword corrections per owner comments hosted v248:
+  `ilóco` (was llóku) ← `i-ló-co` → `/audio/iloco.mp3` (md5 `5c20fbedc7…`);
+  `pilì` (was pill) ← `pí-li` → `/audio/pili.mp3` (md5 `f4f102e984…`);
+  `tilî` (was tíll) ← `ti-lí` → `/audio/tili.mp3` (md5 `d47ef25e9f…`).
+  SPEAK_OVERRIDES and RECORDED_AUDIO include both original K keys (`lloku`/
+  `llóku`, `pill`, `till`) and edited spellings (`ilóco`, `pilì`, `tilî`);
+  added to `SHELL_FILES`. Tests 71/71, 34/34 + 16/16, audio-sharing 0
+  mismatches; live `/sw.js` VERSION `v248`, all 3 live clip md5s match.
+  All 8 LL words review 2/2 resolved (ll-words-2 + fix). LL words review 1/2
+  still pending. Supabase word_edits headword corrections (L|llóku→ilóco,
+  P|pill→pilì, T|tíll→tilî, S|sill→silî) still need owner action.
 
 ## Recent v247 verification
 
