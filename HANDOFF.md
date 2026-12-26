@@ -497,6 +497,11 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v249 verification
 
+- 2026-12-26: ny-words-3 submission (tañará) rejected with comment “change
+  headword tanarà”; Supabase word_edits `T|tañará` → `tanarà` saved (HTTP
+  201). Fix page `soundbyte-pilot/ny-words-3-fix/index.html` built (10 samples,
+  FINAL `ta-na-rà`, source page 728, upload patched) and opened.
+
 - Headword spelling corrections saved to Supabase `word_edits` (owner asked
   why till→tilî was not changed; used owner admin session from Brave local
   storage, HTTP 201): `L|llóku`→`ilóco`, `P|pill`→`pilì`, `T|tíll`→`tilî`,
