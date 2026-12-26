@@ -202,6 +202,7 @@ const SPEAK_OVERRIDES = {
   magallanes: { text: 'ma-gal-yá-nez', lang: 'fil' },
   pallat: { text: 'pal-yat', lang: 'fil' },
   sill: { text: 'sí-li', lang: 'fil' },
+  'silî': { text: 'sí-li', lang: 'fil' },
   sobrepelliz: { text: 'sobrepélyiz', lang: 'fil' },
   valle: { text: 'bal-yé', lang: 'fil' },
   // LL review 2/2 fix approved 2026-12-26: headword corrections ilóco (was
@@ -689,6 +690,7 @@ const RECORDED_AUDIO = {
   'magallanes': '/audio/magallanes.mp3',
   'pallat': '/audio/pallat.mp3',
   'sill': '/audio/sill.mp3',
+  'silî': '/audio/sill.mp3',
   'sobrepélliz': '/audio/sobrepelliz.mp3',
   'valle': '/audio/valle.mp3',
   'llóku': '/audio/iloco.mp3',

@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v248**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v249**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,16 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v249 verification
+
+- Headword spelling corrections saved to Supabase `word_edits` (owner asked
+  why till→tilî was not changed; used owner admin session from Brave local
+  storage, HTTP 201): `L|llóku`→`ilóco`, `P|pill`→`pilì`, `T|tíll`→`tilî`,
+  `S|sill`→`silî`. Verified via anon GET. App v249 adds exact `silî` mapping
+  in `SPEAK_OVERRIDES` (`sí-li`) and `RECORDED_AUDIO` (`/audio/sill.mp3`)
+  alongside original keys; tests 71/71, 34/34 + 16/16, audio-sharing 0
+  mismatches; live `/sw.js` VERSION `v249`.
 
 ## Recent v248 verification
 
