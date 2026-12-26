@@ -188,6 +188,9 @@ const SPEAK_OVERRIDES = {
   senorita: { text: 'señoríta', lang: 'fil' },
   pasiliu: { text: 'pasílyu', lang: 'fil' },
   kami: { text: 'kami', lang: 'fil' },
+  // Suspicious-IPA batch 2 fix approved 2026-12-26.
+  examin: { text: 'eksámeen', lang: 'fil' },
+  tuliksa: { text: 'too-lík-sa', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -658,6 +661,8 @@ const RECORDED_AUDIO = {
   'señorita': '/audio/senorita.mp3',
   'pasíliu': '/audio/pasiliu.mp3',
   'kami': '/audio/kami.mp3',
+  'exámin': '/audio/examin.mp3',
+  'tulíksa': '/audio/tuliksa.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

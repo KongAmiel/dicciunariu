@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v243**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v244**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,22 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v244 verification
+
+- Auto-trigger fired on suspicious-ipa-2-fix submission 2026-12-26 03:21:48
+  (2 approve, 2 reject).
+  - Hosted approved: `exámin`←`eksámeen` → `/audio/examin.mp3` (md5
+    `b21b6ea4a2…`); `tulíksa`←previous pick `too-lík-sa` →
+    `/audio/tuliksa.mp3` (md5 `1af3fc6ac9…`). Added to `SPEAK_OVERRIDES`,
+    exact-K `RECORDED_AUDIO`, `SHELL_FILES`. Tests 71/71, 34/34 + 16/16,
+    audio-sharing 0 mismatches; live `/sw.js` VERSION `v244`, live clip md5s
+    match.
+  - Rejected → fix-2 page `soundbyte-pilot/suspicious-ipa-2-fix2/index.html`
+    (2 cards, old production + previous pick + 10 samples; upload patched,
+    opened): `voluntád` “voloontád” (10 TTS long-loon variants, FINAL
+    `voloontád`), `gerillia` “abrupt gheh-ril” (6 custom 0.55x–0.80x prefix
+    cuts keeping ya, FINAL 0.60x + 4 TTS hard-G).
 
 ## Recent v243 verification
 
