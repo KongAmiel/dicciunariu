@@ -163,7 +163,7 @@ const SPEAK_OVERRIDES = {
   alipugpug: { text: 'uhlipúgpúg', lang: 'fil' },
   alis: { text: 'aahlis', lang: 'fil' },
   // Production rejects batch 3 fix 2 approved 2026-12-26.
-  balisung: { text: 'ba-li-soong', lang: 'fil' },
+  balisung: { text: 'balísoong', lang: 'fil' },
   balisungsung: { text: 'ba-lis-soong-soong', lang: 'fil' },
   // Production rejects batch 3 fix 3 approved 2026-12-26.
   alipup: { text: 'ahlípoop', lang: 'fil' },

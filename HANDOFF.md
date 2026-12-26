@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v238**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v239**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,18 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v239 verification
+
+- Auto-trigger fired on prod-rejects-3-fix5 submission 2026-12-26 02:39:25:
+  balisúng APPROVED `abrupt bali 0.60x (custom)` (prefix “bali” compressed
+  0.60x, “soong” intact). Replaced hosted `/audio/balisung.mp3` (md5
+  `4fcaa0b71733bd92fb73d93e9d380052`, 18,852 B; old `ba-li-soong` md5
+  `752d293c…`); fallback `balisung` → `balísoong`; resolved map timestamp
+  updated to `2026-12-26T02:40:00.000Z`. Tests 71/71, 34/34 + 16/16,
+  audio-sharing 0 mismatches; live `/sw.js` VERSION `v239`, live clip md5
+  matches. All 13 rejects from the 05:20 queue resolved; Audio review queue
+  auto-clears resolved entries on load.
 
 ## Recent v238 verification
 
