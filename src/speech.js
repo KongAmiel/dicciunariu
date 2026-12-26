@@ -226,6 +226,14 @@ const SPEAK_OVERRIDES = {
   jalapeno: { text: 'ha-la-pé-nyo', lang: 'fil' },
   'jwan teñosu': { text: 'hwan te-ño-su', lang: 'fil' },
   jwantenosu: { text: 'hwan te-ño-su', lang: 'fil' },
+  // Ñ words review 2/3 approved 2026-12-26.
+  malakanan: { text: 'ma-la-kan-yang', lang: 'fil' },
+  'malakañan': { text: 'ma-la-kan-yang', lang: 'fil' },
+  'niño, niña': { text: 'ni-nyo ni-nya', lang: 'fil' },
+  'niño bonitu': { text: 'ni-ño bo-ni-tu', lang: 'fil' },
+  'niño, santu': { text: 'ni-ño, san-tu', lang: 'fil' },
+  senor: { text: 'señór', lang: 'fil' },
+  senoritu: { text: 'se-ño-ri-tu', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -720,6 +728,12 @@ const RECORDED_AUDIO = {
   'españa': '/audio/espanya.mp3',
   'jalapéño (sp': '/audio/jalapeno.mp3',
   'jwan teñosu': '/audio/jwantenosu.mp3',
+  'malakañan': '/audio/malakanan.mp3',
+  'niño, niña': '/audio/nino.mp3',
+  'niño bonitu': '/audio/ninobonitu.mp3',
+  'niño, santu': '/audio/ninosantu.mp3',
+  'señor': '/audio/senor.mp3',
+  'señoritu': '/audio/senoritu.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

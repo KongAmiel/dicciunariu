@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v252**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v253**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,25 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v253 verification
+
+- Auto-trigger fired on ny-words-2 submission 2026-12-26 04:03:30 (8 approve,
+  2 reject).
+  - Hosted approved: `Malakañan`←`ma-la-kan-yang` → `/audio/malakanan.mp3`
+    (md5 `f472bb9efb…`), `niño, niña`←`ni-nyo ni-nya` → `/audio/nino.mp3`
+    (md5 `165fca3f11…`), `niño bonitu`←old raw → `/audio/ninobonitu.mp3`
+    (md5 `a3b1891ee5…`), `Niño, Santu`←old raw → `/audio/ninosantu.mp3` (md5
+    `fed190ba92…`), `señor`←`señór` → `/audio/senor.mp3` (md5
+    `c640ce8b3e…`), `señoritu`←old raw → `/audio/senoritu.mp3` (md5
+    `a85748be80…`); señora/señorita already hosted. Added SPEAK_OVERRIDES,
+    exact-K RECORDED_AUDIO, SHELL_FILES; tests 71/71, 34/34 + 16/16,
+    audio-sharing 0 mismatches; live `/sw.js` VERSION `v253`, all 6 md5s
+    match.
+  - Supabase word_edits: `P|piñata`→pinátà, `P|preño`→préno.
+  - Rejected → fix page `soundbyte-pilot/ny-words-2-fix/index.html` (2 cards:
+    pinátà FINAL `pi-ná-tà`, préno FINAL `pré-no`; old production + previous
+    pick + 10 samples + 📖 Source modal; upload patched, verified/opened).
 
 ## Recent v252 verification
 
