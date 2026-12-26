@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v250**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v251**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,27 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v251 verification
+
+- CRITICAL: Supabase `word_edits` headword keys are `letter|source-printed
+  word` (hw.l + '|' + hw.w.toLowerCase()), not K spelling. Deleted wrong rows
+  (`L|llóku`, `T|tíll`, `T|tañará`, `G|gúll`, `K|kubll`) and upserted correct
+  rows: `L|lloco`→ilóco, `T|till`→tilî, `T|tañara`→tanarà, `G|gull`→gúlî,
+  `C|cubll`→kublì, `A|abll`→ablì, `B|ballgat`→balígat (`P|pill`→pilì,
+  `S|sill`→silî were already correct). Verified with anon GET.
+- Auto-trigger fired on ll-words-1 submission 2026-12-26 03:53:35 (3 approve,
+  7 reject).
+  - Hosted approved: `búlldog, buldúg`←`bul-dog, bul-dúg` →
+    `/audio/bulldog.mp3` (md5 `1e849f841f…`); `Estrélla`←`estrelya` →
+    `/audio/estrella.mp3` (md5 `db95be50fe…`); kaballéru unchanged (already
+    hosted). Tests 71/71, 34/34 + 16/16, audio-sharing 0 mismatches; live
+    `/sw.js` VERSION `v251`, live clip md5s match.
+  - Rejected → fix page `soundbyte-pilot/ll-words-1-fix/index.html` (7 cards
+    with corrected headwords ablì/balígat/kublì/gúlî, kollektór “kolektor
+    sound”, follétu “abrupt folyé” custom 0.55x–0.80x FINAL 0.60x, gerillia
+    “gehrilya”); old production + previous pick + 10 samples + 📖 Source
+    modal; upload patched, verified/opened.
 
 ## Recent v250 verification
 

@@ -216,6 +216,9 @@ const SPEAK_OVERRIDES = {
   // Ñ words review 3/3 fix approved 2026-12-26: tañará -> tanarà.
   tanara: { text: 'ta-na-ra', lang: 'fil' },
   'tanarà': { text: 'ta-na-ra', lang: 'fil' },
+  // LL words review 1/2 approved 2026-12-26.
+  'búlldog, buldúg': { text: 'bul-dog, bul-dúg', lang: 'fil' },
+  estrella: { text: 'estrelya', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -704,6 +707,8 @@ const RECORDED_AUDIO = {
   'tilî': '/audio/tili.mp3',
   'tañará': '/audio/tanara.mp3',
   'tanarà': '/audio/tanara.mp3',
+  'búlldog, buldúg': '/audio/bulldog.mp3',
+  'estrélla': '/audio/estrella.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
