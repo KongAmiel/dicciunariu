@@ -508,6 +508,13 @@ Updated 2026-12-26. Read this first in a new session.
     `dicciunariu.prodrejects3fix4.v1` / `.submitted.v1`, upload patched): old
     production = current hosted `ba-li-soong`, previous pick `balisoong`, 10
     new samples FINAL `balisóong`; verified/opened.
+  - Auto-trigger fired for fix-4 submission 02:38: balisúng rejected (selected
+    `balísoong`, comment “abrupt bali, soong ok”) → fix-5 page
+    `soundbyte-pilot/prod-rejects-3-fix5/index.html` (1 word, keys
+    `dicciunariu.prodrejects3fix5.v1` / `.submitted.v1`, upload patched):
+    old production `ba-li-soong`, previous pick `balísoong`, 8 custom prefix
+    cuts compressing “bali” 0.50x–0.80x with “soong” intact (FINAL 0.60x) +
+    `balí-soong`, `buh-lí-soong`; verified/opened.
 
 ## Recent v237 verification
 
