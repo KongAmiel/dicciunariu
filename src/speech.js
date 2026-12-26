@@ -162,6 +162,9 @@ const SPEAK_OVERRIDES = {
   // Production rejects batch 3 fix approved 2026-12-26.
   alipugpug: { text: 'uhlipúgpúg', lang: 'fil' },
   alis: { text: 'aahlis', lang: 'fil' },
+  // Production rejects batch 3 fix 2 approved 2026-12-26.
+  balisung: { text: 'ba-li-soong', lang: 'fil' },
+  balisungsung: { text: 'ba-lis-soong-soong', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -613,6 +616,8 @@ const RECORDED_AUDIO = {
   'alípit': '/audio/alipit.mp3',
   'alipúgpug': '/audio/alipugpug.mp3',
   'ális': '/audio/alis.mp3',
+  'balisúng': '/audio/balisung.mp3',
+  'balisúngsung': '/audio/balisungsung.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

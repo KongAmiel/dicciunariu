@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v236**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v237**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,23 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v237 verification
+
+- prod-rejects-3-fix2 submitted 2026-12-26 02:33: 2 approve, 1 reject.
+  - Hosted: `balisúng` ← `ba-li-soong` → `/audio/balisung.mp3`;
+    `balisúngsung` ← `ba-lis-soong-soong` → `/audio/balisungsung.mp3`. Added
+    to `SPEAK_OVERRIDES`, `RECORDED_AUDIO`, `SHELL_FILES`,
+    `AUDIO_REVIEW_RESOLVED` at `2026-12-26T02:36:00.000Z`. Tests 71/71,
+    34/34 + 16/16, audio-sharing 0 mismatches; live `/sw.js` VERSION `v237`.
+  - Rejected `alípup` (selected `ah-lí-poop`, comment “ahlipoop no dash”) →
+    fix-3 page `soundbyte-pilot/prod-rejects-3-fix3/index.html` (1 word, keys
+    `dicciunariu.prodrejects3fix3.v1` / `.submitted.v1`, upload patched, old
+    production + previous pick + 10 samples, FINAL `ahlipoop`), opened in
+    browser.
+- Auto-trigger automation `aut_2abbc071b0010u014HDVyYtUnq` had expired
+  (status done); updated active, every 15 s, `expires: false`, state reset so
+  it watches future `submitted` localStorage keys in browser tabs again.
 
 ## Recent v236 verification
 
