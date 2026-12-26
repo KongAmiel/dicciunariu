@@ -264,6 +264,9 @@ const SPEAK_OVERRIDES = {
   laganas: { text: 'la-gá-nas', lang: 'fil' },
   'lagánas': { text: 'la-gá-nas', lang: 'fil' },
   'lagáñas': { text: 'la-gá-nas', lang: 'fil' },
+  // Ñ words review 1/3 fix 2 approved 2026-12-26: áñu -> áño.
+  'áñu': { text: 'uh-ño', lang: 'fil' },
+  'áño': { text: 'uh-ño', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -782,6 +785,8 @@ const RECORDED_AUDIO = {
   'kompañía, kumpania': '/audio/kompanya.mp3',
   'lagáñas': '/audio/laganas.mp3',
   'lagánas': '/audio/laganas.mp3',
+  'áñu': '/audio/anyu.mp3',
+  'áño': '/audio/anyu.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

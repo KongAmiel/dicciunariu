@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v258**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v259**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,14 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v259 verification
+
+- Auto-trigger fired on ny-words-1-fix2 submission 2026-12-26 04:19:48:
+  áño (was áñu) APPROVED `uh-ño` → `/audio/anyu.mp3` (md5 `843429be9d…`).
+  SPEAK_OVERRIDES/RECORDED_AUDIO under `áñu`/`áño`; SHELL_FILES; tests 71/71,
+  34/34 + 16/16, audio-sharing 0 mismatches; live `/sw.js` VERSION `v259`,
+  live clip md5 matches. Ñ review 1/3 fully resolved (4 + 5 fix + áño).
 
 ## Recent v258 verification
 
