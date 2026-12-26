@@ -248,6 +248,10 @@ const SPEAK_OVERRIDES = {
   prenu: { text: 'pre-no', lang: 'fil' },
   'préno': { text: 'pre-no', lang: 'fil' },
   preno: { text: 'pre-no', lang: 'fil' },
+  // Ñ words review 2/3 fix 2 approved 2026-12-26: piñáta -> pinátà.
+  pinata: { text: 'pee-nátà', lang: 'fil' },
+  'pinátà': { text: 'pee-nátà', lang: 'fil' },
+  'piñáta': { text: 'pee-nátà', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -756,6 +760,8 @@ const RECORDED_AUDIO = {
   'follétu': '/audio/folletu.mp3',
   'préñu': '/audio/preno.mp3',
   'préno': '/audio/preno.mp3',
+  'piñáta': '/audio/pinata.mp3',
+  'pinátà': '/audio/pinata.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
