@@ -252,6 +252,18 @@ const SPEAK_OVERRIDES = {
   pinata: { text: 'pee-nátà', lang: 'fil' },
   'pinátà': { text: 'pee-nátà', lang: 'fil' },
   'piñáta': { text: 'pee-nátà', lang: 'fil' },
+  // Ñ words review 1/3 fix approved 2026-12-26.
+  'ahénsya de empéños': { text: 'ah-hén-sya de em-pé-ños', lang: 'fil' },
+  banaba: { text: 'ba-na-bà', lang: 'fil' },
+  'banabà': { text: 'ba-na-bà', lang: 'fil' },
+  'bañabá': { text: 'ba-na-bà', lang: 'fil' },
+  banas: { text: 'ba-nas', lang: 'fil' },
+  'bánas': { text: 'ba-nas', lang: 'fil' },
+  'báñas': { text: 'ba-nas', lang: 'fil' },
+  'kompañía, kumpania': { text: 'kum-pan-ya', lang: 'fil' },
+  laganas: { text: 'la-gá-nas', lang: 'fil' },
+  'lagánas': { text: 'la-gá-nas', lang: 'fil' },
+  'lagáñas': { text: 'la-gá-nas', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -762,6 +774,14 @@ const RECORDED_AUDIO = {
   'préno': '/audio/preno.mp3',
   'piñáta': '/audio/pinata.mp3',
   'pinátà': '/audio/pinata.mp3',
+  'ahénsya de empéños': '/audio/ahensya.mp3',
+  'bañabá': '/audio/banaba.mp3',
+  'banabà': '/audio/banaba.mp3',
+  'báñas': '/audio/banas.mp3',
+  'bánas': '/audio/banas.mp3',
+  'kompañía, kumpania': '/audio/kompanya.mp3',
+  'lagáñas': '/audio/laganas.mp3',
+  'lagánas': '/audio/laganas.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

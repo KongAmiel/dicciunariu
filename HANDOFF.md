@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v257**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v258**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,23 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v258 verification
+
+- Auto-trigger fired on ny-words-1-fix submission 2026-12-26 04:18:42 (5
+  approve, 1 reject).
+  - Hosted approved: Ahénsya de Empéños ← `ah-hén-sya de em-pé-ños` →
+    `/audio/ahensya.mp3` (md5 `1fbd4ae786…`), banabà ← `ba-na-bà` →
+    `/audio/banaba.mp3` (md5 `17ba3ed63d…`), bánas ← `ba-nas` →
+    `/audio/banas.mp3` (md5 `f6170e8265…`), kompañía/kumpania ← `kum-pan-ya`
+    → `/audio/kompanya.mp3` (md5 `879dc4a049…`), lagánas ← `la-gá-nas` →
+    `/audio/laganas.mp3` (md5 `d6a3592c20…`); mappings under original K and
+    edited headwords, SHELL_FILES; tests 71/71, 34/34 + 16/16, audio-sharing
+    0 mismatches; live `/sw.js` VERSION `v258`, live md5s match.
+  - Rejected áño (comment “make a ah or uh”) → fix-2 page
+    `soundbyte-pilot/ny-words-1-fix2/index.html` (1 card, old production +
+    previous pick + 10 samples FINAL `ah-ngo`, 📖 Source page 53, upload
+    patched), verified/opened.
 
 ## Recent v257 verification
 
