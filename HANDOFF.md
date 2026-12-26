@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v244**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v245**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,21 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v245 verification
+
+- Auto-trigger fired on suspicious-ipa-2-fix3 submission 2026-12-26 03:26:04
+  (1 approve, 1 reject).
+  - Approved `voluntád` ← `abrupt voloon 0.75x (custom)` →
+    `/audio/voluntad.mp3` (md5 `c2f03ef2e6…`). Added
+    `SPEAK_OVERRIDES.voluntad` = `voloontád`, exact
+    `RECORDED_AUDIO['voluntád']`, `SHELL_FILES`; tests 71/71, 34/34 + 16/16,
+    audio-sharing 0 mismatches; live `/sw.js` VERSION `v245`, live clip md5
+    matches.
+  - Rejected `gerillia` (selected `smoothed abrupt 0.60x`, comment “long ri”)
+    → fix-4 page `soundbyte-pilot/suspicious-ipa-2-fix4/index.html` (1 card:
+    old production + previous pick + 6 custom long-ri clips + 4 TTS, FINAL
+    `long ri 1.6x + gheh 0.70x (custom)`), upload patched, verified/opened.
 
 ## Recent v244 verification
 

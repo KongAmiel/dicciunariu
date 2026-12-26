@@ -191,6 +191,9 @@ const SPEAK_OVERRIDES = {
   // Suspicious-IPA batch 2 fix approved 2026-12-26.
   examin: { text: 'eksámeen', lang: 'fil' },
   tuliksa: { text: 'too-lík-sa', lang: 'fil' },
+  // Suspicious-IPA batch 2 fix 3 approved 2026-12-26 (custom abrupt voloon
+  // 0.75x clip; TTS fallback is the owner respelling voloontád).
+  voluntad: { text: 'voloontád', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -663,6 +666,7 @@ const RECORDED_AUDIO = {
   'kami': '/audio/kami.mp3',
   'exámin': '/audio/examin.mp3',
   'tulíksa': '/audio/tuliksa.mp3',
+  'voluntád': '/audio/voluntad.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

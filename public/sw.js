@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v244';
+const VERSION = 'v245';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -119,6 +119,7 @@ const SHELL_FILES = [
   '/audio/kami.mp3',
   '/audio/examin.mp3',
   '/audio/tuliksa.mp3',
+  '/audio/voluntad.mp3',
 ];
 
 self.addEventListener('install', (event) => {
