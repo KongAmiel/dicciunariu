@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v241**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v242**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,18 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v242 verification
+
+- Auto-trigger fired on suspicious-ipa-1-fix6 submission 2026-12-26 03:10:44:
+  zaragáte APPROVED `zaragá ga-stretched + abrupt té (custom)` (long gá
+  stretched 1.7x from the approved-base `zaragaté` TTS + boosted abruptly-cut
+  té). Hosted `/audio/zaragate.mp3` (md5 `9a4caa2588…`, 19,374 B); TTS
+  fallback `SPEAK_OVERRIDES.zaragate` = `zaragáaté`; exact
+  `RECORDED_AUDIO['zaragáte']`; added to `SHELL_FILES`. Tests 71/71, 34/34 +
+  16/16, audio-sharing 0 mismatches; live `/sw.js` VERSION `v242`, live clip
+  md5 matches. All 10 suspicious-IPA batch 1 words resolved (8 first-round
+  approvals + achára + zaragáte); zaragáte needed fix rounds 1–6.
 
 ## Recent v241 verification
 

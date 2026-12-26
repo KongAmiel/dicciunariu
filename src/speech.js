@@ -178,6 +178,9 @@ const SPEAK_OVERRIDES = {
   larawan: { text: 'la-rá-wan', lang: 'fil' },
   // Suspicious-IPA batch 1 fix 2 approved 2026-12-26.
   achara: { text: 'uh-tsara', lang: 'fil' },
+  // Suspicious-IPA batch 1 fix 6 approved 2026-12-26 (hosted custom clip:
+  // long ga + abrupt té; TTS fallback uses long-ga spelling zaragáaté).
+  zaragate: { text: 'zaragáaté', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -641,6 +644,7 @@ const RECORDED_AUDIO = {
   'sóbra': '/audio/sobra.mp3',
   'larawan': '/audio/larawan.mp3',
   'achára': '/audio/achara.mp3',
+  'zaragáte': '/audio/zaragate.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
