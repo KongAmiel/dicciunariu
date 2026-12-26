@@ -197,6 +197,13 @@ const SPEAK_OVERRIDES = {
   // Suspicious-IPA batch 2 fix 4 approved 2026-12-26 (custom hard-G long-ri
   // clip; TTS fallback is the owner-selected gheh-ril-ya base).
   gerillia: { text: 'gheh-ril-ya', lang: 'fil' },
+  // LL words review 2/2 approved 2026-12-26 (sill headword pending owner edit
+  // to silî; hosted clip stays mapped under the original K key sill).
+  magallanes: { text: 'ma-gal-yá-nez', lang: 'fil' },
+  pallat: { text: 'pal-yat', lang: 'fil' },
+  sill: { text: 'sí-li', lang: 'fil' },
+  sobrepelliz: { text: 'sobrepélyiz', lang: 'fil' },
+  valle: { text: 'bal-yé', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -671,6 +678,11 @@ const RECORDED_AUDIO = {
   'tulíksa': '/audio/tuliksa.mp3',
   'voluntád': '/audio/voluntad.mp3',
   'gerillia': '/audio/gerillia.mp3',
+  'magallanes': '/audio/magallanes.mp3',
+  'pallat': '/audio/pallat.mp3',
+  'sill': '/audio/sill.mp3',
+  'sobrepélliz': '/audio/sobrepelliz.mp3',
+  'valle': '/audio/valle.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v246**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v247**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,28 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v247 verification
+
+- LL words review pages added (18 ll words, split 10 + 8) with local source
+  snapshot crops (`page N` + 📖 Source modal per card built from
+  source-snapshots.json boxes + pymupdf, 8pt padding). ll-words-1 pending;
+  ll-words-2 submitted 2026-12-26 03:37:56 (5 approve, 3 reject).
+  - Hosted approved clips: `Magallanes`←`ma-gal-yá-nez`, `pallat`←`pal-yat`,
+    `sill`←`sí-li` (owner asked headword silî; mapped under original K key
+    sill), `sobrepélliz`←`sobrepélyiz`, `valle`←`bal-yé`. Added to
+    `SPEAK_OVERRIDES`, exact-K `RECORDED_AUDIO`, `SHELL_FILES`; tests 71/71,
+    34/34 + 16/16, audio-sharing 0 mismatches; live `/sw.js` VERSION `v247`,
+    live clip md5s match.
+  - Rejected with headword corrections (owner comments) → fix page
+    `soundbyte-pilot/ll-words-2-fix/index.html`: `llóku` → ilóco (“this is
+    ilóco correct the headword”, FINAL `i-ló-ko`), `pill` → pilì (“correct
+    the headword pilì”, FINAL `pi-lì`), `tíll` → tilî (“change headword
+    tilî”, FINAL `ti-lî`); old production + previous pick + 10 samples +
+    📖 Source modal; upload patched, verified/opened.
+  - Owner action still needed for Supabase word_edits headword corrections
+    (L|llóku→ilóco, P|pill→pilì, T|tíll→tilî, S|sill→silî; anon writes are
+    RLS-blocked).
 
 ## Recent v246 verification
 
