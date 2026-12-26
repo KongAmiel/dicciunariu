@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v251**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v252**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,25 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v252 verification
+
+- Auto-trigger fired on ny-words-1 submission 2026-12-26 03:59:04 (4
+  approve, 6 reject).
+  - Hosted approved: `báños`←`bá-ños` → `/audio/banos.mp3` (md5
+    `31ccd9e637…`), `España`←`es-pá-nya` → `/audio/espanya.mp3` (md5
+    `7b0ce6b5e9…`), `Jalapéño (Sp`←`ha-la-pé-nyo` → `/audio/jalapeno.mp3`
+    (md5 `f6c60297b6…`), `Jwan Teñosu`←`hwan te-ño-su` →
+    `/audio/jwantenosu.mp3` (md5 `bcfd95a0ed…`). Added SPEAK_OVERRIDES,
+    exact-K RECORDED_AUDIO, SHELL_FILES; tests 71/71, 34/34 + 16/16,
+    audio-sharing 0 mismatches; live `/sw.js` VERSION `v252`, all 4 md5s
+    match.
+  - Supabase word_edits corrections (correct keys letter|source-word):
+    `A|año`→áño, `B|bañaba`→banabà, `B|bañas`→bánas, `L|lagañas`→lagánas.
+  - Rejected → fix page `soundbyte-pilot/ny-words-1-fix/index.html` (6 cards:
+    Ahénsya de Empéños “make first a as ah”, áño, banabà, bánas, kompañía/
+    kumpania “kumpanya”, lagánas; old production + previous pick + 10 samples
+    + 📖 Source modal; upload patched, verified/opened).
 
 ## Recent v251 verification
 

@@ -219,6 +219,13 @@ const SPEAK_OVERRIDES = {
   // LL words review 1/2 approved 2026-12-26.
   'búlldog, buldúg': { text: 'bul-dog, bul-dúg', lang: 'fil' },
   estrella: { text: 'estrelya', lang: 'fil' },
+  // Ñ words review 1/3 approved 2026-12-26.
+  banos: { text: 'bá-ños', lang: 'fil' },
+  espana: { text: 'es-pá-nya', lang: 'fil' },
+  'jalapéño (sp': { text: 'ha-la-pé-nyo', lang: 'fil' },
+  jalapeno: { text: 'ha-la-pé-nyo', lang: 'fil' },
+  'jwan teñosu': { text: 'hwan te-ño-su', lang: 'fil' },
+  jwantenosu: { text: 'hwan te-ño-su', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -709,6 +716,10 @@ const RECORDED_AUDIO = {
   'tanarà': '/audio/tanara.mp3',
   'búlldog, buldúg': '/audio/bulldog.mp3',
   'estrélla': '/audio/estrella.mp3',
+  'báños': '/audio/banos.mp3',
+  'españa': '/audio/espanya.mp3',
+  'jalapéño (sp': '/audio/jalapeno.mp3',
+  'jwan teñosu': '/audio/jwantenosu.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
