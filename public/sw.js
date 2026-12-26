@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v255';
+const VERSION = 'v256';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -146,6 +146,7 @@ const SHELL_FILES = [
   '/audio/kollektor.mp3',
   '/audio/kubli.mp3',
   '/audio/folletu.mp3',
+  '/audio/preno.mp3',
 ];
 
 self.addEventListener('install', (event) => {

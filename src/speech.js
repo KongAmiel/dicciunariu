@@ -243,6 +243,11 @@ const SPEAK_OVERRIDES = {
   kubli: { text: 'kubli', lang: 'fil' },
   'kublì': { text: 'kubli', lang: 'fil' },
   folletu: { text: 'pul-yé-tu', lang: 'fil' },
+  // Ñ words review 2/3 fix approved 2026-12-26: préñu -> préno.
+  'préñu': { text: 'pre-no', lang: 'fil' },
+  prenu: { text: 'pre-no', lang: 'fil' },
+  'préno': { text: 'pre-no', lang: 'fil' },
+  preno: { text: 'pre-no', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -749,6 +754,8 @@ const RECORDED_AUDIO = {
   'kubll': '/audio/kubli.mp3',
   'kublì': '/audio/kubli.mp3',
   'follétu': '/audio/folletu.mp3',
+  'préñu': '/audio/preno.mp3',
+  'préno': '/audio/preno.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v255**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v256**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,19 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v256 verification
+
+- Auto-trigger fired on ny-words-2-fix submission 2026-12-26 04:12:54
+  (1 approve, 1 reject).
+  - Approved `préno` (was préñu) ← `pre-no` → `/audio/preno.mp3` (md5
+    `3b5f2f7651…`); SPEAK_OVERRIDES/RECORDED_AUDIO under `préñu`/`préno`;
+    SHELL_FILES; tests 71/71, 34/34 + 16/16, audio-sharing 0 mismatches; live
+    `/sw.js` VERSION `v256`, live clip md5 matches.
+  - Rejected `pinátà` (comment “pee”) → fix-2 page
+    `soundbyte-pilot/ny-words-2-fix2/index.html` (1 card, old production +
+    previous pick + 10 samples FINAL `pee-ná-tà`, 📖 Source page 556, upload
+    patched), verified/opened.
 
 ## Recent v254/v255 verification
 
