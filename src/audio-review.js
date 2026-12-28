@@ -1,11 +1,76 @@
 // Owner audio review queue (signed-in admin only).
-// Decisions are stored on this device in localStorage; export CSV copies the
-// current queue for review or processing elsewhere.
+// Shipped review results + local decisions on this device (localStorage);
+// Export CSV copies the current list for review or processing elsewhere.
 const KEY = 'dic.audioReview.v1';
 
-// Rejected words whose review is finished (new hosted audio approved/processed)
-// are removed from the local queue automatically. Keys are queue keys (editKey).
-// A later rejection has a newer decided_at, so it still appears again.
+// Reviewed words whose hosted audio was approved (shipped with the app, so
+// the approved list and counts show on every device). A newer local Reject
+// (in-app Reject button or the Audio review list) moves a word back into the
+// queue; a local Approve clears that. Keys are queue keys (editKeyFor).
+export const AUDIO_REVIEW_APPROVED = {
+  "K|campul": { word: "kampúl", ipa: "kam.ˈpuːl", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kampul.mp3' },
+  "K|camas": { word: "kamás", ipa: "kaː.ˈmaːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamas.mp3' },
+  "K|camatsilis": { word: "kamátsilís", ipa: "ka.ˈmaːt.si.ˈliːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamatsilis.mp3' },
+  "K|camatutuanan": { word: "kamatutwánan", ipa: "ka.ma.tut.ˈwaː.nan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamatutwanan.mp3' },
+  "K|camau": { word: "kamaú", ipa: "ka.maː.ˈuː", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamau.mp3' },
+  "K|cambing": { word: "kambíng", ipa: "kam.ˈbiːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kambing.mp3' },
+  "K|camia": { word: "kámia", ipa: "ˈkaː.mja", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamia.mp3' },
+  "K|camias": { word: "kamiás", ipa: "kaː.ˈmjaːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamias.mp3' },
+  "K|caministilan": { word: "kaministílan", ipa: "ka.mi.nis.ˈtiː.lan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kaministilan.mp3' },
+  "K|camuning": { word: "kamuníng", ipa: "ka.mu.ˈniːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamuning.mp3' },
+  "K|camuting dutung": { word: "kamúting dútung", ipa: "ka.ˈmuː.tiŋ.ˈduː.tuŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamutingdutung.mp3' },
+  "K|cana": { word: "kánâ", ipa: "ˈkaː.ˈnaːʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kana.mp3' },
+  "K|canan": { word: "kanán", ipa: "kaː.ˈnaːn", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanan.mp3' },
+  "K|canaul": { word: "kanaúl", ipa: "ka.naː.ˈuːl", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanaul.mp3' },
+  "K|candulî": { word: "kandulî", ipa: "kan.du.ˈliːʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanduli.mp3' },
+  "K|candung": { word: "kandúng", ipa: "kan.ˈduːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kandung.mp3' },
+  "K|candut": { word: "kandút", ipa: "kan.ˈduːt", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kandut.mp3' },
+  "K|cangcang": { word: "kangkáng", ipa: "kaŋ.ˈkaːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kangkang.mp3' },
+  "K|cangcung": { word: "kangkúng", ipa: "kaŋ.ˈkuːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kangkung.mp3' },
+  "K|canghe": { word: "kánghe", ipa: "ˈkaːŋ.hɛ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanghe.mp3' },
+  "K|canini": { word: "kaníni", ipa: "ka.ˈniː.ni", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanini.mp3' },
+  "K|caninu": { word: "kanínu", ipa: "ka.ˈniː.nu", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kaninu.mp3' },
+  "K|canita": { word: "kaníta", ipa: "ka.ˈniː.ta", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanita.mp3' },
+  "K|caniti": { word: "kaníti", ipa: "ka.ˈniː.ti", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kaniti.mp3' },
+  "K|canlalamat": { word: "kanlalámat", ipa: "kan.la.ˈlaː.mat", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanlalamat.mp3' },
+  "K|canlang": { word: "kanláng", ipa: "kan.ˈlaːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanlang.mp3' },
+  "K|canias": { word: "kaniás", ipa: "kaː.ˈnjaːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanias.mp3' },
+  "K|canlung": { word: "kanlúng", ipa: "kan.ˈluːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanlung.mp3' },
+  "K|cansung": { word: "kansúng", ipa: "kan.ˈsuːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kansung.mp3' },
+  "K|can-nyan": { word: "kan-nyán", ipa: "kann.ˈjaːn", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kannyan.mp3' },
+  "K|cantilia": { word: "kantília", ipa: "kan.ˈtiː.lja", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kantilia.mp3' },
+  "K|canu": { word: "Kanô", ipa: "ka.ˈnoːʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kano.mp3' },
+  "K|canuan": { word: "kanwán", ipa: "kan.ˈwaːn", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanwan.mp3' },
+  "K|canuanan": { word: "kanwánan", ipa: "kan.ˈwaː.nan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanwanan.mp3' },
+  "K|canuari": { word: "kùnuárî", ipa: "ˈku.ˈnwaː.ˈriːʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kunuari.mp3' },
+  "K|canugtug": { word: "kanúgtug", ipa: "ka.ˈnuːɡ.tuɡ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanugtug.mp3' },
+  "K|capacanan": { word: "kapakanán", ipa: "ka.pa.kaː.ˈnaːn", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapakanan.mp3' },
+  "K|capad": { word: "kápad", ipa: "ˈkaː.pad", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapad.mp3' },
+  "K|capahamacan": { word: "kapahamákan", ipa: "ka.pa.ha.ˈmaː.kan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapahamakan.mp3' },
+  "K|capampangan": { word: "Kapampángan", ipa: "ka.pam.ˈpaː.ŋan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapampangan.mp3' },
+  "K|capamu": { word: "kapâ mù", ipa: "ka.ˈpaːʔ.ˈmuʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapamu.mp3' },
+  "K|capapacanan": { word: "kapápakanán", ipa: "ka.ˈpaː.pa.kaː.ˈnaːn", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapapakanan.mp3' },
+  "K|capat": { word: "kápat", ipa: "ˈkaː.pat", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapat.mp3' },
+  "K|capilinia": { word: "kapiliniá", ipa: "ka.pi.li.ˈnjaː", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapilinia.mp3' },
+  "K|capis": { word: "kapís", ipa: "kaː.ˈpiːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapis.mp3' },
+  "K|ca[pisanan": { word: "kapisánan", ipa: "ka.pi.ˈsaː.nan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapisanan.mp3' },
+  "K|capuput": { word: "kapupút", ipa: "ka.pu.ˈpuːt", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapuput.mp3' },
+  "K|carampatan": { word: "karampátan", ipa: "ka.ram.ˈpaː.tan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karampatan.mp3' },
+  "K|carang": { word: "kárang", ipa: "ˈkaː.raŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karang.mp3' },
+  "K|caraniuan": { word: "karaníwan", ipa: "ka.ra.ˈniː.wan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karaniwan.mp3' },
+  "K|caras": { word: "karás", ipa: "kaː.ˈraːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karas.mp3' },
+  "K|carat": { word: "karát", ipa: "kə.ˈraːt", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karat.mp3' },
+  "K|carela": { word: "karéla", ipa: "ka.ˈrɛː.la", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karela.mp3' },
+  "K|cari": { word: "karí", ipa: "kaː.ˈriː", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kari.mp3' },
+  "K|caringgan.": { word: "káringgan.", ipa: "ˈkaː.riŋ.ɡan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karinggan.mp3' },
+  "K|cartilia, gartilia": { word: "kartília, gartília", ipa: "kar.ˈtiː.lja.ɡar.ˈtiː.lja", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kartiliagartilia.mp3' },
+  "K|carug": { word: "kárug", ipa: "ˈkaː.ruɡ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karug.mp3' },
+  "K|casa": { word: "kasà", ipa: "ka.ˈsaʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kasa.mp3' },
+  "K|campanilia": { word: "kampanília", ipa: "kam.pa.ˈniː.lja", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kampanilia.mp3' },
+  "K|campapalis.": { word: "kampapalis.", ipa: "kam.pa.pa.lis", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kampapalis.mp3' },
+  "K|campî": { word: "kampî", ipa: "kam.ˈpiːʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kampi.mp3' },
+};
+
 export const AUDIO_REVIEW_RESOLVED = {
   'B|buclat': '2026-12-25T21:30:00.000Z',
   'B|bal-lyan': '2026-12-25T21:30:00.000Z',
@@ -46,20 +111,13 @@ export const AUDIO_REVIEW_RESOLVED = {
   'A|alipup': '2026-12-26T02:38:00.000Z',
 };
 
-function read() {
+function readLocal() {
   try {
     const rows = JSON.parse(localStorage.getItem(KEY) || '[]');
     if (!Array.isArray(rows)) return [];
-    const kept = rows.filter((r) => {
-      if (!r || !r.key) return false;
-      // Approved entries from the old Approve/Reject flow are already reviewed.
-      if (r.status === 'approved') return false;
-      const resolvedAt = AUDIO_REVIEW_RESOLVED[r.key];
-      if (resolvedAt && String(resolvedAt) >= String(r.decided_at || '')) return false;
-      return true;
-    });
-    if (kept.length !== rows.length) write(kept);
-    return kept;
+    return rows.filter(
+      (r) => r && r.key && r.decided_at && (r.status === 'rejected' || r.status === 'approved')
+    );
   } catch {
     return [];
   }
@@ -71,9 +129,70 @@ function write(rows) {
   } catch {}
 }
 
-let items = read();
+function effectiveItems() {
+  const local = readLocal();
+  const localByKey = new Map();
+  for (const r of local) {
+    const prev = localByKey.get(r.key);
+    if (!prev || String(r.decided_at) >= String(prev.decided_at)) localByKey.set(r.key, r);
+  }
+  const out = [];
+  const staleKeys = new Set();
+  // 1) Shipped approved list (a newer local Reject/Approve overrides it).
+  for (const [key, a] of Object.entries(AUDIO_REVIEW_APPROVED)) {
+    const loc = localByKey.get(key);
+    if (loc && String(loc.decided_at) > String(a.approved_at)) {
+      out.push({
+        ...loc,
+        key,
+        word: loc.word || a.word,
+        ipa: loc.ipa || a.ipa,
+        ...(loc.status === 'approved' ? { audio: a.audio || '' } : {}),
+      });
+    } else {
+      // The old local rejection is superseded by the shipped approval.
+      if (loc) staleKeys.add(key);
+      out.push({
+        key,
+        word: a.word,
+        ipa: a.ipa,
+        status: 'approved',
+        decided_at: a.approved_at,
+        approved_at: a.approved_at,
+        audio: a.audio || '',
+      });
+    }
+  }
+  // 2) Local decisions not covered by the shipped approved list.
+  const locals = local
+    .filter((r) => !(r.key in AUDIO_REVIEW_APPROVED))
+    .sort((a, b) => String(b.decided_at).localeCompare(String(a.decided_at)));
+  for (const r of locals) {
+    if (r.status === 'rejected') {
+      const resolvedAt = AUDIO_REVIEW_RESOLVED[r.key];
+      if (resolvedAt && String(resolvedAt) >= String(r.decided_at || '')) {
+        staleKeys.add(r.key);
+        continue;
+      }
+    }
+    out.push({ ...r });
+  }
+  if (staleKeys.size) {
+    // Drop superseded local rejections from storage so the queue stays clean.
+    write(local.filter((r) => !(staleKeys.has(r.key) && String(r.decided_at || '') <= String((AUDIO_REVIEW_APPROVED[r.key] || {}).approved_at || AUDIO_REVIEW_RESOLVED[r.key] || ''))));
+  }
+  return out;
+}
+
+let items = effectiveItems();
+
+function refresh() {
+  items = effectiveItems();
+  return items;
+}
 
 export function audioReviewItems() {
+  refresh();
   return items.slice();
 }
 
@@ -89,26 +208,25 @@ export function setAudioReview(entry) {
     status: entry.status === 'rejected' ? 'rejected' : 'approved',
     decided_at: new Date().toISOString(),
   };
-  const i = items.findIndex((r) => r.key === rec.key);
-  if (i >= 0) items = items.map((r, j) => (j === i ? rec : r));
-  else items = [rec, ...items];
-  write(items);
+  const local = readLocal().filter((r) => r.key !== rec.key);
+  write([rec, ...local]);
+  refresh();
   return rec;
 }
 
 export function removeAudioReview(key) {
-  items = items.filter((r) => r.key !== key);
-  write(items);
+  write(readLocal().filter((r) => r.key !== key));
+  refresh();
 }
 
 export function clearAudioReview() {
-  items = [];
-  write(items);
+  write([]);
+  refresh();
 }
 
 export function audioReviewCsv() {
   const esc = (v) => (/[",\n\r]/.test(String(v)) ? '"' + String(v).replaceAll('"', '""') + '"' : String(v));
   const lines = [['word', 'headword_key', 'ipa', 'status', 'decided_at']];
-  for (const r of items) lines.push([r.word, r.key, r.ipa, r.status, r.decided_at]);
+  for (const r of audioReviewItems()) lines.push([r.word, r.key, r.ipa, r.status, r.decided_at]);
   return lines.map((row) => row.map(esc).join(',')).join('\r\n') + '\r\n';
 }

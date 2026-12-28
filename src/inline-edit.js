@@ -221,9 +221,10 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
   const paintReview = () => {
     const rev = audioReviewFor(key);
     const rejected = Boolean(rev && rev.status === 'rejected');
+    const approved = Boolean(rev && rev.status === 'approved');
     rejectBtn.classList.toggle('active', rejected);
-    reviewStatus.className = 'audio-review-status' + (rejected ? ' rejected' : '');
-    reviewStatus.textContent = rejected ? 'Audio rejected — queued for review' : '';
+    reviewStatus.className = 'audio-review-status' + (rejected ? ' rejected' : approved ? ' approved' : '');
+    reviewStatus.textContent = rejected ? 'Audio rejected — queued for review' : approved ? 'Audio approved' : '';
     rejectBtn.setAttribute('aria-pressed', String(rejected));
   };
   const rejectAudio = () => {

@@ -848,7 +848,13 @@ function audioRejectButton(hw, word, ipaText) {
   const paint = () => {
     const rev = audioReviewFor(key);
     const rejected = Boolean(rev && rev.status === 'rejected');
+    const approved = Boolean(rev && rev.status === 'approved');
     reject.classList.toggle('active', rejected);
+    reject.title = rejected
+      ? 'Audio rejected — queued for review'
+      : approved
+        ? 'Audio approved — press to reject and queue for review'
+        : 'Reject the production audio and queue it for review';
     reject.setAttribute('aria-pressed', String(rejected));
   };
   reject.addEventListener('click', () => {

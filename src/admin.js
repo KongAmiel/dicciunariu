@@ -266,10 +266,10 @@ function renderAudioReviewTab(body) {
     const approved = all.filter((r) => r.status === 'approved').length;
     const rejected = all.filter((r) => r.status === 'rejected').length;
     summary.textContent = all.length
-      ? all.length + ' decided · ' + approved + ' approved · ' + rejected + ' rejected (queued for review)'
+      ? all.length + ' reviewed · ' + approved + ' approved · ' + rejected + ' rejected (queued for review)'
       : 'No audio review decisions yet. Search a word in Words, press Listen, then Reject if the audio is not good.';
     exportBtn.disabled = !all.length;
-    clearBtn.disabled = !all.length;
+    clearBtn.disabled = !all.some((r) => r.status === 'rejected' || !r.approved_at);
     queue.replaceChildren();
     if (!all.length) return;
     for (const r of all) {
@@ -288,7 +288,10 @@ function renderAudioReviewTab(body) {
         ),
         h('div', {
           class: 'audio-queue-meta',
-          text: (r.key ? r.key + ' · ' : '') + when + (r.status === 'rejected' ? ' · queued for review' : ''),
+          text:
+            (r.key ? r.key + ' · ' : '') +
+            when +
+            (r.status === 'rejected' ? ' · queued for review' : r.audio ? ' · approved · ' + r.audio : ' · approved'),
         })
       );
       const wordText = r.word || (String(r.key || '').split('|')[1] || r.key || '');
@@ -324,16 +327,50 @@ function renderAudioReviewTab(body) {
           h(
             'button',
             {
-              class: 'btn small',
+              class: 'btn small' + (r.status === 'approved' ? ' active' : ''),
               type: 'button',
-              title: 'Remove this word from the audio review queue (it stays in the dictionary)',
+              title: 'Mark this word audio as approved',
               onclick: () => {
-                removeAudioReview(r.key);
-                paint();
+                if (r.status !== 'approved') {
+                  setAudioReview({ key: r.key, word: r.word, ipa: r.ipa, status: 'approved' });
+                  paint();
+                  toast('Audio approved');
+                }
               },
             },
-            'Remove from queue'
-          )
+            '✓ Approve'
+          ),
+          h(
+            'button',
+            {
+              class: 'btn small review-reject' + (r.status === 'rejected' ? ' active' : ''),
+              type: 'button',
+              title: 'Reject this word audio and queue it for review',
+              onclick: () => {
+                if (r.status !== 'rejected') {
+                  setAudioReview({ key: r.key, word: r.word, ipa: r.ipa, status: 'rejected' });
+                  paint();
+                  toast('Audio rejected — queued for review');
+                }
+              },
+            },
+            '✗ Reject'
+          ),
+          r.status === 'rejected' || !r.approved_at
+            ? h(
+                'button',
+                {
+                  class: 'btn small',
+                  type: 'button',
+                  title: 'Remove this word from the audio review queue (it stays in the dictionary)',
+                  onclick: () => {
+                    removeAudioReview(r.key);
+                    paint();
+                  },
+                },
+                'Remove from queue'
+              )
+            : null
         )
       );
       queue.append(row);
@@ -352,7 +389,7 @@ function renderAudioReviewTab(body) {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   clearBtn.addEventListener('click', () => {
-    if (!confirm('Clear the audio review queue?')) return;
+    if (!confirm('Clear the audio review queue? Local queue decisions are cleared; the approved review list stays.')) return;
     clearAudioReview();
     paint();
   });
@@ -360,7 +397,7 @@ function renderAudioReviewTab(body) {
   body.append(
     h('p', {
       class: 'note',
-      text: 'Listen to the production audio in Words, then press Reject right after Listen if it is not good. Rejected words are queued for review. Decisions stay in this browser; Export CSV copies the queue.',
+      text: 'Reviewed words that were approved are listed here (shipped with the app). Use Reject to send a word back to the review queue, Approve to approve a queued word, and Clear queue to clear the local queue. Rejected words are queued for review; decisions stay in this browser and Export CSV copies the list.',
     }),
     h('div', { class: 'audio-queue-toolbar' }, exportBtn, clearBtn),
     summary,
@@ -499,9 +536,10 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
     const paintReview = () => {
       const rev = audioReviewFor(key);
       const rejected = Boolean(rev && rev.status === 'rejected');
+      const approved = Boolean(rev && rev.status === 'approved');
       rejectBtn.classList.toggle('active', rejected);
-      reviewStatus.className = 'audio-review-status' + (rejected ? ' rejected' : '');
-      reviewStatus.textContent = rejected ? 'Audio rejected — queued for review' : '';
+      reviewStatus.className = 'audio-review-status' + (rejected ? ' rejected' : approved ? ' approved' : '');
+      reviewStatus.textContent = rejected ? 'Audio rejected — queued for review' : approved ? 'Audio approved' : '';
       rejectBtn.setAttribute('aria-pressed', String(rejected));
     };
     const rejectAudio = () => {

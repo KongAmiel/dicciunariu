@@ -495,6 +495,18 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v266 verification
+
+- Audio review in app now lists reviewed-as-approved words: shipped
+  AUDIO_REVIEW_APPROVED (61 approved K girl-voice words with word/ipa/audio
+  url/approved_at) in src/audio-review.js; merged list with local queue and
+  overrides; admin Audio review tab shows approved + queued rows with
+  ✓ Approve / ✗ Reject per row, Remove from queue, Clear queue (approved list
+  stays), summary counts; word editor / inline edit show "Audio approved".
+  Stale local rejections older than shipped approval are pruned (owner queue
+  66 → 5 pending: kampúng, kapáya, kapkáp, Kappuksínu, karrot = fix1).
+  Tests 0 mismatches; deployed v266 live; bundle includes approved list.
+
 ## Recent v265 verification
 
 - 2026-12-28: Girl-voice fix 1 (5 words) built: soundbyte-pilot/k-girlvoice-fix1
