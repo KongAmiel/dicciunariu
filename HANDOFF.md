@@ -495,6 +495,31 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v285 verification
+
+- SEO checklist 1–3 implemented & deployed:
+  - scripts/prerender.mjs (run after vite build in `build`/`build:vercel`):
+    generates static crawlable HTML for home + 26 letter pages (/letter/A..Z)
+    + 10,894 /word/<slug> pages (11,199 entries grouped like data.js; applies
+    Supabase word_edits at build, icl. 70 live edits). Each page has unique
+    title, meta description, canonical, OG/Twitter tags, JSON-LD
+    (DefinedTerm / CollectionPage / WebSite+SearchAction) and real content in
+    <main id="view"> (headword, IPA, alt spelling, parts of speech,
+    definitions, breadcrumb/letter links); SPA script still hydrates.
+  - public/sitemap.xml generated (10,923 URLs: home, /translate,
+    /sintang-cayanacan, 26 letters, all word pages, absolute https URLs,
+    lastmod); public/robots.txt added (Allow /, Disallow /admin, Sitemap).
+  - public/vercel.json: cleanUrls true, removed /word rewrite (static files
+    served); app.js parseRoute supports /letter/<L> path (letterPath()).
+  - sw.js VERSION v285. Plain `vercel deploy` OOMs (vc-native) with 11,374
+    files; deploy with `vercel deploy --prod --yes --archive=tgz` works (~34s).
+  - Live verified: https://kapampangan.vercel.app/word/campul returns static
+    HTML with title/ canonical /content; /letter/K 200; / 200 with home
+    content; /sitemap.xml 200 (1.67 MB); /robots.txt 200; no X-Robots-Tag on
+    main domain; unknown word slug 404; SPA hydration tested OK. Item 2 header
+    check confirmed no noindex. GSC (item 4) and Bing Webmaster (item 5) need
+    the owner's Google/Microsoft account sign-in — not submitted here.
+
 ## Recent v284 verification
 
 - Multi-headword fix 4 processed: ábe, abay approved ("aah behh", long ah) →

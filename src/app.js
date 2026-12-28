@@ -78,6 +78,11 @@ function wordPath() {
   return m ? decodeURIComponent(m[1]) : '';
 }
 
+function letterPath() {
+  const m = location.pathname.match(/\/letter\/([A-Za-z])\/?$/);
+  return m ? m[1].toUpperCase() : '';
+}
+
 function translatePath() {
   return /\/translate\/?$/.test(location.pathname);
 }
@@ -110,6 +115,8 @@ function parseRoute() {
   if (!hash || hash === '#') {
     const slug = wordPath();
     if (slug) return { name: 'word-group', slug };
+    const letter = letterPath();
+    if (letter) return { name: 'letter', letter };
     if (translateTestPath()) return { name: 'translate-test' };
     if (translatePath()) return { name: 'translate' };
     if (poemPath()) return { name: 'poem' };
@@ -181,7 +188,7 @@ let typingInSearch = false;
 async function render() {
   // Leaving a /word/<slug> page for a hash route: drop the path so the hash
   // route shows the right page.
-  if (location.hash && location.hash !== '#' && (wordPath() || translatePath() || poemPath())) {
+  if (location.hash && location.hash !== '#' && (wordPath() || letterPath() || translatePath() || poemPath())) {
     window.history.replaceState(null, '', ROOT + location.search + location.hash);
   }
   const route = parseRoute();

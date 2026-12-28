@@ -5,8 +5,8 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
-    "build": "node scripts/make-runtime-data.mjs && vite build",
-    "build:vercel": "node scripts/make-runtime-data.mjs && vite build --outDir dist-vercel --emptyOutDir",
+    "build": "node scripts/make-runtime-data.mjs && vite build && node scripts/prerender.mjs dist",
+    "build:vercel": "node scripts/make-runtime-data.mjs && vite build --outDir dist-vercel --emptyOutDir && node scripts/prerender.mjs dist-vercel",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "data": "node scripts/build-data.mjs",
     "icons": "node scripts/make-icons.mjs",
