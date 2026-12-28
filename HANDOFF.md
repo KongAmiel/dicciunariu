@@ -495,6 +495,13 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v276 verification
+
+- Fix: Audio review "Clear queue" button was disabled when there were no
+  local decisions (all 66 shipped approved). Now always clickable; clears
+  local queue/overrides (approved list stays) and shows toast. sw.js VERSION
+  v276; tests pass; deployed v276 live.
+
 ## Recent v275 verification
 
 - Queue cleared: audio-review.js drops redundant local Approve entries for

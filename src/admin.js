@@ -269,7 +269,9 @@ function renderAudioReviewTab(body) {
       ? all.length + ' reviewed · ' + approved + ' approved · ' + rejected + ' rejected (queued for review)'
       : 'No audio review decisions yet. Search a word in Words, press Listen, then Reject if the audio is not good.';
     exportBtn.disabled = !all.length;
-    clearBtn.disabled = !all.some((r) => r.status === 'rejected' || !r.approved_at);
+    // Always clickable: Clear queue clears local decisions/overrides while the
+    // shipped approved review list stays.
+    clearBtn.disabled = false;
     queue.replaceChildren();
     if (!all.length) return;
     for (const r of all) {
@@ -393,6 +395,7 @@ function renderAudioReviewTab(body) {
     if (!confirm('Clear the audio review queue? Local queue decisions are cleared; the approved review list stays.')) return;
     clearAudioReview();
     paint();
+    toast('Audio review queue cleared — approved list stays');
   });
 
   body.append(
