@@ -497,6 +497,12 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v264 verification
 
+- 2026-12-28: Own-voice K reject pages trim editor got a draggable white
+  playhead + live time label: click waveform to jump, drag line to scrub,
+  Preview plays from playhead (patch_audio_record.py). Rebuilt/re-patched
+  `soundbyte-pilot/k-rejects-all/index.html` and `k-rejects-1..7`; verified
+  click/drag/preview timing in browser.
+
 - 2026-12-28: single-page own-voice reference for all 66 rejected K words:
   `soundbyte-pilot/k-rejects-all/index.html` (66 cards, old production +
   record/trim + comment + Source; keys `dicciunariu.krejectsall.v1` /
