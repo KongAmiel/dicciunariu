@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v268';
+const VERSION = 'v269';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 

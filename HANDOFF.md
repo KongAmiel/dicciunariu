@@ -495,6 +495,16 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v269 verification
+
+- Owner in-app audio review rejected 5 K words (karás, kápat, kambíng,
+  kaniás, kandút; kapáya rejected then re-approved; kamás approved) — "review
+  rejected remove approved in audio review admin". Removed those 5 from
+  shipped AUDIO_REVIEW_APPROVED (src/audio-review.js now 61 shipped approved;
+  comment notes in-app rejects). Local rejected overrides stay queued; clips
+  remain live pending replacement. sw.js VERSION v269; tests pass; deployed
+  v269 live.
+
 ## Recent v268 verification
 
 - Girl-voice fix 2 processed: kapkáp approved ("kup kaap", nearest 2.158) →

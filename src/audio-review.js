@@ -13,7 +13,6 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|camatsilis": { word: "kamátsilís", ipa: "ka.ˈmaːt.si.ˈliːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamatsilis.mp3' },
   "K|camatutuanan": { word: "kamatutwánan", ipa: "ka.ma.tut.ˈwaː.nan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamatutwanan.mp3' },
   "K|camau": { word: "kamaú", ipa: "ka.maː.ˈuː", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamau.mp3' },
-  "K|cambing": { word: "kambíng", ipa: "kam.ˈbiːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kambing.mp3' },
   "K|camia": { word: "kámia", ipa: "ˈkaː.mja", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamia.mp3' },
   "K|camias": { word: "kamiás", ipa: "kaː.ˈmjaːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kamias.mp3' },
   "K|caministilan": { word: "kaministílan", ipa: "ka.mi.nis.ˈtiː.lan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kaministilan.mp3' },
@@ -24,7 +23,6 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|canaul": { word: "kanaúl", ipa: "ka.naː.ˈuːl", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanaul.mp3' },
   "K|candulî": { word: "kandulî", ipa: "kan.du.ˈliːʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanduli.mp3' },
   "K|candung": { word: "kandúng", ipa: "kan.ˈduːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kandung.mp3' },
-  "K|candut": { word: "kandút", ipa: "kan.ˈduːt", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kandut.mp3' },
   "K|cangcang": { word: "kangkáng", ipa: "kaŋ.ˈkaːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kangkang.mp3' },
   "K|cangcung": { word: "kangkúng", ipa: "kaŋ.ˈkuːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kangkung.mp3' },
   "K|canghe": { word: "kánghe", ipa: "ˈkaːŋ.hɛ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanghe.mp3' },
@@ -34,7 +32,6 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|caniti": { word: "kaníti", ipa: "ka.ˈniː.ti", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kaniti.mp3' },
   "K|canlalamat": { word: "kanlalámat", ipa: "kan.la.ˈlaː.mat", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanlalamat.mp3' },
   "K|canlang": { word: "kanláng", ipa: "kan.ˈlaːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanlang.mp3' },
-  "K|canias": { word: "kaniás", ipa: "kaː.ˈnjaːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanias.mp3' },
   "K|canlung": { word: "kanlúng", ipa: "kan.ˈluːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kanlung.mp3' },
   "K|cansung": { word: "kansúng", ipa: "kan.ˈsuːŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kansung.mp3' },
   "K|can-nyan": { word: "kan-nyán", ipa: "kann.ˈjaːn", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kannyan.mp3' },
@@ -50,7 +47,6 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|capampangan": { word: "Kapampángan", ipa: "ka.pam.ˈpaː.ŋan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapampangan.mp3' },
   "K|capamu": { word: "kapâ mù", ipa: "ka.ˈpaːʔ.ˈmuʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapamu.mp3' },
   "K|capapacanan": { word: "kapápakanán", ipa: "ka.ˈpaː.pa.kaː.ˈnaːn", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapapakanan.mp3' },
-  "K|capat": { word: "kápat", ipa: "ˈkaː.pat", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapat.mp3' },
   "K|capilinia": { word: "kapiliniá", ipa: "ka.pi.li.ˈnjaː", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapilinia.mp3' },
   "K|capis": { word: "kapís", ipa: "kaː.ˈpiːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapis.mp3' },
   "K|ca[pisanan": { word: "kapisánan", ipa: "ka.pi.ˈsaː.nan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kapisanan.mp3' },
@@ -58,7 +54,6 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|carampatan": { word: "karampátan", ipa: "ka.ram.ˈpaː.tan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karampatan.mp3' },
   "K|carang": { word: "kárang", ipa: "ˈkaː.raŋ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karang.mp3' },
   "K|caraniuan": { word: "karaníwan", ipa: "ka.ra.ˈniː.wan", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karaniwan.mp3' },
-  "K|caras": { word: "karás", ipa: "kaː.ˈraːs", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karas.mp3' },
   "K|carat": { word: "karát", ipa: "kə.ˈraːt", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karat.mp3' },
   "K|carela": { word: "karéla", ipa: "ka.ˈrɛː.la", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/karela.mp3' },
   "K|cari": { word: "karí", ipa: "kaː.ˈriː", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kari.mp3' },
@@ -74,6 +69,7 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|carrot": { word: "karrot", ipa: "kar.rot", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/karrot.mp3' },
   "K|capaya": { word: "kapáya", ipa: "ka.ˈpaː.ja", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/kapaya.mp3' },
   "K|capcap": { word: "kapkáp", ipa: "kap.ˈkaːp", approved_at: '2026-12-28T09:26:39.000Z', audio: '/audio/kapkap.mp3' },
+  // Rejected in the in-app audio review (2026-12-28): K|caras (karás), K|capat (kápat), K|cambing (kambíng), K|canias (kaniás), K|candut (kandút) — removed from approved; they stay in the local queue for review.
 };
 
 export const AUDIO_REVIEW_RESOLVED = {
