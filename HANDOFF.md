@@ -495,6 +495,17 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v277 verification
+
+- Clear queue now clears the whole Audio review LIST (approved rows
+  included) on that browser: audio-review.js stores dic.audioReviewClearedAt
+  on clearAudioReview(); effectiveItems hides shipped approved/queued and
+  local decisions older than clearedAt; new later decisions/approvals show
+  again. Admin summary empty text "Audio review queue is clear — no words
+  waiting for review."; confirm/toast updated. sw.js VERSION v277; tests
+  pass; deployed v277 live (verified in headless admin with owner session:
+  rows 66 → click Clear queue → rows 0, summary clear; reload keeps 0).
+
 ## Recent v276 verification
 
 - Fix: Audio review "Clear queue" button was disabled when there were no

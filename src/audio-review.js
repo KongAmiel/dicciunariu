@@ -2,6 +2,11 @@
 // Shipped review results + local decisions on this device (localStorage);
 // Export CSV copies the current list for review or processing elsewhere.
 const KEY = 'dic.audioReview.v1';
+// When the owner clicks Clear queue, everything up to that moment (local
+// decisions, shipped approved entries and shipped queued entries) is hidden
+// on this browser so the Audio review list becomes empty; new review
+// decisions after that timestamp show up again.
+const CLEARED_KEY = 'dic.audioReviewClearedAt';
 
 // Reviewed words whose hosted audio was approved (shipped with the app, so
 // the approved list and counts show on every device). A newer local Reject
@@ -141,7 +146,23 @@ function write(rows) {
   } catch {}
 }
 
+function readClearedAt() {
+  try {
+    return localStorage.getItem(CLEARED_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function writeClearedAt(value) {
+  try {
+    if (value) localStorage.setItem(CLEARED_KEY, value);
+    else localStorage.removeItem(CLEARED_KEY);
+  } catch {}
+}
+
 function effectiveItems() {
+  const clearedAt = readClearedAt();
   const local = readLocal();
   const localByKey = new Map();
   for (const r of local) {
@@ -150,8 +171,17 @@ function effectiveItems() {
   }
   const out = [];
   const staleKeys = new Set();
+  const listed = new Set();
+  // 0) Decisions at or before Clear queue are hidden on this browser.
+  if (clearedAt) {
+    for (const r of local) {
+      if (String(r.decided_at) < clearedAt) staleKeys.add(r.key);
+    }
+  }
   // 1) Shipped approved list (a newer local Reject/Approve overrides it).
   for (const [key, a] of Object.entries(AUDIO_REVIEW_APPROVED)) {
+    if (clearedAt && String(a.approved_at) < clearedAt) continue;
+    listed.add(key);
     const loc = localByKey.get(key);
     if (loc && loc.status === 'rejected' && String(loc.decided_at) > String(a.approved_at)) {
       // A newer local rejection moves a shipped-approved word back to the queue.
@@ -173,9 +203,13 @@ function effectiveItems() {
   }
   // 2) Local decisions not covered by the shipped approved list.
   const locals = local
-    .filter((r) => !(r.key in AUDIO_REVIEW_APPROVED) && !(r.key in AUDIO_REVIEW_QUEUED))
+    .filter((r) => !listed.has(r.key) && !(r.key in AUDIO_REVIEW_QUEUED))
     .sort((a, b) => String(b.decided_at).localeCompare(String(a.decided_at)));
   for (const r of locals) {
+    if (clearedAt && String(r.decided_at) < clearedAt) {
+      staleKeys.add(r.key);
+      continue;
+    }
     if (r.status === 'rejected') {
       const resolvedAt = AUDIO_REVIEW_RESOLVED[r.key];
       if (resolvedAt && String(resolvedAt) >= String(r.decided_at || '')) {
@@ -188,6 +222,7 @@ function effectiveItems() {
   // 3) Shipped queued words (need a new review) unless a newer local decision exists.
   for (const [key, q] of Object.entries(AUDIO_REVIEW_QUEUED)) {
     if (key in AUDIO_REVIEW_APPROVED) continue;
+    if (clearedAt && String(q.queued_at) < clearedAt) continue;
     const loc = localByKey.get(key);
     if (loc && String(loc.decided_at) > String(q.queued_at)) {
       out.push({ ...loc, key, word: loc.word || q.word, ipa: loc.ipa || q.ipa });
@@ -247,6 +282,7 @@ export function removeAudioReview(key) {
 
 export function clearAudioReview() {
   write([]);
+  writeClearedAt(new Date().toISOString());
   refresh();
 }
 
