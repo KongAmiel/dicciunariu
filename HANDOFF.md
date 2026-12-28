@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v261**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v262**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,23 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v262 verification
+
+- Auto-trigger fired on ll-words-1-fix3 submission 2026-12-28 02:30:44
+  (2 approve, 1 reject).
+  - Hosted Google girl-voice clips: `ablì`←`ab-lí (TTS)` → `/audio/abli.mp3`
+    (md5 `8d07779b9f…`), `gúlî`←`guh-lí (TTS)` → `/audio/guli.mp3` (md5
+    `52b455827d…`). SPEAK_OVERRIDES/RECORDED_AUDIO under original+edited keys,
+    SHELL_FILES; tests 71/71, 34/34 + 16/16, audio-sharing 0 mismatches; live
+    `/sw.js` VERSION `v262`, live md5s match.
+  - `gerillia` rejected (“use the own voice I uploaded to find nearest”):
+    ranked 40 Google girl-voice candidates by MFCC-DTW + duration against the
+    owner reference recording (guide only); top match `gehrel-ya` (score
+    0.845). Built fix-4 page `soundbyte-pilot/ll-words-1-fix4/index.html`
+    (owner reference player + 10 nearest girl-voice samples, FINAL `gehrel-ya
+    (TTS) — nearest 0.845`, old production + Source, no upload/record),
+    verified/opened.
 
 ## Recent v261 correction
 
