@@ -497,6 +497,17 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v264 verification
 
+- 2026-12-28: Owner finished all 66 K own-voice references (3 Linux finals +
+  63 recorded on Windows/Krisp), uploaded bundle to Google Drive; ingested to
+  soundbyte-pilot/k-rejects-owner-recordings/ (66/66 valid, 0.69–2.75s).
+  Built girl-voice imitation round: soundbyte-pilot/k-girlvoice-all (66
+  words) + k-girlvoice-1..7, 656 Google TTS candidates ranked nearest to
+  owner reference (MFCC-DTW + duration), owner ref playback (guide only),
+  NEAREST/FINAL PICK, Approve/Reject + comment + Submit. Windows review
+  package GIRL-VOICE-REVIEW.zip (11.04 MB, Submit downloads decisions JSON)
+  uploaded to the same Drive folder + README-REVIEW.txt; verified via
+  headless Brave (file://) submit/download. Local page open in browser.
+
 - 2026-12-28: Windows/Krisp package uploaded to owner's Google Drive folder
   (ID 1vEs4VawUCH0xp_vRqWWK7f6ScF9qcgoX): K-REVIEW-WINDOWS.zip (4,155,333 B),
   K-REVIEW-WINDOWS-INSTRUCTIONS.pdf (3 pages, Taglish + po, screenshot,
