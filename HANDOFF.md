@@ -495,6 +495,20 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v278 verification
+
+- Multi-headword entries now use the primary (first) headword only for IPA and
+  TTS (owner choice): primaryHeadword() in src/g2p.js + src/speech.js splits
+  at comma/semicolon/slash/pipe/parenthesis-bracket annotations (ábe, abay →
+  ábe; memak/pak → memak; wális (Sp.) var → wális; Viva! (Sp.) intrj → Viva).
+  sw.js VERSION v278; tests g2p 51/51 + 30/30, translator 71/71,
+  audio-sharing 0 mismatches; deployed v278 live.
+- Two sample review pages opened in browser tabs + uploaded to Drive:
+  soundbyte-pilot/default-stress-1 (10 unreviewed headwords, current vs
+  proposed penult/Spanish-loan stress IPA+TTS; DEFAULT-STRESS-1.zip) and
+  soundbyte-pilot/multiheadword-1 (10 multi-headword entries, current vs
+  primary-only; MULTI-HEADWORD-1.zip).
+
 ## Recent v277 verification
 
 - Clear queue now clears the whole Audio review LIST (approved rows

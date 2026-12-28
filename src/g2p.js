@@ -77,6 +77,18 @@ const WORD_IPA = {
   achara: 'ə.ˈtsaː.ra',
 };
 
+
+// Owner rule (2026-12-28): for multi-headword entries (comma/slash/semicolon/
+// parentheses variants, e.g. "ábe, abay", "anák, (sing.)"), the automatic
+// pronunciation uses the primary (first) headword only.
+export function primaryHeadword(text) {
+  return String(text || '')
+    .split(/[(\[,;/|]/)[0]
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\s,;:.!?*_\]]+$/g, '');
+}
+
 const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);
 const acute = (ch) => 'áéíóú'.includes(ch);
 const grave = (ch) => 'àèìòù'.includes(ch);
@@ -188,11 +200,7 @@ function syllabify(list) {
 }
 
 export function ipa(word) {
-  const clean = String(word || '')
-    .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/[\s,;:.!?*_]+$/g, '');
+  const clean = primaryHeadword(word);
   const fixed = WORD_IPA[clean.normalize('NFC').toLowerCase()];
   if (fixed) return fixed;
   const syllables = syllabify(phonemes(clean));

@@ -451,11 +451,13 @@ function ttsSyllables(word) {
 }
 
 export function ttsRespelling(text) {
+  // Owner rule (2026-12-28): multi-headword entries use the primary (first)
+  // headword only for the automatic TTS respelling too.
   const clean = String(text || '')
-    .replace(/\([^)]*\)|\([^)]*$|\[[^\]]*\]|\[[^\]]*$/g, ' ')
+    .split(/[(\[,;/|]/)[0]
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/[\s,;:.!?*_]+$/g, '')
+    .replace(/[\s,;:.!?*_\]]+$/g, '')
     .toLowerCase();
   if (!clean) return '';
   // Circumflex vowels are stripped (Google TTS misreads babâ as "bab");
