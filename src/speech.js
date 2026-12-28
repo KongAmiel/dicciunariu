@@ -348,6 +348,8 @@ const SPEAK_OVERRIDES = {
   'kappuksínu': { text: 'ka-pu-tsi-nu', lang: 'fil' },
   'karrot': { text: 'kár-rot', lang: 'fil' },
   'kapáya': { text: 'ka-pá-yaa', lang: 'fil' },
+  // K girl-voice fix 2 approved 2026-12-28 (Google girl voice).
+  'kapkáp': { text: 'kup kaap', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -967,6 +969,8 @@ const RECORDED_AUDIO = {
   'kappuksínu': '/audio/kappuksinu.mp3',
   'karrot': '/audio/karrot.mp3',
   'kapáya': '/audio/kapaya.mp3',
+  // K girl-voice fix 2 approved 2026-12-28 (Google girl voice).
+  'kapkáp': '/audio/kapkap.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

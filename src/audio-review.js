@@ -73,6 +73,7 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|cappuccino": { word: "Kappuksínu", ipa: "kap.puk.ˈsiː.nu", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/kappuksinu.mp3' },
   "K|carrot": { word: "karrot", ipa: "kar.rot", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/karrot.mp3' },
   "K|capaya": { word: "kapáya", ipa: "ka.ˈpaː.ja", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/kapaya.mp3' },
+  "K|capcap": { word: "kapkáp", ipa: "kap.ˈkaːp", approved_at: '2026-12-28T09:26:39.000Z', audio: '/audio/kapkap.mp3' },
 };
 
 export const AUDIO_REVIEW_RESOLVED = {

@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v267';
+const VERSION = 'v268';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -222,6 +222,8 @@ const SHELL_FILES = [
   '/audio/kappuksinu.mp3',
   '/audio/karrot.mp3',
   '/audio/kapaya.mp3',
+  // K girl-voice fix 2 approved 2026-12-28
+  '/audio/kapkap.mp3',
 ];
 
 self.addEventListener('install', (event) => {
