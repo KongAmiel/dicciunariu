@@ -35,11 +35,8 @@ export function kForm(word) {
     const lc = c.toLowerCase();
     const n1 = word[i + 1];
     const n2 = word[i + 2];
-    if (lc === 'q' && (n1 === 'u' || n1 === 'U') && n2 && isVowel(n2)) {
-      out += c === 'Q' ? 'K' : 'k';
-      i += 1; // drop the u
-      continue;
-    }
+    // Owner rule (2026-12-28): keep the source Qu/Qui spelling (do not
+    // convert qu → k/qw; e.g. Aquino, Quijote, Paniqui, Malaquias).
     if (lc === 'g' && (n1 === 'u' || n1 === 'U') && n2 && isVowel(n2)) {
       out += c; // the u is dropped
       i += 1;

@@ -351,6 +351,9 @@ const SPEAK_OVERRIDES = {
   'kapkáp': { text: 'kup kaap', lang: 'fil' },
   // K girl-voice fix 5 approved 2026-12-28 (headword changed kaniás → kanlas).
   'kanlas': { text: 'kan-laas', lang: 'fil' },
+  // Multi-headword sample review approved 2026-12-28: Viva! (Sp.) intrj.
+  'viva! (sp.) intrj': { text: 'bi-ba', lang: 'fil' },
+  'viva': { text: 'bi-ba', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -474,7 +477,12 @@ export function ttsRespelling(text) {
     .replace(/f/g, 'p')
     .replace(/v/g, 'b')
     .replace(/z/g, 's')
-    .replace(/x/g, 'ks');
+    .replace(/x/g, 'ks')
+    // Qu/Qui spelling kept (owner rule 2026-12-28): Spanish qu before e/i is
+    // a k sound (Aquino → a-ki-no, Quijote → ki-jo-te); other q → k (qua →
+    // kwa, Quran → ku-ran, Quo vadis → kwo...).
+    .replace(/qu(?=[eiéí])/g, 'k')
+    .replace(/q/g, 'k');
   // In "ngr" spellings (kongrésu, ingrátu, engranáhe...) Google fil reads
   // "ng" as /ŋ/ and drops the hard /g/ before r. Split ng-gr so it says a
   // clear hard /gr/ onset, matching the IPA rule; plain "gr" words already
@@ -975,6 +983,9 @@ const RECORDED_AUDIO = {
   'kapkáp': '/audio/kapkap.mp3',
   // K girl-voice fix 5 approved 2026-12-28 (headword changed kaniás → kanlas).
   'kanlas': '/audio/kanlas.mp3',
+  // Multi-headword sample review approved 2026-12-28: Viva! (Sp.) intrj → bi-ba.
+  'viva! (sp.) intrj': '/audio/viva.mp3',
+  'viva': '/audio/viva.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

@@ -17,7 +17,13 @@ The rules follow the owner's grammar (R79 in the 79-rule list, and the
 Pangilinan paper on the orthography dispute):
 
 - `k` for the old `c` before `a`, `o`, `u`: `cauali` → `kauali`, `cu` → `ku`.
-- `k` for `qu` before `e`, `i`: `quing` → `king`.
+- `k` for `qu` before `e`, `i`: `quing` → `king`. **Owner override
+  (2026-12-28):** words whose source spelling has `Qu`/`Qui` (proper names,
+  places, loans, Latin) keep that spelling — `Aquino`, `Quijote`, `Quiapo`,
+  `Quirungut`, `Malaquías`, `Paníqui`, `qua`, `Quadagesima`, `quid pro quo`,
+  `Qumran`, `Quo vadis`, `Quran` (do not convert qu → k/qw). Pronunciation:
+  `qu` before e/i is /k/ with silent u; elsewhere the u is pronounced/glides
+  (`Quran` /ku.ran/, `Qumran` /kum.ran/, `Quo vadis` /kwo.ba.dis/).
 - `ce`, `ci` → `se`, `si`: `abecede` → `abesede`.
 - Final `o` in a K headword → `u` (owner-confirmed, 2026-12-24): all
   Kapampangan headwords ending in `o` are written with `u`, e.g. `libro` →

@@ -495,6 +495,21 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v280 verification
+
+- Multi-headword sample submission processed: Viva! (Sp.) intrj approved
+  ("bi-ba") → /audio/viva.mp3 (v279); 9 rejected with comment respellings →
+  fix page soundbyte-pilot/multiheadword-1-fix (FINAL PICK = comment
+  respelling; opened in browser; MULTI-HEADWORD-1-FIX.zip on Drive).
+- Owner rule: keep Qu/Qui spelling for q words (do not convert qu → k/qw).
+  Supabase word_edits saved for 10 rows (Aquino, Benignu; Aquino, Corazón C;
+  Malaquías; Paníqui; qua; Quadagesima; quid pro quo; Quijote; Quiapu;
+  Quirungut); make-k-headwords q conversion removed; g2p q rule + TTS q
+  mapping updated (qu before e/i → k; else u pronounced/glided: Quran
+  /ku.ran/, Qumran /kum.ran/, Quo vadis /kwo.ba.dis/). ORTHOGRAPHY updated.
+  sw.js VERSION v280; tests g2p/translator/audio-sharing pass; deployed v280
+  live.
+
 ## Recent v278 verification
 
 - Multi-headword entries now use the primary (first) headword only for IPA and

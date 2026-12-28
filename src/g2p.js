@@ -156,9 +156,12 @@ function phonemes(word) {
     } else if (ch === 'c') {
       const nv = baseVowel(next);
       pushCons(nv && 'ei'.includes(nv) ? 's' : 'k');
-    } else if (ch === 'q' && next === 'u') {
+    } else if (ch === 'q') {
+      // Qu/Qui spelling kept (owner rule 2026-12-28): Spanish qu before e/i
+      // is /k/ with silent u (Aquino, Quijote, Paniqui); elsewhere the u is
+      // pronounced (Quran /ku.ran/, Quo vadis /kwo.../).
       pushCons('k');
-      i += 1;
+      if (next === 'u' && w[i + 2] && 'eiéí'.includes(w[i + 2])) i += 1;
     } else if (CONS_IPA[ch]) {
       pushCons(CONS_IPA[ch]);
     }
