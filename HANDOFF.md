@@ -495,6 +495,16 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v281 verification
+
+- Multi-headword fix 1 processed: 6 approved → hosted /audio/abuso.mp3,
+  akta.mp3, anonima.mp3, aguinaldo.mp3, memak.mp3, metodista.mp3 with
+  RECORDED_AUDIO/SPEAK_OVERRIDES full-headword keys (v281 live); 3 rejected
+  with comments (ábe shorter be, akwá shorter ak and ik, wális longer wa +
+  clear final s) → fix 2 page soundbyte-pilot/multiheadword-1-fix2 opened in
+  browser + MULTI-HEADWORD-1-FIX-2.zip uploaded to Drive. sw.js VERSION v281;
+  tests pass.
+
 ## Recent v280 verification
 
 - Multi-headword sample submission processed: Viva! (Sp.) intrj approved

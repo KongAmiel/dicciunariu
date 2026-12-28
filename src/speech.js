@@ -354,6 +354,17 @@ const SPEAK_OVERRIDES = {
   // Multi-headword sample review approved 2026-12-28: Viva! (Sp.) intrj.
   'viva! (sp.) intrj': { text: 'bi-ba', lang: 'fil' },
   'viva': { text: 'bi-ba', lang: 'fil' },
+  // Multi-headword fix 1 approved 2026-12-28.
+  'abúso, abusu': { text: 'ah bús sooo', lang: 'fil' },
+  'abuso, abusu': { text: 'ah bús sooo', lang: 'fil' },
+  'ákta, áktas': { text: 'ák-ta, ák-tas', lang: 'fil' },
+  'acta, actas': { text: 'ák-ta, ák-tas', lang: 'fil' },
+  'anónima, anónimo': { text: 'ah nó ni ma', lang: 'fil' },
+  'anónima, anónimu': { text: 'ah nó ni ma', lang: 'fil' },
+  'agwináldo, emilio famy': { text: 'ahgui naldu', lang: 'fil' },
+  'memak/pak': { text: 'me-mak', lang: 'fil' },
+  'memak/pac': { text: 'me-mak', lang: 'fil' },
+  'metod/sta': { text: 'metodista', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -986,6 +997,17 @@ const RECORDED_AUDIO = {
   // Multi-headword sample review approved 2026-12-28: Viva! (Sp.) intrj → bi-ba.
   'viva! (sp.) intrj': '/audio/viva.mp3',
   'viva': '/audio/viva.mp3',
+  // Multi-headword fix 1 approved 2026-12-28.
+  'abúso, abusu': '/audio/abuso.mp3',
+  'abuso, abusu': '/audio/abuso.mp3',
+  'ákta, áktas': '/audio/akta.mp3',
+  'acta, actas': '/audio/akta.mp3',
+  'anónima, anónimo': '/audio/anonima.mp3',
+  'anónima, anónimu': '/audio/anonima.mp3',
+  'agwináldo, emilio famy': '/audio/aguinaldo.mp3',
+  'memak/pak': '/audio/memak.mp3',
+  'memak/pac': '/audio/memak.mp3',
+  'metod/sta': '/audio/metodista.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

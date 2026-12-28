@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v280';
+const VERSION = 'v281';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -227,6 +227,13 @@ const SHELL_FILES = [
   '/audio/kanlas.mp3',
   // Multi-headword sample review approved 2026-12-28
   '/audio/viva.mp3',
+  // Multi-headword fix 1 approved 2026-12-28
+  '/audio/abuso.mp3',
+  '/audio/akta.mp3',
+  '/audio/anonima.mp3',
+  '/audio/aguinaldo.mp3',
+  '/audio/memak.mp3',
+  '/audio/metodista.mp3',
 ];
 
 self.addEventListener('install', (event) => {
