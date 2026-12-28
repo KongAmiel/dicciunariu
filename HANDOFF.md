@@ -497,6 +497,11 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v262 verification
 
+- 2026-12-28: ll-words-1-fix4 submission (gerillia) approved selected
+  `old raw` = current hosted Google girl-voice clip `/audio/gerillia.mp3`
+  (md5 `ee02ea5cd3…`); no production change needed. All 39 ll+ñ words
+  resolved; no owner voice recordings hosted (references remain local only).
+
 - Auto-trigger fired on ll-words-1-fix3 submission 2026-12-28 02:30:44
   (2 approve, 1 reject).
   - Hosted Google girl-voice clips: `ablì`←`ab-lí (TTS)` → `/audio/abli.mp3`
