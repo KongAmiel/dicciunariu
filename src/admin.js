@@ -291,7 +291,8 @@ function renderAudioReviewTab(body) {
           text:
             (r.key ? r.key + ' · ' : '') +
             when +
-            (r.status === 'rejected' ? ' · queued for review' : r.audio ? ' · approved · ' + r.audio : ' · approved'),
+            (r.status === 'rejected' ? ' · queued for review' : r.audio ? ' · approved · ' + r.audio : ' · approved') +
+            (r.reason ? ' · ' + r.reason : ''),
         })
       );
       const wordText = r.word || (String(r.key || '').split('|')[1] || r.key || '');

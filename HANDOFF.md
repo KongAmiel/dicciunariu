@@ -495,6 +495,18 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v273 verification
+
+- Owner changed headword kaniás → kanlas (Supabase word_edits K|canias
+  headword kanlas, letter K, headword_orig canias). App: removed old kaniás
+  hosted audio (deleted /audio/kanias.mp3, RECORDED_AUDIO/SPEAK_OVERRIDES
+  entries removed, sw SHELL_FILES updated); AUDIO_REVIEW_APPROVED −K|canias
+  (65 approved); new shipped AUDIO_REVIEW_QUEUED K|canias (kanlas, /kan.las/,
+  reason headword changed — new girl-voice review needed); admin meta shows
+  reason. sw.js VERSION v273; tests pass; deployed v273 live. Fix 5 review
+  page for kanlas (abrupt kan + audible s) opened locally + K-GIRL-VOICE-FIX-5.zip
+  uploaded to Drive folder (md5 verified).
+
 ## Recent v272 verification
 
 - Girl-voice fix 4 processed: kandút approved ("kan doot — abrupt kan 1.5x").

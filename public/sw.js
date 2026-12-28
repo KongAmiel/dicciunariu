@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v272';
+const VERSION = 'v273';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -183,7 +183,6 @@ const SHELL_FILES = [
   '/audio/kaniti.mp3',
   '/audio/kanlalamat.mp3',
   '/audio/kanlang.mp3',
-  '/audio/kanias.mp3',
   '/audio/kanlung.mp3',
   '/audio/kansung.mp3',
   '/audio/kannyan.mp3',

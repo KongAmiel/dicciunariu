@@ -73,9 +73,12 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|caras": { word: "karás", ipa: "kaː.ˈraːs", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/karas.mp3' },
   "K|capat": { word: "kápat", ipa: "ˈkaː.pat", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kapat.mp3' },
   "K|cambing": { word: "kambíng", ipa: "kam.ˈbiːŋ", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kambing.mp3' },
-  "K|canias": { word: "kaniás", ipa: "kaː.ˈnjaːs", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kanias.mp3' },
   // Re-approved in girl-voice fix 4 (2026-12-28, abrupt kan 1.5x): kandút.
   "K|candut": { word: "kandút", ipa: "kan.ˈduːt", approved_at: '2026-12-28T09:57:39.000Z', audio: '/audio/kandut.mp3' },
+};
+
+export const AUDIO_REVIEW_QUEUED = {
+  "K|canias": { word: "kanlas", ipa: "kan.las", queued_at: '2026-12-28T10:01:25.000Z', reason: "Headword changed from kaniás to kanlas — new girl-voice review needed" },
 };
 
 export const AUDIO_REVIEW_RESOLVED = {
@@ -172,7 +175,7 @@ function effectiveItems() {
   }
   // 2) Local decisions not covered by the shipped approved list.
   const locals = local
-    .filter((r) => !(r.key in AUDIO_REVIEW_APPROVED))
+    .filter((r) => !(r.key in AUDIO_REVIEW_APPROVED) && !(r.key in AUDIO_REVIEW_QUEUED))
     .sort((a, b) => String(b.decided_at).localeCompare(String(a.decided_at)));
   for (const r of locals) {
     if (r.status === 'rejected') {
@@ -183,6 +186,24 @@ function effectiveItems() {
       }
     }
     out.push({ ...r });
+  }
+  // 3) Shipped queued words (need a new review) unless a newer local decision exists.
+  for (const [key, q] of Object.entries(AUDIO_REVIEW_QUEUED)) {
+    if (key in AUDIO_REVIEW_APPROVED) continue;
+    const loc = localByKey.get(key);
+    if (loc && String(loc.decided_at) > String(q.queued_at)) {
+      out.push({ ...loc, key, word: loc.word || q.word, ipa: loc.ipa || q.ipa });
+    } else {
+      out.push({
+        key,
+        word: q.word,
+        ipa: q.ipa,
+        status: 'rejected',
+        decided_at: q.queued_at,
+        queued: true,
+        reason: q.reason || '',
+      });
+    }
   }
   if (staleKeys.size) {
     // Drop superseded local rejections from storage so the queue stays clean.
