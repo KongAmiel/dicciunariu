@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v259**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v260**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,22 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v260 verification
+
+- ll-words-1-fix2 submitted via Brave file:// tab 2026-12-28 02:22:59 (3
+  approve, 0 reject): all three approved as OWN recorded/trimmed audio
+  (own_audio_file): ablì ← `recording-abli-1798424254485-trim.wav` (1.02s),
+  gerillia ← `recording-gerillia-1798424435994-trim.wav` (1.37s), gúlî ←
+  `recording-guli-1798424559195-trim.wav` (1.72s). Extracted WAV blobs from
+  Brave IndexedDB `file__0` blob dir into
+  `soundbyte-pilot/ll-words-1-fix2/recordings/`; converted to MP3 → hosted
+  `/audio/abli.mp3` (md5 `b116a55c85…`), `/audio/gerillia.mp3` replaced
+  (md5 `3d95fc771c…`), `/audio/guli.mp3` (md5 `4672aa5b74…`, +6 dB). Added
+  SPEAK_OVERRIDES/RECORDED_AUDIO under `abll`/`ablì`, `gerillia`,
+  `gúll`/`gúlî`; SHELL_FILES; tests 71/71, 34/34 + 16/16, audio-sharing 0
+  mismatches; live `/sw.js` VERSION `v260`, all 3 live md5s match.
+  All 39 ll+ñ words resolved (18 ll + 21 ñ).
 
 ## Recent v259 verification
 
