@@ -495,6 +495,16 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v270 verification
+
+- Girl-voice fix 3 processed: 5/5 approved — karás ("ka-rá-s"), kápat
+  ("kaa-paht"), kambíng ("kam biing"), kaniás ("ka-nyass"), kandút
+  ("kan-doott"). Overwrote their public/audio clips, updated SPEAK_OVERRIDES
+  texts, re-added the 5 keys to AUDIO_REVIEW_APPROVED (approved_at
+  09:50:57Z; all 66 K words approved again; stale local rejects pruned).
+  sw.js VERSION v270; tests 0 mismatches + g2p/translator pass; deployed v270
+  live (new audio sizes + bundle overrides verified).
+
 ## Recent v269 verification
 
 - 2026-12-28: Girl-voice fix 3 for the 5 in-app-rejected K words (karás,
