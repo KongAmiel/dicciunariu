@@ -497,6 +497,12 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v264 verification
 
+- 2026-12-28: single-page own-voice reference for all 66 rejected K words:
+  `soundbyte-pilot/k-rejects-all/index.html` (66 cards, old production +
+  record/trim + comment + Source; keys `dicciunariu.krejectsall.v1` /
+  `.submitted.v1`; submit requires own recording for every word). Verified
+  and opened.
+
 - 2026-12-28: Audio review queue in Brave has 66 rejected K-section words
   (02:55–03:10 UTC). Built own-voice-reference pages
   `soundbyte-pilot/k-rejects-1..7/index.html` (10x6 + 6 words; keys
