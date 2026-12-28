@@ -497,6 +497,19 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v264 verification
 
+- 2026-12-28: K own-voice page (soundbyte-pilot/k-rejects-all) — owner
+  reported stop button unresponsive and playback not stopping; saved
+  recordings kampanília, kampapalis., kampî are FINAL. Root cause: system
+  default Pulse source deepfilternet_mic hung (no audio, ffmpeg ignored
+  SIGINT → stop 500 after 6s) plus no click lock in page. local_record_server.py
+  now probes sources (picks physical headset mic, skips stalled virtual),
+  records raw PCM + WAV-wraps on stop (fast, ≤1.2s kill fallback); page locks
+  record button while start/stop pending, clears timer and shows clip
+  duration, stops all playback on record press, blocks play during recording.
+  Rebuilt k-rejects-all: first card kampúl, 3 saved FINAL locked at bottom,
+  remaining 63 active; batches 1..7 rebuilt with same fixes. Verified with
+  Brave snapshot in headless CDP.
+
 - 2026-12-28: Own-voice K reject pages trim editor got a draggable white
   playhead + live time label: click waveform to jump, drag line to scrub,
   Preview plays from playhead (patch_audio_record.py). Rebuilt/re-patched
