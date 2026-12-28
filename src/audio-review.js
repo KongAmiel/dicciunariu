@@ -126,6 +126,8 @@ export const AUDIO_REVIEW_RESOLVED = {
   'B|balisung': '2026-12-26T02:40:00.000Z',
   'B|balisungsung': '2026-12-26T02:36:00.000Z',
   'A|alipup': '2026-12-26T02:38:00.000Z',
+  'A|abe, abay': '2026-12-28T10:45:40.000Z',
+  // multi-headword fix 4 approved 2026-12-28 (aah behh)
 };
 
 function readLocal() {

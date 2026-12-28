@@ -372,8 +372,8 @@ const SPEAK_OVERRIDES = {
   'ohales (sp.) var': { text: 'waa-lis', lang: 'fil' },
   'wális': { text: 'waa-lis', lang: 'fil' },
   // Multi-headword fix 3 approved 2026-12-28: ábe, abay.
-  'ábe, abay': { text: 'ah behh', lang: 'fil' },
-  'abe, abay': { text: 'ah behh', lang: 'fil' },
+  'ábe, abay': { text: 'aah behh', lang: 'fil' },
+  'abe, abay': { text: 'aah behh', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the

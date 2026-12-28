@@ -495,6 +495,14 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v284 verification
+
+- Multi-headword fix 4 processed: ábe, abay approved ("aah behh", long ah) →
+  overwrote /audio/abe.mp3; SPEAK_OVERRIDES → "aah behh"; AUDIO_REVIEW_RESOLVED
+  + 'A|abe, abay' @2026-12-28T10:45:40Z (in-app reject resolved/pruned).
+  sw.js VERSION v284; tests 0 mismatches + g2p/translator pass; deployed v284
+  live. All 10 multi-headword sample words approved and hosted.
+
 ## Recent v283 verification
 
 - 2026-12-28: Owner rejected ábe, abay again in app audio review ("dapat
