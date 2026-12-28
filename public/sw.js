@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v266';
+const VERSION = 'v267';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -217,6 +217,11 @@ const SHELL_FILES = [
   '/audio/kampanilia.mp3',
   '/audio/kampapalis.mp3',
   '/audio/kampi.mp3',
+  // K girl-voice fix 1 approved 2026-12-28
+  '/audio/kampung.mp3',
+  '/audio/kappuksinu.mp3',
+  '/audio/karrot.mp3',
+  '/audio/kapaya.mp3',
 ];
 
 self.addEventListener('install', (event) => {

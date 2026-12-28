@@ -69,6 +69,10 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|campanilia": { word: "kampanília", ipa: "kam.pa.ˈniː.lja", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kampanilia.mp3' },
   "K|campapalis.": { word: "kampapalis.", ipa: "kam.pa.pa.lis", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kampapalis.mp3' },
   "K|campî": { word: "kampî", ipa: "kam.ˈpiːʔ", approved_at: '2026-12-28T09:19:00.000Z', audio: '/audio/kampi.mp3' },
+  "K|campung": { word: "kampúng", ipa: "kam.ˈpuːŋ", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/kampung.mp3' },
+  "K|cappuccino": { word: "Kappuksínu", ipa: "kap.puk.ˈsiː.nu", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/kappuksinu.mp3' },
+  "K|carrot": { word: "karrot", ipa: "kar.rot", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/karrot.mp3' },
+  "K|capaya": { word: "kapáya", ipa: "ka.ˈpaː.ja", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/kapaya.mp3' },
 };
 
 export const AUDIO_REVIEW_RESOLVED = {

@@ -342,6 +342,12 @@ const SPEAK_OVERRIDES = {
   'kampanília': { text: 'kampanílya', lang: 'fil' },
   'kampapalis.': { text: 'kam pa pa lis', lang: 'fil' },
   'kampî': { text: 'kampi', lang: 'fil' },
+  // K girl-voice fix 1 approved 2026-12-28 (Google girl voice).
+  'kampúng': { text: 'kam-poohng', lang: 'fil' },
+  'cappuccino': { text: 'ka-pu-tsi-nu', lang: 'fil' },
+  'kappuksínu': { text: 'ka-pu-tsi-nu', lang: 'fil' },
+  'karrot': { text: 'kár-rot', lang: 'fil' },
+  'kapáya': { text: 'ka-pá-yaa', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -955,6 +961,12 @@ const RECORDED_AUDIO = {
   'kampanília': '/audio/kampanilia.mp3',
   'kampapalis.': '/audio/kampapalis.mp3',
   'kampî': '/audio/kampi.mp3',
+  // K girl-voice fix 1 approved 2026-12-28 (Google girl voice).
+  'kampúng': '/audio/kampung.mp3',
+  'cappuccino': '/audio/kappuksinu.mp3',
+  'kappuksínu': '/audio/kappuksinu.mp3',
+  'karrot': '/audio/karrot.mp3',
+  'kapáya': '/audio/kapaya.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

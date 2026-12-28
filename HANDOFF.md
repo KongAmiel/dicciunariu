@@ -495,6 +495,18 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v267 verification
+
+- Girl-voice fix 1 decisions processed: 4 approved — kampúng ("kam-poohng"),
+  Kappuksínu ("ka-pu-tsi-nu"; RECORDED_AUDIO keys cappuccino + kappuksínu),
+  karrot ("kár-rot"), kapáya ("ka-pá-yaa") — hosted in public/audio
+  (kampung, kappuksinu, karrot, kapaya.mp3), RECORDED_AUDIO 230 keys,
+  SPEAK_OVERRIDES updated; AUDIO_REVIEW_APPROVED now 65 approved K words
+  (approved_at 09:24:31Z); 1 rejected remains queued: kapkáp ("cup káp").
+  sw.js VERSION v267; tests 0 mismatches + g2p/translator pass; deployed v267
+  live. Fix 2 page for kapkáp (new candidates + "cup káp") opened locally and
+  K-GIRL-VOICE-FIX-2.zip + README-REVIEW-FIX2.txt uploaded to Drive folder.
+
 ## Recent v266 verification
 
 - Audio review in app now lists reviewed-as-approved words: shipped
