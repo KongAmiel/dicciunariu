@@ -8,7 +8,8 @@
  *              also carries a glottal stop (maldà /mal.ˈdaʔ/, mitlà /mit.ˈlaʔ/)
  *   unmarked   short vowel (no length mark), except open penult a before a
  *              final acute vowel is long /aː/ (papák, kabúd)
- *   ñ          velar nasal in the old spelling
+ *   ñ          palatal nasal /nj/ (owner global rule, 2026-12-28)
+ *   f v z x    f→p, v→b, z→s, x→ks; ch→ts; ll→l+j (owner global rules)
  *   gr         hard /gr/ onset cluster kept together (in ngr, the g belongs
  *              to gr, not to the ng digraph: kongrésu /koŋ.ˈɡrɛː.su/)
  * and writes a syllable-divided IPA string.
@@ -72,8 +73,8 @@ const WORD_IPA = {
   malda: 'mal.ˈdaʔ',
   'mitlà': 'mit.ˈlaʔ',
   mitla: 'mit.ˈlaʔ',
-  'achára': 'ə.ˈtʃaː.ra',
-  achara: 'ə.ˈtʃaː.ra',
+  'achára': 'ə.ˈtsaː.ra',
+  achara: 'ə.ˈtsaː.ra',
 };
 
 const baseVowel = (ch) => (VOWELS.includes(ch) ? ch : ACCENTED[ch] || null);
@@ -84,8 +85,20 @@ const glottal = (ch) => 'âêîôû'.includes(ch);
 function phonemes(word) {
   const w = String(word).toLowerCase();
   const out = [];
+  const pushCons = (ipa) => out.push({ type: 'cons', ipa });
   for (let i = 0; i < w.length; i += 1) {
     const ch = w[i];
+    const next = w[i + 1] || '';
+    // Owner global glide rule (2026-12-28): unstressed i/u before another
+    // vowel becomes y/w and joins the preceding consonant (ia→ya, iu→yu,
+    // ua→wa). A stressed i/u keeps its vowel letter and diacritic (banúa).
+    if ((ch === 'i' || ch === 'u') && next && baseVowel(next)) {
+      const glide = ch === 'i' ? 'j' : 'w';
+      const last = out[out.length - 1];
+      if (last && last.type === 'cons' && !/[jw]$/.test(last.ipa)) out[out.length - 1] = { type: 'cons', ipa: last.ipa + glide };
+      else pushCons(glide);
+      continue;
+    }
     const vowel = baseVowel(ch);
     if (vowel) {
       const finalGrave = grave(ch) && i === w.length - 1;
@@ -97,26 +110,45 @@ function phonemes(word) {
         long: acute(ch) || glottal(ch),
         acute: acute(ch),
       });
-    } else if (ch === 'n' && w[i + 1] === 'g') {
-      out.push({ type: 'cons', ipa: 'ŋ' });
+    } else if (ch === 'n' && next === 'g') {
+      pushCons('ŋ');
       // In "ngr" (kongrésu, gangréna...) the g belongs to the following /gr/
       // onset, not to the "ng" digraph; leave it for the /gr/ rule below.
       if (w[i + 2] !== 'r') i += 1;
-    } else if (ch === 'g' && w[i + 1] === 'r') {
+    } else if (ch === 'g' && next === 'r') {
       // Keep /gr/ together as one onset unit so syllabify never splits it into
       // a coda /g/ + onset /r/ (agresívu, prográma, konsagrá, négra...).
-      out.push({ type: 'cons', ipa: 'ɡr' });
+      pushCons('ɡr');
+      i += 1;
+    } else if (ch === 'l' && next === 'l') {
+      // Owner global ll rule: l + y (kaballéru → ka-bal-yé-ru, pallat → pal-yat).
+      pushCons('l');
+      pushCons('j');
       i += 1;
     } else if (ch === 'ñ') {
-      out.push({ type: 'cons', ipa: 'ŋ' });
+      // Owner global ñ rule: palatal nasal ny (señora, España).
+      pushCons('nj');
+    } else if (ch === 'c' && next === 'h') {
+      // Owner global ch rule: ts (achára → a-tsá-ra, facháda → pa-tsá-da).
+      pushCons('ts');
+      i += 1;
+    } else if (ch === 'f') {
+      pushCons('p'); // owner: native speakers say p for f
+    } else if (ch === 'v') {
+      pushCons('b'); // owner: v is said as b
+    } else if (ch === 'z') {
+      pushCons('s');
+    } else if (ch === 'x') {
+      pushCons('k');
+      pushCons('s');
     } else if (ch === 'c') {
-      const next = baseVowel(w[i + 1] || '');
-      out.push({ type: 'cons', ipa: next && 'ei'.includes(next) ? 's' : 'k' });
-    } else if (ch === 'q' && w[i + 1] === 'u') {
-      out.push({ type: 'cons', ipa: 'k' });
+      const nv = baseVowel(next);
+      pushCons(nv && 'ei'.includes(nv) ? 's' : 'k');
+    } else if (ch === 'q' && next === 'u') {
+      pushCons('k');
       i += 1;
     } else if (CONS_IPA[ch]) {
-      out.push({ type: 'cons', ipa: CONS_IPA[ch] });
+      pushCons(CONS_IPA[ch]);
     }
   }
   return out;
@@ -164,10 +196,9 @@ export function ipa(word) {
   const fixed = WORD_IPA[clean.normalize('NFC').toLowerCase()];
   if (fixed) return fixed;
   const syllables = syllabify(phonemes(clean));
-  // Owner global rule: an unmarked open-syllable a is long /aː/ in the
-  // penultimate syllable when the final syllable has an acute stress
-  // (papák /paː.ˈpaːk/, kabúd /kaː.ˈbuːd/); elsewhere it is the real short
-  // schwa /ə/ (animál /ə.ni.ˈmaːl/, bába /ˈbaː.bə/, babâ /bə.ˈbaːʔ/).
+  // Owner global rules (2026-12-28): an unmarked open-syllable a is /a/
+  // everywhere (final and inside the word, e.g. la-ra-wan, sóbra); an open
+  // penultimate a before a final acute vowel is long /aː/ (papák, kabúd).
   const last = syllables[syllables.length - 1] || [];
   const finalAcute = last.some((p) => p.type === 'vowel' && p.acute);
   return syllables
@@ -181,7 +212,7 @@ export function ipa(word) {
         .map((p) => {
           if (p.type !== 'vowel') return p.ipa;
           if (p.ipa === 'a' && !p.stress && !p.glottal && !hasCoda) {
-            return isPenult && finalAcute ? 'aː' : 'ə';
+            return isPenult && finalAcute ? 'aː' : 'a';
           }
           // Closed-syllable a stays short /a/ (sangguní); acute/circumflex
           // vowels are long/stressed, grave vowels are stressed but short.

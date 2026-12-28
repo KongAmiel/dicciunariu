@@ -51,13 +51,21 @@ vowel letter and diacritic (`banúa`).
 ## Diacritics
 
 - `á é í ó ú` mark long/stressed vowels.
-- Vowels without a diacritic are short (no length mark `ː`). An unmarked
-  open-syllable `a` is the real short schwa `/ə/` (`animál` → `/ə.ni.ˈmaːl/`,
-  `bába` → `/ˈbaː.bə/`, `babâ` → `/bə.ˈbaːʔ/`), **except** an unmarked open
-  penultimate `a` before a final acute-stressed syllable, which is long
-  `/aː/` (`papák` → `/paː.ˈpaːk/`, `kabúd` → `/kaː.ˈbuːd/`,
-  `patakál` → `/pə.taː.ˈkaːl/`). A closed-syllable `a` stays `/a/`
-  (`sangguní` → `/saŋ.ɡu.ˈniː/`).
+- Vowels without a diacritic are short (no length mark `ː`). **Owner global
+  rule (2026-12-28):** an unmarked `a` is `/a/` everywhere, final or inside
+  the word (`larawan` → `/la.ra.wan/`, `sóbra` → `/ˈsoː.bra/`), **except** an
+  unmarked open penultimate `a` before a final acute-stressed syllable, which
+  is long `/aː/` (`papák` → `/paː.ˈpaːk/`, `kabúd` → `/kaː.ˈbuːd/`). Earlier
+  per-word schwa overrides confirmed by the owner (`karát`, `kabúg`, `abú`,
+  `animál`, `patakál`) remain in `WORD_IPA`.
+- **Owner global consonant rules (2026-12-28):** `f → p` (native speakers say
+  p), `v → b`, `z → s`, `x → ks`, `ch → ts`, `ll → ly` (IPA l + y:
+  `kaballéru` → `/ka.bal.ˈjɛː.ru/`), `ñ → ny` (`señora` → `/sɛ.njo.ra/`,
+  `España` → `/ɛs.pan.ja/`).
+- **Owner global vowel-glide rule (2026-12-28):** unstressed `i`/`u` before
+  another vowel becomes y/w and joins the preceding consonant (`kampánia` →
+  `/kam.ˈpaː.nja/`, `pasíliu` → `/pa.ˈsiː.lju/`, `funsión` → `/pun.ˈsjoːn/`);
+  a stressed vowel keeps its letter and diacritic (`banúa` → `/ba.ˈnuː.a/`).
 - `â ê î ô û` mark a guttural vowel with a glottal stop.
 - `à è ì ò ù` mark a stressed short vowel (no length mark). A word-final
   grave vowel also carries a glottal stop: `maldà` `/mal.ˈdaʔ/`, `mitlà`

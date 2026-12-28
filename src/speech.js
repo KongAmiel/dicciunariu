@@ -307,6 +307,11 @@ function ttsTokens(word) {
     } else if (ch === 'q' && next === 'u') {
       tokens.push({ t: 'qu', vowel: false });
       i += 2;
+    } else if (ch === 't' && next === 's') {
+      // Owner global ch→ts rule: keep the affricate as one onset token
+      // (achára → a-tsá-ra, facháda → pa-tsá-da).
+      tokens.push({ t: 'ts', vowel: false });
+      i += 2;
     } else if (
       next &&
       ('wy'.includes(next) ||
@@ -381,11 +386,21 @@ export function ttsRespelling(text) {
   // (owner-approved mal-dà / mit-là).
   const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u' };
   const respelled = [...clean].map((c) => plain[c] || c).join('');
+  // Owner-confirmed global sound rules for the Google girl voice (2026-12-28):
+  // f→p (native speakers say p), v→b, z→s, x→ks, ch→ts, ll→ly, ñ→ny.
+  const mapped = respelled
+    .replace(/ll/g, 'ly')
+    .replace(/ñ/g, 'ny')
+    .replace(/ch/g, 'ts')
+    .replace(/f/g, 'p')
+    .replace(/v/g, 'b')
+    .replace(/z/g, 's')
+    .replace(/x/g, 'ks');
   // In "ngr" spellings (kongrésu, ingrátu, engranáhe...) Google fil reads
   // "ng" as /ŋ/ and drops the hard /g/ before r. Split ng-gr so it says a
   // clear hard /gr/ onset, matching the IPA rule; plain "gr" words already
   // get a hard /gr/ from the spelling.
-  const linked = respelled.replace(/ngr/g, 'ng-gr');
+  const linked = mapped.replace(/ngr/g, 'ng-gr');
   // Syllable-aware hyphenation for every letter run (words, including words
   // inside phrases and hyphenated headwords). Non-letter punctuation, spaces
   // and existing hyphens are kept as separators.
@@ -398,7 +413,14 @@ export function ttsRespelling(text) {
   return parts
     .map((part, index) => {
       if (!part || !/^\p{L}+$/u.test(part)) return part;
-      const syllables = ttsSyllables(part);
+      // Owner global vowel-glide rule: unstressed i/u before another vowel
+      // becomes y/w (kampánia → kampánya, pasíliu → pasílyu, funsión → funsyón).
+      const glided = [...part].map((c, ci) => {
+        const nx = part[ci + 1];
+        if ((c === 'i' || c === 'u') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
+        return c;
+      }).join('');
+      const syllables = ttsSyllables(glided);
       if (!syllables.length) return part;
       if (index === lastRun && syllables[syllables.length - 1] === 'ngu') {
         syllables[syllables.length - 1] = 'ngú';

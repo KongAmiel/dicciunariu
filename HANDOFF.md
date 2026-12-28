@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v262**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v263**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,22 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v263 verification
+
+- Owner confirmed global sound rules 2026-12-28: f→p, v→b, ñ→ny, and
+  unmarked a = /a/ everywhere (inside and final, e.g. la-ra-wan).
+  Applied globally in `src/g2p.js` and `src/speech.js`:
+  f→p, v→b, z→s, x→ks, ch→ts, ll→l+j (ly; kaballéru /ka.bal.ˈjɛː.ru/),
+  ñ→nj (ny; señora /sɛ.njo.ra/, España /ɛs.pa.nja/), unstressed i/u + vowel
+  glides joining the preceding consonant (kampánia /kam.ˈpaː.nja/, pasíliu
+  /pa.ˈsiː.lju/, funsión /pun.ˈsjoːn/; stressed ú kept in banúa), unmarked
+  open a → /a/ everywhere (open penult before final acute stays /aː/).
+  TTS respelling does f→p, v→b, z→s, x→ks, ch→ts (with ts token), ll→ly,
+  ñ→ny, i/u glides; existing owner WORD_IPA schwa overrides preserved;
+  achára override updated to /ə.ˈtsaː.ra/. Tests: g2p 51/51 + TTS 30/30,
+  translator 71/71, audio-sharing 0 mismatches; live `/sw.js` VERSION `v263`.
+  ORTHOGRAPHY.md diacritics/rules updated.
 
 ## Recent v262 verification
 
