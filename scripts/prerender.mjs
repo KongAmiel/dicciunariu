@@ -194,10 +194,50 @@ fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml);
 
 // ---------- word pages ----------
 let wordCount = 0;
+const usedTitles = new Set();
+const usedDescs = new Set();
+// Some source rows share a displayed headword (e.g. different accents/edits).
+// Keep the plain title on the page whose slug matches the headword, and add a
+// numeric suffix to the other colliding pages so every title stays unique.
+const titleOwners = new Map();
+for (const g of groups.values()) {
+  const display = g.entries[0].display;
+  const base = display + ' — Capampángan–English Dictionary | Dicciunariu';
+  if (!titleOwners.has(base)) titleOwners.set(base, { display, slugs: [] });
+  titleOwners.get(base).slugs.push(g.slug);
+}
+const preferredTitleSlug = new Map();
+for (const [base, { display, slugs }] of titleOwners) {
+  if (slugs.length > 1) {
+    const own = slugFor(display);
+    preferredTitleSlug.set(base, slugs.includes(own) ? own : slugs[0]);
+  }
+}
 for (const g of groups.values()) {
   const e = g.entries[0];
   const canonical = SITE + '/word/' + encodeURIComponent(g.slug);
-  const desc = clip(plain(e.display + ' — ' + (e.defs[0] || 'Kapampángan–English dictionary entry from Samson (2011).')), 158);
+  const rawDesc = plain(e.display + ' — ' + (e.defs[0] || 'Kapampángan–English dictionary entry from Samson (2011).'));
+  const baseTitle = e.display + ' — Capampángan–English Dictionary | Dicciunariu';
+  let title = baseTitle;
+  const preferred = preferredTitleSlug.get(baseTitle);
+  if (preferred && preferred !== g.slug) {
+    let n = 2;
+    do {
+      title = e.display + ' (' + n + ') — Capampángan–English Dictionary | Dicciunariu';
+      n++;
+    } while (usedTitles.has(title));
+  }
+  usedTitles.add(title);
+  let desc = clip(rawDesc, 158);
+  if (usedDescs.has(desc)) {
+    let n = 2;
+    do {
+      const suffix = ' (entry ' + n + ')';
+      desc = clip(rawDesc, 158 - suffix.length) + suffix;
+      n++;
+    } while (usedDescs.has(desc));
+  }
+  usedDescs.add(desc);
   const entriesHtml = g.entries
     .map((en) => {
       const defs = en.defs
@@ -241,7 +281,7 @@ for (const g of groups.values()) {
     url: canonical,
   };
   const html = injectHead(injectMain(template, inner), {
-    title: e.display + ' — Capampángan–English Dictionary | Dicciunariu',
+    title,
     desc,
     canonical,
     jsonld,

@@ -496,6 +496,18 @@ Updated 2026-12-26. Read this first in a new session.
    ask the owner before adding loanword consonant rules.
 
 
+
+## Recent v288 verification (SEO step-by-step opencode run)
+
+- Ran `seo/01`–`08` prompts via `/home/kongamiel/.local/share/rune-opencode.stable/cli/2.6.6-x64-5328c4344c27/opencode-cli run --auto --archived` from repo root (system `opencode` binary is the Rune GUI app, not the CLI; default free model hit usage limit at step 05, remaining steps ran with `--model deepseek/deepseek-flash`).
+- Step 01 (prerender), 03 (sitemap), 04 (JSON-LD), 07 (headers): verified already done; no code changes.
+- Step 02 (metadata): found real duplicate title/description collisions among source groups sharing a displayed headword; `scripts/prerender.mjs` now makes titles/descriptions collision-safe. After `npm run build:vercel`: 10,894 word pages, 0 missing metadata, titles 10,894/10,894 unique, descriptions 10,894/10,894 unique, canonicals 10,894 unique. Duplicate pages get `(2)`, `(3)` … in the title and `(entry 2)` … in the description; the page whose slug matches the headword keeps the plain title.
+- Step 05: GSC meta tag already present/live; expanded `seo/checklists/google-search-console.md` into a full runbook.
+- Step 06: Bing meta tag already present/live; expanded `seo/checklists/bing-webmaster.md` into a full runbook.
+- Step 08: expanded `seo/08-monitoring.md` with timelines, GSC reason-to-action table, analytics/logging notes (no in-app analytics; consoles + Vercel logs + IndexNow output).
+- Tests: `npm run test:g2p` PASS 51/51 IPA + 30/30 TTS; `npm run test:translator` 71/71; `npm run test:audio-sharing` OK.
+- sw.js VERSION v288; deployed live and verified (sw v288; `/word/batic-2` title `batíc (2) — …`, `/word/canias` title `kanlas (2) — …`). Commit/push on main.
+
 ## Recent v287 verification (Bing Webmaster Tools done)
 
 - Bing Webmaster Tools: site `https://kapampangan.vercel.app/` added and
