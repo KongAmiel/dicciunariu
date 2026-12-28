@@ -495,6 +495,18 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v265 verification
+
+- Girl-voice imitation round decisions received (submitted 2026-12-28T09:12:13Z
+  from Brave file:// localStorage): 66 rows — 63 approve, 3 reject
+  (kampúng, Kappuksínu, karrot). Applied 61 approved Google girl-voice
+  candidate clips: public/audio/<slug>.mp3 (new files + updated karat.mp3),
+  RECORDED_AUDIO/SPEAK_OVERRIDES entries in src/speech.js (including row-K
+  aliases for edited headwords), public/sw.js SHELL_FILES + VERSION v265.
+  Tests g2p 51/51 + 30/30, translator 71/71, audio-sharing 0 mismatches; live
+  /sw.js VERSION v265. 2 old-raw approvals (kapáya, kapkáp) not changed;
+  follow-up candidates for the 3 rejects pending.
+
 ## Recent v264 verification
 
 - 2026-12-28: Owner finished all 66 K own-voice references (3 Linux finals +
