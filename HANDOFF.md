@@ -497,6 +497,11 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v283 verification
 
+- 2026-12-28: Owner rejected ábe, abay again in app audio review ("dapat
+  pala long ang ah"); fix 4 page soundbyte-pilot/multiheadword-1-fix4 built
+  (long-a candidates aah/aa/ahh behh/bee, FINAL "aah behh") and opened in
+  browser; MULTI-HEADWORD-1-FIX-4.zip uploaded to Drive.
+
 - Multi-headword fix 3 processed: ábe, abay approved ("ah behh") →
   /audio/abe.mp3 (RECORDED_AUDIO keys 'ábe, abay' + 'abe, abay';
   SPEAK_OVERRIDES "ah behh"); all 10 multi-headword sample words now hosted.
