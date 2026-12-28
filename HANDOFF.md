@@ -497,6 +497,14 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v264 verification
 
+- 2026-12-28: Audio review queue in Brave has 66 rejected K-section words
+  (02:55–03:10 UTC). Built own-voice-reference pages
+  `soundbyte-pilot/k-rejects-1..7/index.html` (10x6 + 6 words; keys
+  `dicciunariu.krejects1..7.v1` / `.submitted.v1`): old production + record
+  own voice (reference only, not hosted) + trim editor + comment + Source; no
+  TTS candidate samples/decisions; submit requires own recording per card.
+  Next round after submission: review Google girl-voice imitation.
+
 - Owner: loanwords should never change spelling (screenshot showed
   `Cappuccino` displayed as `Kappuksínu`). Fixed runtime loan detection in
   `src/data.js`: entries whose definitions start with an origin tag
