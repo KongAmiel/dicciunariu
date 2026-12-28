@@ -153,16 +153,12 @@ function effectiveItems() {
   // 1) Shipped approved list (a newer local Reject/Approve overrides it).
   for (const [key, a] of Object.entries(AUDIO_REVIEW_APPROVED)) {
     const loc = localByKey.get(key);
-    if (loc && String(loc.decided_at) > String(a.approved_at)) {
-      out.push({
-        ...loc,
-        key,
-        word: loc.word || a.word,
-        ipa: loc.ipa || a.ipa,
-        ...(loc.status === 'approved' ? { audio: a.audio || '' } : {}),
-      });
+    if (loc && loc.status === 'rejected' && String(loc.decided_at) > String(a.approved_at)) {
+      // A newer local rejection moves a shipped-approved word back to the queue.
+      out.push({ ...loc, key, word: loc.word || a.word, ipa: loc.ipa || a.ipa });
     } else {
-      // The old local rejection is superseded by the shipped approval.
+      // No longer pending: an old local rejection, or a redundant local
+      // Approve of a word that is already approved, is removed from storage.
       if (loc) staleKeys.add(key);
       out.push({
         key,
@@ -208,8 +204,8 @@ function effectiveItems() {
     }
   }
   if (staleKeys.size) {
-    // Drop superseded local rejections from storage so the queue stays clean.
-    write(local.filter((r) => !(staleKeys.has(r.key) && String(r.decided_at || '') <= String((AUDIO_REVIEW_APPROVED[r.key] || {}).approved_at || AUDIO_REVIEW_RESOLVED[r.key] || ''))));
+    // Drop superseded/redundant local decisions from storage so the queue stays clean.
+    write(local.filter((r) => !staleKeys.has(r.key)));
   }
   return out;
 }

@@ -495,6 +495,14 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v275 verification
+
+- Queue cleared: audio-review.js drops redundant local Approve entries for
+  words already in shipped AUDIO_REVIEW_APPROVED (and stale rows); leftover
+  local decisions (kapáya, kamás) auto-pruned to [] on load → 66 approved /
+  0 rejected. Newer local Rejects still queue a word. sw.js VERSION v275;
+  tests pass; deployed v275 live.
+
 ## Recent v274 verification
 
 - Girl-voice fix 5 processed: kanlas approved ("kan-laas — abrupt kan 1.8x").
