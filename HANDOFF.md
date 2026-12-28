@@ -495,6 +495,14 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v272 verification
+
+- Girl-voice fix 4 processed: kandút approved ("kan doot — abrupt kan 1.5x").
+  Overwrote /audio/kandut.mp3, SPEAK_OVERRIDES 'kandút' text → "kan doot",
+  re-added K|candut to AUDIO_REVIEW_APPROVED (approved_at 09:57:39Z; all 66
+  K words approved; old local reject pruned). sw.js VERSION v272; tests 0
+  mismatches + g2p/translator pass; deployed v272 live.
+
 ## Recent v271 verification
 
 - 2026-12-28: Girl-voice fix 4 for kandút ("abrupt dapat ang kan"):

@@ -292,7 +292,7 @@ const SPEAK_OVERRIDES = {
   'kanaúl': { text: 'ka na úl', lang: 'fil' },
   'kandulî': { text: 'kanduli', lang: 'fil' },
   'kandúng': { text: 'kan doong', lang: 'fil' },
-  'kandút': { text: 'kan-doott', lang: 'fil' },
+  'kandút': { text: 'kan doot', lang: 'fil' },
   'kangkáng': { text: 'kang-kang', lang: 'fil' },
   'kangkúng': { text: 'kang-kung', lang: 'fil' },
   'kánghe': { text: 'káng-hé', lang: 'fil' },
