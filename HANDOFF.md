@@ -495,6 +495,14 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v283 verification
+
+- Multi-headword fix 3 processed: ábe, abay approved ("ah behh") →
+  /audio/abe.mp3 (RECORDED_AUDIO keys 'ábe, abay' + 'abe, abay';
+  SPEAK_OVERRIDES "ah behh"); all 10 multi-headword sample words now hosted.
+  sw.js VERSION v283; tests 0 mismatches + g2p/translator pass; deployed v283
+  live.
+
 ## Recent v282 verification
 
 - Multi-headword fix 2 processed: akwá, ikwá ("ak-wa, ik-wa") → /audio/akwa.mp3;

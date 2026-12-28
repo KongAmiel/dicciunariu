@@ -371,6 +371,9 @@ const SPEAK_OVERRIDES = {
   'wális (sp.) var': { text: 'waa-lis', lang: 'fil' },
   'ohales (sp.) var': { text: 'waa-lis', lang: 'fil' },
   'wális': { text: 'waa-lis', lang: 'fil' },
+  // Multi-headword fix 3 approved 2026-12-28: ábe, abay.
+  'ábe, abay': { text: 'ah behh', lang: 'fil' },
+  'abe, abay': { text: 'ah behh', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -1020,6 +1023,9 @@ const RECORDED_AUDIO = {
   'wális (sp.) var': '/audio/walis.mp3',
   'ohales (sp.) var': '/audio/walis.mp3',
   'wális': '/audio/walis.mp3',
+  // Multi-headword fix 3 approved 2026-12-28: ábe, abay → ah behh.
+  'ábe, abay': '/audio/abe.mp3',
+  'abe, abay': '/audio/abe.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

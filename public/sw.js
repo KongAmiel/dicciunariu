@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v282';
+const VERSION = 'v283';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -237,6 +237,8 @@ const SHELL_FILES = [
   // Multi-headword fix 2 approved 2026-12-28
   '/audio/akwa.mp3',
   '/audio/walis.mp3',
+  // Multi-headword fix 3 approved 2026-12-28
+  '/audio/abe.mp3',
 ];
 
 self.addEventListener('install', (event) => {
