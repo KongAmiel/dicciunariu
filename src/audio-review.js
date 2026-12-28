@@ -69,12 +69,12 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|carrot": { word: "karrot", ipa: "kar.rot", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/karrot.mp3' },
   "K|capaya": { word: "kapáya", ipa: "ka.ˈpaː.ja", approved_at: '2026-12-28T09:24:31.000Z', audio: '/audio/kapaya.mp3' },
   "K|capcap": { word: "kapkáp", ipa: "kap.ˈkaːp", approved_at: '2026-12-28T09:26:39.000Z', audio: '/audio/kapkap.mp3' },
-  // Re-approved in girl-voice fix 3 (2026-12-28): karás, kápat, kambíng, kaniás, kandút.
+  // Re-approved in girl-voice fix 3 (2026-12-28): karás, kápat, kambíng, kaniás.
+  // K|candut (kandút) rejected again in the in-app audio review (2026-12-28T09:52:21Z) — removed from approved; queued for review.
   "K|caras": { word: "karás", ipa: "kaː.ˈraːs", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/karas.mp3' },
   "K|capat": { word: "kápat", ipa: "ˈkaː.pat", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kapat.mp3' },
   "K|cambing": { word: "kambíng", ipa: "kam.ˈbiːŋ", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kambing.mp3' },
   "K|canias": { word: "kaniás", ipa: "kaː.ˈnjaːs", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kanias.mp3' },
-  "K|candut": { word: "kandút", ipa: "kan.ˈduːt", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kandut.mp3' },
 };
 
 export const AUDIO_REVIEW_RESOLVED = {

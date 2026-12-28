@@ -495,6 +495,14 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v271 verification
+
+- Owner rejected only kandút in the live app (09:52:21Z). Removed K|candut
+  from shipped AUDIO_REVIEW_APPROVED (65 shipped approved; comment notes
+  in-app rejection) — Audio review admin now 65 approved · 1 rejected
+  (kandút queued). sw.js VERSION v271; tests pass; deployed v271 live.
+  kandút current clip (kan-doott) stays live pending next approved fix.
+
 ## Recent v270 verification
 
 - Girl-voice fix 3 processed: 5/5 approved — karás ("ka-rá-s"), kápat
