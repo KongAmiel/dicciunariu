@@ -497,6 +497,14 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v271 verification
 
+- 2026-12-28: Girl-voice fix 4 for kandút ("abrupt dapat ang kan"):
+  soundbyte-pilot/k-girlvoice-fix4 opened in browser (store
+  dicciunariu.kgirlvoicefix4.v1); 32 new TTS variants + 21 edited clips with
+  "kan" time-compressed 1.5x/1.9x/2.4x via ffmpeg atempo on detected first
+  syllable; top 10 nearest to ref (9 edits + kandóot; #1 kandóot abrupt 1.9x
+  2.015). K-GIRL-VOICE-FIX-4.zip + README-REVIEW-FIX4.txt uploaded to Drive
+  folder (md5 verified).
+
 - Owner rejected only kandút in the live app (09:52:21Z). Removed K|candut
   from shipped AUDIO_REVIEW_APPROVED (65 shipped approved; comment notes
   in-app rejection) — Audio review admin now 65 approved · 1 rejected
