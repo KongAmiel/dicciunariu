@@ -1,0 +1,98 @@
+# SEO status & monitoring
+
+Live: https://kapampangan.vercel.app (v286, verified 2026-12-29)
+
+## Done & verified
+
+| Step | Status | Evidence |
+|---|---|---|
+| 1. Prerender / SSR | Done | `scripts/prerender.mjs` runs after `vite build` in both `npm run build` and `npm run build:vercel`. It writes static HTML for the home page, 26 letter pages (`/letter/A`…`/letter/Z`), and all 10,894 `/word/<slug>` pages. `curl https://kapampangan.vercel.app/word/campul` raw HTML contains the headword `kampúl`, IPA `/kam.ˈpuːl/`, other spelling `campul`, part of speech, and the definition `Mikampul kampul, like Mikampil kampil.` The SPA script still hydrates. |
+| 2. Per-page metadata | Done | Every page gets a unique `<title>` (with the entry word), unique meta description, self-referencing canonical, and page-specific OG tags (`og:title`, `og:description`, `og:url`, `og:type`) plus `twitter:card`. Verified two pages: `/word/campul` → title `kampúl — Capampángan–English Dictionary | Dicciunariu`, canonical `…/word/campul`, desc `kampúl — Mikampul kampul, like Mikampil kampil.`; `/word/kanlas` → title `kanlas — …`, canonical `…/word/kanlas`, desc `kanlas — to replace somebody in office`. |
+| 3. sitemap.xml | Done | `https://kapampangan.vercel.app/sitemap.xml` returns valid XML, 1,668,823 bytes (1.59 MB, under 50 MB), 10,923 URLs (under 50,000), all unique absolute `https://kapampangan.vercel.app/...` URLs. Includes home, `/translate`, `/sintang-cayanacan`, 26 letter pages, 10,894 word pages. Generated at build time; also written to `public/sitemap.xml`. `robots.txt` points to it. |
+| 4. JSON-LD | Done | Every word page has a `<script type="application/ld+json">` with `@type: DefinedTerm`, `name`, `description` (definition), `url`, `alternateName` (when present), and `inDefinedTermSet` (`DefinedTermSet` with site name/url). Sample `/word/campul`: Schema.org validator reports **0 errors, 0 warnings** for `DefinedTerm`. Google Rich Results Test crawls successfully; it shows "No rich results detected" because `DefinedTerm` is not a Google rich-result type (expected — Google still reads the structured data). |
+| 5. Google Search Console | Verified + sitemap submitted | Property `https://kapampangan.vercel.app/` added and verified via `<meta name="google-site-verification" content="Q1GYb-gxgf3Afes-Mfd_XDDtyegdHlLfte6cxKR6be0" />` in the `index.html` `<head>` (copied into every prerendered page). Sitemap `sitemap.xml` submitted → **Status: Success**, 10,923 discovered pages. URL Inspection live test on `/word/campul`: "URL is available to Google", "Page can be indexed". |
+| 6. Bing (IndexNow) | URLs submitted | No Microsoft login was present on this machine, so Bing Webmaster Tools itself could not be opened. Instead all 10,923 URLs were submitted to IndexNow (`https://api.indexnow.org/indexnow`) — Bing's account-free URL submission — and all returned HTTP 200. IndexNow key `fc824d5e741d241579109a1a1957f413`, key file `https://kapampangan.vercel.app/fc824d5e741d241579109a1a1957f413.txt` (public/), script `scripts/indexnow-submit.mjs`. |
+| 7. Vercel headers | Clean | `curl -I https://kapampangan.vercel.app` → HTTP/2 200, `content-type: text/html; charset=utf-8`, `server: Vercel`, `x-vercel-cache: HIT`, `strict-transport-security: …` — **no `x-robots-tag`**. Generated production deployment URLs (e.g. `dicciunariu-…-ukluban1.vercel.app`) do return `x-robots-tag: noindex` and 302 to SSO; that is normal and they are not the canonical domain. |
+
+## Raw headers (2026-12-29)
+
+```
+HTTP/2 200
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 469
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline
+content-type: text/html; charset=utf-8
+date: Mon, 28 Dec 2026 23:20:49 GMT
+etag: "22cf46379ccd77da84fbb1c639e03412"
+last-modified: Mon, 28 Dec 2026 23:12:59 GMT
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-vercel-cache: HIT
+x-vercel-id: sin1::7qd94-1798500049649-299633ea28d9
+content-length: 7634
+```
+
+## Google Search Console — remaining owner items
+
+- **Request Indexing**: on 2026-12-28 23:1x UTC the homepage request returned
+  "Quota exceeded — daily quota, try again tomorrow". A one-off retry is
+  scheduled for 2026-12-29 16:30 Asia/Manila (after midnight Pacific reset)
+  for: `/`, `/word/campul`, `/word/kanlas`, `/letter/K`, `/translate`,
+  `/sintang-cayanacan`. If it still fails, do it manually:
+  1. Open `https://search.google.com/search-console?resource_id=https%3A%2F%2Fkapampangan.vercel.app%2F`.
+  2. Paste a URL in the top "Inspect any URL" box and press Enter.
+  3. Click **REQUEST INDEXING** and wait for the live test to finish.
+- Do **not** remove the `google-site-verification` meta tag from `index.html`.
+
+## Bing Webmaster Tools — owner checklist (fallback)
+
+Our IndexNow submission already sent all URLs to Bing, but the dashboard
+needs a Microsoft account sign-in:
+
+1. Go to `https://www.bing.com/webmasters` and sign in with a Microsoft account.
+2. Add site `https://kapampangan.vercel.app/`.
+3. Verify using either:
+   - **Import from Google Search Console** (easiest; follow the Google sign-in), or
+   - **HTML Meta Tag**: copy `<meta name="msvalidate.01" content="…">` and put
+     it in `index.html` `<head>` (send me the token and I will add + deploy), or
+   - **XML File**: download `BingSiteAuth.xml` and put it in `public/`
+     (send me the file and I will add + deploy).
+4. Submit sitemap: `https://kapampangan.vercel.app/sitemap.xml`.
+5. URL Submission: manually submit up to 100 URLs/day (homepage, `/translate`,
+   `/sintang-cayanacan`, `/letter/K`, and key word pages).
+6. If you want me to do it, sign in to Microsoft in Chrome and tell me — I can
+   drive the same browser flow I used for Google (never share passwords).
+
+## Post-deployment monitoring checklist
+
+Baseline on day 1 (2026-12-29): Google `site:kapampangan.vercel.app` returns
+"did not match any documents" — normal, the sitemap was just submitted.
+Bing site: check is inconclusive; IndexNow accepted all 10,923 URLs.
+
+- **Week 1**: In Search Console → Indexing → Pages, confirm the sitemap status
+  is Success and pages start moving from "Discovered – currently not indexed".
+  A newly verified property can show "Processing data, please check again in a
+  day or so" at first. Do not panic at "Discovered – currently not indexed" —
+  this is normal for a new site with 10k pages.
+- **Weeks 2–4**: Run `site:kapampangan.vercel.app` on Google and Bing. Check the
+  Page Indexing report for:
+  - "Crawled – currently not indexed" / "Duplicate without user-selected
+    canonical": check canonical URLs and improve thin descriptions (definitions
+    are source text; do not fabricate content).
+  - "Discovered – currently not indexed" for many pages: wait, keep internal
+    links (letter pages + breadcrumbs) and request indexing for top pages.
+  - "Blocked by robots.txt" or "Excluded by noindex": check `robots.txt` and
+    headers; `/admin` is intentionally blocked.
+  - Sitemap errors: open the sitemap row in GSC to see the exact fetch error.
+- **Weeks 4–8**: Expect priority pages (home, `/translate`, `/letter/K`, common
+  words) to index first; the full 10,894-page dictionary can take weeks or
+  months. Continue requesting indexing for a few key pages per day. Do not
+  expect all pages simultaneously.
+- **After every future deploy**: `build:vercel` re-runs prerender, so new/edited
+  headwords and sitemap regenerate automatically. Bump `sw.js` VERSION, then
+  submit new/changed URLs with:
+  `node scripts/indexnow-submit.mjs fc824d5e741d241579109a1a1957f413`
+  (IndexNow will pick up the whole current sitemap; use `--limit` / `--offset`
+  for the 10,000/day quota).

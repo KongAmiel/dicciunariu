@@ -495,6 +495,30 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## SEO checklist verification 2026-12-29 (see SEO.md for full evidence)
+
+- Added SEO.md with step-by-step status, raw headers, owner checklists and
+  monitoring timeline.
+- Re-verified live: /word/campul & /word/kanlas raw HTML have unique title,
+  description, canonical, OG tags, h1, IPA, alt spelling, definitions, and
+  DefinedTerm JSON-LD (name/description/url/inDefinedTermSet).
+- Sitemap: 10,923 URLs, 1,668,823 bytes, valid urlset, all absolute https,
+  unique, includes home/translate/sintang-cayanacan/26 letters/10,894 words.
+- JSON-LD: schema.org validator 0 errors / 0 warnings for DefinedTerm on
+  /word/campul. Google Rich Results Test: crawled successfully, "No rich
+  results detected" (DefinedTerm is not a supported rich-result type; expected).
+- Headers: `curl -I https://kapampangan.vercel.app` → HTTP/2 200, no
+  x-robots-tag (full headers in SEO.md); generated production URL returns
+  x-robots-tag: noindex + 302 (normal).
+- GSC Request Indexing attempt still returned "Quota exceeded" on Dec 28 UTC.
+  One-off automation aut_2bef53c51001390zuDy3LV3MCt scheduled
+  2026-12-29T16:30 Asia/Manila to retry for home, /word/campul, /word/kanlas,
+  /letter/K, /translate, /sintang-cayanacan.
+- Baseline site: Google `site:kapampangan.vercel.app` → no documents yet
+  (expected day 1). Bing site: query inconclusive; IndexNow accepted all URLs.
+- Bing Webmaster Tools dashboard still pending owner Microsoft sign-in;
+  checklist + exact meta tag placement in SEO.md.
+
 ## Recent v286 verification (SEO items 4–5 done via owner's logged-in browser profile)
 
 - sw.js VERSION v286; deployed live. index.html head now has
