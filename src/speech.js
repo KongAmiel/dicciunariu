@@ -365,6 +365,12 @@ const SPEAK_OVERRIDES = {
   'memak/pak': { text: 'me-mak', lang: 'fil' },
   'memak/pac': { text: 'me-mak', lang: 'fil' },
   'metod/sta': { text: 'metodista', lang: 'fil' },
+  // Multi-headword fix 2 approved 2026-12-28.
+  'akwá, ikwá': { text: 'ak-wa, ik-wa', lang: 'fil' },
+  'acua, icua': { text: 'ak-wa, ik-wa', lang: 'fil' },
+  'wális (sp.) var': { text: 'waa-lis', lang: 'fil' },
+  'ohales (sp.) var': { text: 'waa-lis', lang: 'fil' },
+  'wális': { text: 'waa-lis', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -1008,6 +1014,12 @@ const RECORDED_AUDIO = {
   'memak/pak': '/audio/memak.mp3',
   'memak/pac': '/audio/memak.mp3',
   'metod/sta': '/audio/metodista.mp3',
+  // Multi-headword fix 2 approved 2026-12-28.
+  'akwá, ikwá': '/audio/akwa.mp3',
+  'acua, icua': '/audio/akwa.mp3',
+  'wális (sp.) var': '/audio/walis.mp3',
+  'ohales (sp.) var': '/audio/walis.mp3',
+  'wális': '/audio/walis.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

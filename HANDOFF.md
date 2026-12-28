@@ -495,6 +495,14 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v282 verification
+
+- Multi-headword fix 2 processed: akwá, ikwá ("ak-wa, ik-wa") → /audio/akwa.mp3;
+  wális (Sp.) var ("waa-lis") → /audio/walis.mp3 hosted with full/alias keys;
+  sw.js VERSION v282; tests pass; deployed v282 live. ábe rejected ("bè should
+  be longer") → fix 3 page soundbyte-pilot/multiheadword-1-fix3 opened in
+  browser + MULTI-HEADWORD-1-FIX-3.zip on Drive.
+
 ## Recent v281 verification
 
 - Multi-headword fix 1 processed: 6 approved → hosted /audio/abuso.mp3,
