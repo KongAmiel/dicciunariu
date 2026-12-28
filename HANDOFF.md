@@ -497,6 +497,19 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v264 verification
 
+- 2026-12-28: Windows/Krisp transfer package for the 66 K own-voice words:
+  `Default Project/K-REVIEW-WINDOWS/` and `K-REVIEW-WINDOWS.zip` (builder:
+  audio-fit/pilot/build_k_rejects_windows.py). Runs from file:// in Brave
+  using MediaRecorder (no OpenCode/Python needed on Windows), seeds the 3
+  owner-final WAVs (kampanília, kampapalis., kampî; archived under
+  soundbyte-pilot/k-rejects-all/owner-finals/), mic dropdown auto-picks Krisp,
+  first card kampúl, locked FINALs at bottom. Submit downloads one ZIP bundle
+  (submission.json + decisions.csv + recordings/*.wav); bring it back to
+  Default Project — audio-fit/pilot/ingest_windows_bundle.py validates and
+  extracts to soundbyte-pilot/k-rejects-owner-recordings/. Verified end-to-end
+  in headless Brave (fake mic, file://): seed, record/stop/trim, submit ZIP
+  (2.2MB, 68 entries), ingest 66 wavs.
+
 - 2026-12-28: K own-voice page (soundbyte-pilot/k-rejects-all) — owner
   reported stop button unresponsive and playback not stopping; saved
   recordings kampanília, kampapalis., kampî are FINAL. Root cause: system
