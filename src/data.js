@@ -280,7 +280,13 @@ function build(rows) {
     if (!Array.isArray(t)) continue;
     const [ord, letter, page, word, pron, pos, defs, see] = t;
     const kWord = t[10] ? String(t[10]) : '';
-    const loan = t[11] === 'loan';
+    // Loanwords keep their printed spelling. Besides the data's Spanish-loan
+    // flag, entries whose definition opens with an origin tag — e.g.
+    // "(Ital./Sp.)", "(Ital.)", "(Eng.)", "(Mex.)", "(Tagalog word.)" — are
+    // loans too (Cappuccino must stay Cappuccino, not Kappuksínu).
+    const defsText = (Array.isArray(defs) ? defs.join(' ') : String(defs || '')).trim();
+    const taggedLoan = /^\(\s*(?:fr\.\s*)?(?:Sp|Span|Spanish|Ital|Italian|Eng|English|Fr|French|Mex|Mexican|Chin|Chinese|Jap|Japanese|Ger|German|Latin|Arabic|Sanskrit|Malay|Amer|American|Port|Portuguese|Dutch|Greek|Hebrew|Tag|Tagalog|Fil|Filipino)\b/i.test(defsText);
+    const loan = t[11] === 'loan' || taggedLoan;
     const l = String(letter || '').toUpperCase();
     const e = {
       ord: Number(ord),

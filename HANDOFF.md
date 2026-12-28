@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v263**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v264**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,18 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v264 verification
+
+- Owner: loanwords should never change spelling (screenshot showed
+  `Cappuccino` displayed as `Kappuksínu`). Fixed runtime loan detection in
+  `src/data.js`: entries whose definitions start with an origin tag
+  (Sp/Ital/Eng/Fr/Mex/Chin/Jap/Ger/Latin/Arabic/…/Tagalog/Fil) are treated
+  as loans, so topWord keeps the printed spelling (Cappuccino, aggiornamento,
+  aldente, alegro, acala, etc.; 159 tagged entries). `scripts/make-k-headwords.mjs`
+  isLoan updated for future builds; data rows unchanged. Tests translator
+  71/71, g2p 51/51 + 30/30, audio-sharing 0 mismatches; live `/sw.js` VERSION
+  `v264`.
 
 ## Recent v263 verification
 

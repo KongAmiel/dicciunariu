@@ -66,6 +66,9 @@ function isProper(word) {
 
 function isLoan(word, source) {
   if (/(^|[\s.,;])Sp(?![a-z])/i.test(source || '')) return true;
+  // Owner rule (2026-12-28): loanwords never change spelling. Detect entries
+  // whose definition opens with an origin tag (Ital., Eng., Mex., Sp., ...).
+  if (/^\s*\(\s*(?:fr\.\s*)?(?:Sp|Span|Spanish|Ital|Italian|Eng|English|Fr|French|Mex|Mexican|Chin|Chinese|Jap|Japanese|Ger|German|Latin|Arabic|Sanskrit|Malay|Amer|American|Port|Portuguese|Dutch|Greek|Hebrew|Tag|Tagalog|Fil|Filipino)\b/i.test(source || '')) return true;
   const n = stripAccents(word).toLowerCase();
   return /(cion|dad|mente|encia|ico)$/.test(n);
 }
@@ -105,7 +108,8 @@ for (const row of rows) {
   } else {
     k = kForm(orig);
   }
-  const loanEntry = isLoan(orig, row[9]);
+  const defsText = Array.isArray(row[6]) ? row[6].join(' ') : String(row[6] || '');
+  const loanEntry = isLoan(orig, (row[9] || '') + ' ' + defsText);
   row[10] = k;
   row[11] = loanEntry ? 'loan' : 'native';
   const nk = stripAccents(k).toLowerCase();
