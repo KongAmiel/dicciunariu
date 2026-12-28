@@ -495,6 +495,36 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+## Recent v286 verification (SEO items 4–5 done via owner's logged-in browser profile)
+
+- sw.js VERSION v286; deployed live. index.html head now has
+  `<meta name="google-site-verification" content="Q1GYb-gxgf3Afes-Mfd_XDDtyegdHlLfte6cxKR6be0" />`
+  (inherited by all prerendered pages). public/google927570d4c1c081fa.html
+  also added (content `google-site-verification: google927570d4c1c081fa.html`);
+  note cleanUrls 308-redirects `.html` → extensionless, so meta-tag method
+  was used to verify.
+- Item 4 Google Search Console: property `https://kapampangan.vercel.app/`
+  added and VERIFIED in owner's Google account (Chrome Profile 2 snapshot,
+  headless CDP; account btk.09.amg@gmail.com). Sitemaps → submitted
+  `sitemap.xml` → Status **Success**, 10,923 discovered pages.
+  URL Inspection live test on `/word/campul` → "URL is available to Google",
+  "Page can be indexed". Request Indexing on `/` returned "Quota exceeded
+  (daily quota)" — retry another day (sitemap submission is the main path).
+  Note: GSC inspect SPA URL is generated via top search box (`id=<token>`
+  not the raw URL).
+- Item 5 Bing: no Microsoft login/session in any browser profile, so used
+  IndexNow (Bing's account-free URL submission). Key
+  `fc824d5e741d241579109a1a1957f413`, file
+  `public/fc824d5e741d241579109a1a1957f413.txt` live (200, exact key),
+  script `scripts/indexnow-submit.mjs <key> [--limit N] [--offset N] [--batch N]`;
+  submitted all 10,923 sitemap URLs in 500-URL batches to
+  `https://api.indexnow.org/indexnow` → all 200 accepted (first batch got
+  initial 403 SiteVerificationNotCompleted due to propagation, resubmitted
+  OK; total ok=10923). Bing Webmaster Tools dashboard itself still requires
+  owner's Microsoft sign-in (optional; can import from GSC then).
+- Deploy note: `vercel deploy --prod --yes --archive=tgz` required (11k+ files
+  OOM with plain deploy).
+
 ## Recent v285 verification
 
 - SEO checklist 1–3 implemented & deployed:
