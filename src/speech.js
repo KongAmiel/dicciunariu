@@ -267,13 +267,6 @@ const SPEAK_OVERRIDES = {
   // Ñ words review 1/3 fix 2 approved 2026-12-26: áñu -> áño.
   'áñu': { text: 'uh-ño', lang: 'fil' },
   'áño': { text: 'uh-ño', lang: 'fil' },
-  // LL words review 1/2 fix 2 approved 2026-12-28: owner-recorded own voice.
-  abll: { text: 'ab-li', lang: 'fil' },
-  abli: { text: 'ab-li', lang: 'fil' },
-  'ablì': { text: 'ab-li', lang: 'fil' },
-  gull: { text: 'guh-lee', lang: 'fil' },
-  guli: { text: 'guh-lee', lang: 'fil' },
-  'gúlî': { text: 'guh-lee', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -794,10 +787,6 @@ const RECORDED_AUDIO = {
   'lagánas': '/audio/laganas.mp3',
   'áñu': '/audio/anyu.mp3',
   'áño': '/audio/anyu.mp3',
-  'abll': '/audio/abli.mp3',
-  'ablì': '/audio/abli.mp3',
-  'gúll': '/audio/guli.mp3',
-  'gúlî': '/audio/guli.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {

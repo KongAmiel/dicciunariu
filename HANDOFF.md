@@ -8,7 +8,7 @@ Updated 2026-12-26. Read this first in a new session.
 - Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
   pilot audio and admin sheet link"), pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v260**, 11,199 data rows. Translator tests 71/71 pass, G2P
+  service-worker **v261**, 11,199 data rows. Translator tests 71/71 pass, G2P
   tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
   0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
   passes.
@@ -494,6 +494,21 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+
+## Recent v261 correction
+
+- Owner clarified own recordings are reference only for Google girl-voice
+  imitation, NOT final hosted audio. Reverted v260: removed `/audio/abli.mp3`
+  and `/audio/guli.mp3`, removed their SPEAK_OVERRIDES/RECORDED_AUDIO/SHELL
+  entries, restored `/audio/gerillia.mp3` from `cc47ff5` (previous girl-voice
+  custom, md5 `ee02ea5cd3…`). Tests 71/71, 34/34 + 16/16, audio-sharing 0
+  mismatches; live `/sw.js` VERSION `v261`, abli/guli live 404, gerillia md5
+  restored. Built `soundbyte-pilot/ll-words-1-fix3/index.html` (3 words,
+  keys `dicciunariu.llwords1fix3.v1` / `.submitted.v1`): owner reference
+  recording player (guide only, not uploaded/hosted) + 10 Google girl-voice
+  candidates per word, old production + Source + Approve/Reject/Submit,
+  no upload/record. FINALs: `ab + lee spliced, 0.07s gap (girl voice)`,
+  `geh-rel-ya 0.75x (custom)`, `guh + lee spliced, 0.03s gap (girl voice)`.
 
 ## Recent v260 verification
 
