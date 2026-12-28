@@ -497,6 +497,14 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v269 verification
 
+- 2026-12-28: Girl-voice fix 3 for the 5 in-app-rejected K words (karás,
+  kápat, kambíng, kaniás, kandút): soundbyte-pilot/k-girlvoice-fix3 (opened
+  in browser; store dicciunariu.kgirlvoicefix3.v1), 16 fresh TTS variants
+  each ranked nearest to own-voice references, top 10 per card, reference +
+  old production + Approve/Reject + comment + Submit; K-GIRL-VOICE-FIX-3.zip
+  (0.83 MB) + README-REVIEW-FIX3.txt uploaded to Drive folder (md5
+  verified).
+
 - Owner in-app audio review rejected 5 K words (karás, kápat, kambíng,
   kaniás, kandút; kapáya rejected then re-approved; kamás approved) — "review
   rejected remove approved in audio review admin". Removed those 5 from
