@@ -495,6 +495,26 @@ Updated 2026-12-26. Read this first in a new session.
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
 
+
+## Recent v287 verification (Bing Webmaster Tools done)
+
+- Bing Webmaster Tools: site `https://kapampangan.vercel.app/` added and
+  verified using `<meta name="msvalidate.01" content="CBC21189002F0D510B642C577351C4E7" />`
+  added to `index.html` `<head>` (inherited by all prerendered pages; verified
+  live on home and /word/campul). sw.js VERSION v287.
+- Bing Sitemaps: `sitemap.xml` submitted → Status **Success**, **10.9K URLs
+  discovered**, 0 errors, 0 warnings.
+- Bing URL Submission: **99 URLs submitted successfully** (quota 100/day):
+  home, /translate, /sintang-cayanacan, all 26 /letter/<L>, 70 /word pages
+  sampled across the alphabet, /word/campul, /word/kanlas. Quota resets daily;
+  next batch can be submitted at
+  `https://www.bing.com/webmasters/submiturl?siteUrl=https://kapampangan.vercel.app/`.
+- Bing URL Inspection: home = "Indexed successfully / URL can appear on Bing /
+  No SEO/GEO issues found / 2 Markup types found (JSON-LD, OpenGraph)";
+  /word/campul = "Not discovered" right after submission (normal, wait).
+- IndexNow all 10,923 URLs already accepted earlier. Keep both meta
+  verification tags in index.html. SEO.md updated with Bing done section.
+
 ## SEO checklist verification 2026-12-29 (see SEO.md for full evidence)
 
 - Added SEO.md with step-by-step status, raw headers, owner checklists and
@@ -516,8 +536,7 @@ Updated 2026-12-26. Read this first in a new session.
   /letter/K, /translate, /sintang-cayanacan.
 - Baseline site: Google `site:kapampangan.vercel.app` → no documents yet
   (expected day 1). Bing site: query inconclusive; IndexNow accepted all URLs.
-- Bing Webmaster Tools dashboard still pending owner Microsoft sign-in;
-  checklist + exact meta tag placement in SEO.md.
+- Bing Webmaster Tools dashboard done in v287 (see above).
 
 ## Recent v286 verification (SEO items 4–5 done via owner's logged-in browser profile)
 

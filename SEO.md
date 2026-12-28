@@ -1,6 +1,6 @@
 # SEO status & monitoring
 
-Live: https://kapampangan.vercel.app (v286, verified 2026-12-29)
+Live: https://kapampangan.vercel.app (v287, verified 2026-12-29)
 
 ## Done & verified
 
@@ -11,7 +11,7 @@ Live: https://kapampangan.vercel.app (v286, verified 2026-12-29)
 | 3. sitemap.xml | Done | `https://kapampangan.vercel.app/sitemap.xml` returns valid XML, 1,668,823 bytes (1.59 MB, under 50 MB), 10,923 URLs (under 50,000), all unique absolute `https://kapampangan.vercel.app/...` URLs. Includes home, `/translate`, `/sintang-cayanacan`, 26 letter pages, 10,894 word pages. Generated at build time; also written to `public/sitemap.xml`. `robots.txt` points to it. |
 | 4. JSON-LD | Done | Every word page has a `<script type="application/ld+json">` with `@type: DefinedTerm`, `name`, `description` (definition), `url`, `alternateName` (when present), and `inDefinedTermSet` (`DefinedTermSet` with site name/url). Sample `/word/campul`: Schema.org validator reports **0 errors, 0 warnings** for `DefinedTerm`. Google Rich Results Test crawls successfully; it shows "No rich results detected" because `DefinedTerm` is not a Google rich-result type (expected — Google still reads the structured data). |
 | 5. Google Search Console | Verified + sitemap submitted | Property `https://kapampangan.vercel.app/` added and verified via `<meta name="google-site-verification" content="Q1GYb-gxgf3Afes-Mfd_XDDtyegdHlLfte6cxKR6be0" />` in the `index.html` `<head>` (copied into every prerendered page). Sitemap `sitemap.xml` submitted → **Status: Success**, 10,923 discovered pages. URL Inspection live test on `/word/campul`: "URL is available to Google", "Page can be indexed". |
-| 6. Bing (IndexNow) | URLs submitted | No Microsoft login was present on this machine, so Bing Webmaster Tools itself could not be opened. Instead all 10,923 URLs were submitted to IndexNow (`https://api.indexnow.org/indexnow`) — Bing's account-free URL submission — and all returned HTTP 200. IndexNow key `fc824d5e741d241579109a1a1957f413`, key file `https://kapampangan.vercel.app/fc824d5e741d241579109a1a1957f413.txt` (public/), script `scripts/indexnow-submit.mjs`. |
+| 6. Bing | Verified + sitemap submitted | Bing Webmaster Tools site `https://kapampangan.vercel.app/` added and verified via `<meta name="msvalidate.01" content="CBC21189002F0D510B642C577351C4E7" />` in `index.html` `<head>` (v287, copied into every prerendered page). Sitemap `https://kapampangan.vercel.app/sitemap.xml` → **Status: Success**, **10.9K URLs discovered**, 0 errors, 0 warnings. **URL Submission:** 99 priority URLs submitted (home, `/translate`, `/sintang-cayanacan`, all 26 letter pages, 70 word pages, `/word/campul`, `/word/kanlas`). **URL Inspection:** home → "Indexed successfully / URL can appear on Bing / No SEO/GEO issues found / 2 Markup types found (JSON-LD, OpenGraph)"; `/word/campul` → "Not discovered" (normal, submitted recently). **IndexNow:** all 10,923 URLs also accepted (HTTP 200) using key `fc824d5e741d241579109a1a1957f413`, key file `https://kapampangan.vercel.app/fc824d5e741d241579109a1a1957f413.txt`, script `scripts/indexnow-submit.mjs`. |
 | 7. Vercel headers | Clean | `curl -I https://kapampangan.vercel.app` → HTTP/2 200, `content-type: text/html; charset=utf-8`, `server: Vercel`, `x-vercel-cache: HIT`, `strict-transport-security: …` — **no `x-robots-tag`**. Generated production deployment URLs (e.g. `dicciunariu-…-ukluban1.vercel.app`) do return `x-robots-tag: noindex` and 302 to SSO; that is normal and they are not the canonical domain. |
 
 ## Raw headers (2026-12-29)
@@ -46,30 +46,31 @@ content-length: 7634
   3. Click **REQUEST INDEXING** and wait for the live test to finish.
 - Do **not** remove the `google-site-verification` meta tag from `index.html`.
 
-## Bing Webmaster Tools — owner checklist (fallback)
+## Bing Webmaster Tools — done (v287, 2026-12-29)
 
-Our IndexNow submission already sent all URLs to Bing, but the dashboard
-needs a Microsoft account sign-in:
+Site is added, verified, sitemap submitted, and priority URLs submitted in
+the owner's logged-in Bing Webmaster Tools session.
 
-1. Go to `https://www.bing.com/webmasters` and sign in with a Microsoft account.
-2. Add site `https://kapampangan.vercel.app/`.
-3. Verify using either:
-   - **Import from Google Search Console** (easiest; follow the Google sign-in), or
-   - **HTML Meta Tag**: copy `<meta name="msvalidate.01" content="…">` and put
-     it in `index.html` `<head>` (send me the token and I will add + deploy), or
-   - **XML File**: download `BingSiteAuth.xml` and put it in `public/`
-     (send me the file and I will add + deploy).
-4. Submit sitemap: `https://kapampangan.vercel.app/sitemap.xml`.
-5. URL Submission: manually submit up to 100 URLs/day (homepage, `/translate`,
-   `/sintang-cayanacan`, `/letter/K`, and key word pages).
-6. If you want me to do it, sign in to Microsoft in Chrome and tell me — I can
-   drive the same browser flow I used for Google (never share passwords).
+- Verification meta tag (keep it in `index.html`, do not remove):
+  `<meta name="msvalidate.01" content="CBC21189002F0D510B642C577351C4E7" />`
+- Sitemaps → `https://kapampangan.vercel.app/sitemap.xml`: **Success**,
+  **10.9K URLs discovered**, 0 errors, 0 warnings.
+- URL Submission: **99 URLs submitted successfully** (daily quota 100).
+  Next day, submit another 100 with:
+  1. Open `https://www.bing.com/webmasters/submiturl?siteUrl=https://kapampangan.vercel.app/`.
+  2. Click **Submit URLs**, paste up to 100 URLs (one per line), click **Submit**.
+- URL Inspection: home is **Indexed successfully**; `/word/campul` was
+  "Not discovered" right after submission — normal, check again in a few days.
+- IndexNow already submitted all 10,923 URLs (accepted).
+- Do not remove the `msvalidate.01` meta tag from `index.html`.
 
 ## Post-deployment monitoring checklist
 
 Baseline on day 1 (2026-12-29): Google `site:kapampangan.vercel.app` returns
 "did not match any documents" — normal, the sitemap was just submitted.
-Bing site: check is inconclusive; IndexNow accepted all 10,923 URLs.
+Bing: home page already shows **Indexed successfully** in URL Inspection;
+sitemap reports **Success, 10.9K discovered**; 99 priority URLs submitted;
+IndexNow accepted all 10,923 URLs.
 
 - **Week 1**: In Search Console → Indexing → Pages, confirm the sitemap status
   is Success and pages start moving from "Discovered – currently not indexed".
@@ -91,7 +92,9 @@ Bing site: check is inconclusive; IndexNow accepted all 10,923 URLs.
   months. Continue requesting indexing for a few key pages per day. Do not
   expect all pages simultaneously.
 - **After every future deploy**: `build:vercel` re-runs prerender, so new/edited
-  headwords and sitemap regenerate automatically. Bump `sw.js` VERSION, then
+  headwords and sitemap regenerate automatically. Keep both verification
+  `<meta>` tags (`google-site-verification` and `msvalidate.01`) in
+  `index.html`. Bump `sw.js` VERSION, then
   submit new/changed URLs with:
   `node scripts/indexnow-submit.mjs fc824d5e741d241579109a1a1957f413`
   (IndexNow will pick up the whole current sitemap; use `--limit` / `--offset`
