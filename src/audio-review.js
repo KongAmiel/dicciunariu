@@ -75,10 +75,12 @@ export const AUDIO_REVIEW_APPROVED = {
   "K|cambing": { word: "kambíng", ipa: "kam.ˈbiːŋ", approved_at: '2026-12-28T09:50:57.000Z', audio: '/audio/kambing.mp3' },
   // Re-approved in girl-voice fix 4 (2026-12-28, abrupt kan 1.5x): kandút.
   "K|candut": { word: "kandút", ipa: "kan.ˈduːt", approved_at: '2026-12-28T09:57:39.000Z', audio: '/audio/kandut.mp3' },
+  // Re-approved in girl-voice fix 5 (2026-12-28, headword changed kaniás → kanlas): kanlas.
+  "K|canias": { word: "kanlas", ipa: "kan.las", approved_at: '2026-12-28T10:03:55.000Z', audio: '/audio/kanlas.mp3' },
 };
 
 export const AUDIO_REVIEW_QUEUED = {
-  "K|canias": { word: "kanlas", ipa: "kan.las", queued_at: '2026-12-28T10:01:25.000Z', reason: "Headword changed from kaniás to kanlas — new girl-voice review needed" },
+  // (empty — K|canias kanlas was reviewed/approved in girl-voice fix 5, 2026-12-28)
 };
 
 export const AUDIO_REVIEW_RESOLVED = {

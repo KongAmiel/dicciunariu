@@ -349,6 +349,8 @@ const SPEAK_OVERRIDES = {
   'kapáya': { text: 'ka-pá-yaa', lang: 'fil' },
   // K girl-voice fix 2 approved 2026-12-28 (Google girl voice).
   'kapkáp': { text: 'kup kaap', lang: 'fil' },
+  // K girl-voice fix 5 approved 2026-12-28 (headword changed kaniás → kanlas).
+  'kanlas': { text: 'kan-laas', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -969,6 +971,8 @@ const RECORDED_AUDIO = {
   'kapáya': '/audio/kapaya.mp3',
   // K girl-voice fix 2 approved 2026-12-28 (Google girl voice).
   'kapkáp': '/audio/kapkap.mp3',
+  // K girl-voice fix 5 approved 2026-12-28 (headword changed kaniás → kanlas).
+  'kanlas': '/audio/kanlas.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
