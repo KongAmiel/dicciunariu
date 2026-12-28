@@ -497,6 +497,15 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v265 verification
 
+- 2026-12-28: Girl-voice fix 1 (5 words) built: soundbyte-pilot/k-girlvoice-fix1
+  (opened in browser; store dicciunariu.kgirlvoicefix1.v1). kampúng,
+  Kappuksínu, karrot rejected with comments preserved; new merged candidates
+  ranked nearest to own-voice ref (16 fresh queries each, 48 fetched) plus
+  exact comment query buttons for Kappuksínu ("ka pu tsi nu") and karrot
+  ("ka rott"). kapáya & kapkáp flagged for confirmation (owner approved Old
+  production on them). Windows/Drive zip K-GIRL-VOICE-FIX-1.zip uploaded to
+  Drive folder + README-REVIEW-FIX1.txt (md5 verified).
+
 - Girl-voice imitation round decisions received (submitted 2026-12-28T09:12:13Z
   from Brave file:// localStorage): 66 rows — 63 approve, 3 reject
   (kampúng, Kappuksínu, karrot). Applied 61 approved Google girl-voice
