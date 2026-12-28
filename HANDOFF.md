@@ -497,6 +497,13 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Recent v264 verification
 
+- 2026-12-28: Windows/Krisp package uploaded to owner's Google Drive folder
+  (ID 1vEs4VawUCH0xp_vRqWWK7f6ScF9qcgoX): K-REVIEW-WINDOWS.zip (4,155,333 B),
+  K-REVIEW-WINDOWS-INSTRUCTIONS.pdf (3 pages, Taglish + po, screenshot,
+  built via headless Brave printToPDF), README-WINDOWS.txt (md5 verified),
+  plus extracted-files/ copy of the folder. Local copies stay in
+  Default Project root.
+
 - 2026-12-28: Windows/Krisp transfer package for the 66 K own-voice words:
   `Default Project/K-REVIEW-WINDOWS/` and `K-REVIEW-WINDOWS.zip` (builder:
   audio-fit/pilot/build_k_rejects_windows.py). Runs from file:// in Brave
