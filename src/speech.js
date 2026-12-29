@@ -588,6 +588,22 @@ const SPEAK_OVERRIDES = {
   'aray!': { text: 'ah-raih?', lang: 'fil' },
   'diosmío!': { text: 'dyos-miyó!', lang: 'fil' },
   'diosmio!': { text: 'dyos-miyó!', lang: 'fil' },
+  // Letter/number entries review approved 2026-12-29 (letter-1, 10/10, no
+  // rejections). The owner kept the plain current sound for B, E, W, Y and
+  // picked letter names for A `ey`, D `dii`, F `ef`, L `el`, M `em`, N `en`
+  // (word-specific — not a blanket letter-name rule). Keys: the comma-pair
+  // headword and the single-letter form.
+  'a, a': { text: 'ey', lang: 'fil' },
+  'a': { text: 'ey', lang: 'fil' },
+  'd, d': { text: 'dii', lang: 'fil' },
+  'd': { text: 'dii', lang: 'fil' },
+  'f, f': { text: 'ef', lang: 'fil' },
+  'f': { text: 'ef', lang: 'fil' },
+  'l, 1': { text: 'el', lang: 'fil' },
+  'l': { text: 'el', lang: 'fil' },
+  'm,m': { text: 'em', lang: 'fil' },
+  'm': { text: 'em', lang: 'fil' },
+  'n': { text: 'en', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
