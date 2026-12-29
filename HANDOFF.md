@@ -511,10 +511,15 @@ Updated 2026-12-26. Read this first in a new session.
 
 ## Pending / next steps
 
-1. OCR `f` printed-headword cleanup still needs owner confirmation: e.g.
-   `bafictaon` (1157), `bangfi` (1280), plus `wake._ft` (10850) and `tala—`
-   (9551). Some owner-edited rows still carry old OCR `w` values in the printed
-   field. Do not bulk edit without owner review.
+1. OCR `f` printed-headword cleanup: **done 2026-12-29 (v293)** — owner
+   approved; 20 rows corrected against the printed source crops (printed `w`
+   only, K untouched): `balictaon` (1157), `bangli` (1280), `banting` (1313),
+   `belita` (1487), `bilin` (1549), `bintî` (1568), `casi` (2381), `cundilat`
+   (2990), `kitab` (5232), `paligi` (7182), `palipî` (7188), `pitik` (7794),
+   `sagile` (8425), `salilung` (8578), `sambitan` (8660), `tamsic` (9722),
+   `tulâ` (10392), `wake` (10850), `wangkî` (10866), `bitbit` (-200160).
+   Note: row 10866 printed `wangkî` but K still `wángis` (flagged; not
+   changed without owner go-ahead); `tala—` (9551) untouched (not an f row).
 2. Global glide-conversion pass (`w` rules in `ORTHOGRAPHY.md`) awaits owner
    confirmation; do not bulk-convert `ll`, `ñ`, loanwords, or proper nouns.
 3. Old OCR essay fragments may remain in some definitions; verify before
