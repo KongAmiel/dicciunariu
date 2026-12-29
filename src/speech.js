@@ -416,6 +416,19 @@ const SPEAK_OVERRIDES = {
   'juda': { text: 'juh dah', lang: 'fil' },
   'juliu': { text: 'hool yu', lang: 'fil' },
   'juniu': { text: 'hoon yoo', lang: 'fil' },
+  // J sound sample batch 3 approved 2026-12-29 (10 words; word-specific).
+  // Qwijote displays as Quijote via existing Supabase edit Q|quijote.
+  'koadjutor': { text: 'kó-ad-ju-tór', lang: 'fil' },
+  'jakulatoria': { text: 'ja-ku-la-tó-rya', lang: 'fil' },
+  'jai-alai': { text: 'hi-alai', lang: 'fil' },
+  'judiyu': { text: 'hood yu', lang: 'fil' },
+  'judu': { text: 'judo', lang: 'fil' },
+  'ju-jitsu': { text: 'ju-jí-tsu', lang: 'fil' },
+  'jumper': { text: 'jamh-per', lang: 'fil' },
+  'mahjong': { text: 'máh-jong', lang: 'fil' },
+  'quijote': { text: 'ki-ho-te', lang: 'fil' },
+  'qwijote': { text: 'ki-ho-te', lang: 'fil' },
+  'alejandria': { text: 'ale-han-dri-ya', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the

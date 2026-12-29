@@ -153,6 +153,15 @@ Updated 2026-12-26. Read this first in a new session.
   TTS fallback), Josué `jo-swé`, jubilee `ju-bi-lee`, Júda `juh dah`, Júliu
   `hool yu`, Júniu `hoon yoo`; deployed v296, committed. Remaining 41 j
   words for batches 3–5.
+- **J words batch 3 (v297, 2026-12-29):** 10 more j headwords reviewed
+  (`soundbyte-pilot/j-words-3`, `j-words-3-fix`..`fix4`; all resolved):
+  SPEAK_OVERRIDES added for kóadjutór `kó-ad-ju-tór`, jakulatória
+  `ja-ku-la-tó-rya`, Jai-alai `hi-alai` (custom abrupt-alai clip approved;
+  TTS fallback), Judíyu `hood yu`, júdu `judo`, ju-jitsu `ju-jí-tsu`,
+  jumper `jamh-per`, máhjong `máh-jong`, Qwijote/Quijote `ki-ho-te`
+  (existing Supabase edit Q|quijote → Quijote), Alejandría `ale-han-dri-ya`
+  (custom abrupt-alehan clip approved; TTS fallback); deployed v297, committed.
+  Remaining 31 j words for batches 4–5.
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab
