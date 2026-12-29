@@ -621,10 +621,20 @@ Updated 2026-12-26. Read this first in a new session.
    acción `aak-syón`, bacúlud `ba-kú-lood`, bulacán `boo-la-kán`, wacsî
    `wac-si`); Supabase `word_edits` pronunciation rows: 10 (HTTP 201,
    verified); tests g2p/translator/audio-sharing pass; live v302. Backups:
-   `soundbyte-pilot/c-words-1{,-fix,-fix2}-submitted.json/.csv`. Remaining
-   survey batches queued: **ng+e/i (89 eligible re-counted)**, vowel
-   sequences (442), multiword phrases (137), exclamations
-   (37), letter/number (27), apostrophes (4), OCR-like odd caps.
+   `soundbyte-pilot/c-words-1{,-fix,-fix2}-submitted.json/.csv`.
+7b. **ng+e/i batch: DONE 2026-12-29 (v303)** — 10/10 approved across
+   ng-ei-1 + fix 1–4 (owner asked for 12 samples per card in the repeat
+   rounds). 8 SPEAK_OVERRIDES (Ángel `áng-hel`, ángeles `angeles`, arkángel
+   `ar-ka-ngel`, Evangelísta `e-banghelísta`, alánge `ah-lánghe`, angít
+   `ah-ngit`, langís `la-ngis`, singíl `si-ngil`; ngéta + panalangin stay on
+   the automatic rules); Supabase `word_edits` pronunciation rows: 10 (HTTP
+   201, verified); tests pass; live v303. Backups:
+   `soundbyte-pilot/ng-ei-1{,-fix,-fix2,-fix3,-fix4}-submitted.json/.csv`.
+   Pattern learned: angel-family words = Filipino anghel h-style; several
+   native picks prefer unaccented forms (word-specific, not global).
+   Remaining survey batches queued: **vowel sequences (442)**, multiword
+   phrases (137), exclamations (37), letter/number (27), apostrophes (4),
+   OCR-like odd caps.
 8. GSC Request Indexing: still "Quota exceeded" at the 2026-12-29 10:00 UTC
    retry (logged in, `/word/campul` inspected = "Discovered – currently not
    indexed"). Retry 2026-12-30 later Pacific morning or manual — steps in

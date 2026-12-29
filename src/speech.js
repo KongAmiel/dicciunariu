@@ -491,6 +491,32 @@ const SPEAK_OVERRIDES = {
   'bacúlud': { text: 'ba-kú-lood', lang: 'fil' },
   'bulacán': { text: 'boo-la-kán', lang: 'fil' },
   'wacsî': { text: 'wac-si', lang: 'fil' },
+  // ng+e/i review approved 2026-12-29 (ng-ei-1 + fix 1–4, 10/10). Ángel-family
+  // words keep the Filipino anghel h-style (owner: Ángel `áng-hel`, alánge
+  // "ah láng he" → `ah-lánghe`, Evangelísta "e bang he lisa" → `e-banghelísta`);
+  // ángeles is the raw spelling (owner: "make girl voice filipino"); the native
+  // picks prefer the unaccented forms (angít `ah-ngit`, langís `la-ngis`,
+  // singíl `si-ngil`) and arkángel `ar-ka-ngel`. ngéta + panalangin stay on the
+  // automatic rules (owner picked the current output). Both the K spelling and
+  // the printed/strip spelling are keys, as with the Juan entries.
+  'ángel': { text: 'áng-hel', lang: 'fil' },
+  'angel': { text: 'áng-hel', lang: 'fil' },
+  'ángeles': { text: 'angeles', lang: 'fil' },
+  'angeles': { text: 'angeles', lang: 'fil' },
+  'arkángel': { text: 'ar-ka-ngel', lang: 'fil' },
+  'arkangel': { text: 'ar-ka-ngel', lang: 'fil' },
+  'arcángel': { text: 'ar-ka-ngel', lang: 'fil' },
+  'arcangel': { text: 'ar-ka-ngel', lang: 'fil' },
+  'evangelísta': { text: 'e-banghelísta', lang: 'fil' },
+  'evangelista': { text: 'e-banghelísta', lang: 'fil' },
+  'alánge': { text: 'ah-lánghe', lang: 'fil' },
+  'alange': { text: 'ah-lánghe', lang: 'fil' },
+  'angít': { text: 'ah-ngit', lang: 'fil' },
+  'angit': { text: 'ah-ngit', lang: 'fil' },
+  'langís': { text: 'la-ngis', lang: 'fil' },
+  'langis': { text: 'la-ngis', lang: 'fil' },
+  'singíl': { text: 'si-ngil', lang: 'fil' },
+  'singil': { text: 'si-ngil', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
