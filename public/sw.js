@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v291';
+const VERSION = 'v292';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -239,6 +239,8 @@ const SHELL_FILES = [
   '/audio/walis.mp3',
   // Multi-headword fix 3 approved 2026-12-28
   '/audio/abe.mp3',
+  // animál girl-voice imitation approved 2026-12-29 (ah-ni-màl)
+  '/audio/animal.mp3',
 ];
 
 self.addEventListener('install', (event) => {

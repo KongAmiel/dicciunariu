@@ -25,9 +25,10 @@ const SPEAK_OVERRIDES = {
   // syllables, formants closest to the reference). The hosted clip plays the
   // same raw value at 1.0x.
   karat: { text: 'ka-rat', lang: 'fil' },
-  // Animál sample: owner picked Google fil "uhnimál" for the short schwa-like
-  // first vowel (/ə.ni.ˈmaːl/ -> "uh-ni-MAL") with final stress.
-  animal: { text: 'uhnimál', lang: 'fil' },
+  // Animál: owner approved the girl-voice imitation "ah-ni-màl" (nearest to
+  // the owner recorded reference; review 2026-12-29). Hosted clip is that raw
+  // Google fil value played at 1.0x.
+  animal: { text: 'ah-ni-màl', lang: 'fil' },
   // Kabúg fallback: owner picked raw Google fil "kabug?" after comparing with
   // the Media Dictionary/kabug.mp3 reference (shorter raw sample; question
   // intonation lifts the late pitch slightly). Hosted clip plays the same raw
@@ -812,9 +813,11 @@ export function playIpaTest(ipaText) {
 // 'maldà' / 'mitlà': raw Google fil "mal-dà" / "mit-là" — owner approved both
 // in the malda-mitla review page (2026-12-26). Played at 1.0x from the hosted
 // files.
-// Exact accented keys keep babâ and bába on their own pronunciations. animal
-// and patakal stay on the app TTS for now.
+// Exact accented keys keep babâ and bába on their own pronunciations. patakal
+// stays on the app TTS for now (owner kept TTS 2026-12-29); animál approved
+// girl-voice imitation "ah-ni-màl" 2026-12-29.
 const RECORDED_AUDIO = {
+  'animál': '/audio/animal.mp3',
   'bábâ': '/audio/baba.mp3',
   'sumpúng': '/audio/sumpung.mp3',
   'karát': '/audio/karat.mp3',

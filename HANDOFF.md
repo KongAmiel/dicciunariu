@@ -519,11 +519,16 @@ Updated 2026-12-26. Read this first in a new session.
    confirmation; do not bulk-convert `ll`, `ñ`, loanwords, or proper nouns.
 3. Old OCR essay fragments may remain in some definitions; verify before
    touching.
-4. `animál` / `patakál`: owner reviewed recorded vs current TTS on
-   2026-12-29 (`soundbyte-pilot/animal-patakal-review`, backup
-   `soundbyte-pilot/animal-patakal-submitted.json`/`.csv`) and chose **keep
-   current app TTS** for both (animál comment: “review” — balikan later);
-   recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
+4. `animál` / `patakál`: patakál — owner chose **keep current app TTS**
+   (`pa-ta-kál`) 2026-12-29 (`soundbyte-pilot/animal-patakal-review`,
+   backup `animal-patakal-submitted.json`/`.csv`); `public/audio/patakal.mp3`
+   stays unwired. **animál done (v292)**: owner asked to “immitate recorded
+   clip”; approved nearest girl-voice candidate `ah-ni-màl` (score 2.217,
+   `soundbyte-pilot/animal-imitation`, backup `animal-imitation-submitted
+   .json`/`.csv`); hosted `public/audio/animal.mp3` (9,600 B, md5
+   33766c361cfbb0d3f8b5070d38b39041, raw clip at 1.0×), `RECORDED_AUDIO
+   ['animál'] = '/audio/animal.mp3'`, `SPEAK_OVERRIDES.animal =
+   'ah-ni-màl'`, SHELL_FILES + v292. `bábâ`, `sumpúng`, `karát`,
    `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut`, `papák`,
    `gangréna` and `engranáhe` are done (hosted clips).
 5. README dictionary count could be clarified to total rows (11,199) when
