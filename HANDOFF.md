@@ -162,6 +162,15 @@ Updated 2026-12-26. Read this first in a new session.
   (existing Supabase edit Q|quijote → Quijote), Alejandría `ale-han-dri-ya`
   (custom abrupt-alehan clip approved; TTS fallback); deployed v297, committed.
   Remaining 31 j words for batches 4–5.
+- **J words batch 4 (v298, 2026-12-29):** 10 more j headwords reviewed
+  (`soundbyte-pilot/j-words-4`, `j-words-4-fix`, `j-words-4-fix2`; all
+  resolved): SPEAK_OVERRIDES added for Francisco Javier `pran-sis-ko
+  ha-byer`, James `james`, John `john`, Joie de vivre `zhwa de viv`,
+  Joséphus `josephus flavius`, Juan Bautista `huan bau-tis-ta`, Juan Bosco
+  `huan bos-ko`, Júdas Tadéo `hu-das tadeyo`, Juéz de páz `hwes de paz`,
+  Judas Iscarióte `hu-das is-kar-yó-tè`; Supabase word_edits saved for
+  “respell Juan” (J|juan bautista, san → Juan Bautista, San; J|juan bosco,
+  san → Juan Bosco, San); deployed v298, committed. Remaining 21 j words.
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab

@@ -429,6 +429,21 @@ const SPEAK_OVERRIDES = {
   'quijote': { text: 'ki-ho-te', lang: 'fil' },
   'qwijote': { text: 'ki-ho-te', lang: 'fil' },
   'alejandria': { text: 'ale-han-dri-ya', lang: 'fil' },
+  // J sound sample batch 4 approved 2026-12-29 (10 words; word-specific).
+  // Juan proper-noun respelling saved in Supabase word_edits (J|juan bautista,
+  // san / J|juan bosco, san → Juan ...); keep both display and original keys.
+  'francisco javier, st': { text: 'pran-sis-ko ha-byer', lang: 'fil' },
+  'james, letter of': { text: 'james', lang: 'fil' },
+  'john, st': { text: 'john', lang: 'fil' },
+  'joie de vivre': { text: 'zhwa de viv', lang: 'fil' },
+  'josephus, flavius': { text: 'josephus flavius', lang: 'fil' },
+  'juan bautista, san': { text: 'huan bau-tis-ta', lang: 'fil' },
+  'jwan bautista, san': { text: 'huan bau-tis-ta', lang: 'fil' },
+  'juan bosco, san': { text: 'huan bos-ko', lang: 'fil' },
+  'jwan bosco, san': { text: 'huan bos-ko', lang: 'fil' },
+  'judas tadeo, san': { text: 'hu-das tadeyo', lang: 'fil' },
+  'juez de paz': { text: 'hwes de paz', lang: 'fil' },
+  'judas iscariote': { text: 'hu-das is-kar-yó-tè', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
