@@ -608,12 +608,27 @@ Updated 2026-12-26. Read this first in a new session.
    'ah-ni-màl'`, SHELL_FILES + v292. `bábâ`, `sumpúng`, `karát`,
    `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut`, `papák`,
    `gangréna` and `engranáhe` are done (hosted clips).
-5. README dictionary count could be clarified to total rows (11,199) when
-   convenient.
+5. README dictionary count: **done 2026-12-29 (b48405f)** — `README.md` now
+   says 11,199 entries (actual `public/data/kapampangan.json` row count).
 6. Non-native consonants outside the current G2P inventory (e.g. `f`, `v`,
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
+7. **c-words-1 review page open, awaiting owner** (2026-12-29):
+   `http://127.0.0.1:8765/c-words-1/index.html` — 10-word sample (5
+   c-before-e/i + 5 c-other) deciding the **global ttsRespelling c rule**
+   (current leaves c raw; proposed = c→s before e/i, else k, matching IPA).
+   On approval: add the c mapping to `ttsRespelling` (after the `ch`→`ts`
+   replace) for all 79 eligible c words + fix pages for rejects. Pool: 79
+   eligible = 17 c-before-e/i + 62 other (builder
+   `audio-fit/pilot/build_c_words_1.py`). Remaining survey batches queued:
+   ng+e/i (62), vowel sequences (442), multiword phrases (137), exclamations
+   (37), letter/number (27), apostrophes (4), OCR-like odd caps.
+8. GSC Request Indexing: still "Quota exceeded" at the 2026-12-29 10:00 UTC
+   retry (logged in, `/word/campul` inspected = "Discovered – currently not
+   indexed"). Retry 2026-12-30 later Pacific morning or manual — steps in
+   SEO.md. Target URLs: `/`, `/word/campul`, `/word/kanlas`, `/letter/K`,
+   `/translate`, `/sintang-cayanacan`.
 
 
 
