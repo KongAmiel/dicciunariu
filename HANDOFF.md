@@ -171,6 +171,19 @@ Updated 2026-12-26. Read this first in a new session.
   Judas Iscarióte `hu-das is-kar-yó-tè`; Supabase word_edits saved for
   “respell Juan” (J|juan bautista, san → Juan Bautista, San; J|juan bosco,
   san → Juan Bosco, San); deployed v298, committed. Remaining 21 j words.
+- **J words batch 5 (v299, 2026-12-29):** 10 more j headwords reviewed
+  (`soundbyte-pilot/j-words-5`, `j-words-5-fix`, `j-words-5-fix2`; all
+  resolved): SPEAK_OVERRIDES added for Jalapéño (Sp `ha-la-pé-nyo`,
+  Juan Damascéno `hwán da-mas-cé-no`, Jwan Eudes `hwan e-ú-des`,
+  Juan Crisostomo `huan crisostomo`, Juan Paulo I `huan paulo moo-moo-na`,
+  Juan Paulo II `huan paulo ka-kad-wa`, Juan Tamad `huan tamad`,
+  Juan Teñosu `huan te-nyo-su`, jus sanginís `zhi swi zhi rest!`,
+  Tay! `tay`); Supabase word_edits saved for respell Juan (J|juan crisostomo,
+  san → Juan Crisostomo, San; J|juan damasceno, san → Juan Damascéno, San;
+  J|juan eudes, san → Juan Eudes, San; J|juan paulo i/ii → Juan Paulo I/II;
+  J|juan tamad → Juan Tamad; J|juan teñoso → Juan Teñosu) and
+  T|tay! interjection → Tay!; deployed v299 (prerender edits 82), committed.
+  Remaining 11 j words (last batch).
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab

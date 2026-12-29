@@ -444,6 +444,27 @@ const SPEAK_OVERRIDES = {
   'judas tadeo, san': { text: 'hu-das tadeyo', lang: 'fil' },
   'juez de paz': { text: 'hwes de paz', lang: 'fil' },
   'judas iscariote': { text: 'hu-das is-kar-yó-tè', lang: 'fil' },
+  // J sound sample batch 5 approved 2026-12-29 (10 words; word-specific).
+  // Juan .../Tay! headword respellings saved in Supabase word_edits; keep
+  // display and original K keys for each.
+  'jalapeno (sp': { text: 'ha-la-pé-nyo', lang: 'fil' },
+  'juan damasceno, san': { text: 'hwán da-mas-cé-no', lang: 'fil' },
+  'jwan damasceno, san': { text: 'hwán da-mas-cé-no', lang: 'fil' },
+  'juan eudes, san': { text: 'hwan e-ú-des', lang: 'fil' },
+  'jwan eudes, san': { text: 'hwan e-ú-des', lang: 'fil' },
+  'juan crisostomo, san': { text: 'huan crisostomo', lang: 'fil' },
+  'jwan crisostomo, san': { text: 'huan crisostomo', lang: 'fil' },
+  'juan paulo i': { text: 'huan paulo moo-moo-na', lang: 'fil' },
+  'jwan paulo i': { text: 'huan paulo moo-moo-na', lang: 'fil' },
+  'juan paulo ii': { text: 'huan paulo ka-kad-wa', lang: 'fil' },
+  'jwan paulo ii': { text: 'huan paulo ka-kad-wa', lang: 'fil' },
+  'juan tamad': { text: 'huan tamad', lang: 'fil' },
+  'jwan tamad': { text: 'huan tamad', lang: 'fil' },
+  'juan tenosu': { text: 'huan te-nyo-su', lang: 'fil' },
+  'jwan tenosu': { text: 'huan te-nyo-su', lang: 'fil' },
+  'jus sanginis': { text: 'zhi swi zhi rest!', lang: 'fil' },
+  'tay!': { text: 'tay', lang: 'fil' },
+  'tay! interjektion': { text: 'tay', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
