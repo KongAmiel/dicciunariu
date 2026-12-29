@@ -520,8 +520,19 @@ Updated 2026-12-26. Read this first in a new session.
    `tulâ` (10392), `wake` (10850), `wangkî` (10866), `bitbit` (-200160).
    Note: row 10866 printed `wangkî` but K still `wángis` (flagged; not
    changed without owner go-ahead); `tala—` (9551) untouched (not an f row).
-2. Global glide-conversion pass (`w` rules in `ORTHOGRAPHY.md`) awaits owner
-   confirmation; do not bulk-convert `ll`, `ñ`, loanwords, or proper nouns.
+2. Global glide-conversion pass (`w` rules in `ORTHOGRAPHY.md`): **done
+   2026-12-29 (v294)** — owner reviewed `soundbyte-pilot/glide-conversion-review`
+   (375 single-word native candidates; skipped 894 loans, 23 proper/uppercase,
+   8 multiword, 2 owner-added without printed source) and submitted 330
+   approve / 45 excluded (`soundbyte-pilot/glide-conversion-submitted.json`/
+   `.csv`). Applied 330 K spelling changes only (printed `w` untouched; both
+   spellings searchable); 45 excluded K kept as-is (áb-bié, ab-biúng, abiák,
+   abiás, buó, diónabis, fiat, ibié, iyabié, jalousie, juégu, juéteng, kiápu,
+   liáb, liás, liúd, luebán, lué, mapiâ, materiósu, matuu, muâ, muu-muu,
+   nauâ, nió, pansitéria, piata-atâ, pió, pukian, riénda, siópau, tersiu, tiá,
+   yariári, zaramúliu, zarzaparília, lavatóriu, suspiciósu, sustáncia,
+   batic-cuás, bíkkia, diuáta, diversión, divorciu, ecuadór). Tests g2p 65/65 +
+   42/42, translator 71/71, audio-sharing 0 mismatches.
 3. Old OCR essay fragments may remain in some definitions; verify before
    touching.
 4. `animál` / `patakál`: patakál — owner chose **keep current app TTS**
