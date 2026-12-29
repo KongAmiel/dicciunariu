@@ -37,10 +37,13 @@ content-length: 7634
 ## Google Search Console — remaining owner items
 
 - **Request Indexing**: on 2026-12-28 23:1x UTC the homepage request returned
-  "Quota exceeded — daily quota, try again tomorrow". A one-off retry is
-  scheduled for 2026-12-29 16:30 Asia/Manila (after midnight Pacific reset)
-  for: `/`, `/word/campul`, `/word/kanlas`, `/letter/K`, `/translate`,
-  `/sintang-cayanacan`. If it still fails, do it manually:
+  "Quota exceeded — daily quota, try again tomorrow". Automated retry ran
+  2026-12-29 10:00 UTC (02:00 PST, logged in, `/word/campul` inspected OK =
+  "Discovered – currently not indexed") but still returned **"Quota exceeded"**
+  — quota had not rolled over even after midnight Pacific. Target URLs still
+  pending: `/`, `/word/campul`, `/word/kanlas`, `/letter/K`, `/translate`,
+  `/sintang-cayanacan`. Retry on 2026-12-30 (later Pacific morning) or do it
+  manually:
   1. Open `https://search.google.com/search-console?resource_id=https%3A%2F%2Fkapampangan.vercel.app%2F`.
   2. Paste a URL in the top "Inspect any URL" box and press Enter.
   3. Click **REQUEST INDEXING** and wait for the live test to finish.

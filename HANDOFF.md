@@ -662,10 +662,17 @@ Updated 2026-12-26. Read this first in a new session.
 - Headers: `curl -I https://kapampangan.vercel.app` → HTTP/2 200, no
   x-robots-tag (full headers in SEO.md); generated production URL returns
   x-robots-tag: noindex + 302 (normal).
-- GSC Request Indexing attempt still returned "Quota exceeded" on Dec 28 UTC.
-  One-off automation aut_2bef53c51001390zuDy3LV3MCt scheduled
-  2026-12-29T16:30 Asia/Manila to retry for home, /word/campul, /word/kanlas,
-  /letter/K, /translate, /sintang-cayanacan.
+- GSC Request Indexing retry (aut_2bef53c51001390zuDy3LV3MCt) ran
+  2026-12-29 10:00 UTC (18:00 Asia/Manila / 02:00 PST — after the midnight
+  Pacific reset). Headless Chrome temp copy of Profile 2, logged in
+  (btk.09.amg@gmail.com). Inspected `/word/campul` → "URL is not on Google /
+  Discovered – currently not indexed" (sitemap working). Clicked REQUEST
+  INDEXING → live test ran → **"Quota exceeded — exceeded your daily quota,
+  try again tomorrow"** again. Per stop-rule: remaining 5 URLs (`/`,
+  `/word/kanlas`, `/letter/K`, `/translate`, `/sintang-cayanacan`) were NOT
+  attempted. Quota had not rolled over at 02:00 PST — retry Dec 30 (or later
+  Pacific morning), or do it manually (steps in SEO.md). Temp Chrome/profile
+  cleaned up; original Chrome profile untouched.
 - Baseline site: Google `site:kapampangan.vercel.app` → no documents yet
   (expected day 1). Bing site: query inconclusive; IndexNow accepted all URLs.
 - Bing Webmaster Tools dashboard done in v287 (see above).

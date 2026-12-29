@@ -4,7 +4,7 @@ A free, offline Kapampangan–English dictionary and word translator. The data
 comes from Fr. Venancio Q. Samson, *Kapampangan Dictionary* (Center for
 Kapampangan Studies, Holy Angel University, 2011), used with permission.
 
-- Dictionary: `public/data/kapampangan.json` (10,997 entries).
+- Dictionary: `public/data/kapampangan.json` (11,199 entries).
 - Spanish side: `public/data/bergano.json` (hidden behind `?mode=spanish`).
 - Android app: Capacitor project in `android/`; APK at
   `public/downloads/Dicciunariu-debug.apk`.
