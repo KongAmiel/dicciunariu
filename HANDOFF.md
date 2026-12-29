@@ -632,9 +632,21 @@ Updated 2026-12-26. Read this first in a new session.
    `soundbyte-pilot/ng-ei-1{,-fix,-fix2,-fix3,-fix4}-submitted.json/.csv`.
    Pattern learned: angel-family words = Filipino anghel h-style; several
    native picks prefer unaccented forms (word-specific, not global).
-   Remaining survey batches queued: multiword
-   phrases (137), exclamations (37), letter/number (27), apostrophes (4),
-   OCR-like odd caps.
+   Remaining survey batches queued: exclamations (37), letter/number (27),
+   apostrophes (4), OCR-like odd caps.
+7d. **multiword-phrases batch: DONE 2026-12-29 (v305)** — 10/10 approved
+   across multiword-1 + fix 1–3. **GLOBAL hyphenation rule** added to
+   `ttsRespelling` (space-containing headwords read as one hyphenated
+   unit: accents stripped, glides kept, single hyphens between words, no
+   added stress) + 7 phrase SPEAK_OVERRIDES (ágwa bendíta
+   `agwa-bendita!`, Ámor omniá vínsit `ah-mor-om-nya-vin-sit`, Kánto
+   Gregoriánu `kanto-gre-gor-yah-nu`, kára y krúz `kara-yi-krus`,
+   kárro de gérra `karro-de-gera`, Florante at Laura `florante-at-laura`);
+   Supabase word_edits 10 rows; tests pass; live v305. Backups:
+   `soundbyte-pilot/multiword-1{,-fix,-fix2,-fix3}-submitted.json/.csv`.
+   Pattern notes: owner prefers unaccented natural phrase readings; y
+   conjunction = Spanish /i/ (yi); es voice rejected twice — fil girl
+   voice always.
 7c. **vowel-sequences batch: DONE 2026-12-29 (v304)** — 10/10 approved
    across vowel-seq-1 + fix 1–2 (12 samples per card, owner preference).
    Pool re-derived: 1,262 adjacent-vowel headwords, 286 with vowel-only
