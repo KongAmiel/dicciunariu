@@ -679,6 +679,23 @@ Updated 2026-12-26. Read this first in a new session.
    **IndexNow remaining 921 URLs submitted 2026-12-30** (`--offset 10000`):
    ok=921 fail=0 → all 10,921 sitemap URLs now submitted via IndexNow.
 
+7f. **letter/number batch: DONE 2026-12-29 (v307, code side)** — 10/10
+   approved across letter-1 (no rejects). MIXED owner picks: letter names
+   for A `ey`, D `dii`, F `ef`, L `el`, M `em`, N `en` (6 SPEAK_OVERRIDES
+   with comma-pair + single-letter keys); plain current sound kept for B
+   `b`, E `e`, W `w`, Y `y` (rule output = approved, no override).
+   Tests pass; sw v307 deployed; commit dbd46ee.
+   **PENDING (blocked on Supabase session)**: (a) letter-1 word_edits 10
+   rows not written; (b) BUG — the 40 word_edits rows written for ng, vseq,
+   mw and excl batches used lowercase letter prefixes (a|angel, a|aire,
+   a|agua bendita, a|abá! …) but the app looks up UPPERCASE (editKeyFor →
+   wordKey(hw.l, hw.w); hw.l = toUpperCase; applyData Map exact-match) —
+   must rewrite those 40 rows with uppercase keys and delete lowercase
+   duplicates. c-batch rows are uppercase (fine). Blocked: Brave Supabase
+   refresh token is already used, access token expired; anon write is 401.
+   Need owner to re-login on https://kapampangan.vercel.app in Brave.
+   Remaining survey batches: apostrophes (4), OCR-like odd caps.
+
 
 
 ## Recent v288 verification (SEO step-by-step opencode run)
