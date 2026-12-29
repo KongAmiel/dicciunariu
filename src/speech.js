@@ -548,6 +548,27 @@ const SPEAK_OVERRIDES = {
   'bagúe': { text: 'ba-guk', lang: 'fil' },
   'bague': { text: 'ba-guk', lang: 'fil' },
   'baguc': { text: 'ba-guk', lang: 'fil' },
+  // Multiword-phrases review approved 2026-12-29 (multiword-1 + fix 1–3,
+  // 10/10; global hyphenation rule added in ttsRespelling). These 5 phrase
+  // picks differ from the rule output; the other 5 approved phrases
+  // (amánung síswan, Kámpo Sántu, dalágang búkid, Espiritu Santu,
+  // Florante at Laura) are produced exactly by the rule.
+  'ágwa bendíta': { text: 'agwa-bendita!', lang: 'fil' },
+  'agwa bendita': { text: 'agwa-bendita!', lang: 'fil' },
+  'ámor omniá vínsit': { text: 'ah-mor-om-nya-vin-sit', lang: 'fil' },
+  'amor omnia vinsit': { text: 'ah-mor-om-nya-vin-sit', lang: 'fil' },
+  'kánto gregoriánu': { text: 'kanto-gre-gor-yah-nu', lang: 'fil' },
+  'kanto gregorianu': { text: 'kanto-gre-gor-yah-nu', lang: 'fil' },
+  'canto gregoriano': { text: 'kanto-gre-gor-yah-nu', lang: 'fil' },
+  'kára y krúz': { text: 'kara-yi-krus', lang: 'fil' },
+  'kara y kruz': { text: 'kara-yi-krus', lang: 'fil' },
+  'cara y cruz': { text: 'kara-yi-krus', lang: 'fil' },
+  'kárro de gérra': { text: 'karro-de-gera', lang: 'fil' },
+  'karro de gerra': { text: 'karro-de-gera', lang: 'fil' },
+  'carro de gerra': { text: 'karro-de-gera', lang: 'fil' },
+  // Florante at Laura: owner kept the f sound (the global f→p rule makes
+  // it plorante, which the owner did not pick for this Spanish loan).
+  'florante at laura': { text: 'florante-at-laura', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -690,6 +711,24 @@ export function ttsRespelling(text) {
     // kwa, Quran → ku-ran, Quo vadis → kwo...).
     .replace(/qu(?=[eiéí])/g, 'k')
     .replace(/q/g, 'k');
+  // Owner rule (2026-12-29, multiword-1 review — 6/6 approves, all picked
+  // clips hyphenated): multiword phrases read as ONE hyphenated unit. Each
+  // word keeps its natural Google reading — accents stripped, glide i/u→y/w
+  // still applied, no added syllable hyphens or default stress — and the
+  // words are joined by single hyphens (espiritu-santu, florante-at-laura).
+  // Word-specific phrase picks (ágwa bendíta !, Ámor ah-start + nyá split,
+  // Kánto Gregoriánu gre-gor-yah-nu, kára y krúz yi, kárro de gérra gera)
+  // live in SPEAK_OVERRIDES and win before this rule.
+  if (/ /.test(clean)) {
+    return mapped.split(/ +/).map((w) => {
+      const plain = [...w.normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
+      return plain.map((c, ci, arr) => {
+        const nx = arr[ci + 1];
+        if ((c === 'i' || c === 'u') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
+        return c;
+      }).join('');
+    }).join('-');
+  }
   // In "ngr" spellings (kongrésu, ingrátu, engranáhe...) Google fil reads
   // "ng" as /ŋ/ and drops the hard /g/ before r. Split ng-gr so it says a
   // clear hard /gr/ onset, matching the IPA rule; plain "gr" words already
