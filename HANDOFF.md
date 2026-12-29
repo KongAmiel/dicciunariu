@@ -117,7 +117,12 @@ Updated 2026-12-26. Read this first in a new session.
   `agresívu` → `ah-gre-sí-bu`); (3) every headword ending in `-te` sounds
   **`tè`** (short open e, no "ey" glide; `estánte` → `es-tán-tè`, `kórte` →
   `kór-tè`; 168 headwords) — owner Batch 3 comment “lahat ng headword ending
-  sa te ay tè - commit sa lahat”.
+  sa te ay tè - commit sa lahat”; (4) all headwords with `gg` (double g)
+  always isolate the `g` sound from `ŋ` / the preceding coda (owner Batch 8
+  `tángga` comment “all headword with gg double g always isolate the g sound
+  from ŋ”: `lenggwahe` `/lɛŋ.ˈɡwa.hɛ/`, `sanggwák` `/saŋ.ˈɡwaːk/`,
+  `tanggwák` `/taŋ.ˈɡwaːk/`, `tángga` `/ˈtaːŋ.ɡa/`; implemented in
+  `src/g2p.js` `phonemes()` `gw` onset after double g; v291).
 - **Default-stress rule applied (v289, 2026-12-29):** `default-stress-1`
   reviewed 2 approve (alkansya, alkohol) + 8 reject with comments; fix page
   `soundbyte-pilot/default-stress-1-fix` (8 rejected, source per card)

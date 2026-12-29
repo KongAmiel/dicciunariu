@@ -163,6 +163,17 @@ function phonemes(word) {
       // a coda /g/ + onset /r/ (agresívu, prográma, konsagrá, négra...).
       pushCons('ɡr');
       i += 1;
+    } else if (
+      ch === 'g' &&
+      next === 'w' &&
+      (w[i - 1] === 'g' || (w[i - 1] === '-' && w[i - 2] === 'g'))
+    ) {
+      // Owner rule (2026-12-29, Batch 8 tángga review): all headwords with
+      // double g (gg) keep the g sound isolated from ŋ / the preceding coda
+      // (lenggwahe → lɛŋ.ˈɡwa.hɛ, sanggwák → saŋ.ˈɡwaːk, big-gwás →
+      // biɡ.ˈɡwaːs; tángga already /ˈtaːŋ.ɡə/).
+      pushCons('ɡw');
+      i += 1;
     } else if (ch === 'l' && next === 'l') {
       // Owner global ll rule: l + y (kaballéru → ka-bal-yé-ru, pallat → pal-yat).
       pushCons('l');

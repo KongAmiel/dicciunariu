@@ -71,6 +71,12 @@ const cases = [
   ['abrasador', 'ab.ra.sa.ˈdor'],
   ['karidad', 'ka.ri.ˈdad'],
   ['ilangílang', 'i.la.ˈŋiː.laŋ'],
+  // Owner rule 2026-12-29 (Batch 8 tángga): every double-g (gg) headword
+  // keeps the g sound isolated from ŋ / the preceding coda.
+  ['tángga', 'ˈtaːŋ.ɡa'],
+  ['lenggwahe', 'lɛŋ.ˈɡwa.hɛ'],
+  ['sanggwák', 'saŋ.ˈɡwaːk'],
+  ['tanggwák', 'taŋ.ˈɡwaːk'],
 ];
 
 let failed = 0;

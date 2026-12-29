@@ -94,6 +94,12 @@ vowel letter and diacritic (`banúa`).
   p), `v → b`, `z → s`, `x → ks`, `ch → ts`, `ll → ly` (IPA l + y:
   `kaballéru` → `/ka.bal.ˈjɛː.ru/`), `ñ → ny` (`señora` → `/sɛ.ˈnjo.ra/`,
   `España` → `/ɛs.ˈpa.nja/`).
+- **Owner double-g rule (2026-12-29, Batch 8 `tángga` review):** all
+  headwords with `gg` always keep the `g` sound isolated from `ŋ` / the
+  preceding coda: `tángga` `/ˈtaːŋ.ɡa/`, `lenggwahe` `/lɛŋ.ˈɡwa.hɛ/`,
+  `sanggwák` `/saŋ.ˈɡwaːk/`, `tanggwák` `/taŋ.ˈɡwaːk/`, `big-gwás`
+  `/biɡ.ˈɡwaːs/`; TTS respelling likewise `táng-ga`, `leng-gwá-he`,
+  `sang-gwák`.
 - **Owner global vowel-glide rule (2026-12-28):** unstressed `i`/`u` before
   another vowel becomes y/w and joins the preceding consonant (`kampánia` →
   `/kam.ˈpaː.nja/`, `pasíliu` → `/pa.ˈsiː.lju/`, `funsión` → `/pun.ˈsjoːn/`);
