@@ -472,6 +472,13 @@ const SPEAK_OVERRIDES = {
   'j,j': { text: 'j', lang: 'fil' },
   'j': { text: 'j', lang: 'fil' },
   'ven tojsa': { text: 'ben tóh-sa', lang: 'fil' },
+  // J last-batch verification fixes approved 2026-12-29 (5 words).
+  'bingbing': { text: 'bing-bing', lang: 'fil' },
+  'judit': { text: 'joo-dit', lang: 'fil' },
+  'sungdo': { text: 'súngdo', lang: 'fil' },
+  'taid': { text: 'tahid', lang: 'fil' },
+  'tajd': { text: 'tahid', lang: 'fil' },
+  'venerable': { text: 'be-nè-ra-ble', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the

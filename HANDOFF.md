@@ -192,7 +192,12 @@ Updated 2026-12-26. Read this first in a new session.
   síbul, S|sungdo .adj → súngdo, T|tajd → taíd, V|ven er ajble → venerable,
   V|ven -trijcu lo → ventrículo (prerender edits 90). Deployed v300,
   committed. All 61 j headwords now reviewed/resolved (5 batches + last
-  batch).
+  batch). **Follow-up (v301):** owner asked to re-review the last 11 words
+  after corrections (`soundbyte-pilot/j-words-6-review`, `j-words-6-fix`..
+  `fix3`); final approved SPEAK_OVERRIDES added: bingbing `bing-bing`,
+  Judit `joo-dit`, súngdo `súngdo`, taíd `tahid`, venerable `be-nè-ra-ble`
+  (other corrected words match automatic TTS: eskína, síbul, ventrículo);
+  deployed v301, committed. All 61/61 j words complete.
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab
