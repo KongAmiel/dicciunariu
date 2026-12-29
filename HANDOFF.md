@@ -632,9 +632,21 @@ Updated 2026-12-26. Read this first in a new session.
    `soundbyte-pilot/ng-ei-1{,-fix,-fix2,-fix3,-fix4}-submitted.json/.csv`.
    Pattern learned: angel-family words = Filipino anghel h-style; several
    native picks prefer unaccented forms (word-specific, not global).
-   Remaining survey batches queued: **vowel sequences (442)**, multiword
+   Remaining survey batches queued: multiword
    phrases (137), exclamations (37), letter/number (27), apostrophes (4),
    OCR-like odd caps.
+7c. **vowel-sequences batch: DONE 2026-12-29 (v304)** — 10/10 approved
+   across vowel-seq-1 + fix 1–2 (12 samples per card, owner preference).
+   Pool re-derived: 1,262 adjacent-vowel headwords, 286 with vowel-only
+   syllables (hiatus) in TTS output. KEY FINDING: hiatus NOT
+   blanket-approved — word-specific picks: aíre `ay-re`, autór `au-tór`,
+   automóbil `aw-to-mó-bil`, kaibát `kai-bat`, kailí `kai-li`, kaingin
+   `ka-í-ngin?`, aldéa `al-dé-ya`, banúa `bahnúa`; 2 "respell" comments =
+   HEADWORD CORRECTIONS confirmed by printed derived forms: alái → `alal`
+   (sound `alal`), bagúe → `baguc` (sound `ba-guk`). 10 SPEAK_OVERRIDES +
+   Supabase word_edits 10 rows incl. the 2 headword corrections; tests
+   pass; live v304. Backups:
+   `soundbyte-pilot/vowel-seq-1{,-fix,-fix2}-submitted.json/.csv`.
 8. GSC Request Indexing: still "Quota exceeded" at the 2026-12-29 10:00 UTC
    retry (logged in, `/word/campul` inspected = "Discovered – currently not
    indexed"). Retry 2026-12-30 later Pacific morning or manual — steps in

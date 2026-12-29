@@ -517,6 +517,37 @@ const SPEAK_OVERRIDES = {
   'langis': { text: 'la-ngis', lang: 'fil' },
   'singíl': { text: 'si-ngil', lang: 'fil' },
   'singil': { text: 'si-ngil', lang: 'fil' },
+  // Vowel-sequences review approved 2026-12-29 (vowel-seq-1 + fix 1–2, 10/10).
+  // The 286-word hiatus pool is NOT blanket-approved — the owner picked
+  // word-specific readings: Spanish loans read as diphthongs/raw (aíre `ay-re`,
+  // autór `au-tór`, automóbil `aw-to-mó-bil`), native ai words merged
+  // (kaibát `kai-bat`, kailí `kai-li`), kaingin keeps hiatus with a question
+  // mark for the final glottal/rise (owner picked the `?` clip), final-vowel
+  // hiatus words glide or glue (aldéa `al-dé-ya`, banúa `bahnúa`). Two "respell"
+  // comments are HEADWORD CORRECTIONS confirmed by the printed derived forms:
+  // alái → alal (inalal, mamalal, malal...), bagúe → baguc (bagucan,
+  // mamaguc...); their approved sounds are `alal` (raw) and `ba-guk`.
+  'aíre': { text: 'ay-re', lang: 'fil' },
+  'aire': { text: 'ay-re', lang: 'fil' },
+  'autór': { text: 'au-tór', lang: 'fil' },
+  'autor': { text: 'au-tór', lang: 'fil' },
+  'automóbil': { text: 'aw-to-mó-bil', lang: 'fil' },
+  'automobil': { text: 'aw-to-mó-bil', lang: 'fil' },
+  'kaibát': { text: 'kai-bat', lang: 'fil' },
+  'kaibat': { text: 'kai-bat', lang: 'fil' },
+  'kailí': { text: 'kai-li', lang: 'fil' },
+  'kaili': { text: 'kai-li', lang: 'fil' },
+  'kaingin': { text: 'ka-í-ngin?', lang: 'fil' },
+  'aldéa': { text: 'al-dé-ya', lang: 'fil' },
+  'aldea': { text: 'al-dé-ya', lang: 'fil' },
+  'banúa': { text: 'bahnúa', lang: 'fil' },
+  'banua': { text: 'bahnúa', lang: 'fil' },
+  'alái': { text: 'alal', lang: 'fil' },
+  'alai': { text: 'alal', lang: 'fil' },
+  'alal': { text: 'alal', lang: 'fil' },
+  'bagúe': { text: 'ba-guk', lang: 'fil' },
+  'bague': { text: 'ba-guk', lang: 'fil' },
+  'baguc': { text: 'ba-guk', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
