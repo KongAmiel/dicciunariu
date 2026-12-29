@@ -479,6 +479,18 @@ const SPEAK_OVERRIDES = {
   'taid': { text: 'tahid', lang: 'fil' },
   'tajd': { text: 'tahid', lang: 'fil' },
   'venerable': { text: 'be-nè-ra-ble', lang: 'fil' },
+  // C words review approved 2026-12-29 (c-words-1 + fix 1 + fix 2, 10/10).
+  // The global c rule (c→s before e/i, else k) covers Cebú `se-bú`, ecuación
+  // `e-kwa-syón`, capitán `ka-pi-tán`, Méxicu `mék-si-ku` on its own; these 6
+  // word picks differ from the rule and are pinned here (owner comments:
+  // acerádu "ah-se make abrupt", aceíte "ah she te", acción "acc abrupt",
+  // Bacúlud "lud is lood", Bulacán "abrupt bula", wacsî "make wac abrupt").
+  'acerádu': { text: 'ahse-rá-du', lang: 'fil' },
+  'aceíte': { text: 'ah-she-té', lang: 'fil' },
+  'acción': { text: 'aak-syón', lang: 'fil' },
+  'bacúlud': { text: 'ba-kú-lood', lang: 'fil' },
+  'bulacán': { text: 'boo-la-kán', lang: 'fil' },
+  'wacsî': { text: 'wac-si', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -605,6 +617,13 @@ export function ttsRespelling(text) {
     .replace(/ll/g, 'ly')
     .replace(/ñ/g, 'ny')
     .replace(/ch/g, 'ts')
+    // Owner global c rule (2026-12-29, c-words-1 review batch): c → s before
+    // e/i (Cebú → se-bú, ecuación → e-kwa-syón), c → k elsewhere (capitán →
+    // ka-pi-tán, Méxicu → mék-si-ku). Mirrors the g2p display-IPA c rule
+    // (c→s before e/i, else k); grave è/ì count as e/i like g2p's baseVowel.
+    // Word picks that differ from this rule live in SPEAK_OVERRIDES below.
+    .replace(/c(?=[eéiíèì])/g, 's')
+    .replace(/c/g, 'k')
     .replace(/f/g, 'p')
     .replace(/v/g, 'b')
     .replace(/z/g, 's')

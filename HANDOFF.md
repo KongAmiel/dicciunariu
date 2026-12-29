@@ -614,15 +614,16 @@ Updated 2026-12-26. Read this first in a new session.
    `ch`) are still dropped in some loanwords (`fotográfiku` →
    `/o.to.ˈɡraː.i.ku/`, `fonógrafu` → `/o.ˈnoː.ɡrə.u/`). Not requested yet;
    ask the owner before adding loanword consonant rules.
-7. **c-words-1 review page open, awaiting owner** (2026-12-29):
-   `http://127.0.0.1:8765/c-words-1/index.html` — 10-word sample (5
-   c-before-e/i + 5 c-other) deciding the **global ttsRespelling c rule**
-   (current leaves c raw; proposed = c→s before e/i, else k, matching IPA).
-   On approval: add the c mapping to `ttsRespelling` (after the `ch`→`ts`
-   replace) for all 79 eligible c words + fix pages for rejects. Pool: 79
-   eligible = 17 c-before-e/i + 62 other (builder
-   `audio-fit/pilot/build_c_words_1.py`). Remaining survey batches queued:
-   ng+e/i (62), vowel sequences (442), multiword phrases (137), exclamations
+7. **c words batch: DONE 2026-12-29 (v302)** — 10/10 approved across
+   c-words-1 + fix 1 + fix 2. Global c rule applied in `ttsRespelling`
+   (c→s before e/i incl. grave è/ì, else c→k, after `ch`→`ts`) + 6
+   word-level `SPEAK_OVERRIDES` (acerádu `ahse-rá-du`, aceíte `ah-she-té`,
+   acción `aak-syón`, bacúlud `ba-kú-lood`, bulacán `boo-la-kán`, wacsî
+   `wac-si`); Supabase `word_edits` pronunciation rows: 10 (HTTP 201,
+   verified); tests g2p/translator/audio-sharing pass; live v302. Backups:
+   `soundbyte-pilot/c-words-1{,-fix,-fix2}-submitted.json/.csv`. Remaining
+   survey batches queued: **ng+e/i (89 eligible re-counted)**, vowel
+   sequences (442), multiword phrases (137), exclamations
    (37), letter/number (27), apostrophes (4), OCR-like odd caps.
 8. GSC Request Indexing: still "Quota exceeded" at the 2026-12-29 10:00 UTC
    retry (logged in, `/word/campul` inspected = "Discovered – currently not
