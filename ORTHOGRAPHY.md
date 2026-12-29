@@ -81,7 +81,11 @@ vowel letter and diacritic (`banúa`).
   headwords get an acute accent on the default-stressed syllable, and **every
   headword starting with `a`/`A` sounds its first-syllable `a` as `ah`**
   (`agas` → `ah-gas`, `alintana` → `ah-lin-tá-na`, `agresívu` →
-  `ah-gre-sí-bu`). Owner-approved sample respellings are in
+  `ah-gre-sí-bu`). Every headword ending in `-te` sounds `tè` (short open e,
+  no "ey" glide: `estánte` → `es-tán-tè`, `kórte` → `kór-tè`; 168 headwords;
+  owner rule 2026-12-29 from the Batch 3 `estánte` review note “lahat ng
+  headword ending sa te ay tè - commit sa lahat”). Owner-approved sample
+  respellings are in
   `SPEAK_OVERRIDES` (`alkansya` `al-kán-sya`, `alkohol` `al-ko-hól`,
   `ilangílang` `i-la-ngi-lang`, etc.). **Permanent owner rule:** every
   comment/note on respelling is followed through permanently into the app and

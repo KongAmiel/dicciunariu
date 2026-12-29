@@ -128,6 +128,9 @@ const ttsCases = [
   ['abrasador', 'ah-bra-sa-dór'],
   ['karidad', 'ka-ri-dád'],
   ['ilangílang', 'i-la-ngí-lang'],
+  // Owner rule 2026-12-29: every headword ending in -te sounds "tè".
+  ['estánte', 'es-tán-tè'],
+  ['kórte', 'kór-tè'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {

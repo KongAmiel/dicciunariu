@@ -114,7 +114,10 @@ Updated 2026-12-26. Read this first in a new session.
   `word_edits` and app code rules — never only applied to a local review page;
   (2) every headword starting with `a`/`A` sounds its first-syllable `a` as
   **`ah`** in TTS respelling (`agas` → `ah-gas`, `alintana` → `ah-lin-tá-na`,
-  `agresívu` → `ah-gre-sí-bu`).
+  `agresívu` → `ah-gre-sí-bu`); (3) every headword ending in `-te` sounds
+  **`tè`** (short open e, no "ey" glide; `estánte` → `es-tán-tè`, `kórte` →
+  `kór-tè`; 168 headwords) — owner Batch 3 comment “lahat ng headword ending
+  sa te ay tè - commit sa lahat”.
 - **Default-stress rule applied (v289, 2026-12-29):** `default-stress-1`
   reviewed 2 approve (alkansya, alkohol) + 8 reject with comments; fix page
   `soundbyte-pilot/default-stress-1-fix` (8 rejected, source per card)

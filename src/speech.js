@@ -563,6 +563,11 @@ export function ttsRespelling(text) {
       if (index === lastRun && syllables[syllables.length - 1] === 'ngu') {
         syllables[syllables.length - 1] = 'ngú';
       }
+      // PERMANENT owner rule (2026-12-29, Batch 3 estánte comment): every
+      // headword ending in -te sounds tè (short open e, no "ey" glide).
+      if (index === lastRun && syllables[syllables.length - 1] === 'te') {
+        syllables[syllables.length - 1] = 'tè';
+      }
       let stressIdx = -1;
       if (!hasStressMark && syllables.length > 1) {
         stressIdx = index === lastRun && loanFinalStress ? syllables.length - 1 : syllables.length - 2;
