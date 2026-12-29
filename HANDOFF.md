@@ -519,7 +519,10 @@ Updated 2026-12-26. Read this first in a new session.
    confirmation; do not bulk-convert `ll`, `ñ`, loanwords, or proper nouns.
 3. Old OCR essay fragments may remain in some definitions; verify before
    touching.
-4. `animál` / `patakál`: currently app TTS (`uhnimál` / TTS respelling); owner
+4. `animál` / `patakál`: owner reviewed recorded vs current TTS on
+   2026-12-29 (`soundbyte-pilot/animal-patakal-review`, backup
+   `soundbyte-pilot/animal-patakal-submitted.json`/`.csv`) and chose **keep
+   current app TTS** for both (animál comment: “review” — balikan later);
    recordings remain in `public/audio/` unwired. `bábâ`, `sumpúng`, `karát`,
    `kabúg`, `salabadiúc`, `lipúru`, `kawáli`, `abú`, `ábut`, `papák`,
    `gangréna` and `engranáhe` are done (hosted clips).
