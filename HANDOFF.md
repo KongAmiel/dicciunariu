@@ -632,8 +632,17 @@ Updated 2026-12-26. Read this first in a new session.
    `soundbyte-pilot/ng-ei-1{,-fix,-fix2,-fix3,-fix4}-submitted.json/.csv`.
    Pattern learned: angel-family words = Filipino anghel h-style; several
    native picks prefer unaccented forms (word-specific, not global).
-   Remaining survey batches queued: exclamations (37), letter/number (27),
+   Remaining survey batches queued: letter/number (27),
    apostrophes (4), OCR-like odd caps.
+7e. **exclamations batch: DONE 2026-12-29 (v306)** — 10/10 approved across
+   excl-1 + fix 1. **GLOBAL "!"-retention rule** in `ttsRespelling`
+   (trailing "!" kept in TTS output so Google reads exclamations with
+   energy) + 7 SPEAK_OVERRIDES (Aró! `Aró!`, Ba! `ba?`, Ha! `ha?`, Aiyo!
+   `aiyo!`, Aráy! `ah-raih?`, Aybá! `ay-ba?`, Diosmío! `dyos-miyó!`);
+   rule alone reproduces Abá!/Karámba!/Burâ!. Supabase word_edits 10 rows;
+   tests pass; live v306. Backups:
+   `soundbyte-pilot/excl-1{,-fix}-submitted.json/.csv`. Owner pattern:
+   "?" lilt for short exclamations, "!" energy for long ones.
 7d. **multiword-phrases batch: DONE 2026-12-29 (v305)** — 10/10 approved
    across multiword-1 + fix 1–3. **GLOBAL hyphenation rule** added to
    `ttsRespelling` (space-containing headwords read as one hyphenated
