@@ -612,6 +612,40 @@ const SPEAK_OVERRIDES = {
   "nanu't nánu": { text: 'nanu\'t nanu', lang: 'fil' },
   "nanu't nanu": { text: 'nanu\'t nanu', lang: 'fil' },
   "maitre d'hotel, pi": { text: 'maitre-dotél!', lang: 'fil' },
+  // OCR-like odd caps review approved 2026-12-29 (odd-caps-1, 5 approve / 5
+  // reject). Approved picks needing overrides: AGTÁCA `ág-tá-ka` (accent on
+  // the first syllable), LeonXIII `león-trece` (XIII read as trece), ZipKode
+  // `sip-kod` (final k). KOLA `kó-la` and IHS `ihs` matched the rule output
+  // (no override). The 5 rejects are spelling "respell" notes (alauH→alaulí,
+  // kaHs→Calís, kuHs→culís, MayDay→May Day, SanLwís→San Luis, ZipKode→Zip
+  // Code) — headword corrections handled in the fix round.
+  'agtáca': { text: 'ág-tá-ka', lang: 'fil' },
+  'agtaca': { text: 'ág-tá-ka', lang: 'fil' },
+  'leonxiii': { text: 'león-trece', lang: 'fil' },
+  'zipkode': { text: 'sip-kod', lang: 'fil' },
+  // Odd-caps fix rounds approved 2026-12-29 (odd-caps-1-fix 1–3, 10/10).
+  // Headword corrections from the owner's "respell" comments: alauH → alaulí,
+  // kaHs → Calís, kuHs → culís, MayDay → May Day, SanLwís → San Luis. Sounds
+  // approved: alaulí `ah-la-ú-li`, Calís `ka-lis!`, May Day `may-day`,
+  // San Luis `san-luis`, culís `ku-lis` (ku must be quick/short — owner
+  // "mabilis ku"). Keys cover old and corrected spellings.
+  'alaulí': { text: 'ah-la-ú-li', lang: 'fil' },
+  'alauli': { text: 'ah-la-ú-li', lang: 'fil' },
+  'alauh': { text: 'ah-la-ú-li', lang: 'fil' },
+  'calís': { text: 'ka-lis!', lang: 'fil' },
+  'calis': { text: 'ka-lis!', lang: 'fil' },
+  'cahs': { text: 'ka-lis!', lang: 'fil' },
+  'kahs': { text: 'ka-lis!', lang: 'fil' },
+  'culís': { text: 'ku-lis', lang: 'fil' },
+  'culis': { text: 'ku-lis', lang: 'fil' },
+  'cuhs': { text: 'ku-lis', lang: 'fil' },
+  'kuhs': { text: 'ku-lis', lang: 'fil' },
+  'may day': { text: 'may-day', lang: 'fil' },
+  'mayday': { text: 'may-day', lang: 'fil' },
+  'san luis': { text: 'san-luis', lang: 'fil' },
+  'sanluis': { text: 'san-luis', lang: 'fil' },
+  'sanlwís': { text: 'san-luis', lang: 'fil' },
+  'sanlwis': { text: 'san-luis', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
