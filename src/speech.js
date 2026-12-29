@@ -393,6 +393,18 @@ const SPEAK_OVERRIDES = {
   'abrasador': { text: 'uh-bra-sa-dór', lang: 'fil' },
   'karidad': { text: 'ka-ri-dád', lang: 'fil' },
   'caridad': { text: 'ka-ri-dád', lang: 'fil' },
+  // J sound sample review approved 2026-12-29 (10 words; no global j→h rule:
+  // owner chose word-specific respellings).
+  'jueteng': { text: 'hwé-teng', lang: 'fil' },
+  'juegu': { text: 'hwé-gu', lang: 'fil' },
+  'judaismu': { text: 'joo-da-is-mu', lang: 'fil' },
+  'jurisdiksion': { text: 'jurisdiksión', lang: 'fil' },
+  'jussoli': { text: 'jus soli', lang: 'fil' },
+  'jesus': { text: 'hesus', lang: 'fil' },
+  'jonas': { text: 'djó-nas', lang: 'fil' },
+  'adjetivu': { text: 'adjetivo', lang: 'fil' },
+  'marijwana': { text: 'ma-ri-wa-na', lang: 'fil' },
+  'jinjin': { text: 'jin-jin', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the

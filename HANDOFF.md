@@ -137,6 +137,14 @@ Updated 2026-12-26. Read this first in a new session.
   `A|alangilang` saved: headword `ilangílang` (owner: “wrong spelling respell
   ilangílang”; revives displayed word ilangílang, IPA auto
   `/i.la.ˈŋiː.laŋ/`). Deployed v289 live.
+- **J sound sample review (v295, 2026-12-29):** 10 j headwords reviewed
+  (2+8 fix rounds; `soundbyte-pilot/j-words-1`, `j-words-1-fix`); **no global
+  j→h rule** — owner chose word-specific TTS respellings, added to
+  `SPEAK_OVERRIDES`: juéteng `hwé-teng`, juégu `hwé-gu`, Judaísmu
+  `joo-da-is-mu`, jurisdiksión `jurisdiksión`, jussóli `jus soli`, Jesús
+  `hesus`, Jonás `djó-nas`, adjetívu `adjetivo`, Marijwana `ma-ri-wa-na`,
+  jinjin `jin-jin`; deployed v295, committed. Remaining 51 j words still on
+  current TTS (next 10-word j batches if owner wants).
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab
