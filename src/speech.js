@@ -604,6 +604,14 @@ const SPEAK_OVERRIDES = {
   'm,m': { text: 'em', lang: 'fil' },
   'm': { text: 'em', lang: 'fil' },
   'n': { text: 'en', lang: 'fil' },
+  // Apostrophe entries review approved 2026-12-29 (apostrophe-1, 4/4). The
+  // apostrophe is read raw by the default rule (e.g. ari't → ah-ri'tá);
+  // these picks glue or re-read instead (word-specific). seladór entry
+  // (seladór, seladóra.' Var) matched the rule output so needs no override.
+  "ari'tali": { text: 'ah-ri-tá-li', lang: 'fil' },
+  "nanu't nánu": { text: 'nanu\'t nanu', lang: 'fil' },
+  "nanu't nanu": { text: 'nanu\'t nanu', lang: 'fil' },
+  "maitre d'hotel, pi": { text: 'maitre-dotél!', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
