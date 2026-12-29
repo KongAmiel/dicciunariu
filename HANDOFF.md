@@ -145,6 +145,14 @@ Updated 2026-12-26. Read this first in a new session.
   `hesus`, Jonás `djó-nas`, adjetívu `adjetivo`, Marijwana `ma-ri-wa-na`,
   jinjin `jin-jin`; deployed v295, committed. Remaining 51 j words still on
   current TTS (next 10-word j batches if owner wants).
+- **J words batch 2 (v296, 2026-12-29):** 10 more j headwords reviewed
+  (`soundbyte-pilot/j-words-2`, `j-words-2-fix`, `j-words-2-fix2`; all
+  resolved): SPEAK_OVERRIDES added for jakúzzi `ja-kús-si`, jalousie
+  `ja-loo-see`, Jesuíta `e swit ta`, Joló `ho-ló` (custom hoh-abrupt clip
+  approved; TTS fallback), José `hoh-se` (custom abrupt-hoh clip approved;
+  TTS fallback), Josué `jo-swé`, jubilee `ju-bi-lee`, Júda `juh dah`, Júliu
+  `hool yu`, Júniu `hoon yoo`; deployed v296, committed. Remaining 41 j
+  words for batches 3–5.
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab

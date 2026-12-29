@@ -405,6 +405,17 @@ const SPEAK_OVERRIDES = {
   'adjetivu': { text: 'adjetivo', lang: 'fil' },
   'marijwana': { text: 'ma-ri-wa-na', lang: 'fil' },
   'jinjin': { text: 'jin-jin', lang: 'fil' },
+  // J sound sample batch 2 approved 2026-12-29 (10 words; word-specific).
+  'jakuzzi': { text: 'ja-kús-si', lang: 'fil' },
+  'jalousie': { text: 'ja-loo-see', lang: 'fil' },
+  'jesuita': { text: 'e swit ta', lang: 'fil' },
+  'jolo': { text: 'ho-ló', lang: 'fil' },
+  'jose': { text: 'hoh-se', lang: 'fil' },
+  'josue': { text: 'jo-swé', lang: 'fil' },
+  'jubilee': { text: 'ju-bi-lee', lang: 'fil' },
+  'juda': { text: 'juh dah', lang: 'fil' },
+  'juliu': { text: 'hool yu', lang: 'fil' },
+  'juniu': { text: 'hoon yoo', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
