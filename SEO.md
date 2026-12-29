@@ -64,7 +64,8 @@ the owner's logged-in Bing Webmaster Tools session.
   2. Click **Submit URLs**, paste up to 100 URLs (one per line), click **Submit**.
 - URL Inspection: home is **Indexed successfully**; `/word/campul` was
   "Not discovered" right after submission — normal, check again in a few days.
-- IndexNow already submitted all 10,923 URLs (accepted).
+- IndexNow already submitted all 10,923 URLs (accepted; the remaining
+  921 via `--offset 10000` on 2026-12-30: ok=921 fail=0).
 - Do not remove the `msvalidate.01` meta tag from `index.html`.
 
 ## Post-deployment monitoring checklist

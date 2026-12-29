@@ -670,9 +670,14 @@ Updated 2026-12-26. Read this first in a new session.
    `soundbyte-pilot/vowel-seq-1{,-fix,-fix2}-submitted.json/.csv`.
 8. GSC Request Indexing: still "Quota exceeded" at the 2026-12-29 10:00 UTC
    retry (logged in, `/word/campul` inspected = "Discovered – currently not
-   indexed"). Retry 2026-12-30 later Pacific morning or manual — steps in
-   SEO.md. Target URLs: `/`, `/word/campul`, `/word/kanlas`, `/letter/K`,
-   `/translate`, `/sintang-cayanacan`.
+   indexed"). **Retry #3 scheduled** (automation
+   `aut_2c288a7b1001WJJ82SAr5yz1LB`, 2026-12-30 16:30 Asia/Manila = 00:30
+   PST / 08:30 UTC Dec 30) — this time later after the Pacific midnight
+   (attempt #2 at 02:00 PST right after midnight still hit quota). Steps in
+   SEO.md; manual fallback too. Target URLs: `/`, `/word/campul`,
+   `/word/kanlas`, `/letter/K`, `/translate`, `/sintang-cayanacan`.
+   **IndexNow remaining 921 URLs submitted 2026-12-30** (`--offset 10000`):
+   ok=921 fail=0 → all 10,921 sitemap URLs now submitted via IndexNow.
 
 
 
