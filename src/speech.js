@@ -569,6 +569,25 @@ const SPEAK_OVERRIDES = {
   // Florante at Laura: owner kept the f sound (the global f→p rule makes
   // it plorante, which the owner did not pick for this Spanish loan).
   'florante at laura': { text: 'florante-at-laura', lang: 'fil' },
+  // Exclamations review approved 2026-12-29 (excl-1 + fix 1, 10/10). The
+  // global "!"-retention rule in ttsRespelling reproduces Abá! `ah-bá!`,
+  // Karámba! `ka-rám-ba!` and Burâ! `bu-ra!` on its own; these 7 picks
+  // differ — the owner likes the question-mark lilt for short ones
+  // (Ba! ba?, Ha! ha?), a raw word for Aró!/Aiyo!, the raih ending for
+  // Aráy! (like kára y krúz "karaih krus"), a clear B with asking lilt for
+  // Aybá! (Google softens intervocalic b), and the í-o glide miyó for
+  // Diosmío!.
+  'aró!': { text: 'Aró!', lang: 'fil' },
+  'aro!': { text: 'Aró!', lang: 'fil' },
+  'ba!': { text: 'ba?', lang: 'fil' },
+  'aybá!': { text: 'ay-ba?', lang: 'fil' },
+  'ayba!': { text: 'ay-ba?', lang: 'fil' },
+  'ha!': { text: 'ha?', lang: 'fil' },
+  'aiyo!': { text: 'aiyo!', lang: 'fil' },
+  'aráy!': { text: 'ah-raih?', lang: 'fil' },
+  'aray!': { text: 'ah-raih?', lang: 'fil' },
+  'diosmío!': { text: 'dyos-miyó!', lang: 'fil' },
+  'diosmio!': { text: 'dyos-miyó!', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -684,6 +703,13 @@ export function ttsRespelling(text) {
     .replace(/[\s,;:.!?*_\]]+$/g, '')
     .toLowerCase();
   if (!clean) return '';
+  // Owner rule (2026-12-29, excl-1 review — 7/7 approved picks kept their
+  // trailing punctuation): exclamation entries keep the "!" in the TTS text
+  // so the Google girl voice reads them with exclamation energy (Abá! →
+  // ah-bá!, Karámba! → ka-rám-ba!). Question-mark lilt picks (Ba! → ba?,
+  // Ha! → ha?, Aráy! → ah-raih?, Aybá! → ay-ba?) are word overrides that
+  // win before this rule.
+  const hadBang = /!\s*$/.test(String(text || '').split(/[(\[,;/|]/)[0].trim());
   // Circumflex vowels are stripped (Google TTS misreads babâ as "bab");
   // grave vowels are kept: à è ì ò ù mark a stressed short final vowel + glottal
   // (owner-approved mal-dà / mit-là).
@@ -720,7 +746,7 @@ export function ttsRespelling(text) {
   // Kánto Gregoriánu gre-gor-yah-nu, kára y krúz yi, kárro de gérra gera)
   // live in SPEAK_OVERRIDES and win before this rule.
   if (/ /.test(clean)) {
-    return mapped.split(/ +/).map((w) => {
+    const phraseOut = mapped.split(/ +/).map((w) => {
       const plain = [...w.normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
       return plain.map((c, ci, arr) => {
         const nx = arr[ci + 1];
@@ -728,6 +754,7 @@ export function ttsRespelling(text) {
         return c;
       }).join('');
     }).join('-');
+    return hadBang ? phraseOut + '!' : phraseOut;
   }
   // In "ngr" spellings (kongrésu, ingrátu, engranáhe...) Google fil reads
   // "ng" as /ŋ/ and drops the hard /g/ before r. Split ng-gr so it says a
@@ -750,7 +777,7 @@ export function ttsRespelling(text) {
   const loanFinalStress = isLoanFinalStressWord(clean) && !hasPenultLoanEnding(clean);
   const ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
   const accentFirstVowel = (syll) => syll.replace(/[aeiou]/, (v) => ACUTE[v] || v);
-  return parts
+  const out = parts
     .map((part, index) => {
       if (!part || !/^\p{L}+$/u.test(part)) return part;
       // Owner global vowel-glide rule: unstressed i/u before another vowel
@@ -784,6 +811,7 @@ export function ttsRespelling(text) {
       return syllables.join('-');
     })
     .join('');
+  return hadBang ? out + '!' : out;
 }
 
 function resolveSpeech(text, originalText, forceEdited = false) {
