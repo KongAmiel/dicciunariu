@@ -102,6 +102,33 @@ Updated 2026-12-26. Read this first in a new session.
 - **Owner preference (2026-12-25):** for audio review use the local offline
   page `<project>/soundbyte-pilot/index.html` (direct ▶ Raw / ▶ Fit playback,
   decisions/comments in browser, CSV export). No more Google Sheet work.
+- **PERMANENT RULE (2026-12-29, owner):** every review HTML page
+  (`soundbyte-pilot/*/index.html`) must include a per-card **📖 Source** button
+  **by default** — crop of the printed 2011 entry from
+  `public/data/source-snapshots.json` + Samson PDF (8pt padding) saved under
+  `source/<slug>.jpg`, plus `page N` label. Never build a new review page
+  without source snapshots. Helper: `audio-fit/pilot/source_snapshot.py`;
+  first applied to `soundbyte-pilot/default-stress-1` (all 10 cards).
+- **PERMANENT RULES (2026-12-29, owner):** (1) all comments/notes on
+  respelling must be followed through **permanently all the way to Supabase**
+  `word_edits` and app code rules — never only applied to a local review page;
+  (2) every headword starting with `a`/`A` sounds its first-syllable `a` as
+  **`ah`** in TTS respelling (`agas` → `ah-gas`, `alintana` → `ah-lin-tá-na`,
+  `agresívu` → `ah-gre-sí-bu`).
+- **Default-stress rule applied (v289, 2026-12-29):** `default-stress-1`
+  reviewed 2 approve (alkansya, alkohol) + 8 reject with comments; fix page
+  `soundbyte-pilot/default-stress-1-fix` (8 rejected, source per card)
+  submitted 00:32 UTC — **8/8 approved** with selected clips. Implemented in
+  `src/g2p.js` `ipa()` (unaccented multisyllabic → penultimate stress;
+  `LOAN_FINAL_STRESS` 27 Spanish loans ending in a consonant other than
+  -n/-s → final stress; optional `{ loan }` opts; all call sites pass
+  `hw.loan`) and `src/speech.js` `ttsRespelling` (default-stress acute +
+  a/A → `ah` first-syllable rule; owner-approved sample respellings added to
+  `SPEAK_OVERRIDES`). `ORTHOGRAPHY.md` updated. Tests: g2p 61/61 IPA + 40/40
+  TTS, translator 71/71, audio-sharing 0 mismatches. Supabase `word_edits`
+  `A|alangilang` saved: headword `ilangílang` (owner: “wrong spelling respell
+  ilangílang”; revives displayed word ilangílang, IPA auto
+  `/i.la.ˈŋiː.laŋ/`). Deployed v289 live.
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab

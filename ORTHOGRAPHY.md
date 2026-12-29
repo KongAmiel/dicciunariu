@@ -59,15 +59,37 @@ vowel letter and diacritic (`banúa`).
 - `á é í ó ú` mark long/stressed vowels.
 - Vowels without a diacritic are short (no length mark `ː`). **Owner global
   rule (2026-12-28):** an unmarked `a` is `/a/` everywhere, final or inside
-  the word (`larawan` → `/la.ra.wan/`, `sóbra` → `/ˈsoː.bra/`), **except** an
+  the word (`larawan` → `/la.ˈra.wan/`, `sóbra` → `/ˈsoː.bra/`), **except** an
   unmarked open penultimate `a` before a final acute-stressed syllable, which
   is long `/aː/` (`papák` → `/paː.ˈpaːk/`, `kabúd` → `/kaː.ˈbuːd/`). Earlier
   per-word schwa overrides confirmed by the owner (`karát`, `kabúg`, `abú`,
   `animál`, `patakál`) remain in `WORD_IPA`.
+- **Owner default-stress rule (2026-12-29, default-stress-1 review all 10
+  approved):** unaccented multisyllabic headwords get penultimate stress
+  (stress mark only, vowel stays short): native `agas` `/ˈa.ɡas/`,
+  `aligapgap` `/a.li.ˈɡap.ɡap/`, `alintana` `/a.lin.ˈta.na/`, `larawan`
+  `/la.ˈra.wan/`; Spanish loans ending in a vowel, `-n` or `-s` are also
+  penultimate (`adobe` `/a.ˈdo.bɛ/`, `alkansya` `/al.ˈkans.ja/`, `arras`
+  `/ˈar.ras/`, `señora` `/sɛ.ˈnjo.ra/`, `España` `/ɛs.ˈpa.nja/`); Spanish
+  loans ending in another consonant take final stress (`alkohol`
+  `/al.ko.ˈhol/`, `abrasador` `/ab.ra.sa.ˈdor/`, `karidad` `/ka.ri.ˈdad/`).
+  The 27 unaccented loan words needing final stress are listed in
+  `LOAN_FINAL_STRESS` in `src/g2p.js`; accented headwords keep their printed
+  stress. Headword corrections (`alangilang` → `ilangílang` in Supabase
+  `word_edits`) get the automatic rule from the corrected spelling.
+- **TTS respelling (owner rules 2026-12-29):** unaccented multisyllabic
+  headwords get an acute accent on the default-stressed syllable, and **every
+  headword starting with `a`/`A` sounds its first-syllable `a` as `ah`**
+  (`agas` → `ah-gas`, `alintana` → `ah-lin-tá-na`, `agresívu` →
+  `ah-gre-sí-bu`). Owner-approved sample respellings are in
+  `SPEAK_OVERRIDES` (`alkansya` `al-kán-sya`, `alkohol` `al-ko-hól`,
+  `ilangílang` `i-la-ngi-lang`, etc.). **Permanent owner rule:** every
+  comment/note on respelling is followed through permanently into the app and
+  Supabase `word_edits`, never only into a local review page.
 - **Owner global consonant rules (2026-12-28):** `f → p` (native speakers say
   p), `v → b`, `z → s`, `x → ks`, `ch → ts`, `ll → ly` (IPA l + y:
-  `kaballéru` → `/ka.bal.ˈjɛː.ru/`), `ñ → ny` (`señora` → `/sɛ.njo.ra/`,
-  `España` → `/ɛs.pan.ja/`).
+  `kaballéru` → `/ka.bal.ˈjɛː.ru/`), `ñ → ny` (`señora` → `/sɛ.ˈnjo.ra/`,
+  `España` → `/ɛs.ˈpa.nja/`).
 - **Owner global vowel-glide rule (2026-12-28):** unstressed `i`/`u` before
   another vowel becomes y/w and joins the preceding consonant (`kampánia` →
   `/kam.ˈpaː.nja/`, `pasíliu` → `/pa.ˈsiː.lju/`, `funsión` → `/pun.ˈsjoːn/`);

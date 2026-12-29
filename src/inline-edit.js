@@ -107,7 +107,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
   const autoWord = () => headword.value.trim() || (hw && hw.k) || entry.w;
   const ipaHint = h('span', { class: 'field-hint' });
   const refreshAutoIpa = () => {
-    const auto = ipa(autoWord());
+    const auto = ipa(autoWord(), { loan: hw ? hw.loan : undefined });
     ipaInput.placeholder = 'auto: /' + auto + '/';
     ipaHint.textContent = 'Optional. Leave empty for automatic IPA: /' + auto + '/.';
   };
@@ -124,7 +124,7 @@ export function openInlineEditor({ entry, hw, letter, host, display, rebuild, se
       typedWord.normalize('NFC').toLowerCase() === String(originalWord).normalize('NFC').toLowerCase();
     return {
       word,
-      ipaText: typedIpa || ipa(word),
+      ipaText: typedIpa || ipa(word, { loan: hw ? hw.loan : undefined }),
       ipaOverride: Boolean(typedIpa),
       originalKey: sameWord ? originalWord : '',
       forceEdited: !sameWord,

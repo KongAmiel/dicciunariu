@@ -413,7 +413,7 @@ function headwordRow(hw) {
       'div',
       { class: 'row-head' },
       h('span', { class: 'row-word', text: displayWord(hw) }),
-      h('span', { class: 'row-ipa', text: '/' + (ipaOverrideFor(hw) || ipa(displayWord(hw))) + '/' }),
+      h('span', { class: 'row-ipa', text: '/' + (ipaOverrideFor(hw) || ipa(displayWord(hw), { loan: hw.loan })) + '/' }),
       pron ? h('span', { class: 'row-pron', text: pron }) : null,
       pos ? h('span', { class: 'pos', text: pos }) : null
     ),
@@ -445,7 +445,7 @@ function defRow(match, token) {
       'div',
       { class: 'row-head' },
       h('span', { class: 'row-word', text: displayWord(hw) }),
-      h('span', { class: 'row-ipa', text: '/' + (ipaOverrideFor(hw) || ipa(displayWord(hw))) + '/' }),
+      h('span', { class: 'row-ipa', text: '/' + (ipaOverrideFor(hw) || ipa(displayWord(hw), { loan: hw.loan })) + '/' }),
       pron ? h('span', { class: 'row-pron', text: pron }) : null,
       pos ? h('span', { class: 'pos', text: pos }) : null
     ),
@@ -883,7 +883,7 @@ function ipaRow(shownWord, speakText, hw) {
   const editedHeadword = (ed && ed.headword && String(ed.headword).trim()) || '';
   const wordForIpa = editedHeadword || shownWord;
   const ipaOverride = (hw && ipaOverrideFor(hw)) || '';
-  const ipaText = ipaOverride || ipa(wordForIpa);
+  const ipaText = ipaOverride || ipa(wordForIpa, { loan: hw ? hw.loan : undefined });
   const speak = editedHeadword || speakText || shownWord;
   const originalKey = (hw && hw.k) || '';
   const baseLetters = (value) =>

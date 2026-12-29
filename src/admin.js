@@ -445,7 +445,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
     editorDirty = false;
     const ed = editFor(key);
     const draft = editorDraft && editorDraft.key === key ? editorDraft : null;
-    const autoIpa = ipa(hw.k || entry.w);
+    const autoIpa = ipa(hw.k || entry.w, { loan: hw.loan });
     const headword = h('input', { class: 'field-input', type: 'text', value: draft ? draft.headword : (ed && ed.headword) || '' , placeholder: entry.w, autocapitalize: 'off', spellcheck: 'false' });
     const pron = h('input', { class: 'field-input', type: 'text', value: draft ? draft.pron : (ed && ed.pronunciation) || '', placeholder: entry.p || '' });
     const ipaInput = h('input', { class: 'field-input', type: 'text', value: draft ? draft.ipa : (ed && ed.ipa) || '', placeholder: 'auto: /' + autoIpa + '/', autocapitalize: 'off', spellcheck: 'false' });
@@ -463,7 +463,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
     }
     const refreshAutoIpa = () => {
       const word = headword.value.trim() || hw.k || entry.w;
-      ipaInput.placeholder = 'auto: /' + ipa(word) + '/';
+      ipaInput.placeholder = 'auto: /' + ipa(word, { loan: hw.loan }) + '/';
     };
     headword.addEventListener('input', refreshAutoIpa);
     const previewState = () => {
@@ -476,7 +476,7 @@ async function openWordEditor(box, hw, alive, onReviewChange) {
         typedWord.normalize('NFC').toLowerCase() === String(originalWord).normalize('NFC').toLowerCase();
       return {
         word,
-        ipaText: typedIpa || ipa(word),
+        ipaText: typedIpa || ipa(word, { loan: hw.loan }),
         ipaOverride: Boolean(typedIpa),
         originalKey: sameWord ? originalWord : '',
         forceEdited: !sameWord,

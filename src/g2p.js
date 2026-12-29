@@ -78,6 +78,37 @@ const WORD_IPA = {
 };
 
 
+// Owner default-stress rule (2026-12-29, confirmed by the default-stress-1
+// review: all 10 sample words approved): unaccented multisyllabic headwords
+// get penultimate stress; Spanish loans ending in a vowel, -n or -s also take
+// penultimate stress, while Spanish loans ending in another consonant take
+// final stress (alkohol, abrasador, karidad). Only the loan words ending in
+// another consonant need to be listed; every other unaccented multisyllabic
+// word takes the penultimate default. Accented headwords keep their printed
+// stress.
+const LOAN_FINAL_STRESS = new Set([
+  'abraham', 'abrasador', 'adorador', 'alkohol', 'baril', 'buskaraidul',
+  'emperador', 'emperatriz', 'espiritwal', 'esteril', 'fantasyador',
+  'ferrokaril', 'hentil', 'humedad', 'jwan', 'tamad', 'karidad',
+  'konfidensyal', 'liblib', 'mandador', 'marfil', 'metod', 'ministil',
+  'nupsyal', 'senial', 'señor', 'traidul', 'trinidad',
+]);
+
+export function isLoanFinalStressWord(word) {
+  return LOAN_FINAL_STRESS.has(String(word || '').normalize('NFC').toLowerCase().trim());
+}
+
+// True when a Spanish loan's ending takes penultimate stress (vowel, -n, -s);
+// otherwise a loan takes final stress (owner default-stress rule).
+export function hasPenultLoanEnding(word) {
+  const letters = String(word || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z]/g, '');
+  return !letters || 'aeiouns'.includes(letters[letters.length - 1]);
+}
+
 // Owner rule (2026-12-28): for multi-headword entries (comma/slash/semicolon/
 // parentheses variants, e.g. "ábe, abay", "anák, (sing.)"), the automatic
 // pronunciation uses the primary (first) headword only.
@@ -202,7 +233,7 @@ function syllabify(list) {
   return syllables;
 }
 
-export function ipa(word) {
+export function ipa(word, opts = {}) {
   const clean = primaryHeadword(word);
   const fixed = WORD_IPA[clean.normalize('NFC').toLowerCase()];
   if (fixed) return fixed;
@@ -212,9 +243,18 @@ export function ipa(word) {
   // penultimate a before a final acute vowel is long /aː/ (papák, kabúd).
   const last = syllables[syllables.length - 1] || [];
   const finalAcute = last.some((p) => p.type === 'vowel' && p.acute);
+  // Owner default-stress rule (2026-12-29): unaccented multisyllabic headwords
+  // take penultimate stress, except Spanish loans ending in a consonant other
+  // than -n/-s, which take final stress. Stress-only mark (no ː added).
+  const anyStress = syllables.some((syllable) => syllable.some((p) => p.type === 'vowel' && p.stress));
+  const loan = typeof opts.loan === 'boolean' ? opts.loan : isLoanFinalStressWord(clean);
+  let defaultStressIndex = -1;
+  if (!anyStress && syllables.length > 1) {
+    defaultStressIndex = loan && !hasPenultLoanEnding(clean) ? syllables.length - 1 : syllables.length - 2;
+  }
   return syllables
     .map((syllable, index) => {
-      const isStressed = syllable.some((p) => p.stress);
+      const isStressed = syllable.some((p) => p.stress) || index === defaultStressIndex;
       const hasGlottal = syllable.some((p) => p.glottal);
       const vowelIndex = syllable.findIndex((p) => p.type === 'vowel');
       const hasCoda = syllable.slice(vowelIndex + 1).some((p) => p.type === 'cons');

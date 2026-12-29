@@ -1,5 +1,6 @@
 // Browser speech for the dictionary: prefer the device TTS voice; if no voice
 // starts, synthesize an audible approximation from the IPA string with Web Audio.
+import { hasPenultLoanEnding, isLoanFinalStressWord } from './g2p.js';
 
 const VOWEL_FORMANTS = {
   a: [750, 1200], ə: [500, 1500], ɛ: [550, 1800], e: [500, 1850], i: [300, 2300],
@@ -374,6 +375,23 @@ const SPEAK_OVERRIDES = {
   // Multi-headword fix 3 approved 2026-12-28: ábe, abay.
   'ábe, abay': { text: 'aah behh', lang: 'fil' },
   'abe, abay': { text: 'aah behh', lang: 'fil' },
+  // Default-stress sample review approved 2026-12-29 (all 10 words; owner
+  // comments/notes followed through permanently: default stress + a/A → ah).
+  'alkansya': { text: 'al-kán-sya', lang: 'fil' },
+  'alcancia': { text: 'al-kán-sya', lang: 'fil' },
+  'alkohol': { text: 'al-ko-hól', lang: 'fil' },
+  'alcohol': { text: 'al-ko-hól', lang: 'fil' },
+  'agas': { text: 'ah-gas', lang: 'fil' },
+  'ilangílang': { text: 'i-la-ngi-lang', lang: 'fil' },
+  'ilangilang': { text: 'i-la-ngi-lang', lang: 'fil' },
+  'alangilang': { text: 'i-la-ngi-lang', lang: 'fil' },
+  'aligapgap': { text: 'ah-li-gap-gáp', lang: 'fil' },
+  'alintana': { text: 'ah-lin-ta-na', lang: 'fil' },
+  'adobe': { text: 'ah-dó-bè', lang: 'fil' },
+  'arras': { text: 'ar-ras', lang: 'fil' },
+  'abrasador': { text: 'uh-bra-sa-dór', lang: 'fil' },
+  'karidad': { text: 'ka-ri-dád', lang: 'fil' },
+  'caridad': { text: 'ka-ri-dád', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -388,7 +406,13 @@ const SPEAK_OVERRIDES = {
 // - hard g in the English-looking "-ging" syllable: ging -> ghing
 //   (alíngging -> a-líng-ghing, owner-approved gh spelling);
 // - word-final unaccented "-ngu" -> "-ngú" so the TTS says the syllable
-//   instead of spelling the letters N G U.
+//   instead of spelling the letters N G U;
+// - owner default-stress rule (2026-12-29): unaccented multisyllabic headwords
+//   get an acute accent on the default-stressed syllable (penult; Spanish
+//   loans ending in a consonant other than -n/-s take final stress);
+// - PERMANENT owner rule (2026-12-29): every headword starting with a/A has
+//   its first syllable "a" sounded as "ah" (agas → ah-gas, alintana →
+//   ah-lin-tá-na).
 const TTS_VOWELS = 'aeiouáéíóúàèìòù';
 const TTS_R_STOPS = 'bpdfgtk';
 const TTS_L_STOPS = 'bpdfgk';
@@ -517,6 +541,13 @@ export function ttsRespelling(text) {
     if (part && /^\p{L}+$/u.test(part)) letterRuns.push(index);
   });
   const lastRun = letterRuns[letterRuns.length - 1];
+  const firstRun = letterRuns[0];
+  // Owner default-stress rule (2026-12-29): applies only when the headword has
+  // no printed stress/length diacritic at all.
+  const hasStressMark = /[áéíóúâêîôûàèìòù]/.test(clean);
+  const loanFinalStress = isLoanFinalStressWord(clean) && !hasPenultLoanEnding(clean);
+  const ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
+  const accentFirstVowel = (syll) => syll.replace(/[aeiou]/, (v) => ACUTE[v] || v);
   return parts
     .map((part, index) => {
       if (!part || !/^\p{L}+$/u.test(part)) return part;
@@ -532,6 +563,17 @@ export function ttsRespelling(text) {
       if (index === lastRun && syllables[syllables.length - 1] === 'ngu') {
         syllables[syllables.length - 1] = 'ngú';
       }
+      let stressIdx = -1;
+      if (!hasStressMark && syllables.length > 1) {
+        stressIdx = index === lastRun && loanFinalStress ? syllables.length - 1 : syllables.length - 2;
+      }
+      // PERMANENT owner rule (2026-12-29): headwords starting with a/A — the
+      // first syllable "a" sounds "ah" (agas → ah-gas, alintana → ah-lin-tá-na).
+      if (index === firstRun && syllables[0] === 'a') {
+        syllables[0] = 'ah';
+        if (stressIdx === 0) stressIdx = -1; // "ah" already carries the clear initial a
+      }
+      if (stressIdx >= 0) syllables[stressIdx] = accentFirstVowel(syllables[stressIdx]);
       return syllables.join('-');
     })
     .join('');

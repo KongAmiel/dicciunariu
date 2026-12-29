@@ -124,7 +124,7 @@ for (const t of rows) {
   hw.alt = otherSpelling(hw, hw.display);
   hw.defs = ed && Array.isArray(ed.definitions) && ed.definitions.length ? ed.definitions : d;
   hw.posFinal = (ed && ed.pos) || hw.pos;
-  hw.ipa = (ed && ed.ipa) || ipa(hw.display);
+  hw.ipa = (ed && ed.ipa) || ipa(hw.display, { loan: hw.loan });
   if (!letters.has(l)) letters.set(l, { letter: l, count: 0, groups: [] });
   letters.get(l).count += 1;
   const gkey = String(k || w).normalize('NFC').toLowerCase();
