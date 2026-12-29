@@ -465,6 +465,13 @@ const SPEAK_OVERRIDES = {
   'jus sanginis': { text: 'zhi swi zhi rest!', lang: 'fil' },
   'tay!': { text: 'tay', lang: 'fil' },
   'tay! interjektion': { text: 'tay', lang: 'fil' },
+  // J sound sample batch 6 approved 2026-12-29 (3 approved; 8 respellings
+  // saved in Supabase word_edits: bingbjng→bingbing, eskjna→eskína,
+  // JudJt→Judit, sjbul→síbul, súngdo .adj→súngdo, tajd→taíd,
+  // ven er ájble→venerable, ven -tríjku lu→ventrículo).
+  'j,j': { text: 'j', lang: 'fil' },
+  'j': { text: 'j', lang: 'fil' },
+  'ven tojsa': { text: 'ben tóh-sa', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the

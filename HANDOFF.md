@@ -184,6 +184,15 @@ Updated 2026-12-26. Read this first in a new session.
   J|juan tamad → Juan Tamad; J|juan teñoso → Juan Teñosu) and
   T|tay! interjection → Tay!; deployed v299 (prerender edits 82), committed.
   Remaining 11 j words (last batch).
+- **J words batch 6 — ALL 61 j words resolved (v300, 2026-12-29):**
+  `soundbyte-pilot/j-words-6` (11 words reviewed): 3 approve — J,j / J
+  letter entries current `j`, ven tójsa `ben tóh-sa` (SPEAK_OVERRIDES added);
+  8 respelling/headword corrections saved to Supabase `word_edits`:
+  B|bingbjng → bingbing, E|eskjna → eskína, J|judjt → Judit, S|sjbul →
+  síbul, S|sungdo .adj → súngdo, T|tajd → taíd, V|ven er ajble → venerable,
+  V|ven -trijcu lo → ventrículo (prerender edits 90). Deployed v300,
+  committed. All 61 j headwords now reviewed/resolved (5 batches + last
+  batch).
 - Sound-byte pilot batch (v186, live): 100 headwords (2-syl 36, 3-syl 34,
   4-syl 21, 5-syl 9; includes 9 hard-`gr`/`ngr` words, 20 common seeds and
   stratified letters) are listed in the existing review spreadsheet tab
