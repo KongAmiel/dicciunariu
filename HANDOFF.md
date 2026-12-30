@@ -1,6 +1,34 @@
 # HANDOFF — Dicciunariu / Samson dictionary
 
-Updated 2026-12-26. Read this first in a new session.
+Updated 2026-12-30. Read this first in a new session.
+
+## Latest (2026-12-30)
+
+- All 8 survey batches complete 10/10; live service worker **v310**.
+  Odd-caps headword corrections applied via owner-run SQL and verified
+  5/5: alauH→alaulí, kaHs→Calís, kuHs→culís, MayDay→May Day,
+  SanLwís→San Luis. `word_edits` has 160 rows, all uppercase-prefix keys.
+  IndexNow submitted all 10,921 sitemap URLs.
+- Audio review queue source double-check (`audio-review-queue-1`, 76
+  rejected in-app audio entries): submitted 2026-12-30T01:11:50.836Z —
+  **74 approve / 2 reject**; backup
+  `soundbyte-pilot/audio-review-queue-1-submitted.json` / `.csv`.
+  Reject comments: A|alai → `alal`; M|mezzo → `mézzo loanword`.
+  Approve comment: A|ab-buang → `abwang other spelling`.
+  - `src/speech.js` SPEAK_OVERRIDES now maps mézzo/mezzo/mézzu/mezzu →
+    `més-so`; `alal` sound already approved in vowel-seq-1-fix2.
+  - PENDING owner SQL: `word-edits-audio-review-2026-12-30.sql`
+    (A|alai headword `alal`, B|bague headword `baguc`, M|mezzo headword
+    `mézzo` + pron `més-so`; restores 2 lost headword fields from the
+    lowercase-key fix).
+  - All 76 reviewed keys added to `AUDIO_REVIEW_RESOLVED` in
+    `src/audio-review.js` at `2026-12-30T01:11:50.836Z`; owner's local
+    audio queue clears (verified 0 rejected visible in simulation).
+  - Fix page `soundbyte-pilot/audio-review-queue-1-fix/index.html`
+    (1 card mézzu→mézzo, 12 samples, 📖 Source page 476) opened in the
+    OpenCode browser; awaiting pick.
+- Old unresolved owner decisions: row 10866 K `wángis` vs printed
+  `wangkî`; row 9551 `tala—` untouched.
 
 ## Where things stand
 
