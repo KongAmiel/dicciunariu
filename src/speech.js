@@ -780,7 +780,8 @@ export function ttsRespelling(text) {
   // Circumflex vowels are stripped (Google TTS misreads babâ as "bab");
   // grave vowels are kept: à è ì ò ù mark a stressed short final vowel + glottal
   // (owner-approved mal-dà / mit-là).
-  const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u' };
+  // Umlaut (2026-12-30): old/Spanish u (güe = gwe, ungüento, vergüenza).
+  const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', ü: 'u', ö: 'u' };
   const respelled = [...clean].map((c) => plain[c] || c).join('');
   // Owner-confirmed global sound rules for the Google girl voice (2026-12-28):
   // f→p (native speakers say p), v→b, z→s, x→ks, ch→ts, ll→ly, ñ→ny.
@@ -817,7 +818,7 @@ export function ttsRespelling(text) {
       const plain = [...w.normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
       return plain.map((c, ci, arr) => {
         const nx = arr[ci + 1];
-        if ((c === 'i' || c === 'u') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
+        if ((c === 'i' || c === 'u' || c === 'ü' || c === 'ö') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
         return c;
       }).join('');
     }).join('-');
@@ -851,7 +852,7 @@ export function ttsRespelling(text) {
       // becomes y/w (kampánia → kampánya, pasíliu → pasílyu, funsión → funsyón).
       const glided = [...part].map((c, ci) => {
         const nx = part[ci + 1];
-        if ((c === 'i' || c === 'u') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
+        if ((c === 'i' || c === 'u' || c === 'ü' || c === 'ö') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
         return c;
       }).join('');
       const syllables = ttsSyllables(glided);

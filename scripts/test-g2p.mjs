@@ -77,6 +77,11 @@ const cases = [
   ['lenggwahe', 'lɛŋ.ˈɡwa.hɛ'],
   ['sanggwák', 'saŋ.ˈɡwaːk'],
   ['tanggwák', 'taŋ.ˈɡwaːk'],
+  // Umlaut (2026-12-30): old/Spanish u (güe = gwe), not dropped.
+  ['güe', 'ɡwɛ'],
+  ['ungüentu', 'u.ˈŋwɛn.tu'],
+  ['vergüenza', 'bɛr.ˈɡwɛn.sa'],
+  ['küib', 'kwib'],
 ];
 
 let failed = 0;
@@ -137,6 +142,9 @@ const ttsCases = [
   // Owner rule 2026-12-29: every headword ending in -te sounds "tè".
   ['estánte', 'es-tán-tè'],
   ['kórte', 'kór-tè'],
+  // Umlaut (2026-12-30).
+  ['ungüentu', 'ung-wén-tu'],
+  ['vergüenza', 'ber-gwén-sa'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {

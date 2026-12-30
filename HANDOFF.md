@@ -34,6 +34,14 @@ Updated 2026-12-30. Read this first in a new session.
   (IPA /waŋ.ˈkiːʔ/), row 9551 headword `talâ` (IPA /ta.ˈlaːʔ/); SQL
   `supabase/migrations/20261230_04_owner-decisions.sql` applied, anon-verified
   2/2, `word_edits` total 163 rows. No unresolved owner decisions remain.
+- Umlaut review 14/14 approved (2026-12-30, v318): g2p+TTS now map
+  ü/ö → u (güe = gwe) instead of dropping them; 12 OCR headword fixes
+  applied via `supabase/migrations/20261230_05_umlaut-headwords.sql`
+  (büan→bilan, fusü→fusil, gansüiu→gansiliu, güe→gile, küib→kilib,
+  manteküia→mantekilia, pinsü→pinsil, rodüiu→rodilio,
+  silin-süinan→silin-silinan, supüiu→supiliu, tabüi→tabili, tipö→tipô);
+  2 real Spanish ü kept (ungüentu, vergüenza). `word_edits` 175 rows.
+  g2p tests 69/69 + 44/44.
 - Hosted-audio coverage batch 1 complete 10/10 (2026-12-30, v316–v317):
   9 hosted (`abad`, `baba-long`, `elefante`, `gadgad`, `halinghing`, `keke`,
   `mabsi`, `saba`, `tabu`) + dadapusa approved after 2 fix rounds

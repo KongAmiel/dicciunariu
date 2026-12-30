@@ -24,6 +24,9 @@ const ACCENTED = {
   á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u',
   à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u',
   â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u',
+  // Umlaut (2026-12-30): old/Spanish spelling of u (güe = gwe, ungüento,
+  // vergüenza). Previously these letters were silently dropped from the IPA.
+  ü: 'u', ö: 'u',
 };
 const VOWEL_IPA = { a: 'a', e: 'ɛ', i: 'i', o: 'o', u: 'u' };
 const CONS_IPA = {
@@ -135,7 +138,7 @@ function phonemes(word) {
     // Owner global glide rule (2026-12-28): unstressed i/u before another
     // vowel becomes y/w and joins the preceding consonant (ia→ya, iu→yu,
     // ua→wa). A stressed i/u keeps its vowel letter and diacritic (banúa).
-    if ((ch === 'i' || ch === 'u') && next && baseVowel(next)) {
+    if ((ch === 'i' || ch === 'u' || ch === 'ü' || ch === 'ö') && next && baseVowel(next)) {
       const glide = ch === 'i' ? 'j' : 'w';
       const last = out[out.length - 1];
       if (last && last.type === 'cons' && !/[jw]$/.test(last.ipa)) out[out.length - 1] = { type: 'cons', ipa: last.ipa + glide };
