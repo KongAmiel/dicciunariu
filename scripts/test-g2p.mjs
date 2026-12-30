@@ -154,6 +154,16 @@ const ttsCases = [
   // Umlaut (2026-12-30).
   ['ungüentu', 'ung-wén-tu'],
   ['vergüenza', 'ber-gwén-sa'],
+  // Hyphen TTS default stress across the whole word (2026-12-31).
+  ['ak-klis', 'ák-klis'],
+  ['kun-nyat', 'kún-nyat'],
+  ['sad-dya', 'sád-dya'],
+  // Prefix trailing hyphen dropped for TTS.
+  ['mang-', 'mang'],
+  ['palpi-', 'pál-pi'],
+  // Junk punctuation stripped for TTS.
+  ['de.^', 'de'],
+  ['pungsú¿', 'pung-sú'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {

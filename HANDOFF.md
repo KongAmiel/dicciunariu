@@ -34,6 +34,10 @@ Updated 2026-12-30. Read this first in a new session.
   (IPA /waŋ.ˈkiːʔ/), row 9551 headword `talâ` (IPA /ta.ˈlaːʔ/); SQL
   `supabase/migrations/20261230_04_owner-decisions.sql` applied, anon-verified
   2/2, `word_edits` total 163 rows. No unresolved owner decisions remain.
+- Algorithm fixes #1–#3 (2026-12-31, v320): hyphenated unaccented headwords
+  get whole-word default stress in TTS (ak-klis → ák-klis), junk punctuation
+  stripped for TTS (de.^ → de), prefix trailing hyphen dropped (mang- →
+  mang). All 31 survey words fixed.
 - Hyphen respell review 62/62 approved (2026-12-30, v319): 62 hyphenated
   headwords respelled without hyphen/double letter (ab-byáng→abyáng,
   ak-klis→aklis, ...); g2p hyphen = syllable boundary (no doubled coda);

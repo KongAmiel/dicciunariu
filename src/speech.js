@@ -765,7 +765,7 @@ function ttsSyllables(word) {
 export function ttsRespelling(text) {
   // Owner rule (2026-12-28): multi-headword entries use the primary (first)
   // headword only for the automatic TTS respelling too.
-  const clean = String(text || '')
+  let clean = String(text || '')
     .split(/[(\[,;/|]/)[0]
     .replace(/\s+/g, ' ')
     .trim()
@@ -779,6 +779,11 @@ export function ttsRespelling(text) {
   // Ha! → ha?, Aráy! → ah-raih?, Aybá! → ay-ba?) are word overrides that
   // win before this rule.
   const hadBang = /!\s*$/.test(String(text || '').split(/[(\[,;/|]/)[0].trim());
+  // Junk punctuation fix (2026-12-31): strip non-letter symbols that Google
+  // TTS reads literally (^ » ¿ _ . inside words) but keep apostrophes, hyphens
+  // and spaces. E.g. de.^ -> de, estéro.» -> estéro, pungsú¿ -> pungsú.
+  const cleanForPunct = clean.replace(/[^\p{L}\p{M}'\- ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  if (cleanForPunct) clean = cleanForPunct;
   // Circumflex vowels are stripped (Google TTS misreads babâ as "bab");
   // grave vowels are kept: à è ì ò ù mark a stressed short final vowel + glottal
   // (owner-approved mal-dà / mit-là).
@@ -847,6 +852,32 @@ export function ttsRespelling(text) {
   const loanFinalStress = isLoanFinalStressWord(clean) && !hasPenultLoanEnding(clean);
   const ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
   const accentFirstVowel = (syll) => syll.replace(/[aeiou]/, (v) => ACUTE[v] || v);
+  // Hyphenated unaccented headword (2026-12-31): the default-stress rule
+  // applies to the whole word, not per part (ak-klis -> ák-klis, sad-dya ->
+  // sád-dya, kun-nyat -> kún-nyat). Count syllables across all letter runs
+  // and pick the penult (or final for loan words).
+  const glidePart = (part) => [...part].map((c, ci) => {
+    const nx = part[ci + 1];
+    if ((c === 'i' || c === 'u' || c === 'ü' || c === 'ö') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
+    return c;
+  }).join('');
+  const syllCounts = parts.map((part) => (part && /^\p{L}+$/u.test(part) ? ttsSyllables(glidePart(part)).length : 0));
+  const syllTotal = syllCounts.reduce((a, b) => a + b, 0);
+  let globalStressRun = -1;
+  let globalStressSyll = -1;
+  if (!hasStressMark && syllTotal > 1) {
+    const target = loanFinalStress ? syllTotal - 1 : syllTotal - 2;
+    let acc = 0;
+    for (let ri = 0; ri < parts.length; ri += 1) {
+      if (!syllCounts[ri]) continue;
+      if (target < acc + syllCounts[ri]) {
+        globalStressRun = ri;
+        globalStressSyll = target - acc;
+        break;
+      }
+      acc += syllCounts[ri];
+    }
+  }
   const out = parts
     .map((part, index) => {
       if (!part || !/^\p{L}+$/u.test(part)) return part;
@@ -868,7 +899,11 @@ export function ttsRespelling(text) {
         syllables[syllables.length - 1] = 'tè';
       }
       let stressIdx = -1;
-      if (!hasStressMark && syllables.length > 1) {
+      if (index === globalStressRun && globalStressSyll >= 0) {
+        // Whole-word default stress (covers hyphenated headwords too).
+        stressIdx = globalStressSyll;
+      } else if (!hasStressMark && syllables.length > 1 && globalStressRun < 0 && syllTotal === syllables.length) {
+        // Single-run word: whole-word target is in the same run, handled above.
         stressIdx = index === lastRun && loanFinalStress ? syllables.length - 1 : syllables.length - 2;
       }
       // PERMANENT owner rule (2026-12-29): headwords starting with a/A — the
@@ -881,7 +916,10 @@ export function ttsRespelling(text) {
       return syllables.join('-');
     })
     .join('');
-  return hadBang ? out + '!' : out;
+  // Prefix entry (2026-12-31): trailing hyphen (mang-, pal-, tagá-) is a
+  // prefix marker, not a sound — drop it so the TTS says the prefix cleanly.
+  const trimmed = out.replace(/-\s*$/, '');
+  return hadBang ? trimmed + '!' : trimmed;
 }
 
 function resolveSpeech(text, originalText, forceEdited = false) {
