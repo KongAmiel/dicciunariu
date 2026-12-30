@@ -135,6 +135,13 @@ function phonemes(word) {
   for (let i = 0; i < w.length; i += 1) {
     const ch = w[i];
     const next = w[i + 1] || '';
+    // Hyphen is a syllable boundary (2026-12-30): never merge the consonants
+    // on both sides (ab-byáng -> /ab.ˈbjaːŋ/, not /abb.ˈjaːŋ/). Push a
+    // boundary marker that syllabify treats as a coda/onset cut.
+    if (ch === '-') {
+      if (out.length) out.push({ type: 'boundary' });
+      continue;
+    }
     // Owner global glide rule (2026-12-28): unstressed i/u before another
     // vowel becomes y/w and joins the preceding consonant (ia→ya, iu→yu,
     // ua→wa). A stressed i/u keeps its vowel letter and diacritic (banúa).
@@ -217,33 +224,48 @@ function phonemes(word) {
 // A syllable is an onset, one vowel and an optional coda. In a VCCV run the
 // last consonant goes with the next syllable.
 function syllabify(list) {
-  const syllables = [];
-  let current = [];
-  for (let i = 0; i < list.length; i += 1) {
-    const item = list[i];
-    if (item.type !== 'vowel') {
-      current.push(item);
+  // Split the phoneme list into chunks separated by hyphen boundary markers.
+  // Each chunk is syllabified independently, so consonants on both sides of
+  // the hyphen never merge into one coda (ab-byáng -> ab.ˈbjaːŋ, ak-klis ->
+  // ˈak.lis).
+  const chunks = [[]];
+  for (const item of list) {
+    if (item.type === 'boundary') {
+      if (chunks[chunks.length - 1].length) chunks.push([]);
       continue;
     }
-    current.push(item);
-    const cluster = [];
-    let j = i + 1;
-    while (j < list.length && list[j].type === 'cons') {
-      cluster.push(list[j]);
-      j += 1;
-    }
-    if (j < list.length) {
-      current.push(...cluster.slice(0, Math.max(0, cluster.length - 1)));
-      syllables.push(current);
-      current = cluster.length ? [cluster[cluster.length - 1]] : [];
-    } else {
-      current.push(...cluster);
-      syllables.push(current);
-      current = [];
-    }
-    i = j - 1;
+    chunks[chunks.length - 1].push(item);
   }
-  if (current.length) syllables.push(current);
+  const syllables = [];
+  for (const chunk of chunks) {
+    if (!chunk.length) continue;
+    let current = [];
+    for (let i = 0; i < chunk.length; i += 1) {
+      const item = chunk[i];
+      if (item.type !== 'vowel') {
+        current.push(item);
+        continue;
+      }
+      current.push(item);
+      const cluster = [];
+      let j = i + 1;
+      while (j < chunk.length && chunk[j].type === 'cons') {
+        cluster.push(chunk[j]);
+        j += 1;
+      }
+      if (j < chunk.length) {
+        current.push(...cluster.slice(0, Math.max(0, cluster.length - 1)));
+        syllables.push(current);
+        current = cluster.length ? [cluster[cluster.length - 1]] : [];
+      } else {
+        current.push(...cluster);
+        syllables.push(current);
+        current = [];
+      }
+      i = j - 1;
+    }
+    if (current.length) syllables.push(current);
+  }
   return syllables;
 }
 

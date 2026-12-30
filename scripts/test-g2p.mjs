@@ -82,6 +82,15 @@ const cases = [
   ['ungüentu', 'u.ˈŋwɛn.tu'],
   ['vergüenza', 'bɛr.ˈɡwɛn.sa'],
   ['küib', 'kwib'],
+  // Hyphen syllable boundary (2026-12-30): no doubled coda across the hyphen.
+  ['ab-byáng', 'ab.ˈbjaːŋ'],
+  ['ak-klis', 'ˈak.klis'],
+  ['balík-kwas', 'ba.ˈliːk.kwas'],
+  ['kan-nyán', 'kan.ˈnjaːn'],
+  // Respelled by owner 2026-12-30 (no hyphen/double letter).
+  ['abyáng', 'ab.ˈjaːŋ'],
+  ['aklis', 'ˈak.lis'],
+  ['kaládwa', 'ka.ˈlaːd.wa'],
 ];
 
 let failed = 0;

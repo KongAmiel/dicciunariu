@@ -34,6 +34,13 @@ Updated 2026-12-30. Read this first in a new session.
   (IPA /waŋ.ˈkiːʔ/), row 9551 headword `talâ` (IPA /ta.ˈlaːʔ/); SQL
   `supabase/migrations/20261230_04_owner-decisions.sql` applied, anon-verified
   2/2, `word_edits` total 163 rows. No unresolved owner decisions remain.
+- Hyphen respell review 62/62 approved (2026-12-30, v319): 62 hyphenated
+  headwords respelled without hyphen/double letter (ab-byáng→abyáng,
+  ak-klis→aklis, ...); g2p hyphen = syllable boundary (no doubled coda);
+  3 alternate spellings in `word_edits.source` (adduâ, kaláddua, sarya);
+  existing audio preserved (baliswág, kanyán, balyán). SQL
+  `supabase/migrations/20261230_06_hyphen-respell.sql`; `word_edits` 237 rows;
+  g2p tests 76/76 + 44/44.
 - Umlaut review 14/14 approved (2026-12-30, v318): g2p+TTS now map
   ü/ö → u (güe = gwe) instead of dropping them; 12 OCR headword fixes
   applied via `supabase/migrations/20261230_05_umlaut-headwords.sql`
