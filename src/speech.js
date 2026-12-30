@@ -647,12 +647,14 @@ const SPEAK_OVERRIDES = {
   'sanlwís': { text: 'san-luis', lang: 'fil' },
   'sanlwis': { text: 'san-luis', lang: 'fil' },
   // Audio review queue source double-check 2026-12-30: owner correction
-  // mézzu → mézzo (loanword keeps final -o). Global z→s rule gives més-so;
-  // keep old and corrected spellings on the same sound.
-  'mézzo': { text: 'més-so', lang: 'fil' },
-  'mezzo': { text: 'més-so', lang: 'fil' },
-  'mézzu': { text: 'més-so', lang: 'fil' },
-  'mezzu': { text: 'més-so', lang: 'fil' },
+  // mézzu → mézzo (loanword keeps final -o). Sound approved in
+  // audio-review-queue-1-fix2: raw Google fil "met zo" (owner rejected
+  // "mez-zo" with comment "met zo", then approved the "met zo" sample).
+  // Keep old and corrected spellings on the same sound.
+  'mézzo': { text: 'met zo', lang: 'fil' },
+  'mezzo': { text: 'met zo', lang: 'fil' },
+  'mézzu': { text: 'met zo', lang: 'fil' },
+  'mezzu': { text: 'met zo', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the

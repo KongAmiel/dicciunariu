@@ -12,7 +12,8 @@
 --    vowel-seq-1-fix2; also lost in the lowercase-key fix SQL).
 -- 3) M|mezzo: owner correction "mézzo loanword" — headword
 --    mézzu -> mézzo (printed spelling keeps final -o). Sound
---    follows the global z→s rule: més-so.
+--    approved in audio-review-queue-1-fix2: "met zo"
+--    (owner rejected "mez-zo", approved raw Google fil "met zo").
 -- ============================================================
 
 BEGIN;
@@ -22,7 +23,7 @@ INSERT INTO word_edits
 VALUES
   ('A|alai',  'A', 'alai',  'alal',  'alal',   now()),
   ('B|bague', 'B', 'bague', 'baguc', 'ba-guk', now()),
-  ('M|mezzo', 'M', 'mezzo', 'mézzo', 'més-so', now())
+  ('M|mezzo', 'M', 'mezzo', 'mézzo', 'met zo', now())
 ON CONFLICT (headword_key) DO UPDATE SET
   letter        = EXCLUDED.letter,
   headword_orig = EXCLUDED.headword_orig,
