@@ -823,7 +823,10 @@ export function ttsRespelling(text) {
   // (owner-approved mal-dà / mit-là).
   // Umlaut (2026-12-30): old/Spanish u (güe = gwe, ungüento, vergüenza).
   const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', ü: 'u', ö: 'u' };
-  const respelled = [...clean].map((c) => plain[c] || c).join('');
+  // Spanish güe (ungüento): split n-g so TTS says un-gwen-to (hard g),
+  // not "ung-wen" with /ŋ/. Same idea as the ngr rule below.
+  const umlautSplit = clean.replace(/ngü(?=[eiéí])/g, 'n-gü');
+  const respelled = [...umlautSplit].map((c) => plain[c] || c).join('');
   // Owner-confirmed global sound rules for the Google girl voice (2026-12-28):
   // f→p (native speakers say p), v→b, z→s, x→ks, ch→ts, ll→ly, ñ→ny.
   const mapped = respelled

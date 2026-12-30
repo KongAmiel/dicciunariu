@@ -79,7 +79,7 @@ const cases = [
   ['tanggwák', 'taŋ.ˈɡwaːk'],
   // Umlaut (2026-12-30): old/Spanish u (güe = gwe), not dropped.
   ['güe', 'ɡwɛ'],
-  ['ungüentu', 'u.ˈŋwɛn.tu'],
+  ['ungüentu', 'un.ˈɡwɛn.tu'],
   ['vergüenza', 'bɛr.ˈɡwɛn.sa'],
   ['küib', 'kwib'],
   // Hyphen syllable boundary (2026-12-30): no doubled coda across the hyphen.
@@ -159,7 +159,7 @@ const ttsCases = [
   ['estánte', 'es-tán-tè'],
   ['kórte', 'kór-tè'],
   // Umlaut (2026-12-30).
-  ['ungüentu', 'ung-wen-tu'],
+  ['ungüentu', 'un-gwen-tu'],
   ['vergüenza', 'ber-gwen-sa'],
   // Hyphen TTS default stress across the whole word (2026-12-31).
   ['ak-klis', 'ak-klis'],

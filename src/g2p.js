@@ -203,10 +203,16 @@ function phonemes(word) {
         acute: acute(ch),
       });
     } else if (ch === 'n' && next === 'g') {
-      pushCons('ŋ');
-      // In "ngr" (kongrésu, gangréna...) the g belongs to the following /gr/
-      // onset, not to the "ng" digraph; leave it for the /gr/ rule below.
-      if (w[i + 2] !== 'r') i += 1;
+      // Spanish güe (ungüento): the g is a hard /g/ + w, not the ng digraph
+      // /ŋ/ — keep n and let the g+ü glide rule below handle gü.
+      if (w[i + 2] === 'ü') {
+        pushCons('n');
+      } else {
+        pushCons('ŋ');
+        // In "ngr" (kongrésu, gangréna...) the g belongs to the following /gr/
+        // onset, not to the "ng" digraph; leave it for the /gr/ rule below.
+        if (w[i + 2] !== 'r') i += 1;
+      }
     } else if (ch === 'g' && next === 'r') {
       // Keep /gr/ together as one onset unit so syllabify never splits it into
       // a coda /g/ + onset /r/ (agresívu, prográma, konsagrá, négra...).
