@@ -36,7 +36,7 @@ const CONS_IPA = {
 
 // Owner-confirmed sound-matched IPA for the words whose audio/pronunciation was
 // reviewed with the owner. These supersede the automatic rules (e.g. the short
-// first syllable of karát /kə.ˈraːt/, kabúg /kə.ˈbuːɡ/, abú /ə.ˈbuː/ from the
+// first syllable of karát /kə.ˈraːt/, kabúg /kə.ˈbuɡ/, abú /ə.ˈbu/ from the
 // chosen clips, the hard /gr/ of gangréna, and the final /hi/ of engranáhe
 // from the chosen "enggranahi" clip). Include K and printed spellings where
 // the spelling differs. bába/babâ stay on the automatic rules.
@@ -333,11 +333,6 @@ export function ipa(word, opts = {}) {
   // penultimate a before a final acute vowel is long /aː/ (papák, kabúd).
   const last = syllables[syllables.length - 1] || [];
   const finalAcute = last.some((p) => p.type === 'vowel' && p.acute);
-  // Owner 2026-12-30: "ung" sounds "oong" in every headword (upung →
-  // oo-poong, ungkát /uːŋ.ˈkaːt/, úngkit /ˈuːŋ.kit/, búngsul /ˈbuːŋ.sul/):
-  // the u immediately before ŋ is long (not any u in a syllable that also
-  // contains ŋ, e.g. úngul /ˈuː.ŋul/). (ungüento Spanish un-gwe excluded.)
-  const ungLong = /ung(?![ü])/i.test(clean);
   // Owner default-stress rule (2026-12-29): unaccented multisyllabic headwords
   // take penultimate stress, except Spanish loans ending in a consonant other
   // than -n/-s, which take final stress. Stress-only mark (no ː added).
@@ -350,8 +345,6 @@ export function ipa(word, opts = {}) {
   return syllables
     .map((syllable, index) => {
       const isStressed = syllable.some((p) => p.stress) || index === defaultStressIndex;
-      // u immediately followed by the ŋ coda only (úŋ), not ŋ+u (ŋul).
-      const forceLong = ungLong && syllable.some((p, pi) => p.type === 'vowel' && p.ipa === 'u' && syllable[pi + 1] && syllable[pi + 1].type === 'cons' && syllable[pi + 1].ipa === 'ŋ');
       const hasGlottal = syllable.some((p) => p.glottal);
       const vowelIndex = syllable.findIndex((p) => p.type === 'vowel');
       const hasCoda = syllable.slice(vowelIndex + 1).some((p) => p.type === 'cons');
@@ -365,8 +358,9 @@ export function ipa(word, opts = {}) {
           // Closed-syllable a stays short /a/ (sangguní); acute/circumflex
           // vowels are long/stressed, grave vowels are stressed but short.
           // Owner 2026-12-30: short u lahat — u never takes the length mark.
+          // Owner 2026-12-30: short u lahat — u never takes the length mark.
           if (p.ipa === 'u') return 'u';
-          return p.ipa + ((p.long || forceLong) ? 'ː' : '');
+          return p.ipa + (p.long ? 'ː' : '');
         })
         .join('');
       return (isStressed ? 'ˈ' : '') + text + (hasGlottal ? 'ʔ' : '');

@@ -1,6 +1,5 @@
 // Browser speech for the dictionary: prefer the device TTS voice; if no voice
 // starts, synthesize an audible approximation from the IPA string with Web Audio.
-import { hasPenultLoanEnding, isLoanFinalStressWord } from './g2p.js';
 
 const VOWEL_FORMANTS = {
   a: [750, 1200], ə: [500, 1500], ɛ: [550, 1800], e: [500, 1850], i: [300, 2300],
@@ -886,38 +885,9 @@ export function ttsRespelling(text) {
   });
   const lastRun = letterRuns[letterRuns.length - 1];
   const firstRun = letterRuns[0];
-  // Owner default-stress rule (2026-12-29): applies only when the headword has
-  // no printed stress/length diacritic at all.
-  const hasStressMark = /[áéíóúâêîôûàèìòù]/.test(clean);
-  const loanFinalStress = isLoanFinalStressWord(clean) && !hasPenultLoanEnding(clean);
-  const ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
-  const accentFirstVowel = (syll) => syll.replace(/[aeiou]/, (v) => ACUTE[v] || v);
-  // Hyphenated unaccented headword (2026-12-31): the default-stress rule
-  // applies to the whole word, not per part (ak-klis -> ák-klis, sad-dya ->
-  // sád-dya, kun-nyat -> kún-nyat). Count syllables across all letter runs
-  // and pick the penult (or final for loan words).
-  const glidePart = (part) => [...part].map((c, ci) => {
-    const nx = part[ci + 1];
-    if ((c === 'i' || c === 'u' || c === 'ü' || c === 'ö') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
-    return c;
-  }).join('');
-  const syllCounts = parts.map((part) => (part && /^\p{L}+$/u.test(part) ? ttsSyllables(glidePart(part)).length : 0));
-  const syllTotal = syllCounts.reduce((a, b) => a + b, 0);
-  let globalStressRun = -1;
-  let globalStressSyll = -1;
-  if (!hasStressMark && syllTotal > 1) {
-    const target = loanFinalStress ? syllTotal - 1 : syllTotal - 2;
-    let acc = 0;
-    for (let ri = 0; ri < parts.length; ri += 1) {
-      if (!syllCounts[ri]) continue;
-      if (target < acc + syllCounts[ri]) {
-        globalStressRun = ri;
-        globalStressSyll = target - acc;
-        break;
-      }
-      acc += syllCounts[ri];
-    }
-  }
+  // Owner 2026-12-30 (sacab): TTS no longer adds acute accents for default
+  // stress — acute lengthens the vowel; stress is left to the voice and the
+  // hyphenated syllables. Accents come only from the printed spelling.
   const out = parts
     .map((part, index) => {
       if (!part || !/^\p{L}+$/u.test(part)) return part;
@@ -942,38 +912,15 @@ export function ttsRespelling(text) {
       if (index === lastRun && syllables[syllables.length - 1] === 'te') {
         syllables[syllables.length - 1] = 'tè';
       }
-      // Closed-syllable u→oo rule reverted (2026-12-30): owner — gutul "tul"
-      // became "tuol" with oo. Keep plain u; gutgut/gulguria use overrides.
-      // Owner 2026-12-30 (sacab: no diacritic but long sa): default stress is
-      // NOT written as an acute accent (acute lengthens vowels in TTS).
-      // Accents come only from the printed spelling; stress is left to the voice.
-      let stressIdx = -1;
       // PERMANENT owner rule (2026-12-29): headwords starting with a/A — the
       // first syllable "a" sounds "ah" (agas → ah-gas, alintana → ah-lin-tá-na).
       if (index === firstRun && syllables[0] === 'a') {
         syllables[0] = 'ah';
-        if (stressIdx === 0) stressIdx = -1; // "ah" already carries the clear initial a
       }
-      // Owner rule (2026-12-30, audio-review-queue (1) CSV, utút "ooh"
-      // precedent): word-initial u/ú sounds "oo" (uran → oo-rán, úray →
-      // óo-ray), not the letter name "yu".
-      // Owner 2026-12-30: uran "nagiging ooran, dapat short u lang" → u-rán;
-      // upa "naging oopa" → u-pa. Initial u stays plain short u (the old
-      // "initial u → oo" rule is removed; only ung→oong applies).
       // Spanish ungüento = oong-GHEN-toh (owner).
-      // Initial ú/ù is short u in TTS (accent lengthens wrongly): úpa → u-pa,
-      // úray → u-ray, úki → u-ki (owner 2026-12-30).
-      if (index === firstRun && /^[úù]/.test(syllables[0])) {
-        syllables[0] = 'u' + syllables[0].slice(1);
-      }
       if (index === firstRun && /^ungü/i.test(clean) && /^u/.test(syllables[0])) {
-        // Spanish ungüento = oong-GHEN-toh (owner).
         syllables[0] = 'oo' + syllables[0].slice(1);
       }
-      // Owner 2026-12-30 "short u lahat": u is plain short u everywhere
-      // (ungul → un-gul? no: úngul = u-ngul; upung → u-pung). The ung→oong
-      // rule is removed; only the general u vowel stays plain.
-      if (stressIdx >= 0) syllables[stressIdx] = accentFirstVowel(syllables[stressIdx]);
       // Owner 2026-12-30 "short u lahat": u/ú/ù are always short u in TTS
       // (accent would make Google read the vowel long): búngsul → bung-sul,
       // sumpúng → sum-pung, úray → u-ray, útút → u-tut.
