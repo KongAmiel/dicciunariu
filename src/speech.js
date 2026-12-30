@@ -666,9 +666,10 @@ const SPEAK_OVERRIDES = {
   'baguk-bagúkan': { text: 'ba-dyuk-ba-dyú-kan', lang: 'fil' },
   'baguc-bagucan': { text: 'ba-dyuk-ba-dyú-kan', lang: 'fil' },
   // Owner 2026-12-30: gutgut (gutgút) — TTS reads "gut" as English gut
-  // (/gʌt/, "gut feeling") and the 2nd gut as "dyut". Use oo for u.
-  'gutgut': { text: 'goot-góot', lang: 'fil' },
-  'gutgút': { text: 'goot-góot', lang: 'fil' },
+  // (/gʌt/, "gut feeling") and the 2nd gut as "dyut". Owner: both "gut"
+  // syllables must have the same value ("go-owt"): goot-goot.
+  'gutgut': { text: 'goot-goot', lang: 'fil' },
+  'gutgút': { text: 'goot-goot', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
