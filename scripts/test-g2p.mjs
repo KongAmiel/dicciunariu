@@ -117,7 +117,7 @@ const ttsCases = [
   ['kongrésu', 'kong-gré-su'],
   ['ingrátu', 'ing-grá-tu'],
   ['engranáhe', 'eng-gra-ná-he'],
-  ['Ungría', 'ung-grí-a'],
+  ['Ungría', 'oong-grí-a'],
   ['agresívu', 'ah-gre-sí-bu'],
   ['prográma', 'pro-grá-ma'],
   ['danúm', 'da-núm'],
@@ -159,7 +159,7 @@ const ttsCases = [
   ['estánte', 'es-tán-tè'],
   ['kórte', 'kór-tè'],
   // Umlaut (2026-12-30).
-  ['ungüentu', 'un-gwen-tu'],
+  ['ungüentu', 'oon-gwen-tu'],
   ['vergüenza', 'ber-gwen-sa'],
   // Hyphen TTS default stress across the whole word (2026-12-31).
   ['ak-klis', 'ak-klis'],

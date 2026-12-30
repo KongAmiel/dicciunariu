@@ -823,8 +823,8 @@ export function ttsRespelling(text) {
   // (owner-approved mal-dà / mit-là).
   // Umlaut (2026-12-30): old/Spanish u (güe = gwe, ungüento, vergüenza).
   const plain = { â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', ü: 'u', ö: 'u' };
-  // Spanish güe (ungüento): split n-g so TTS says un-gwen-to (hard g),
-  // not "ung-wen" with /ŋ/. Same idea as the ngr rule below.
+  // Spanish güe (ungüento): split n-g so the g is a hard /g/ + w
+  // (oong-gwen-to = "oong-GHEN-toh"), not the ng digraph /ŋ/.
   const umlautSplit = clean.replace(/ngü(?=[eiéí])/g, 'n-gü');
   const respelled = [...umlautSplit].map((c) => plain[c] || c).join('');
   // Owner-confirmed global sound rules for the Google girl voice (2026-12-28):
@@ -954,11 +954,13 @@ export function ttsRespelling(text) {
       // Owner rule (2026-12-30, audio-review-queue (1) CSV, utút "ooh"
       // precedent): word-initial u/ú sounds "oo" (uran → oo-rán, úray →
       // óo-ray), not the letter name "yu".
-      if (index === firstRun && syllables[0] === 'u') {
-        syllables[0] = 'oo';
-        if (stressIdx === 0) { syllables[0] = 'óo'; stressIdx = -1; }
-      } else if (index === firstRun && syllables[0] === 'ú') {
-        syllables[0] = 'óo';
+      // Initial syllable starting with u/ú sounds "oo" (uran → oo-rán,
+      // ungüento → oong-gwen-to, owner Spanish "oong-GHEN-toh").
+      if (index === firstRun && /^u/.test(syllables[0])) {
+        syllables[0] = 'oo' + syllables[0].slice(1);
+        if (stressIdx === 0) { syllables[0] = 'óo' + syllables[0].slice(2); stressIdx = -1; }
+      } else if (index === firstRun && /^ú/.test(syllables[0])) {
+        syllables[0] = 'óo' + syllables[0].slice(1);
         if (stressIdx === 0) stressIdx = -1;
       }
       if (stressIdx >= 0) syllables[stressIdx] = accentFirstVowel(syllables[stressIdx]);
