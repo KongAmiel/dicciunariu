@@ -110,9 +110,10 @@ vowel letter and diacritic (`banúa`).
   TTS `báy-ki`, `kay-bát`. Stressed `í`/`ú` stays a vowel (`aíre` `/a.ˈiː.rɛ/`).
 - **Owner u-initial rule (2026-12-30, utút "ooh" precedent + 13-word review):**
   word-initial `u`/`ú` sounds `oo` in TTS (`urán` → `oo-rán`, `úray` → `óo-ray`).
-- **Owner Kapampangan phoneme rule (2026-12-30, gutgut):** avoid the English
-  /ʌ/ "gut" reading — closed-syllable `u`/`ú` in TTS is written `oo`
-  (`gutgut` → `goot-góot`, `danúm` → `da-nóom`); open syllables keep `u`.
+- **Owner Kapampangan phoneme note (2026-12-30, gutgut/gutul):** the global
+  closed-syllable `u`→`oo` rule was reverted (it turned `tul` into `tuol`);
+  plain `u` stays. `gutgut` uses override `goot-goot`; `gulguria` override
+  `gool-gu-rya`.
 - **Owner gu→dyu review (2026-12-30):** `bagul`, `bagut`, `baguc-bagucan`:
   `gu` sounds `dyu` (`/ba.ˈdjuːl/`, `/ba.ˈdjuːt/`, `/ba.ˈdjuk.ba.ˈdjuː.kan/`;
   TTS `ba-dyul`, `ba-dyut`, `ba-dyuk-ba-dyú-kan`).

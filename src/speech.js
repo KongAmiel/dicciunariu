@@ -670,6 +670,20 @@ const SPEAK_OVERRIDES = {
   // syllables must have the same value ("go-owt"): goot-goot.
   'gutgut': { text: 'goot-goot', lang: 'fil' },
   'gutgút': { text: 'goot-goot', lang: 'fil' },
+  // Owner 2026-12-30: gulguria — TTS read "gul dyu riya"; must be
+  // "gul gu rya" (gool-gu-rya, gu as /gu/ not dyu).
+  'gulguria': { text: 'gool-gu-rya', lang: 'fil' },
+  'gulgúria': { text: 'gool-gu-rya', lang: 'fil' },
+  // Owner 2026-12-30: gutus — "tus" sounded "tuous"; short tus.
+  // "kung ano spelling yun lang ang sound": short u, no lengthening.
+  'gutus': { text: 'gu-tus', lang: 'fil' },
+  'gutús': { text: 'gu-tus', lang: 'fil' },
+  'gutul': { text: 'gu-tul', lang: 'fil' },
+  'gutúl': { text: 'gu-tul', lang: 'fil' },
+  // Owner 2026-12-30: gutut — "tut" should sound "toot" (as in boot) with
+  // the final t kept ("sa tut nawawala ang t"): gu-too-t.
+  'gutut': { text: 'gu-too-t', lang: 'fil' },
+  'gutút': { text: 'gu-too-t', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -915,15 +929,8 @@ export function ttsRespelling(text) {
       if (index === lastRun && syllables[syllables.length - 1] === 'te') {
         syllables[syllables.length - 1] = 'tè';
       }
-      // Owner rule (2026-12-30, gutgut): avoid the English /ʌ/ "gut" reading.
-      // A closed-syllable u/ú is written "oo" in the TTS respelling
-      // (gutgut -> goot-góot, danúm -> da-nóom); open syllables keep u.
-      for (let si = 0; si < syllables.length; si += 1) {
-        const syl = syllables[si];
-        if (/^(?:[^aeiou]*)(?:u|ú)(?:[^aeiou]+)$/.test(syl) && !/oo/.test(syl)) {
-          syllables[si] = syl.replace(/ú/, 'óo').replace(/(?<!ó)u/, 'oo');
-        }
-      }
+      // Closed-syllable u→oo rule reverted (2026-12-30): owner — gutul "tul"
+      // became "tuol" with oo. Keep plain u; gutgut/gulguria use overrides.
       let stressIdx = -1;
       if (index === globalStressRun && globalStressSyll >= 0) {
         // Whole-word default stress (covers hyphenated headwords too).

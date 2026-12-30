@@ -117,13 +117,13 @@ const ttsCases = [
   ['kongrésu', 'kong-gré-su'],
   ['ingrátu', 'ing-grá-tu'],
   ['engranáhe', 'eng-gra-ná-he'],
-  ['Ungría', 'oong-grí-a'],
+  ['Ungría', 'ung-grí-a'],
   ['agresívu', 'ah-gre-sí-bu'],
   ['prográma', 'pro-grá-ma'],
-  ['danúm', 'da-nóom'],
+  ['danúm', 'da-núm'],
   ['alangán', 'ah-la-ngán'],
   ['alipís', 'ah-li-pís'],
-  ['kasundwan', 'ka-sóon-dwan'],
+  ['kasundwan', 'ka-sún-dwan'],
   ['balintwád', 'ba-lin-twád'],
   ['alíngging', 'ah-líng-ghing'],
   ['alingóngu', 'ah-li-ngó-ngú'],
@@ -141,7 +141,7 @@ const ttsCases = [
   ['España', 'es-pá-nya'],
   ['kampánia', 'kam-pá-nya'],
   ['pasíliu', 'pa-sí-lyu'],
-  ['funsión', 'poon-syón'],
+  ['funsión', 'pun-syón'],
   ['kaballéru', 'ka-ba-lyé-ru'],
   ['larawan', 'la-rá-wan'],
   // Owner default-stress rule + a/A → ah rule (2026-12-29).
@@ -159,23 +159,24 @@ const ttsCases = [
   ['estánte', 'es-tán-tè'],
   ['kórte', 'kór-tè'],
   // Umlaut (2026-12-30).
-  ['ungüentu', 'oong-wén-tu'],
+  ['ungüentu', 'ung-wén-tu'],
   ['vergüenza', 'ber-gwén-sa'],
   // Hyphen TTS default stress across the whole word (2026-12-31).
   ['ak-klis', 'ák-klis'],
-  ['kun-nyat', 'kóon-nyat'],
+  ['kun-nyat', 'kún-nyat'],
   ['sad-dya', 'sád-dya'],
   // Prefix trailing hyphen dropped for TTS.
   ['mang-', 'mang'],
   ['palpi-', 'pál-pi'],
   // Junk punctuation stripped for TTS.
   ['de.^', 'de'],
-  ['pungsú¿', 'poong-sú'],
+  ['pungsú¿', 'pung-sú'],
   // ai diphthong (baiki "ba ay ki") + initial u -> oo (uran/úray).
   ['báiki', 'báy-ki'],
   ['kaibát', 'kay-bát'],
   ['urán', 'oo-rán'],
   ['úray', 'óo-ray'],
+  ['gutúl', 'gu-túl'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {
