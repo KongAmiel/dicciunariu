@@ -30,8 +30,10 @@ Updated 2026-12-30. Read this first in a new session.
     `mez-zo` with comment "met zo" → `audio-review-queue-1-fix2` approved
     `met zo` (backups `audio-review-queue-1-fix-submitted.*` and
     `audio-review-queue-1-fix2-submitted.*`); submitted tabs closed.
-- Old unresolved owner decisions: row 10866 K `wángis` vs printed
-  `wangkî`; row 9551 `tala—` untouched.
+- Owner decisions DONE (2026-12-30): row 10866 headword `wangkî`
+  (IPA /waŋ.ˈkiːʔ/), row 9551 headword `talâ` (IPA /ta.ˈlaːʔ/); SQL
+  `word-edits-owner-decisions-2026-12-30.sql` applied, anon-verified 2/2,
+  `word_edits` total 163 rows. No unresolved owner decisions remain.
 
 ## Where things stand
 
