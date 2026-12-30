@@ -684,6 +684,9 @@ const SPEAK_OVERRIDES = {
   // the final t kept ("sa tut nawawala ang t"): gu-too-t.
   'gutut': { text: 'gu-too-t', lang: 'fil' },
   'gutút': { text: 'gu-too-t', lang: 'fil' },
+  // Owner 2026-12-30: guliac — sound per spelling (gu-li-ac), not "dyulayac".
+  'guliac': { text: 'gu-li-ac', lang: 'fil' },
+  'gulyak': { text: 'gu-li-ac', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the

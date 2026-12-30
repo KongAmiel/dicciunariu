@@ -86,6 +86,10 @@ const WORD_IPA = {
   bagut: 'ba.ˈdjuːt',
   'baguk-bagúkan': 'ba.ˈdjuk.ba.ˈdjuː.kan',
   'baguc-bagucan': 'ba.ˈdjuk.ba.ˈdjuː.kan',
+  // Owner 2026-12-30: guliac — sound follows the spelling (gu-li-ac), not
+  // the gulyak glide: /ɡu.ˈli.ak/.
+  'guliac': 'ɡu.ˈli.ak',
+  gulyak: 'ɡu.ˈli.ak',
 };
 
 
