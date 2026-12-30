@@ -91,12 +91,18 @@ for (const [key, entries] of byK) {
   }
 }
 
-// Guard: accent-stripped lookup must NOT share bábâ's clip with babâ or bába.
+// Guard: accent-distinct words keep their own clips. bábâ (strong glottal)
+// and babâ (long final a, batch 1 hosted) are separate entries with separate
+// files; bába must not reuse either.
 const distinct = ['bábâ', 'babâ', 'bába'].filter((k) => byK.has(normKey(k)));
-const distinctMapped = distinct.filter((k) => recordedNorm.has(normKey(k)));
-if (distinctMapped.length !== 1 || distinctMapped[0] !== 'bábâ') {
-  mismatches.push(['accent-distinct baba family', distinctMapped]);
+const clipOf = (k) => recordedNorm.get(normKey(k))?.url || null;
+if (clipOf('bábâ') && clipOf('babâ') && clipOf('bábâ') === clipOf('babâ')) {
+  mismatches.push(['accent-distinct baba family', 'bábâ and babâ share one clip']);
 }
+if (clipOf('bába')) {
+  mismatches.push(['accent-distinct baba family', 'bába must not have a hosted clip']);
+}
+const distinctMapped = distinct.map((k) => `${k}=${clipOf(k) || 'none'}`);
 
 console.log(`RECORDED_AUDIO keys: ${Object.keys(recorded).length}`);
 console.log(`duplicate K groups: ${dupGroups.length}, entries: ${dupEntries}`);

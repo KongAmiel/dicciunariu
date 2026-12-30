@@ -32,8 +32,14 @@ Updated 2026-12-30. Read this first in a new session.
     `audio-review-queue-1-fix2-submitted.*`); submitted tabs closed.
 - Owner decisions DONE (2026-12-30): row 10866 headword `wangkî`
   (IPA /waŋ.ˈkiːʔ/), row 9551 headword `talâ` (IPA /ta.ˈlaːʔ/); SQL
-  `word-edits-owner-decisions-2026-12-30.sql` applied, anon-verified 2/2,
-  `word_edits` total 163 rows. No unresolved owner decisions remain.
+  `supabase/migrations/20261230_04_owner-decisions.sql` applied, anon-verified
+  2/2, `word_edits` total 163 rows. No unresolved owner decisions remain.
+- Hosted-audio coverage batch 1 complete 10/10 (2026-12-30, v316–v317):
+  9 hosted (`abad`, `baba-long`, `elefante`, `gadgad`, `halinghing`, `keke`,
+  `mabsi`, `saba`, `tabu`) + dadapusa approved after 2 fix rounds
+  (`da-ra-pu-sa!`, `dadapusa.mp3`). RECORDED_AUDIO 266 keys, 10 new clips in
+  SW SHELL_FILES; bábâ/babâ separate clips. ~10,667 K spellings still
+  TTS-only (next batches pending).
 
 ## Where things stand
 

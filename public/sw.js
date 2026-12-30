@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v315';
+const VERSION = 'v317';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -241,6 +241,18 @@ const SHELL_FILES = [
   '/audio/abe.mp3',
   // animál girl-voice imitation approved 2026-12-29 (ah-ni-màl)
   '/audio/animal.mp3',
+  // Hosted-audio coverage batch 1 approved 2026-12-30
+  '/audio/abad.mp3',
+  '/audio/baba-long.mp3',
+  '/audio/elefante.mp3',
+  '/audio/gadgad.mp3',
+  '/audio/halinghing.mp3',
+  '/audio/keke.mp3',
+  '/audio/mabsi.mp3',
+  '/audio/saba.mp3',
+  '/audio/tabu.mp3',
+  // Hosted-audio coverage batch 1 fix: dadapusa (abrupt punchy)
+  '/audio/dadapusa.mp3',
 ];
 
 // Core data files: cached at install so the dictionary and its search index

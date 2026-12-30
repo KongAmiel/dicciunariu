@@ -1372,6 +1372,29 @@ const RECORDED_AUDIO = {
   // Multi-headword fix 3 approved 2026-12-28: ábe, abay → ah behh.
   'ábe, abay': '/audio/abe.mp3',
   'abe, abay': '/audio/abe.mp3',
+  // Hosted-audio coverage batch 1 approved 2026-12-30 (audio-sample-1,
+  // 9 approve / 1 reject). Picks: abàd `abad`, babâ `ba-ba` (long final
+  // a; bábâ strong-glottal clip stays separate), elefante `e-le-fan-té`,
+  // gadgad `gadgad`, halinghing `ha-ling-hing`, keke `ke-ke`,
+  // mabsî `mabsee`, sabà `sa-ba`, tabú `ta-bu`. Strip accents too (same
+  // word, no other accent-distinct clip shares the key).
+  'abàd': '/audio/abad.mp3',
+  'elefante': '/audio/elefante.mp3',
+  'gadgad': '/audio/gadgad.mp3',
+  'halinghing': '/audio/halinghing.mp3',
+  'keke': '/audio/keke.mp3',
+  'mabsî': '/audio/mabsi.mp3',
+  'sabà': '/audio/saba.mp3',
+  'tabú': '/audio/tabu.mp3',
+  'babâ': '/audio/baba-long.mp3',
+  'abad': '/audio/abad.mp3',
+  'mabsi': '/audio/mabsi.mp3',
+  'saba': '/audio/saba.mp3',
+  'tabu': '/audio/tabu.mp3',
+  'baba': '/audio/baba-long.mp3',
+  // Hosted-audio coverage batch 1 fix: dadapusa approved 2026-12-30
+  // ("make all syllable abrupt punchy") — da-ra-pu-sa!
+  'dadapusa': '/audio/dadapusa.mp3',
 };
 
 function recordedAudio(spokenText, originalText) {
