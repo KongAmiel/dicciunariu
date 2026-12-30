@@ -19,10 +19,10 @@ Updated 2026-12-30. Read this first in a new session.
     `met zo` (owner approved `met zo` in audio-review-queue-1-fix2 after
     rejecting `mez-zo` with comment "met zo"); `alal` sound already
     approved in vowel-seq-1-fix2.
-  - PENDING owner SQL: `word-edits-audio-review-2026-12-30.sql`
-    (A|alai headword `alal`, B|bague headword `baguc`, M|mezzo headword
-    `mézzo` + pron `met zo`; restores 2 lost headword fields from the
-    lowercase-key fix).
+  - DONE (2026-12-30, Management API): `word-edits-audio-review-2026-12-30.sql`
+    applied — A|alai headword `alal`/pron `alal`, B|bague headword `baguc`/
+    pron `ba-guk`, M|mezzo headword `mézzo`/pron `met zo`; anon-verified
+    3/3, `word_edits` total 161 rows.
   - All 76 reviewed keys added to `AUDIO_REVIEW_RESOLVED` in
     `src/audio-review.js` at `2026-12-30T01:11:50.836Z`; owner's local
     audio queue clears (verified 0 rejected visible in simulation).
