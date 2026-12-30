@@ -682,8 +682,8 @@ const SPEAK_OVERRIDES = {
   'gutúl': { text: 'gu-tul', lang: 'fil' },
   // Owner 2026-12-30: gutut — "tut" should sound "toot" (as in boot) with
   // the final t kept ("sa tut nawawala ang t"): gu-too-t.
-  'gutut': { text: 'gu-too-t', lang: 'fil' },
-  'gutút': { text: 'gu-too-t', lang: 'fil' },
+  'gutut': { text: 'gu-toot', lang: 'fil' },
+  'gutút': { text: 'gu-toot', lang: 'fil' },
   // Owner 2026-12-30: gulyak — not separate "gu-li ac"; sound as spelled
   // gulyak ("gul-yak").
   'guliac': { text: 'gul-yak', lang: 'fil' },
@@ -938,14 +938,10 @@ export function ttsRespelling(text) {
       }
       // Closed-syllable u→oo rule reverted (2026-12-30): owner — gutul "tul"
       // became "tuol" with oo. Keep plain u; gutgut/gulguria use overrides.
+      // Owner 2026-12-30 (sacab: no diacritic but long sa): default stress is
+      // NOT written as an acute accent (acute lengthens vowels in TTS).
+      // Accents come only from the printed spelling; stress is left to the voice.
       let stressIdx = -1;
-      if (index === globalStressRun && globalStressSyll >= 0) {
-        // Whole-word default stress (covers hyphenated headwords too).
-        stressIdx = globalStressSyll;
-      } else if (!hasStressMark && syllables.length > 1 && globalStressRun < 0 && syllTotal === syllables.length) {
-        // Single-run word: whole-word target is in the same run, handled above.
-        stressIdx = index === lastRun && loanFinalStress ? syllables.length - 1 : syllables.length - 2;
-      }
       // PERMANENT owner rule (2026-12-29): headwords starting with a/A — the
       // first syllable "a" sounds "ah" (agas → ah-gas, alintana → ah-lin-tá-na).
       if (index === firstRun && syllables[0] === 'a') {

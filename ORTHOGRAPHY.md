@@ -77,8 +77,11 @@ vowel letter and diacritic (`banúa`).
   `LOAN_FINAL_STRESS` in `src/g2p.js`; accented headwords keep their printed
   stress. Headword corrections (`alangilang` → `ilangílang` in Supabase
   `word_edits`) get the automatic rule from the corrected spelling.
-- **TTS respelling (owner rules 2026-12-29):** unaccented multisyllabic
-  headwords get an acute accent on the default-stressed syllable, and **every
+- **Owner 2026-12-30 (sacab):** TTS no longer adds acute accents for default
+  stress (acute lengthens vowels); unaccented spelling stays short
+  (`sa-kab`). Accents stay only when the spelling has them.
+- **TTS respelling (owner rules 2026-12-29):** (superseded 2026-12-30 for
+  the acute-accent part) **every
   headword starting with `a`/`A` sounds its first-syllable `a` as `ah`**
   (`agas` → `ah-gas`, `alintana` → `ah-lin-tá-na`, `agresívu` →
   `ah-gre-sí-bu`). Every headword ending in `-te` sounds `tè` (short open e,
