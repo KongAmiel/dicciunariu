@@ -34,6 +34,12 @@ Updated 2026-12-30. Read this first in a new session.
   (IPA /waŋ.ˈkiːʔ/), row 9551 headword `talâ` (IPA /ta.ˈlaːʔ/); SQL
   `supabase/migrations/20261230_04_owner-decisions.sql` applied, anon-verified
   2/2, `word_edits` total 163 rows. No unresolved owner decisions remain.
+- 13-word audio review rules (2026-12-30, v321–v323): ai diphthong
+  (báiki /ˈbaːj.ki/, kaibát /kaj.ˈbaːt/), initial u/ú → oo in TTS (urán
+  oo-rán), gu→dyu for bagul/bagut/baguc-bagucan (ba-dyul, ba-dyut,
+  ba-dyuk-ba-dyú-kan), gutgut → goot-góot + closed-syllable u/ú → oo
+  (danúm da-nóom); 13 queue keys in AUDIO_REVIEW_RESOLVED. g2p 81/81 +
+  55/55; live v323.
 - Algorithm fixes #1–#3 (2026-12-31, v320): hyphenated unaccented headwords
   get whole-word default stress in TTS (ak-klis → ák-klis), junk punctuation
   stripped for TTS (de.^ → de), prefix trailing hyphen dropped (mang- →

@@ -127,6 +127,20 @@ export const AUDIO_REVIEW_RESOLVED = {
   'B|balisungsung': '2026-12-26T02:36:00.000Z',
   'A|alipup': '2026-12-26T02:38:00.000Z',
   'A|abe, abay': '2026-12-28T10:45:40.000Z',
+  // Owner audio review queue (1) 2026-12-30: 13 rejected entries fixed/reviewed.
+  'B|bagut': '2026-12-30T02:45:00.000Z',
+  'B|bagul': '2026-12-30T02:45:00.000Z',
+  'B|baguc-bagucan': '2026-12-30T02:45:00.000Z',
+  'B|baiki': '2026-12-30T02:45:00.000Z',
+  'U|uran': '2026-12-30T02:45:00.000Z',
+  'U|urali': '2026-12-30T02:45:00.000Z',
+  'U|uray': '2026-12-30T02:45:00.000Z',
+  'U|ukil': '2026-12-30T02:45:00.000Z',
+  'U|ukiat': '2026-12-30T02:45:00.000Z',
+  'U|uki': '2026-12-30T02:45:00.000Z',
+  'U|upung': '2026-12-30T02:45:00.000Z',
+  'U|upaya': '2026-12-30T02:45:00.000Z',
+  'U|ungüento': '2026-12-30T02:45:00.000Z',
   // multi-headword fix 4 approved 2026-12-28 (aah behh)
   // Audio review queue source double-check 2026-12-30: all 76 reviewed
   // entries (74 approve, 2 corrections) cleared from the local queue.

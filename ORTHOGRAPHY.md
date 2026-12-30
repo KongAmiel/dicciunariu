@@ -104,6 +104,18 @@ vowel letter and diacritic (`banúa`).
   another vowel becomes y/w and joins the preceding consonant (`kampánia` →
   `/kam.ˈpaː.nja/`, `pasíliu` → `/pa.ˈsiː.lju/`, `funsión` → `/pun.ˈsjoːn/`);
   a stressed vowel keeps its letter and diacritic (`banúa` → `/ba.ˈnuː.a/`).
+- **Owner diphthong rule (2026-12-30, baiki review "ba ay ki"):** an unstressed
+  `i`/`u` after a vowel, followed by a consonant or end, is a diphthong
+  off-glide: `báiki` `/ˈbaːj.ki/`, `kaibát` `/kaj.ˈbaːt/`, `laing` `/ˈlajŋ/`;
+  TTS `báy-ki`, `kay-bát`. Stressed `í`/`ú` stays a vowel (`aíre` `/a.ˈiː.rɛ/`).
+- **Owner u-initial rule (2026-12-30, utút "ooh" precedent + 13-word review):**
+  word-initial `u`/`ú` sounds `oo` in TTS (`urán` → `oo-rán`, `úray` → `óo-ray`).
+- **Owner Kapampangan phoneme rule (2026-12-30, gutgut):** avoid the English
+  /ʌ/ "gut" reading — closed-syllable `u`/`ú` in TTS is written `oo`
+  (`gutgut` → `goot-góot`, `danúm` → `da-nóom`); open syllables keep `u`.
+- **Owner gu→dyu review (2026-12-30):** `bagul`, `bagut`, `baguc-bagucan`:
+  `gu` sounds `dyu` (`/ba.ˈdjuːl/`, `/ba.ˈdjuːt/`, `/ba.ˈdjuk.ba.ˈdjuː.kan/`;
+  TTS `ba-dyul`, `ba-dyut`, `ba-dyuk-ba-dyú-kan`).
 - `â ê î ô û` mark a guttural vowel with a glottal stop.
 - `à è ì ò ù` mark a stressed short vowel (no length mark). A word-final
   grave vowel also carries a glottal stop: `maldà` `/mal.ˈdaʔ/`, `mitlà`

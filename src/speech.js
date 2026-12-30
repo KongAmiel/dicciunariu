@@ -657,6 +657,18 @@ const SPEAK_OVERRIDES = {
   'mezzo': { text: 'met zo', lang: 'fil' },
   'mézzu': { text: 'met zo', lang: 'fil' },
   'mezzu': { text: 'met zo', lang: 'fil' },
+  // Owner audio review queue 2026-12-30: bagul/bagut/baguc-bagucan —
+  // "gu" sounds dyu (dju): bagul -> ba-dyul, bagut -> ba-dyut.
+  'bagul': { text: 'ba-dyul', lang: 'fil' },
+  'bagúl': { text: 'ba-dyul', lang: 'fil' },
+  'bagut': { text: 'ba-dyut', lang: 'fil' },
+  'bagút': { text: 'ba-dyut', lang: 'fil' },
+  'baguk-bagúkan': { text: 'ba-dyuk-ba-dyú-kan', lang: 'fil' },
+  'baguc-bagucan': { text: 'ba-dyuk-ba-dyú-kan', lang: 'fil' },
+  // Owner 2026-12-30: gutgut (gutgút) — TTS reads "gut" as English gut
+  // (/gʌt/, "gut feeling") and the 2nd gut as "dyut". Use oo for u.
+  'gutgut': { text: 'goot-góot', lang: 'fil' },
+  'gutgút': { text: 'goot-góot', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
@@ -888,7 +900,11 @@ export function ttsRespelling(text) {
         if ((c === 'i' || c === 'u' || c === 'ü' || c === 'ö') && nx && TTS_VOWELS.includes(nx)) return c === 'i' ? 'y' : 'w';
         return c;
       }).join('');
-      const syllables = ttsSyllables(glided);
+      // Owner diphthong rule (2026-12-30, baiki "ba ay ki"): unstressed i/u
+      // after a vowel with a consonant/end after it is an off-glide:
+      // báiki -> báy-ki, kaibát -> kay-bát, laing -> layng.
+      const diph = glided.replace(/([aáàâeéèêoóòôuúùû])([iu])(?![aeiouáéíóúàèìòùâêîôû])/g, (m, v, g) => v + (g === 'i' ? 'y' : 'w'));
+      const syllables = ttsSyllables(diph);
       if (!syllables.length) return part;
       if (index === lastRun && syllables[syllables.length - 1] === 'ngu') {
         syllables[syllables.length - 1] = 'ngú';
@@ -897,6 +913,15 @@ export function ttsRespelling(text) {
       // headword ending in -te sounds tè (short open e, no "ey" glide).
       if (index === lastRun && syllables[syllables.length - 1] === 'te') {
         syllables[syllables.length - 1] = 'tè';
+      }
+      // Owner rule (2026-12-30, gutgut): avoid the English /ʌ/ "gut" reading.
+      // A closed-syllable u/ú is written "oo" in the TTS respelling
+      // (gutgut -> goot-góot, danúm -> da-nóom); open syllables keep u.
+      for (let si = 0; si < syllables.length; si += 1) {
+        const syl = syllables[si];
+        if (/^(?:[^aeiou]*)(?:u|ú)(?:[^aeiou]+)$/.test(syl) && !/oo/.test(syl)) {
+          syllables[si] = syl.replace(/ú/, 'óo').replace(/(?<!ó)u/, 'oo');
+        }
       }
       let stressIdx = -1;
       if (index === globalStressRun && globalStressSyll >= 0) {
@@ -911,6 +936,16 @@ export function ttsRespelling(text) {
       if (index === firstRun && syllables[0] === 'a') {
         syllables[0] = 'ah';
         if (stressIdx === 0) stressIdx = -1; // "ah" already carries the clear initial a
+      }
+      // Owner rule (2026-12-30, audio-review-queue (1) CSV, utút "ooh"
+      // precedent): word-initial u/ú sounds "oo" (uran → oo-rán, úray →
+      // óo-ray), not the letter name "yu".
+      if (index === firstRun && syllables[0] === 'u') {
+        syllables[0] = 'oo';
+        if (stressIdx === 0) { syllables[0] = 'óo'; stressIdx = -1; }
+      } else if (index === firstRun && syllables[0] === 'ú') {
+        syllables[0] = 'óo';
+        if (stressIdx === 0) stressIdx = -1;
       }
       if (stressIdx >= 0) syllables[stressIdx] = accentFirstVowel(syllables[stressIdx]);
       return syllables.join('-');

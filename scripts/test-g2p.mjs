@@ -91,6 +91,13 @@ const cases = [
   ['abyáng', 'ab.ˈjaːŋ'],
   ['aklis', 'ˈak.lis'],
   ['kaládwa', 'ka.ˈlaːd.wa'],
+  // Owner review 2026-12-30 (13-word audio review): ai diphthong;
+  // bagul/bagut/baguc-bagucan gu -> dyu.
+  ['báiki', 'ˈbaːj.ki'],
+  ['kaibát', 'kaj.ˈbaːt'],
+  ['bagúl', 'ba.ˈdjuːl'],
+  ['bagút', 'ba.ˈdjuːt'],
+  ['baguk-bagúkan', 'ba.ˈdjuk.ba.ˈdjuː.kan'],
 ];
 
 let failed = 0;
@@ -110,13 +117,13 @@ const ttsCases = [
   ['kongrésu', 'kong-gré-su'],
   ['ingrátu', 'ing-grá-tu'],
   ['engranáhe', 'eng-gra-ná-he'],
-  ['Ungría', 'ung-grí-a'],
+  ['Ungría', 'oong-grí-a'],
   ['agresívu', 'ah-gre-sí-bu'],
   ['prográma', 'pro-grá-ma'],
-  ['danúm', 'da-núm'],
+  ['danúm', 'da-nóom'],
   ['alangán', 'ah-la-ngán'],
   ['alipís', 'ah-li-pís'],
-  ['kasundwan', 'ka-sún-dwan'],
+  ['kasundwan', 'ka-sóon-dwan'],
   ['balintwád', 'ba-lin-twád'],
   ['alíngging', 'ah-líng-ghing'],
   ['alingóngu', 'ah-li-ngó-ngú'],
@@ -134,7 +141,7 @@ const ttsCases = [
   ['España', 'es-pá-nya'],
   ['kampánia', 'kam-pá-nya'],
   ['pasíliu', 'pa-sí-lyu'],
-  ['funsión', 'pun-syón'],
+  ['funsión', 'poon-syón'],
   ['kaballéru', 'ka-ba-lyé-ru'],
   ['larawan', 'la-rá-wan'],
   // Owner default-stress rule + a/A → ah rule (2026-12-29).
@@ -152,18 +159,23 @@ const ttsCases = [
   ['estánte', 'es-tán-tè'],
   ['kórte', 'kór-tè'],
   // Umlaut (2026-12-30).
-  ['ungüentu', 'ung-wén-tu'],
+  ['ungüentu', 'oong-wén-tu'],
   ['vergüenza', 'ber-gwén-sa'],
   // Hyphen TTS default stress across the whole word (2026-12-31).
   ['ak-klis', 'ák-klis'],
-  ['kun-nyat', 'kún-nyat'],
+  ['kun-nyat', 'kóon-nyat'],
   ['sad-dya', 'sád-dya'],
   // Prefix trailing hyphen dropped for TTS.
   ['mang-', 'mang'],
   ['palpi-', 'pál-pi'],
   // Junk punctuation stripped for TTS.
   ['de.^', 'de'],
-  ['pungsú¿', 'pung-sú'],
+  ['pungsú¿', 'poong-sú'],
+  // ai diphthong (baiki "ba ay ki") + initial u -> oo (uran/úray).
+  ['báiki', 'báy-ki'],
+  ['kaibát', 'kay-bát'],
+  ['urán', 'oo-rán'],
+  ['úray', 'óo-ray'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {

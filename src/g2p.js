@@ -78,6 +78,14 @@ const WORD_IPA = {
   mitla: 'mit.ˈlaʔ',
   'achára': 'ə.ˈtsaː.ra',
   achara: 'ə.ˈtsaː.ra',
+  // Owner review 2026-12-30 (audio-review-queue (1) CSV): bagul/bagut/
+  // baguc-bagucan — "gu" sounds dyu (dju).
+  'bagúl': 'ba.ˈdjuːl',
+  bagul: 'ba.ˈdjuːl',
+  'bagút': 'ba.ˈdjuːt',
+  bagut: 'ba.ˈdjuːt',
+  'baguk-bagúkan': 'ba.ˈdjuk.ba.ˈdjuː.kan',
+  'baguc-bagucan': 'ba.ˈdjuk.ba.ˈdjuː.kan',
 };
 
 
@@ -141,6 +149,22 @@ function phonemes(word) {
     if (ch === '-') {
       if (out.length) out.push({ type: 'boundary' });
       continue;
+    }
+    // Owner diphthong rule (2026-12-30, baiki review "ba ay ki"): after a
+    // vowel, a following unaccented i/u (with no vowel after it) is a
+    // diphthong off-glide, not a separate syllable: baiki -> /ˈbaːj.ki/,
+    // kaibát -> /kaj.ˈbaːt/, laing -> /ˈlajŋ/. (Stressed í/ú stay vowels:
+    // aíre /a.ˈiː.rɛ/.)
+    const prevOut = out[out.length - 1];
+    if (
+      (ch === 'i' || ch === 'u') && !acute(ch) && !grave(ch) && !glottal(ch) &&
+      next && !baseVowel(next) && prevOut && prevOut.type === 'vowel' && !prevOut.glottal
+    ) {
+      const last = out[out.length - 1];
+      if (last && last.type === 'vowel') {
+        out.push({ type: 'cons', ipa: ch === 'i' ? 'j' : 'w' });
+        continue;
+      }
     }
     // Owner global glide rule (2026-12-28): unstressed i/u before another
     // vowel becomes y/w and joins the preceding consonant (ia→ya, iu→yu,
