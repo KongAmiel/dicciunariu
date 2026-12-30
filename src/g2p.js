@@ -42,23 +42,23 @@ const CONS_IPA = {
 // the spelling differs. bába/babâ stay on the automatic rules.
 const WORD_IPA = {
   'bábâ': 'ˈbaː.ˈbaːʔ',
-  'sumpúng': 'sum.ˈpuːŋ',
-  sumpung: 'sum.ˈpuːŋ',
+  'sumpúng': 'sum.ˈpuŋ',
+  sumpung: 'sum.ˈpuŋ',
   'karát': 'kə.ˈraːt',
   karat: 'kə.ˈraːt',
   carat: 'kə.ˈraːt',
-  'kabúg': 'kə.ˈbuːɡ',
-  kabug: 'kə.ˈbuːɡ',
-  cabug: 'kə.ˈbuːɡ',
-  'salabadiúc': 'sə.lə.bə.di.ˈuːk',
-  salabadiuc: 'sə.lə.bə.di.ˈuːk',
-  'lipúru': 'li.ˈpuː.ru',
-  lipuro: 'li.ˈpuː.ru',
+  'kabúg': 'kə.ˈbuɡ',
+  kabug: 'kə.ˈbuɡ',
+  cabug: 'kə.ˈbuɡ',
+  'salabadiúc': 'sə.lə.bə.di.ˈuk',
+  salabadiuc: 'sə.lə.bə.di.ˈuk',
+  'lipúru': 'li.ˈpu.ru',
+  lipuro: 'li.ˈpu.ru',
   'kawáli': 'kə.ˈwaː.li',
   kawali: 'kə.ˈwaː.li',
   cauali: 'kə.ˈwaː.li',
-  'abú': 'ə.ˈbuː',
-  abu: 'ə.ˈbuː',
+  'abú': 'ə.ˈbu',
+  abu: 'ə.ˈbu',
   'ábut': 'ˈaː.but',
   abut: 'ˈaː.but',
   'papák': 'paː.ˈpaːk',
@@ -80,15 +80,24 @@ const WORD_IPA = {
   achara: 'ə.ˈtsaː.ra',
   // Owner review 2026-12-30 (audio-review-queue (1) CSV): bagul/bagut/
   // baguc-bagucan — "gu" sounds dyu (dju).
-  'bagúl': 'ba.ˈdjuːl',
-  bagul: 'ba.ˈdjuːl',
-  'bagút': 'ba.ˈdjuːt',
-  bagut: 'ba.ˈdjuːt',
-  'baguk-bagúkan': 'ba.ˈdjuk.ba.ˈdjuː.kan',
-  'baguc-bagucan': 'ba.ˈdjuk.ba.ˈdjuː.kan',
+  'bagúl': 'ba.ˈdjul',
+  bagul: 'ba.ˈdjul',
+  'bagút': 'ba.ˈdjut',
+  bagut: 'ba.ˈdjut',
+  'baguk-bagúkan': 'ba.ˈdjuk.ba.ˈdju.kan',
+  'baguc-bagucan': 'ba.ˈdjuk.ba.ˈdju.kan',
   // Owner 2026-12-30: gulyak — headword stays gulyak; sound "gul-yak".
   'guliac': 'ˈɡul.jak',
   gulyak: 'ˈɡul.jak',
+  // Owner 2026-12-30: ungul — say ung-ul (ng coda, short u): /ˈuŋ.ul/.
+  ungul: 'ˈuŋ.ul',
+  'úngul': 'ˈuŋ.ul',
+  // Owner 2026-12-30: upa — short u (stress only, no length): /ˈu.pa/.
+  upa: 'ˈu.pa',
+  'úpa': 'ˈu.pa',
+  // Owner 2026-12-30: uran — short u (stress on ran): /u.ˈran/.
+  uran: 'u.ˈran',
+  'urán': 'u.ˈran',
   // Owner 2026-12-30: guyud — per spelling (short u): /ˈɡu.jud/.
   guyud: 'ˈɡu.jud',
   'gúyud': 'ˈɡu.jud',
@@ -326,7 +335,8 @@ export function ipa(word, opts = {}) {
   const finalAcute = last.some((p) => p.type === 'vowel' && p.acute);
   // Owner 2026-12-30: "ung" sounds "oong" in every headword (upung →
   // oo-poong, ungkát /uːŋ.ˈkaːt/, úngkit /ˈuːŋ.kit/, búngsul /ˈbuːŋ.sul/):
-  // u before ŋ is long. (ungüento Spanish un-gwe is excluded.)
+  // the u immediately before ŋ is long (not any u in a syllable that also
+  // contains ŋ, e.g. úngul /ˈuː.ŋul/). (ungüento Spanish un-gwe excluded.)
   const ungLong = /ung(?![ü])/i.test(clean);
   // Owner default-stress rule (2026-12-29): unaccented multisyllabic headwords
   // take penultimate stress, except Spanish loans ending in a consonant other
@@ -340,7 +350,8 @@ export function ipa(word, opts = {}) {
   return syllables
     .map((syllable, index) => {
       const isStressed = syllable.some((p) => p.stress) || index === defaultStressIndex;
-      const forceLong = ungLong && syllable.some((p) => p.type === 'vowel' && p.ipa === 'u') && syllable.some((p) => p.type === 'cons' && p.ipa === 'ŋ');
+      // u immediately followed by the ŋ coda only (úŋ), not ŋ+u (ŋul).
+      const forceLong = ungLong && syllable.some((p, pi) => p.type === 'vowel' && p.ipa === 'u' && syllable[pi + 1] && syllable[pi + 1].type === 'cons' && syllable[pi + 1].ipa === 'ŋ');
       const hasGlottal = syllable.some((p) => p.glottal);
       const vowelIndex = syllable.findIndex((p) => p.type === 'vowel');
       const hasCoda = syllable.slice(vowelIndex + 1).some((p) => p.type === 'cons');
@@ -353,6 +364,8 @@ export function ipa(word, opts = {}) {
           }
           // Closed-syllable a stays short /a/ (sangguní); acute/circumflex
           // vowels are long/stressed, grave vowels are stressed but short.
+          // Owner 2026-12-30: short u lahat — u never takes the length mark.
+          if (p.ipa === 'u') return 'u';
           return p.ipa + ((p.long || forceLong) ? 'ː' : '');
         })
         .join('');

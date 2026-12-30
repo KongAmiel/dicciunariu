@@ -688,6 +688,9 @@ const SPEAK_OVERRIDES = {
   // gulyak ("gul-yak").
   'guliac': { text: 'gul-yak', lang: 'fil' },
   'gulyak': { text: 'gul-yak', lang: 'fil' },
+  // Owner 2026-12-30: ungul — say "ung-ul" (ng coda), not "u-ngul" (ul).
+  'ungul': { text: 'ung-ul', lang: 'fil' },
+  'úngul': { text: 'ung-ul', lang: 'fil' },
   // Owner 2026-12-30: guyud — sound per spelling gu-yud (short u), not gú-yud.
   'guyud': { text: 'gu-yud', lang: 'fil' },
   'gúyud': { text: 'gu-yud', lang: 'fil' },
@@ -954,23 +957,29 @@ export function ttsRespelling(text) {
       // Owner rule (2026-12-30, audio-review-queue (1) CSV, utút "ooh"
       // precedent): word-initial u/ú sounds "oo" (uran → oo-rán, úray →
       // óo-ray), not the letter name "yu".
-      // Initial syllable starting with u/ú sounds short "oo" (owner 2026-12-30:
-      // upung oo-poong, uki short oo). No acute on oo (acute lengthens).
-      if (index === firstRun && /^u/.test(syllables[0])) {
-        syllables[0] = 'oo' + syllables[0].slice(1);
-        if (stressIdx === 0) stressIdx = -1;
-      } else if (index === firstRun && /^ú/.test(syllables[0])) {
-        syllables[0] = 'oo' + syllables[0].slice(1);
-        if (stressIdx === 0) stressIdx = -1;
+      // Owner 2026-12-30: uran "nagiging ooran, dapat short u lang" → u-rán;
+      // upa "naging oopa" → u-pa. Initial u stays plain short u (the old
+      // "initial u → oo" rule is removed; only ung→oong applies).
+      // Spanish ungüento = oong-GHEN-toh (owner).
+      // Initial ú/ù is short u in TTS (accent lengthens wrongly): úpa → u-pa,
+      // úray → u-ray, úki → u-ki (owner 2026-12-30).
+      if (index === firstRun && /^[úù]/.test(syllables[0])) {
+        syllables[0] = 'u' + syllables[0].slice(1);
       }
-      // Owner 2026-12-30: "ung" sounds "oong" in every headword (upung →
-      // oo-poong, búngsul → boong-sul) — u before ng written oong.
-      for (let si = 0; si < syllables.length; si += 1) {
-        if (/úng|ung/.test(syllables[si]) && !/ungü/.test(syllables[si])) {
-          syllables[si] = syllables[si].replace(/úng/g, 'oong').replace(/ung/g, 'oong');
-        }
+      if (index === firstRun && /^ungü/i.test(clean) && /^u/.test(syllables[0])) {
+        // Spanish ungüento = oong-GHEN-toh (owner).
+        syllables[0] = 'oo' + syllables[0].slice(1);
       }
+      // Owner 2026-12-30 "short u lahat": u is plain short u everywhere
+      // (ungul → un-gul? no: úngul = u-ngul; upung → u-pung). The ung→oong
+      // rule is removed; only the general u vowel stays plain.
       if (stressIdx >= 0) syllables[stressIdx] = accentFirstVowel(syllables[stressIdx]);
+      // Owner 2026-12-30 "short u lahat": u/ú/ù are always short u in TTS
+      // (accent would make Google read the vowel long): búngsul → bung-sul,
+      // sumpúng → sum-pung, úray → u-ray, útút → u-tut.
+      for (let si = 0; si < syllables.length; si += 1) {
+        syllables[si] = syllables[si].replace(/[úù]/g, 'u');
+      }
       return syllables.join('-');
     })
     .join('');
