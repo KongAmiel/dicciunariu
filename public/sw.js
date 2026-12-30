@@ -1,5 +1,5 @@
 /* Dicciunariu service worker — offline after the first visit. */
-const VERSION = 'v314';
+const VERSION = 'v315';
 const SHELL = `dic-shell-${VERSION}`;
 const DATA = `dic-data-${VERSION}`;
 
@@ -243,11 +243,17 @@ const SHELL_FILES = [
   '/audio/animal.mp3',
 ];
 
+// Core data files: cached at install so the dictionary and its search index
+// work offline right after the first visit (3.8 MB runtime data).
+const DATA_FILES = ['/data/kapampangan-runtime.json'];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(SHELL);
       await cache.addAll(SHELL_FILES.map((u) => new Request(u, { cache: 'reload' }))).catch(() => {});
+      const dataCache = await caches.open(DATA);
+      await dataCache.addAll(DATA_FILES.map((u) => new Request(u, { cache: 'reload' }))).catch(() => {});
       self.skipWaiting();
     })()
   );

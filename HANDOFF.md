@@ -4,7 +4,7 @@ Updated 2026-12-30. Read this first in a new session.
 
 ## Latest (2026-12-30)
 
-- All 8 survey batches complete 10/10; live service worker **v313**.
+- All 8 survey batches complete 10/10; live service worker **v315**.
   Odd-caps headword corrections applied via owner-run SQL and verified
   5/5: alauH→alaulí, kaHs→Calís, kuHs→culís, MayDay→May Day,
   SanLwís→San Luis. `word_edits` has 160 rows, all uppercase-prefix keys.
@@ -38,13 +38,17 @@ Updated 2026-12-30. Read this first in a new session.
 ## Where things stand
 
 - Repo: `/home/kongamiel/Documents/Default Project/dicciunariu-github`
-- Branch: `main`. Latest feature commit `e3b3440` ("Add 100-word sound-byte
-  pilot audio and admin sheet link"), pushed to GitHub.
+- Branch: `main`, working tree clean at v315 (service-worker **v315**,
+  11,199 data rows, `word_edits` 163 rows). Latest feature commit
+  `5073ca0` (owner decisions wangkî + talâ) followed by v315 (offline
+  data cache + tests + migrations). Pushed to GitHub.
 - Live: `https://kapampangan.vercel.app` (Vercel project `dicciunariu`) at
-  service-worker **v264**, 11,199 data rows. Translator tests 71/71 pass, G2P
-  tests pass (28/28 IPA cases, 6/6 TTS `ngr` cases, 11,199 headword checks:
-  0 long schwa, 0 missing `/gr/`), audio-sharing check passes; Vite build
-  passes.
+  service-worker **v315**.
+- Tests: G2P 65/65 + 42/42, 11,199 headword checks (0 long schwa, 0 missing
+  `/gr/`), translator 81/81, audio-sharing 0 mismatches, overrides audit
+  0 problems; Vite build passes.
+- SQL migrations now live in `supabase/migrations/` (numbered
+  `20261230_01..04`); loose root `.sql` files were moved there.
 - Admin audio review (v187–v190, live): in Admin → Words search, open a word,
   press **Listen**, then **✓ Approve** or **✗ Reject** right after Listen.
   The same buttons are also in the signed-in inline word editor on word pages

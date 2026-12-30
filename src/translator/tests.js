@@ -39,6 +39,18 @@ export const TEST_CASES = [
   { en: 'I am here.', kp: 'Ati ku keni.', must: ['Ati', 'ku', 'keni'], why: ['locative'] },
   { en: 'I will be here tomorrow.', kp: 'Ati ku keni bukas.', must: ['Ati', 'ku', 'keni', 'bukas'], why: ['locative'] },
   { en: 'I was there yesterday.', kp: 'Ati ku keta nápun.', must: ['Ati', 'ku', 'keta', 'nápun'], why: ['locative'] },
+  // Extra coverage (2026-12-30): negation, ongoing/completed with other
+  // pronouns, questions, and place/possession shapes.
+  { en: 'We will not eat rice.', kp: 'E tamu mangan nási.', must: ['E tamu', 'mangan', 'nási'], why: ['negative', 'tamu', 'absolutive'] },
+  { en: 'She is drinking water.', kp: 'Miminum yang danum.', must: ['Miminum', 'yang danum'], why: ['actor focus', 'ongoing'] },
+  { en: 'He drank water.', kp: 'Minum yang danum.', must: ['Minum', 'yang danum'], why: ['actor focus', 'completed'] },
+  { en: 'They drank water.', kp: 'Minum lang danum.', must: ['Minum', 'lang danum'], why: ['actor focus', 'completed', 'absolutive'] },
+  { en: 'I will write a book.', kp: 'Sumulat kung libro.', must: ['Sumulat', 'kung libro'], why: ['not yet started', 'actor focus'] },
+  { en: 'Do you have money?', kp: 'Atin kang koalta?', must: ['Atin', 'kang koalta'], why: ['question', 'possession'] },
+  { en: 'Is she cooking rice?', kp: 'Lulutu yang náse?', must: ['Lulutu', 'yang náse'], why: ['question', 'ongoing', 'vowel change'] },
+  { en: 'Where is the market?', kp: 'Nu ya karin ing palengki?', must: ['Nu', 'ya', 'karin', 'ing palengki'], why: ['question'] },
+  { en: 'The dog is not eating.', kp: 'Ali ya mámangan ing asu.', must: ['Ali ya', 'mámangan', 'ing asu'], why: ['negative', 'actor focus'] },
+  { en: 'How are you?', kp: 'Makananu ka?', must: ['Makananu', 'ka'], why: ['question'] },
 ];
 
 // Three sentences that must also come back from Kapampangan to English.

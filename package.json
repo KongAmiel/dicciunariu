@@ -15,7 +15,8 @@
     "android:release": "./scripts/build-android.sh release",
     "test:translator": "node scripts/test-translator.mjs",
     "test:g2p": "node scripts/test-g2p.mjs",
-    "test:audio-sharing": "node scripts/check-audio-sharing.mjs"
+    "test:audio-sharing": "node scripts/check-audio-sharing.mjs",
+    "test:overrides": "node scripts/check-overrides.mjs"
   },
   "devDependencies": {
     "pdfjs-dist": "^4.10.38",
