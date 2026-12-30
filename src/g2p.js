@@ -89,6 +89,9 @@ const WORD_IPA = {
   // Owner 2026-12-30: gulyak — headword stays gulyak; sound "gul-yak".
   'guliac': 'ˈɡul.jak',
   gulyak: 'ˈɡul.jak',
+  // Owner 2026-12-30: guyud — per spelling (short u): /ˈɡu.jud/.
+  guyud: 'ˈɡu.jud',
+  'gúyud': 'ˈɡu.jud',
 };
 
 

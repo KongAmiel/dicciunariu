@@ -688,6 +688,9 @@ const SPEAK_OVERRIDES = {
   // gulyak ("gul-yak").
   'guliac': { text: 'gul-yak', lang: 'fil' },
   'gulyak': { text: 'gul-yak', lang: 'fil' },
+  // Owner 2026-12-30: guyud — sound per spelling gu-yud (short u), not gú-yud.
+  'guyud': { text: 'gu-yud', lang: 'fil' },
+  'gúyud': { text: 'gu-yud', lang: 'fil' },
 };
 
 // Apply the headword pronunciation values across the dictionary for the
