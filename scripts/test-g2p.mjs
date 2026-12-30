@@ -32,7 +32,7 @@ const cases = [
   ['prográma', 'pro.ˈɡraː.ma'],
   ['konsagrá', 'kon.saː.ˈɡraː'],
   ['négra', 'ˈnɛː.ɡra'],
-  ['Ungría', 'uŋ.ˈɡriː.a'],
+  ['Ungría', 'uːŋ.ˈɡriː.a'],
   ['maldà', 'mal.ˈdaʔ'],
   ['mitlà', 'mit.ˈlaʔ'],
   ['salà', 'sa.ˈlaʔ'],
@@ -98,6 +98,11 @@ const cases = [
   ['bagúl', 'ba.ˈdjuːl'],
   ['bagút', 'ba.ˈdjuːt'],
   ['baguk-bagúkan', 'ba.ˈdjuk.ba.ˈdjuː.kan'],
+  // Owner 2026-12-30: initial ung- sounds oong (long u before ŋ).
+  ['ungkát', 'uːŋ.ˈkaːt'],
+  ['unggák', 'uːŋ.ˈɡaːk'],
+  ['úngkit', 'ˈuːŋ.kit'],
+  ['úngsul', 'ˈuːŋ.sul'],
 ];
 
 let failed = 0;
@@ -170,13 +175,17 @@ const ttsCases = [
   ['palpi-', 'pal-pi'],
   // Junk punctuation stripped for TTS.
   ['de.^', 'de'],
-  ['pungsú¿', 'pung-sú'],
+  ['pungsú¿', 'poong-sú'],
   // ai diphthong (baiki "ba ay ki") + initial u -> oo (uran/úray).
   ['báiki', 'báy-ki'],
   ['kaibát', 'kay-bát'],
   ['urán', 'oo-rán'],
-  ['úray', 'óo-ray'],
+  ['úray', 'oo-ray'],
   ['gutúl', 'gu-túl'],
+  ['upung', 'oo-poong'],
+  ['uki', 'oo-ki'],
+  ['úngkit', 'oong-kit'],
+  ['búngsul', 'boong-sul'],
 ];
 let ttsFailed = 0;
 for (const [word, expected] of ttsCases) {

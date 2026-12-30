@@ -324,6 +324,10 @@ export function ipa(word, opts = {}) {
   // penultimate a before a final acute vowel is long /aː/ (papák, kabúd).
   const last = syllables[syllables.length - 1] || [];
   const finalAcute = last.some((p) => p.type === 'vowel' && p.acute);
+  // Owner 2026-12-30: "ung" sounds "oong" in every headword (upung →
+  // oo-poong, ungkát /uːŋ.ˈkaːt/, úngkit /ˈuːŋ.kit/, búngsul /ˈbuːŋ.sul/):
+  // u before ŋ is long. (ungüento Spanish un-gwe is excluded.)
+  const ungLong = /ung(?![ü])/i.test(clean);
   // Owner default-stress rule (2026-12-29): unaccented multisyllabic headwords
   // take penultimate stress, except Spanish loans ending in a consonant other
   // than -n/-s, which take final stress. Stress-only mark (no ː added).
@@ -336,6 +340,7 @@ export function ipa(word, opts = {}) {
   return syllables
     .map((syllable, index) => {
       const isStressed = syllable.some((p) => p.stress) || index === defaultStressIndex;
+      const forceLong = ungLong && syllable.some((p) => p.type === 'vowel' && p.ipa === 'u') && syllable.some((p) => p.type === 'cons' && p.ipa === 'ŋ');
       const hasGlottal = syllable.some((p) => p.glottal);
       const vowelIndex = syllable.findIndex((p) => p.type === 'vowel');
       const hasCoda = syllable.slice(vowelIndex + 1).some((p) => p.type === 'cons');
@@ -348,7 +353,7 @@ export function ipa(word, opts = {}) {
           }
           // Closed-syllable a stays short /a/ (sangguní); acute/circumflex
           // vowels are long/stressed, grave vowels are stressed but short.
-          return p.ipa + (p.long ? 'ː' : '');
+          return p.ipa + ((p.long || forceLong) ? 'ː' : '');
         })
         .join('');
       return (isStressed ? 'ˈ' : '') + text + (hasGlottal ? 'ʔ' : '');

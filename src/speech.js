@@ -954,14 +954,21 @@ export function ttsRespelling(text) {
       // Owner rule (2026-12-30, audio-review-queue (1) CSV, utút "ooh"
       // precedent): word-initial u/ú sounds "oo" (uran → oo-rán, úray →
       // óo-ray), not the letter name "yu".
-      // Initial syllable starting with u/ú sounds "oo" (uran → oo-rán,
-      // ungüento → oong-gwen-to, owner Spanish "oong-GHEN-toh").
+      // Initial syllable starting with u/ú sounds short "oo" (owner 2026-12-30:
+      // upung oo-poong, uki short oo). No acute on oo (acute lengthens).
       if (index === firstRun && /^u/.test(syllables[0])) {
         syllables[0] = 'oo' + syllables[0].slice(1);
-        if (stressIdx === 0) { syllables[0] = 'óo' + syllables[0].slice(2); stressIdx = -1; }
-      } else if (index === firstRun && /^ú/.test(syllables[0])) {
-        syllables[0] = 'óo' + syllables[0].slice(1);
         if (stressIdx === 0) stressIdx = -1;
+      } else if (index === firstRun && /^ú/.test(syllables[0])) {
+        syllables[0] = 'oo' + syllables[0].slice(1);
+        if (stressIdx === 0) stressIdx = -1;
+      }
+      // Owner 2026-12-30: "ung" sounds "oong" in every headword (upung →
+      // oo-poong, búngsul → boong-sul) — u before ng written oong.
+      for (let si = 0; si < syllables.length; si += 1) {
+        if (/úng|ung/.test(syllables[si]) && !/ungü/.test(syllables[si])) {
+          syllables[si] = syllables[si].replace(/úng/g, 'oong').replace(/ung/g, 'oong');
+        }
       }
       if (stressIdx >= 0) syllables[stressIdx] = accentFirstVowel(syllables[stressIdx]);
       return syllables.join('-');
