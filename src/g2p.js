@@ -92,6 +92,15 @@ const WORD_IPA = {
   // Owner 2026-12-30: guyud — per spelling (short u): /ˈɡu.jud/.
   guyud: 'ˈɡu.jud',
   'gúyud': 'ˈɡu.jud',
+  // Owner 2026-12-30: gut-family — stress is short (underline stress in
+  // the printed book is not vowel length): gutút /ɡu.ˈtut/, gutúl /
+  // ɡu.ˈtul/, gutús /ɡu.ˈtus/.
+  gutut: 'ɡu.ˈtut',
+  gutút: 'ɡu.ˈtut',
+  gutul: 'ɡu.ˈtul',
+  gutúl: 'ɡu.ˈtul',
+  gutus: 'ɡu.ˈtus',
+  gutús: 'ɡu.ˈtus',
 };
 
 
