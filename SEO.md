@@ -68,6 +68,25 @@ the owner's logged-in Bing Webmaster Tools session.
   921 via `--offset 10000` on 2026-12-30: ok=921 fail=0).
 - Do not remove the `msvalidate.01` meta tag from `index.html`.
 
+## 2027-01-01 Bing check (day 3)
+
+- Live site healthy: `curl -I` sitemap.xml, robots.txt, home → HTTP/2 200, no
+  `x-robots-tag`; robots.txt allows `/` except `/admin`, sitemap linked;
+  `/word/campul` → 200.
+- Bing Webmaster Tools URL Inspection could NOT be opened: the in-app browser
+  session was not available (not open in Rune), and a temp copy of Chrome
+  Profile 2 redirected `bing.com/webmasters/urlinspection` to
+  `/webmasters/about` with "Sign In" — Microsoft session not present/expired.
+  Home, `/word/campul`, `/word/kanlas`, and the Sitemaps page were not
+  inspected this run. **Owner action:** sign in to Bing Webmaster Tools again
+  (then re-check).
+- Anonymous Bing `site:kapampangan.vercel.app` returned unrelated results
+  (Bing showed date-filtered fallback, 0 links to kapampangan.vercel.app) and
+  `"kapampangan.vercel.app"` showed 18,500 unrelated results — no indexed
+  pages visible logged-out. 3 days after sitemap submission this is normal
+  (crawl/ index lag); re-check in week 1–2 from a signed-in session.
+- Quota/indexing blocker check: none found in robots/headers.
+
 ## Post-deployment monitoring checklist
 
 Baseline on day 1 (2026-12-29): Google `site:kapampangan.vercel.app` returns

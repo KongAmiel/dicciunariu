@@ -777,6 +777,19 @@ Updated 2026-12-30. Read this first in a new session.
 - Tests: `npm run test:g2p` PASS 51/51 IPA + 30/30 TTS; `npm run test:translator` 71/71; `npm run test:audio-sharing` OK.
 - sw.js VERSION v288; deployed live and verified (sw v288; `/word/batic-2` title `batíc (2) — …`, `/word/canias` title `kanlas (2) — …`). Commit/push on main.
 
+## 2027-01-01 Bing URL inspection check
+
+- Live healthy: sitemap.xml / robots.txt / home 200, no x-robots-tag;
+  /word/campul 200.
+- Bing Webmaster Tools inspection could not run: Rune in-app browser not
+  available; temp Chrome Profile 2 copy at x-robots-check showed
+  bing.com/webmasters → `/webmasters/about` "Sign In" (Microsoft session
+  expired/absent). Home, /word/campul, /word/kanlas, Sitemaps page not
+  inspected. Owner to sign in to Bing Webmaster Tools again.
+- Anonymous Bing `site:kapampangan.vercel.app` → unrelated fallback results
+  (0 links to the domain); no indexed pages visible logged-out. Normal 3 days
+  after submission; re-check later from signed-in session.
+
 ## Recent v287 verification (Bing Webmaster Tools done)
 
 - Bing Webmaster Tools: site `https://kapampangan.vercel.app/` added and
